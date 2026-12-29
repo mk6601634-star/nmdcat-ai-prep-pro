@@ -69,17 +69,17 @@ const ChatMessageItem = React.memo<ChatMessageItemProps>(({ msg, onCopy, onSpeec
   return (
     <div className={`flex gap-3 max-w-3xl ${isUser ? 'ml-auto flex-row-reverse' : ''}`}>
       {/* Avatar */}
-      <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs shrink-0 shadow-md ${
-        isUser ? 'bg-emerald-500 text-slate-950' : 'clay-lavender'
+      <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs shrink-0 shadow-lg ${
+        isUser ? 'clay-mint' : 'clay-lavender'
       }`}>
         {isUser ? 'You' : <Sparkles className="w-4 h-4" />}
       </div>
 
       {/* Message Bubble */}
-      <div className={`p-4 rounded-2xl text-xs sm:text-sm leading-relaxed shadow-lg ${
+      <div className={`p-4 rounded-2xl text-xs sm:text-sm leading-relaxed shadow-lg backdrop-blur-xl ${
         isUser
-          ? 'bg-emerald-500/20 text-emerald-100 border border-[#22C997]/30 rounded-tr-none'
-          : 'bg-slate-800/95 text-slate-200 border border-slate-700/80 rounded-tl-none space-y-2'
+          ? 'bg-gradient-to-br from-emerald-500/20 via-teal-500/15 to-cyan-500/20 text-[#14122B] dark:text-emerald-50 border border-emerald-400/35 rounded-tr-none'
+          : 'studio-card rounded-tl-none space-y-2'
       }`}>
         {/* Mode Badge for AI message */}
         {msg.modeUsed && !isUser && (
@@ -627,19 +627,19 @@ export const AiTutor: React.FC<AiTutorProps> = ({
     <div className={isFocusChat ? 'flex-1 min-h-0 flex flex-col h-full' : 'space-y-6'}>
       {/* Header & Mode Selector (hidden in Full-Screen Focus Chat) */}
       {!isFocusChat && (
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-900/80 p-5 rounded-[24px] border border-slate-800 shadow-xl backdrop-blur-md">
-          <div className="flex items-center gap-3">
-            <div className="p-3 bg-gradient-to-br from-[#BCA7FF] to-purple-600 rounded-2xl text-white shadow-lg shadow-none">
+        <div className="aurora-banner relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gradient-to-r from-violet-600 via-indigo-600 to-cyan-500 p-5 rounded-[1.75rem] border border-white/30 shadow-[0_20px_50px_-14px_rgba(124,58,237,0.50)] text-white">
+          <div className="flex items-center gap-3 relative z-10">
+            <div className="p-3 bg-white/20 backdrop-blur-md border border-white/30 rounded-2xl text-white shadow-lg">
               <Brain className="w-7 h-7" />
             </div>
             <div>
-              <h2 className="text-xl font-black text-white flex items-center gap-2">
-                AI NMDCAT Tutor & Clinical Mentor
-                <span className="px-2 py-0.5 text-[10px] uppercase font-mono tracking-wider bg-[#BCA7FF]/20 text-[#141416] dark:text-[#BCA7FF] rounded-full border border-[#BCA7FF]/30">
+              <h2 className="font-display text-xl sm:text-2xl font-bold text-white flex flex-wrap items-center gap-2">
+                AI NMDCAT Tutor &amp; Clinical Mentor
+                <span className="px-2.5 py-0.5 text-[10px] uppercase font-mono tracking-wider bg-white/20 text-white rounded-full border border-white/30">
                   Active Memory
                 </span>
               </h2>
-              <p className="text-xs text-slate-400">
+              <p className="jewel-muted text-xs">
                 PMDC-aligned multi-mode tutor with pedagogical reasoning and active mastery tracking.
               </p>
             </div>

@@ -509,8 +509,8 @@ export default function App() {
         onToggleTheme={() => setIsDarkMode(prev => !prev)}
       />
 
-      <div className={`relative z-10 flex-1 flex flex-col transition-all duration-150 ease-out ${
-        isSidebarCollapsed ? 'lg:pl-[68px]' : 'lg:pl-60'
+      <div className={`relative z-10 flex-1 flex flex-col transition-all duration-200 ease-out ${
+        isSidebarCollapsed ? 'lg:pl-[84px]' : 'lg:pl-[256px]'
       }`}>
         <TopBar
           onOpenSearch={() => setIsSearchOpen(true)}
@@ -532,7 +532,7 @@ export default function App() {
         />
 
         <div className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <main className="w-full min-w-0 pb-24 lg:pb-12">
+          <main className="w-full min-w-0 pb-24 lg:pb-12 page-enter">
             <ErrorBoundary fallbackTitle="Workspace temporary error" onReset={() => setActiveTab('dashboard')}>
               <Suspense fallback={<WorkspaceLoadingSkeleton />}>
               {isDashboard && (

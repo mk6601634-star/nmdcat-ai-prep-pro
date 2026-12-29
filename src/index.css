@@ -603,6 +603,86 @@ main .mcq-option-btn:active {
   box-shadow: var(--neu-pressed-shadow);
 }
 
+/* =====================================================================
+   PHYSICAL CRYSTAL MICRO-GRAIN, PRISMATIC SHEEN & FLUID MICRO-MOTION
+   ===================================================================== */
+
+@keyframes page-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes btn-shimmer {
+  0% { transform: translateX(-140%) skewX(-20deg); }
+  100% { transform: translateX(260%) skewX(-20deg); }
+}
+
+.page-enter {
+  animation: page-rise 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Subtle physical frosted crystal micro-grain overlay on glass surfaces */
+.studio-card,
+.atelier-hero,
+.omr-card,
+.aurora-banner {
+  position: relative;
+}
+
+.atelier-hero::before,
+.aurora-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 0.7px, transparent 0.7px);
+  background-size: 14px 14px;
+  opacity: 0.25;
+  z-index: 0;
+}
+
+/* Iridescent top-edge prismatic sheen on primary silk buttons */
+.clay-mint,
+.clay-marigold,
+.clay-pill-marigold,
+.studio-btn-primary,
+.clay-coral,
+.clay-lavender {
+  position: relative;
+  overflow: hidden;
+}
+
+.clay-mint::after,
+.clay-pill-marigold::after,
+.studio-btn-primary::after,
+.clay-coral::after,
+.clay-lavender::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 42%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  transform: translateX(-160%) skewX(-20deg);
+  pointer-events: none;
+}
+
+.clay-mint:hover::after,
+.clay-pill-marigold:hover::after,
+.studio-btn-primary:hover::after,
+.clay-coral:hover::after,
+.clay-lavender:hover::after {
+  animation: btn-shimmer 750ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 /* Refined Scrollbar */
 .custom-scrollbar::-webkit-scrollbar {
   width: 6px;

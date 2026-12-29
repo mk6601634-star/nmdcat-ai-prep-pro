@@ -137,20 +137,20 @@ export const PomodoroTimerBar: React.FC<PomodoroTimerBarProps> = ({
           </span>
         </div>
 
-        <div className="p-3 rounded-lg studio-well flex items-center justify-between gap-2">
-          <span className="text-3xl font-semibold tracking-[-0.03em] text-[#111113] dark:text-[#F5F5F7] tabular-nums">
+        <div className="p-3.5 rounded-2xl studio-well flex items-center justify-between gap-2">
+          <span className="font-mono text-3xl font-bold tracking-[-0.03em] bg-gradient-to-r from-violet-600 via-indigo-600 to-cyan-500 dark:from-violet-300 dark:via-cyan-300 dark:to-emerald-300 bg-clip-text text-transparent tabular-nums">
             {formatted}
           </span>
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1.5">
             {(['25_5', '50_10'] as PresetKey[]).map((key) => (
               <button
                 key={key}
                 type="button"
                 onClick={() => handleSelectPreset(key)}
-                className={`px-2 py-1 rounded text-[11px] font-medium tabular-nums transition-colors duration-150 cursor-pointer ${
+                className={`px-2.5 py-1 rounded-full text-[11px] font-bold tabular-nums transition-all duration-150 cursor-pointer ${
                   preset === key
-                    ? 'bg-black/[0.08] dark:bg-white/[0.10] text-[#111113] dark:text-[#F5F5F7]'
-                    : 'text-[#8A8A96] dark:text-[#64646F] hover:text-[#111113] dark:hover:text-[#F5F5F7]'
+                    ? 'clay-lavender shadow-sm'
+                    : 'studio-btn-secondary text-[#4B4870] dark:text-[#B4BEE0]'
                 }`}
               >
                 {PRESETS[key].label}
@@ -163,23 +163,23 @@ export const PomodoroTimerBar: React.FC<PomodoroTimerBarProps> = ({
           <button
             type="button"
             onClick={() => setIsRunning((prev) => !prev)}
-            className={`flex-1 py-2 px-3.5 rounded-lg text-xs font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors duration-150 ${
+            className={`flex-1 py-2.5 px-4 rounded-full text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-all duration-150 ${
               isRunning
-                ? 'bg-amber-600 hover:bg-amber-700 text-white'
-                : 'studio-btn-primary'
+                ? 'clay-coral'
+                : 'clay-mint'
             }`}
           >
-            {isRunning ? <Pause className="w-3.5 h-3.5" strokeWidth={1.5} /> : <Play className="w-3.5 h-3.5" strokeWidth={1.5} />}
+            {isRunning ? <Pause className="w-3.5 h-3.5" strokeWidth={2} /> : <Play className="w-3.5 h-3.5" strokeWidth={2} />}
             <span>{isRunning ? 'Pause Focus' : 'Start Focus'}</span>
           </button>
           <button
             type="button"
             onClick={handleReset}
-            className="p-2 rounded-lg studio-btn-secondary text-[#5C5C66] dark:text-[#9A9AA5] cursor-pointer"
+            className="p-2.5 rounded-full studio-btn-secondary text-[#4B4870] dark:text-[#B4BEE0] cursor-pointer"
             title="Reset Timer"
             aria-label="Reset Timer"
           >
-            <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.5} />
+            <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.8} />
           </button>
         </div>
 

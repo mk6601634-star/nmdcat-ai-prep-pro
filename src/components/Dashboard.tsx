@@ -747,27 +747,47 @@ export const Dashboard: React.FC<DashboardProps> = ({
           </div>
 
           <div className="grid grid-cols-2 gap-2.5">
-            <div className="p-3.5 rounded-2xl studio-well">
-              <p className="text-[11px] font-medium text-[#7B8A84] dark:text-[#98AAA3]">Pages Read</p>
-              <p className="font-display text-xl font-semibold text-[#0F1A17] dark:text-[#F2F6F4] mt-0.5 tabular-nums">{weeklyPagesRead}</p>
+            <div className="p-3.5 rounded-2xl studio-well flex items-center justify-between gap-2">
+              <div>
+                <p className="text-[11px] font-semibold text-[#76729A] dark:text-[#98A6D4]">Pages Read</p>
+                <p className="font-display text-xl font-bold text-[#14122B] dark:text-[#F5F7FF] mt-0.5 tabular-nums">{weeklyPagesRead}</p>
+              </div>
+              <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-violet-500 to-indigo-500 text-white flex items-center justify-center shrink-0 shadow-md">
+                <BookOpen className="w-4 h-4" />
+              </div>
             </div>
-            <div className="p-3.5 rounded-2xl studio-well">
-              <p className="text-[11px] font-medium text-[#7B8A84] dark:text-[#98AAA3]">Study Time</p>
-              <p className="font-display text-xl font-semibold text-[#0F1A17] dark:text-[#F2F6F4] mt-0.5 tabular-nums">
-                {totalWeeklyMinutes >= 60
-                  ? `${Math.floor(totalWeeklyMinutes / 60)}h ${totalWeeklyMinutes % 60}m`
-                  : `${totalWeeklyMinutes}m`}
-              </p>
+            <div className="p-3.5 rounded-2xl studio-well flex items-center justify-between gap-2">
+              <div>
+                <p className="text-[11px] font-semibold text-[#76729A] dark:text-[#98A6D4]">Study Time</p>
+                <p className="font-display text-xl font-bold text-[#14122B] dark:text-[#F5F7FF] mt-0.5 tabular-nums">
+                  {totalWeeklyMinutes >= 60
+                    ? `${Math.floor(totalWeeklyMinutes / 60)}h ${totalWeeklyMinutes % 60}m`
+                    : `${totalWeeklyMinutes}m`}
+                </p>
+              </div>
+              <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 text-white flex items-center justify-center shrink-0 shadow-md">
+                <Clock className="w-4 h-4" />
+              </div>
             </div>
-            <div className="p-3.5 rounded-2xl studio-well">
-              <p className="text-[11px] font-medium text-[#7B8A84] dark:text-[#98AAA3]">MCQs Solved</p>
-              <p className="font-display text-xl font-semibold text-[#0F766E] dark:text-[#34D399] mt-0.5 tabular-nums">{weeklyMcqsSolved}</p>
+            <div className="p-3.5 rounded-2xl studio-well flex items-center justify-between gap-2">
+              <div>
+                <p className="text-[11px] font-semibold text-[#76729A] dark:text-[#98A6D4]">MCQs Solved</p>
+                <p className="font-display text-xl font-bold bg-gradient-to-r from-emerald-500 to-cyan-500 bg-clip-text text-transparent mt-0.5 tabular-nums">{weeklyMcqsSolved}</p>
+              </div>
+              <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-500 text-white flex items-center justify-center shrink-0 shadow-md">
+                <CheckCircle2 className="w-4 h-4" />
+              </div>
             </div>
-            <div className="p-3.5 rounded-2xl studio-well">
-              <p className="text-[11px] font-medium text-[#7B8A84] dark:text-[#98AAA3]">Top Weak</p>
-              <p className="text-xs font-bold text-[#E11D48] dark:text-[#FB7185] mt-1.5 truncate" title={weeklyTopWeak}>
-                {weeklyTopWeak}
-              </p>
+            <div className="p-3.5 rounded-2xl studio-well flex items-center justify-between gap-2 min-w-0">
+              <div className="min-w-0">
+                <p className="text-[11px] font-semibold text-[#76729A] dark:text-[#98A6D4]">Top Weak</p>
+                <p className="text-xs font-bold text-rose-500 dark:text-rose-400 mt-1.5 truncate" title={weeklyTopWeak}>
+                  {weeklyTopWeak}
+                </p>
+              </div>
+              <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-rose-500 to-fuchsia-600 text-white flex items-center justify-center shrink-0 shadow-md">
+                <AlertTriangle className="w-4 h-4" />
+              </div>
             </div>
           </div>
         </div>

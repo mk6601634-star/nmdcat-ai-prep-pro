@@ -818,9 +818,9 @@ export const TopicMasteryWorkspace: React.FC<TopicMasteryWorkspaceProps> = ({
         }}
       />
 
-      {/* Numbered Horizontal 6-Step Indicator */}
-      <div className="bg-white dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200/70 dark:border-white/10 shadow-sm overflow-x-auto no-scrollbar">
-        <div className="flex items-center gap-1.5 min-w-max">
+      {/* Numbered Horizontal 6-Step Indicator (Frosted Glass + Glowing Nodes) */}
+      <div className="studio-card p-3 rounded-2xl overflow-x-auto no-scrollbar">
+        <div className="flex items-center gap-2 min-w-max">
           {currentSubjectStages.map((stage, idx) => {
             const isActive = viewMode === 'focus' && activeStageId === stage.id;
             const isCompleted = currentSession.completedStages.includes(stage.id);
@@ -829,21 +829,21 @@ export const TopicMasteryWorkspace: React.FC<TopicMasteryWorkspaceProps> = ({
               <button
                 key={stage.id}
                 onClick={() => handleStageSelect(stage.id)}
-                className={`px-3 py-2 rounded-lg text-xs font-medium flex items-center gap-2 transition-colors cursor-pointer ${
+                className={`px-3.5 py-2 rounded-xl text-xs flex items-center gap-2 transition-all cursor-pointer ${
                   isActive
-                    ? 'studio-btn-primary font-semibold shadow-sm'
+                    ? 'clay-lavender font-bold shadow-md'
                     : isCompleted
-                    ? 'bg-emerald-50 dark:bg-[#22C997] dark:bg-[#22C997]/15 text-[#22C997] dark:text-[#22C997] border border-emerald-200 dark:border-[#22C997]/30'
-                    : 'studio-well text-slate-500 dark:text-slate-400 border border-slate-200/70 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-slate-700'
+                    ? 'bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-400/35 font-semibold'
+                    : 'studio-well text-[#4B4870] dark:text-[#B4BEE0] hover:border-violet-400/40 font-medium'
                 }`}
               >
                 <span
                   className={`w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center ${
                     isActive
-                      ? 'bg-white/20 text-white'
+                      ? 'bg-white/25 text-white'
                       : isCompleted
                       ? 'clay-mint'
-                      : 'bg-slate-200/80 dark:bg-white/10 text-slate-500 dark:text-slate-400'
+                      : 'bg-white/60 dark:bg-white/10 text-[#4B4870] dark:text-[#B4BEE0]'
                   }`}
                 >
                   {isCompleted ? <CheckCircle2 className="w-3 h-3" /> : idx + 1}

@@ -109,7 +109,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   const unreadCount = dynamicNotifications.filter(n => !readNotificationIds.includes(n.id)).length;
 
   return (
-    <header className="sticky top-0 z-30 h-16 border-b border-black/[0.07] dark:border-white/[0.08] px-4 sm:px-6 flex items-center justify-between gap-4">
+    <header className="sticky top-0 lg:top-3 z-30 h-16 lg:mx-6 lg:mt-3 lg:rounded-2xl border-b lg:border px-4 sm:px-6 flex items-center justify-between gap-4">
       {syncToast && (
         <div className="absolute top-16 left-1/2 -translate-x-1/2 mt-2 px-4 py-1.5 rounded-full clay-pill-marigold text-xs flex items-center gap-2 z-50">
           <Check className="w-3.5 h-3.5" strokeWidth={2} />

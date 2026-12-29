@@ -109,10 +109,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
         />
       )}
 
-      {/* Frosted Atelier Sidebar Frame */}
+      {/* Floating Detached Frosted Glass Sidebar Dock */}
       <aside
         id="app-sidebar"
-        className={`fixed top-0 left-0 bottom-0 z-50 border-r border-black/[0.07] dark:border-white/[0.08] flex flex-col transition-all duration-200 ease-out ${
+        className={`fixed top-0 left-0 bottom-0 lg:top-3 lg:left-3 lg:bottom-3 z-50 lg:rounded-[1.75rem] border-r lg:border flex flex-col transition-all duration-200 ease-out ${
           isCollapsed ? 'w-[68px]' : 'w-60'
         } ${
           isMobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
