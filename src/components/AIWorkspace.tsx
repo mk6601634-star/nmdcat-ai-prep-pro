@@ -171,7 +171,7 @@ export const AIWorkspace: React.FC<AIWorkspaceProps> = ({
       <div
         className={
           isFocusOverlay
-            ? 'fixed inset-0 z-[70] h-[100dvh] w-screen studio-canvas p-2 sm:p-4 flex flex-col overflow-hidden'
+            ? 'fixed inset-0 z-[90] h-[100dvh] w-screen studio-canvas p-2 sm:p-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] flex flex-col overflow-hidden'
             : 'w-full min-w-0'
         }
       >

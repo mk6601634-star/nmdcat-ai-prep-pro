@@ -509,7 +509,7 @@ export default function App() {
         onToggleTheme={() => setIsDarkMode(prev => !prev)}
       />
 
-      <div className={`relative z-10 flex-1 flex flex-col transition-all duration-200 ease-out ${
+      <div className={`relative flex-1 flex flex-col transition-all duration-200 ease-out ${
         isSidebarCollapsed ? 'lg:pl-[84px]' : 'lg:pl-[256px]'
       }`}>
         <TopBar
