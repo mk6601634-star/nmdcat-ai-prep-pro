@@ -88,7 +88,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const isItemActive = (itemId: string) => {
     if (itemId === activeTab) return true;
     if (itemId === 'dashboard' && ['home', 'continue_learning', 'todays_plan', 'notifications'].includes(activeTab)) return true;
-    if (itemId === 'topic_mastery' && ['learn', 'sequential_practice', 'study_plan', 'learning_paths'].includes(activeTab)) return true;
+    if (itemId === 'topic_mastery' && ['learn', 'book_tracker', 'sequential_practice', 'study_plan', 'learning_paths'].includes(activeTab)) return true;
     if (itemId === 'simple_ai_quiz' && ['practice', 'quick_practice', 'custom_builder', 'mock_exams', 'past_papers', 'challenge_mode', 'mock'].includes(activeTab)) return true;
     if (itemId === 'review' && ['mistake_book', 'mistake_vault', 'weak_topics', 'bookmarks', 'srs_review', 'incorrect_qs', 'revision_queue', 'mistakes', 'srs', 'adaptive'].includes(activeTab)) return true;
     if (itemId === 'ai' && ['prism', 'ai_chat', 'ai_tutor', 'aitutor', 'ai_strategy', 'ai_recommendations', 'ai_question_gen', 'ai_study_planner', 'advanced_ai', 'studio'].includes(activeTab)) return true;
@@ -106,30 +106,30 @@ export const Sidebar: React.FC<SidebarProps> = ({
       {/* Mobile Backdrop */}
       {isMobileOpen && (
         <div
-          className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-40 lg:hidden transition-opacity"
+          className="fixed inset-0 bg-[#231F1A]/35 dark:bg-black/60 backdrop-blur-xs z-40 lg:hidden transition-opacity"
           onClick={() => setIsMobileOpen(false)}
         />
       )}
 
-      {/* Clean Collapsible Academic Sidebar */}
+      {/* Floating Detached Frosted Glass Sidebar */}
       <aside
         id="app-sidebar"
-        className={`fixed top-0 left-0 bottom-0 z-50 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transition-all duration-200 ease-in-out ${
+        className={`fixed top-3 left-3 bottom-3 z-50 glass-panel rounded-3xl flex flex-col transition-all duration-200 ease-in-out ${
           isCollapsed ? 'w-[72px]' : 'w-64'
         } ${
-          isMobileOpen ? 'translate-x-0 shadow-xl' : '-translate-x-full lg:translate-x-0'
+          isMobileOpen ? 'translate-x-0' : '-translate-x-[120%] lg:translate-x-0'
         }`}
       >
         {/* Brand Header */}
-        <div className="h-16 px-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between shrink-0">
+        <div className="h-16 px-4 border-b border-[#705F4C]/12 dark:border-[#F5EBDC]/10 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2.5 overflow-hidden">
-            <div className="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center shrink-0 font-bold text-sm">
+            <div className="w-9 h-9 rounded-xl btn-sage flex items-center justify-center shrink-0 font-serif font-bold text-base">
               M
             </div>
             {!isCollapsed && (
               <div className="flex flex-col truncate leading-tight">
-                <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Mehran&apos;s</span>
-                <span className="font-bold text-slate-900 dark:text-slate-100 tracking-tight text-sm truncate">
+                <span className="text-[11px] font-medium text-[#6B6054] dark:text-[#A89C8E]">Mehran&apos;s</span>
+                <span className="font-serif font-semibold text-[#231F1A] dark:text-[#F4EDE4] tracking-tight text-base truncate">
                   NMDCAT Pro
                 </span>
               </div>
@@ -139,21 +139,21 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <button
             id="sidebar-collapse-toggle"
             onClick={() => setIsCollapsed(!isCollapsed)}
-            className="hidden lg:flex p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+            className="hidden lg:flex p-1.5 rounded-xl text-[#6B6054] dark:text-[#A89C8E] hover:text-[#231F1A] dark:hover:text-[#F4EDE4] hover:bg-[#2D5A4C]/10 dark:hover:bg-[#6BA38E]/15 transition-colors cursor-pointer"
             title={isCollapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
           >
             {isCollapsed ? <PanelLeftOpen className="w-4 h-4" /> : <PanelLeftClose className="w-4 h-4" />}
           </button>
         </div>
 
-        {/* Quiet Exam Countdown Pill */}
+        {/* Quiet Warm Exam Countdown Pill */}
         {!isCollapsed && (
-          <div className="mx-3 mt-4 mb-2 px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 flex items-center justify-between">
-            <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
-              <Clock className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
+          <div className="mx-3 mt-4 mb-2 px-3.5 py-2.5 rounded-2xl glass-pill flex items-center justify-between">
+            <div className="flex items-center gap-2 text-xs text-[#6B6054] dark:text-[#A89C8E]">
+              <Clock className="w-3.5 h-3.5 text-[#C2703E] dark:text-[#D99B52] shrink-0" />
               <span className="font-medium">NMDCAT</span>
             </div>
-            <span className="text-xs font-semibold text-slate-900 dark:text-slate-100">
+            <span className="text-xs font-bold text-[#231F1A] dark:text-[#F4EDE4]">
               {daysRemaining}d left
             </span>
           </div>
@@ -162,8 +162,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
         {/* Primary 5 Study Sections */}
         <nav className="flex-1 overflow-y-auto px-3 py-3 space-y-1 custom-scrollbar">
           {!isCollapsed && (
-            <p className="px-2.5 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-              Study
+            <p className="px-2.5 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-[#6B6054]/80 dark:text-[#A89C8E]/75">
+              Sanctuary
             </p>
           )}
           {primaryItems.map(item => {
@@ -177,22 +177,22 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 id={`nav-item-${item.id}`}
                 onClick={() => handleItemClick(item.id)}
                 title={isCollapsed ? item.label : undefined}
-                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
+                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all active:scale-[0.98] cursor-pointer ${
                   isActive
-                    ? 'bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 font-semibold'
-                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80'
+                    ? 'bg-[#2D5A4C]/12 dark:bg-[#6BA38E]/18 text-[#2D5A4C] dark:text-[#6BA38E] font-semibold shadow-xs'
+                    : 'text-[#6B6054] dark:text-[#A89C8E] hover:text-[#231F1A] dark:hover:text-[#F4EDE4] hover:bg-[#231F1A]/5 dark:hover:bg-[#F4EDE4]/5'
                 } ${isCollapsed ? 'justify-center px-0' : ''}`}
               >
                 <Icon
                   className={`w-[18px] h-[18px] shrink-0 ${
-                    isActive ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-400 dark:text-slate-400'
+                    isActive ? 'text-[#2D5A4C] dark:text-[#6BA38E]' : 'text-[#6B6054] dark:text-[#A89C8E]'
                   }`}
                 />
                 {!isCollapsed && (
                   <div className="flex-1 flex items-center justify-between truncate">
                     <span className="truncate">{item.label}</span>
                     {mistakeCount > 0 && (
-                      <span className="text-[11px] font-semibold px-1.5 py-0.5 rounded-md bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-300">
+                      <span className="text-[11px] font-semibold px-1.5 py-0.5 rounded-md bg-[#B85447]/12 dark:bg-[#D67A6E]/18 text-[#B85447] dark:text-[#D67A6E]">
                         {mistakeCount}
                       </span>
                     )}
@@ -203,8 +203,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
           })}
         </nav>
 
-        {/* Quiet Footer Utilities (Resources, Analytics, Settings, Admin, Theme Toggle) */}
-        <div className="px-3 py-3 border-t border-slate-200 dark:border-slate-800 space-y-1 shrink-0">
+        {/* Quiet Footer Utilities */}
+        <div className="px-3 py-3 border-t border-[#705F4C]/12 dark:border-[#F5EBDC]/10 space-y-1 shrink-0">
           {footerItems.map(item => {
             const Icon = item.icon;
             const isActive = isItemActive(item.id);
@@ -215,10 +215,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 id={`nav-item-${item.id}`}
                 onClick={() => handleItemClick(item.id)}
                 title={isCollapsed ? item.label : undefined}
-                className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
                   isActive
-                    ? 'bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 font-semibold'
-                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800/70'
+                    ? 'bg-[#2D5A4C]/12 dark:bg-[#6BA38E]/18 text-[#2D5A4C] dark:text-[#6BA38E] font-semibold'
+                    : 'text-[#6B6054] dark:text-[#A89C8E] hover:text-[#231F1A] dark:hover:text-[#F4EDE4] hover:bg-[#231F1A]/5 dark:hover:bg-[#F4EDE4]/5'
                 } ${isCollapsed ? 'justify-center px-0' : ''}`}
               >
                 <Icon className="w-4 h-4 shrink-0" />
@@ -230,13 +230,17 @@ export const Sidebar: React.FC<SidebarProps> = ({
           {onToggleTheme && (
             <button
               onClick={onToggleTheme}
-              title={isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-              className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors cursor-pointer ${
+              title={isDarkMode ? 'Switch to Warm Linen Light Mode' : 'Switch to Midnight Espresso Dark Mode'}
+              className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-[#6B6054] dark:text-[#A89C8E] hover:text-[#231F1A] dark:hover:text-[#F4EDE4] hover:bg-[#231F1A]/5 dark:hover:bg-[#F4EDE4]/5 transition-colors cursor-pointer ${
                 isCollapsed ? 'justify-center px-0' : ''
               }`}
             >
-              {isDarkMode ? <Sun className="w-4 h-4 shrink-0" /> : <Moon className="w-4 h-4 shrink-0" />}
-              {!isCollapsed && <span>{isDarkMode ? 'Light Mode' : 'Dark Mode'}</span>}
+              {isDarkMode ? (
+                <Sun className="w-4 h-4 text-[#D99B52] shrink-0" />
+              ) : (
+                <Moon className="w-4 h-4 text-[#2D5A4C] shrink-0" />
+              )}
+              {!isCollapsed && <span className="truncate">{isDarkMode ? 'Warm Linen' : 'Espresso Dark'}</span>}
             </button>
           )}
         </div>

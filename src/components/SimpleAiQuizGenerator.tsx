@@ -38,6 +38,7 @@ import type { User } from '../lib/firebase';
 import { FormattedMathContent } from './FormattedMathContent';
 import { NoCalcTrickBox } from './NoCalcTrickBox';
 import { ConstantsUnitsDrawer } from './ConstantsUnitsDrawer';
+import { consumePendingAppAction } from '../utils/appActions';
 
 interface GeneratedQuestion {
   question: string;
@@ -116,6 +117,37 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
       localStorage.setItem('nmdcat_saved_ai_quizzes', JSON.stringify(savedQuizzes));
     } catch {}
   }, [savedQuizzes]);
+
+  // Listen for direct actions from All Tools, Ctrl+K, Dashboard Strip & Smart Notes
+  useEffect(() => {
+    const applyAction = (type: string, payload?: Record<string, any>) => {
+      if (type === 'open_saved_mcqs') {
+        setViewMode('saved');
+      } else if (type === 'open_traps_mode') {
+        setViewMode('generator');
+        setGeneratedQuestions([]);
+        setEdgeCaseMode(true);
+        setDifficultyMode('ULTRA_ADVANCED');
+        setQuestionCount(5);
+        setRapidFireSecondsLeft(300);
+      } else if (type === 'quiz_topic') {
+        setViewMode('generator');
+        setGeneratedQuestions([]);
+        if (payload?.subject) setSubject(payload.subject as SubjectType);
+        if (payload?.topic) setTopic(String(payload.topic));
+      }
+    };
+
+    const pending = consumePendingAppAction(['open_saved_mcqs', 'open_traps_mode', 'quiz_topic']);
+    if (pending) applyAction(pending.type, pending.payload);
+
+    const handler = (e: Event) => {
+      const detail = (e as CustomEvent).detail;
+      if (detail?.type) applyAction(detail.type, detail.payload);
+    };
+    window.addEventListener('nmdcat:action', handler);
+    return () => window.removeEventListener('nmdcat:action', handler);
+  }, []);
 
   // 5-Minute Rapid-Fire Edge-Case Countdown Timer
   useEffect(() => {

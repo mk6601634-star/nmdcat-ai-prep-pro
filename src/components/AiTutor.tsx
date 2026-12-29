@@ -37,6 +37,7 @@ import { AiActionStatus } from './AiActionStatus';
 import { FormattedMathContent } from './FormattedMathContent';
 import { SnapBookPageButton } from './SnapBookPageButton';
 import { VoiceMicButton } from './VoiceMicButton';
+import { consumePendingAppAction } from '../utils/appActions';
 import { 
   saveAiConversation, 
   subscribeToAiConversations, 
@@ -125,6 +126,28 @@ export const AiTutor: React.FC<AiTutorProps> = ({
   const [subject, setSubject] = useState<SubjectType>('Biology');
   const [teachingMode, setTeachingMode] = useState<AiTeachingMode>('standard');
   const [feynmanMode, setFeynmanMode] = useState<boolean>(false);
+
+  // Pick up pre-loaded Mistake Book "Ask AI Tutor" prompts
+  useEffect(() => {
+    const applyPrompt = (payload?: Record<string, any>) => {
+      if (!payload) return;
+      if (payload.subject) setSubject(payload.subject as SubjectType);
+      if (payload.prompt) setUserInput(String(payload.prompt));
+      setActiveSubTab('chat');
+    };
+
+    const pending = consumePendingAppAction(['ask_ai_tutor_prompt']);
+    if (pending) applyPrompt(pending.payload);
+
+    const handler = (e: Event) => {
+      const detail = (e as CustomEvent).detail;
+      if (detail?.type === 'ask_ai_tutor_prompt') {
+        applyPrompt(detail.payload);
+      }
+    };
+    window.addEventListener('nmdcat:action', handler);
+    return () => window.removeEventListener('nmdcat:action', handler);
+  }, []);
   const [userInput, setUserInput] = useState('');
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [showHistoryDrawer, setShowHistoryDrawer] = useState(false);

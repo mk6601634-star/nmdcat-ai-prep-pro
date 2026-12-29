@@ -1,13 +1,13 @@
 {
   "name": "Mehran's NMDCAT PRO",
   "short_name": "NMDCAT PRO",
-  "description": "Calm, distraction-free PMDC NMDCAT study companion with Physical Textbook Tracker, AI Tutor, Topic Mastery, and Mistake Book.",
+  "description": "Warm, tactile PMDC NMDCAT study sanctuary with Physical Textbook Tracker, AI Tutor, Topic Mastery, and Mistake Book.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#F8FAFC",
-  "theme_color": "#4F46E5",
+  "background_color": "#F5F0E6",
+  "theme_color": "#2D5A4C",
   "icons": [
     {
       "src": "/icon.svg",

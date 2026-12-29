@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Camera, Loader2, X, BookmarkPlus, Check, Sparkles } from 'lucide-react';
 import { aiFetch, getAiFriendlyMessage } from '../lib/aiRequest';
 import { FormattedMathContent } from './FormattedMathContent';
@@ -8,6 +8,7 @@ interface SnapBookPageButtonProps {
   topic?: string;
   buttonLabel?: string;
   compact?: boolean;
+  headless?: boolean;
   onSaveToNotes?: (formattedNote: string, pageNumber: string) => void;
   onExplained?: (explanation: string, pageNumber: string, note: string) => void;
 }
@@ -48,11 +49,24 @@ export const SnapBookPageButton: React.FC<SnapBookPageButtonProps> = ({
   topic = '',
   buttonLabel = 'Snap a Confusing Page',
   compact = false,
+  headless = false,
   onSaveToNotes,
   onExplained
 }) => {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [isOpen, setIsOpen] = useState(false);
+
+  useEffect(() => {
+    if (!headless) return;
+    const handler = (e: Event) => {
+      const detail = (e as CustomEvent).detail;
+      if (detail?.type === 'open_snap_doubt') {
+        fileInputRef.current?.click();
+      }
+    };
+    window.addEventListener('nmdcat:action', handler);
+    return () => window.removeEventListener('nmdcat:action', handler);
+  }, [headless]);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [pageNumber, setPageNumber] = useState('');
@@ -129,19 +143,21 @@ export const SnapBookPageButton: React.FC<SnapBookPageButtonProps> = ({
         className="hidden"
       />
 
-      <button
-        type="button"
-        onClick={() => fileInputRef.current?.click()}
-        className={
-          compact
-            ? 'shrink-0 px-3 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-indigo-300 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer'
-            : 'px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer'
-        }
-        title="Snap a photo of a confusing paragraph, diagram, or numerical from your physical textbook"
-      >
-        <Camera className="w-4 h-4" />
-        <span className={compact ? 'hidden sm:inline' : ''}>{buttonLabel}</span>
-      </button>
+      {!headless && (
+        <button
+          type="button"
+          onClick={() => fileInputRef.current?.click()}
+          className={
+            compact
+              ? 'shrink-0 px-3 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-indigo-300 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer'
+              : 'px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer'
+          }
+          title="Snap a photo of a confusing paragraph, diagram, or numerical from your physical textbook"
+        >
+          <Camera className="w-4 h-4" />
+          <span className={compact ? 'hidden sm:inline' : ''}>{buttonLabel}</span>
+        </button>
+      )}
 
       {isOpen && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">

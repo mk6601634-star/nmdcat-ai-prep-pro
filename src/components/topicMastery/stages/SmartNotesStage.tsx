@@ -19,6 +19,7 @@ import { useAiRequestAction } from '../../../lib/useAiRequestAction';
 import { AiActionStatus } from '../../AiActionStatus';
 import { getNextStage } from '../../../utils/topicMasteryUtils';
 import { SnapBookPageButton } from '../../SnapBookPageButton';
+import { dispatchAppAction } from '../../../utils/appActions';
 
 interface SmartNotesStageProps {
   context: TopicMasteryContext;
@@ -127,8 +128,22 @@ export const SmartNotesStage: React.FC<SmartNotesStageProps> = ({
           </div>
         </div>
 
-        {/* Tab Navigation + Snap a Confusing Page */}
+        {/* Tab Navigation + Snap a Confusing Page + Quiz This Topic */}
         <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() =>
+              dispatchAppAction('quiz_topic', {
+                subject: context.subjectName,
+                topic: context.topicName
+              })
+            }
+            className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer"
+            title="Jump straight to AI Quiz Generator pre-filled with this topic"
+          >
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Quiz This Topic</span>
+          </button>
           <SnapBookPageButton
             subject={context.subjectName}
             topic={context.topicName}

@@ -36,26 +36,28 @@ export const BottomMobileNav: React.FC<BottomMobileNavProps> = ({
   ];
 
   return (
-    <nav className="lg:hidden fixed bottom-0 left-0 right-0 min-h-16 pb-[env(safe-area-inset-bottom)] bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 z-40 px-2 pt-1 flex items-center justify-around">
-      {navItems.map(item => {
-        const Icon = item.icon;
-        const isActive = isTabActive(item.id);
+    <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 px-3 pb-[calc(0.65rem+env(safe-area-inset-bottom))] pt-1 pointer-events-none">
+      <nav className="pointer-events-auto glass-panel rounded-2xl min-h-16 px-2 py-1.5 flex items-center justify-around">
+        {navItems.map(item => {
+          const Icon = item.icon;
+          const isActive = isTabActive(item.id);
 
-        return (
-          <button
-            key={item.id}
-            onClick={() => setActiveTab(item.id)}
-            className={`min-h-[44px] min-w-[44px] flex flex-col items-center justify-center gap-1 py-1.5 px-3 rounded-xl transition-colors cursor-pointer ${
-              isActive
-                ? 'text-indigo-600 dark:text-indigo-400 font-semibold'
-                : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-            }`}
-          >
-            <Icon className="w-5 h-5" />
-            <span className="text-[10px] tracking-tight">{item.label}</span>
-          </button>
-        );
-      })}
-    </nav>
+          return (
+            <button
+              key={item.id}
+              onClick={() => setActiveTab(item.id)}
+              className={`min-h-[44px] min-w-[48px] flex flex-col items-center justify-center gap-1 py-1.5 px-3 rounded-xl transition-all active:scale-[0.96] cursor-pointer ${
+                isActive
+                  ? 'bg-[#2D5A4C]/12 dark:bg-[#6BA38E]/18 text-[#2D5A4C] dark:text-[#6BA38E] font-semibold'
+                  : 'text-[#6B6054] dark:text-[#A89C8E] hover:text-[#231F1A] dark:hover:text-[#F4EDE4]'
+              }`}
+            >
+              <Icon className="w-5 h-5" />
+              <span className="text-[10px] tracking-tight">{item.label}</span>
+            </button>
+          );
+        })}
+      </nav>
+    </div>
   );
 };

@@ -8,8 +8,15 @@ import {
   AlertTriangle,
   ArrowRight,
   CornerDownLeft,
-  FileQuestion
+  FileQuestion,
+  Printer,
+  Timer,
+  Atom,
+  BookMarked,
+  Camera,
+  FolderOpen
 } from 'lucide-react';
+import { dispatchAppAction } from '../utils/appActions';
 import { SyllabusTopic, SavedMistake, AiConversation } from '../types';
 import type { PrismSession } from './prism/prismTypes';
 import type { User } from '../lib/firebase';
@@ -29,12 +36,14 @@ export interface UniversalSearchModalProps {
 
 interface CommandItem {
   id: string;
-  category: 'Topics' | 'AI Chats' | 'PRISM' | 'Mistake Book' | 'Quick Jump';
+  category: 'Direct Actions' | 'Topics' | 'AI Chats' | 'PRISM' | 'Mistake Book' | 'Quick Jump';
   title: string;
   subtitle: string;
+  keywords?: string;
   targetTab: string;
   icon: React.ElementType;
   badge?: string;
+  action?: () => void;
 }
 
 export const UniversalSearchModal: React.FC<UniversalSearchModalProps> = ({
@@ -76,6 +85,92 @@ export const UniversalSearchModal: React.FC<UniversalSearchModalProps> = ({
 
   const allItems = useMemo<CommandItem[]>(() => {
     const items: CommandItem[] = [
+      {
+        id: 'act-constants',
+        category: 'Direct Actions',
+        title: 'Open Physics & Chemistry Constants / SI Units',
+        subtitle: 'Slide-over reference drawer (G, h, c, R, conversions)',
+        keywords: 'unit units constants si dimensions conversion formula',
+        targetTab: '',
+        icon: Atom,
+        badge: 'Drawer',
+        action: () => dispatchAppAction('open_constants')
+      },
+      {
+        id: 'act-export',
+        category: 'Direct Actions',
+        title: 'Export Printable A5 / A4 Study Sheet',
+        subtitle: 'Open print preview & multi-chapter Formulas & Traps pocket sheet',
+        keywords: 'export print pdf a5 a4 sheet pocket cheat',
+        targetTab: 'topic_mastery',
+        icon: Printer,
+        badge: 'Modal',
+        action: () => window.setTimeout(() => dispatchAppAction('open_export_sheet'), 60)
+      },
+      {
+        id: 'act-timer',
+        category: 'Direct Actions',
+        title: 'Open Pomodoro Study Timer (25/5 or 50/10)',
+        subtitle: 'Expand built-in focus timer & log study minutes',
+        keywords: 'timer pomodoro focus clock minutes',
+        targetTab: 'dashboard',
+        icon: Timer,
+        badge: 'Tool',
+        action: () => window.setTimeout(() => dispatchAppAction('open_timer'), 60)
+      },
+      {
+        id: 'act-page',
+        category: 'Direct Actions',
+        title: 'Update Physical Textbook Page Bookmark',
+        subtitle: 'Log current page & check daily reading target',
+        keywords: 'page book textbook bookmark tracker read',
+        targetTab: 'book_tracker',
+        icon: BookMarked,
+        badge: 'Book'
+      },
+      {
+        id: 'act-snap',
+        category: 'Direct Actions',
+        title: 'Snap a Confusing Book Page (Camera)',
+        subtitle: 'Photograph a paragraph or numerical for First-Time Learner breakdown',
+        keywords: 'snap photo camera image doubt page',
+        targetTab: '',
+        icon: Camera,
+        badge: 'Camera',
+        action: () => dispatchAppAction('open_snap_doubt')
+      },
+      {
+        id: 'act-traps',
+        category: 'Direct Actions',
+        title: 'Launch 5-Min Traps & Exceptions Quiz',
+        subtitle: 'Rapid-fire high-difficulty PMDC edge-case MCQs',
+        keywords: 'traps exceptions rapid fire edge case quiz',
+        targetTab: 'simple_ai_quiz',
+        icon: AlertTriangle,
+        badge: '5-Min',
+        action: () => window.setTimeout(() => dispatchAppAction('open_traps_mode'), 60)
+      },
+      {
+        id: 'act-saved-mcqs',
+        category: 'Direct Actions',
+        title: 'Open Saved MCQ Bank',
+        subtitle: 'Browse & retry your saved AI quizzes',
+        keywords: 'saved mcq bank quizzes retry',
+        targetTab: 'simple_ai_quiz',
+        icon: FolderOpen,
+        badge: 'Bank',
+        action: () => window.setTimeout(() => dispatchAppAction('open_saved_mcqs'), 60)
+      },
+      {
+        id: 'act-prism',
+        category: 'Direct Actions',
+        title: 'Open PRISM Source-Audited Synthesis',
+        subtitle: 'Generate grounded study packs from reference excerpts',
+        keywords: 'prism synthesis source audit',
+        targetTab: 'prism',
+        icon: ShieldCheck,
+        badge: 'PRISM'
+      },
       {
         id: 'jump-study',
         category: 'Quick Jump',
@@ -169,10 +264,21 @@ export const UniversalSearchModal: React.FC<UniversalSearchModalProps> = ({
         item =>
           item.title.toLowerCase().includes(q) ||
           item.subtitle.toLowerCase().includes(q) ||
-          item.category.toLowerCase().includes(q)
+          item.category.toLowerCase().includes(q) ||
+          (item.keywords || '').toLowerCase().includes(q)
       )
       .slice(0, 14);
   }, [query, allItems]);
+
+  const executeItem = (item: CommandItem) => {
+    if (item.targetTab) {
+      onSelectResult(item.targetTab);
+    }
+    if (item.action) {
+      item.action();
+    }
+    onClose();
+  };
 
   useEffect(() => {
     setSelectedIndex(0);
@@ -191,8 +297,7 @@ export const UniversalSearchModal: React.FC<UniversalSearchModalProps> = ({
         setSelectedIndex(i => Math.max(0, i - 1));
       } else if (e.key === 'Enter' && filteredResults[selectedIndex]) {
         e.preventDefault();
-        onSelectResult(filteredResults[selectedIndex].targetTab);
-        onClose();
+        executeItem(filteredResults[selectedIndex]);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -241,10 +346,7 @@ export const UniversalSearchModal: React.FC<UniversalSearchModalProps> = ({
                 <button
                   key={item.id}
                   onMouseEnter={() => setSelectedIndex(idx)}
-                  onClick={() => {
-                    onSelectResult(item.targetTab);
-                    onClose();
-                  }}
+                  onClick={() => executeItem(item)}
                   className={`w-full text-left px-3 py-2.5 rounded-lg flex items-center justify-between gap-3 transition-colors cursor-pointer ${
                     isSelected
                       ? 'bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300'

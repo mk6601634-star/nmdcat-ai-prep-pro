@@ -94,14 +94,14 @@ export const AIWorkspace: React.FC<AIWorkspaceProps> = ({
   return (
     <div className="space-y-5">
       {/* Top Mode Toggle: AI Tutor Chat vs PRISM Synthesis */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
-        <div className="inline-flex items-center p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#705F4C]/14 dark:border-[#F5EBDC]/10">
+        <div className="inline-flex items-center p-1 rounded-xl glass-pill">
           <button
             onClick={() => onNavigateToTab('ai_chat')}
             className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
               effectiveSubTab === 'ai_chat'
-                ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm'
-                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                ? 'bg-[#FFFDF9] dark:bg-[#26211C] text-[#2D5A4C] dark:text-[#6BA38E] shadow-xs'
+                : 'text-[#6B6054] dark:text-[#A89C8E] hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             <MessageSquare className="w-3.5 h-3.5" />
@@ -111,8 +111,8 @@ export const AIWorkspace: React.FC<AIWorkspaceProps> = ({
             onClick={() => onNavigateToTab('prism')}
             className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
               effectiveSubTab === 'prism'
-                ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm'
-                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                ? 'bg-[#FFFDF9] dark:bg-[#26211C] text-[#2D5A4C] dark:text-[#6BA38E] shadow-xs'
+                : 'text-[#6B6054] dark:text-[#A89C8E] hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             <ShieldCheck className="w-3.5 h-3.5" />
@@ -125,8 +125,8 @@ export const AIWorkspace: React.FC<AIWorkspaceProps> = ({
             onClick={() => onNavigateToTab('ai_strategy')}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors inline-flex items-center gap-1.5 cursor-pointer ${
               effectiveSubTab === 'ai_strategy'
-                ? 'bg-indigo-600 text-white'
-                : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700'
+                ? 'btn-sage'
+                : 'glass-card text-[#6B6054] dark:text-[#A89C8E] hover:bg-slate-50 dark:hover:bg-slate-700'
             }`}
           >
             <Sparkles className="w-3.5 h-3.5" />
@@ -136,8 +136,8 @@ export const AIWorkspace: React.FC<AIWorkspaceProps> = ({
             onClick={() => onNavigateToTab('ai_study_planner')}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors inline-flex items-center gap-1.5 cursor-pointer ${
               effectiveSubTab === 'ai_study_planner'
-                ? 'bg-indigo-600 text-white'
-                : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700'
+                ? 'btn-sage'
+                : 'glass-card text-[#6B6054] dark:text-[#A89C8E] hover:bg-slate-50 dark:hover:bg-slate-700'
             }`}
           >
             <SlidersHorizontal className="w-3.5 h-3.5" />
@@ -149,9 +149,9 @@ export const AIWorkspace: React.FC<AIWorkspaceProps> = ({
       {/* Split-View Workspace: Left History Sidebar + Main Active View */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* Left History Sidebar */}
-        <aside className="lg:col-span-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm p-4 space-y-3">
+        <aside className="lg:col-span-3 glass-card rounded-2xl p-4 space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-[#6B6054] dark:text-[#A89C8E] flex items-center gap-1.5">
               <Clock className="w-3.5 h-3.5" />
               <span>Saved History</span>
             </h3>
@@ -160,15 +160,15 @@ export const AIWorkspace: React.FC<AIWorkspaceProps> = ({
             </span>
           </div>
 
-          <div className="grid grid-cols-3 gap-1 p-0.5 rounded-lg bg-slate-100 dark:bg-slate-900">
+          <div className="grid grid-cols-3 gap-1 p-0.5 rounded-lg bg-[#EFE8DC]/80 dark:bg-[#1E1A16]/80">
             {(['all', 'chats', 'prism'] as const).map(f => (
               <button
                 key={f}
                 onClick={() => setHistoryFilter(f)}
                 className={`py-1 rounded-md text-[11px] font-medium capitalize transition-colors cursor-pointer ${
                   historyFilter === f
-                    ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-sm'
-                    : 'text-slate-500 dark:text-slate-400'
+                    ? 'bg-white dark:bg-slate-800 text-[#231F1A] dark:text-[#F4EDE4] shadow-sm'
+                    : 'text-[#6B6054] dark:text-[#A89C8E]'
                 }`}
               >
                 {f}
@@ -179,7 +179,7 @@ export const AIWorkspace: React.FC<AIWorkspaceProps> = ({
           <div className="space-y-2 max-h-[540px] overflow-y-auto custom-scrollbar pr-0.5">
             {savedConversations.length === 0 && savedPrismSessions.length === 0 ? (
               <div className="py-8 text-center space-y-2">
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-[#6B6054] dark:text-[#A89C8E]">
                   Your saved AI chats and PRISM sessions will appear here.
                 </p>
               </div>
@@ -189,13 +189,13 @@ export const AIWorkspace: React.FC<AIWorkspaceProps> = ({
                   <button
                     key={conv.id}
                     onClick={() => onNavigateToTab('ai_chat')}
-                    className="w-full text-left p-2.5 rounded-lg border border-slate-200 dark:border-slate-700/80 hover:border-indigo-400 dark:hover:border-indigo-500 bg-slate-50/70 dark:bg-slate-900/50 transition-colors cursor-pointer"
+                    className="w-full text-left p-2.5 rounded-lg border border-[#705F4C]/16 dark:border-[#F5EBDC]/10/80 hover:border-[#2D5A4C]/45 dark:hover:border-[#6BA38E]/45 dark:hover:border-[#2D5A4C] dark:border-[#6BA38E] bg-slate-50/70 dark:glass-card/50 transition-colors cursor-pointer"
                   >
                     <div className="flex items-center justify-between gap-1.5">
-                      <span className="text-[10px] font-semibold text-indigo-600 dark:text-indigo-400">Chat</span>
+                      <span className="text-[10px] font-semibold text-[#2D5A4C] dark:text-[#6BA38E]">Chat</span>
                       <span className="text-[10px] text-slate-400">{conv.subject}</span>
                     </div>
-                    <p className="text-xs font-medium text-slate-900 dark:text-slate-100 truncate mt-0.5">
+                    <p className="text-xs font-medium text-[#231F1A] dark:text-[#F4EDE4] truncate mt-0.5">
                       {conv.title || 'AI Tutor Session'}
                     </p>
                   </button>
@@ -205,13 +205,13 @@ export const AIWorkspace: React.FC<AIWorkspaceProps> = ({
                   <button
                     key={sess.id}
                     onClick={() => onNavigateToTab('prism')}
-                    className="w-full text-left p-2.5 rounded-lg border border-slate-200 dark:border-slate-700/80 hover:border-indigo-400 dark:hover:border-indigo-500 bg-slate-50/70 dark:bg-slate-900/50 transition-colors cursor-pointer"
+                    className="w-full text-left p-2.5 rounded-lg border border-[#705F4C]/16 dark:border-[#F5EBDC]/10/80 hover:border-[#2D5A4C]/45 dark:hover:border-[#6BA38E]/45 dark:hover:border-[#2D5A4C] dark:border-[#6BA38E] bg-slate-50/70 dark:glass-card/50 transition-colors cursor-pointer"
                   >
                     <div className="flex items-center justify-between gap-1.5">
-                      <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">PRISM</span>
+                      <span className="text-[10px] font-semibold text-[#3D7A5A] dark:text-[#6BA38E]">PRISM</span>
                       <span className="text-[10px] text-slate-400">{sess.subject}</span>
                     </div>
-                    <p className="text-xs font-medium text-slate-900 dark:text-slate-100 truncate mt-0.5">
+                    <p className="text-xs font-medium text-[#231F1A] dark:text-[#F4EDE4] truncate mt-0.5">
                       {sess.topic}
                     </p>
                   </button>
@@ -243,18 +243,18 @@ export const AIWorkspace: React.FC<AIWorkspaceProps> = ({
 
           {effectiveSubTab === 'ai_question_gen' && (
             <UiCard className="max-w-xl mx-auto p-8 text-center space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mx-auto">
+              <div className="w-12 h-12 rounded-xl bg-[#2D5A4C]/10 dark:bg-[#6BA38E]/15 text-[#2D5A4C] dark:text-[#6BA38E] flex items-center justify-center mx-auto">
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">AI Content Studio Moved to Admin Portal</h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">
+                <h3 className="text-lg font-bold text-[#231F1A] dark:text-[#F4EDE4]">AI Content Studio Moved to Admin Portal</h3>
+                <p className="text-xs text-[#6B6054] dark:text-[#A89C8E] mt-1.5 leading-relaxed">
                   Material extraction and batch publishing controls are managed in the Admin Portal.
                 </p>
               </div>
               <button
                 onClick={() => onNavigateToTab('admin')}
-                className="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-lg text-xs inline-flex items-center gap-2 transition-colors cursor-pointer"
+                className="px-4 py-2.5 btn-sage font-medium rounded-lg text-xs inline-flex items-center gap-2 transition-colors cursor-pointer"
               >
                 <span>Open Admin Portal</span>
                 <ArrowRight className="w-3.5 h-3.5" />

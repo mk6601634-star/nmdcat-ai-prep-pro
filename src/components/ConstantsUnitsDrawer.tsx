@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Atom, X, Search } from 'lucide-react';
 
 interface ConstantRow {
@@ -71,12 +71,28 @@ const UNIT_CONVERSIONS: ConversionRow[] = [
 
 interface ConstantsUnitsDrawerProps {
   compact?: boolean;
+  headless?: boolean;
 }
 
-export const ConstantsUnitsDrawer: React.FC<ConstantsUnitsDrawerProps> = ({ compact = false }) => {
+export const ConstantsUnitsDrawer: React.FC<ConstantsUnitsDrawerProps> = ({
+  compact = false,
+  headless = false
+}) => {
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState<'constants' | 'units' | 'conversions'>('constants');
   const [query, setQuery] = useState('');
+
+  useEffect(() => {
+    if (!headless) return;
+    const handler = (e: Event) => {
+      const detail = (e as CustomEvent).detail;
+      if (detail?.type === 'open_constants') {
+        setOpen(true);
+      }
+    };
+    window.addEventListener('nmdcat:action', handler);
+    return () => window.removeEventListener('nmdcat:action', handler);
+  }, [headless]);
 
   const q = query.trim().toLowerCase();
 
@@ -92,19 +108,21 @@ export const ConstantsUnitsDrawer: React.FC<ConstantsUnitsDrawerProps> = ({ comp
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        className={
-          compact
-            ? 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-indigo-300 hover:bg-slate-700 border border-slate-700 transition-colors cursor-pointer'
-            : 'px-3 py-2 rounded-lg bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer'
-        }
-        title="Quick Physics & Chemistry Constants, SI Units & Conversions"
-      >
-        <Atom className="w-3.5 h-3.5 text-indigo-500" />
-        <span>Constants &amp; Units</span>
-      </button>
+      {!headless && (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className={
+            compact
+              ? 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-indigo-300 hover:bg-slate-700 border border-slate-700 transition-colors cursor-pointer'
+              : 'px-3 py-2 rounded-lg bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer'
+          }
+          title="Quick Physics & Chemistry Constants, SI Units & Conversions"
+        >
+          <Atom className="w-3.5 h-3.5 text-indigo-500" />
+          <span>Constants &amp; Units</span>
+        </button>
+      )}
 
       {open && (
         <div className="fixed inset-0 z-50 flex justify-end bg-slate-900/50 backdrop-blur-xs">

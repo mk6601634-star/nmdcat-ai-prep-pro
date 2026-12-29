@@ -132,16 +132,16 @@ export const TopicMasteryLauncher: React.FC<TopicMasteryLauncherProps> = ({
     <div className="space-y-6">
       {/* Compact Resume In-Progress Strip */}
       {activeUnfinishedSessions.length > 0 && onResumeSession && (
-        <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm p-4 space-y-3">
+        <div className="glass-card rounded-2xl p-4 space-y-3">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200">
-              <Clock className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#231F1A] dark:text-[#F4EDE4]">
+              <Clock className="w-3.5 h-3.5 text-[#2D5A4C] dark:text-[#6BA38E]" />
               <span>Resume In-Progress</span>
             </div>
             {onOpenHistory && (
               <button
                 onClick={onOpenHistory}
-                className="text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-1 cursor-pointer"
+                className="text-xs font-medium text-[#2D5A4C] dark:text-[#6BA38E] hover:underline inline-flex items-center gap-1 cursor-pointer"
               >
                 <History className="w-3.5 h-3.5" />
                 <span>All history ({inProgressSessions.length})</span>
@@ -157,22 +157,22 @@ export const TopicMasteryLauncher: React.FC<TopicMasteryLauncherProps> = ({
                 <button
                   key={sAny.sessionId || session.id}
                   onClick={() => onResumeSession(session)}
-                  className="text-left p-3.5 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 dark:hover:border-indigo-500 transition-colors space-y-2 cursor-pointer"
+                  className="text-left p-3.5 rounded-lg bg-slate-50 dark:bg-[#231F1A]/45 dark:bg-black/65 border border-[#705F4C]/16 dark:border-[#F5EBDC]/10 hover:border-[#2D5A4C]/45 dark:hover:border-[#6BA38E]/45 dark:hover:border-[#2D5A4C] dark:border-[#6BA38E] transition-colors space-y-2 cursor-pointer"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">
+                    <span className="text-[11px] font-medium text-[#6B6054] dark:text-[#A89C8E] truncate">
                       {sAny.subjectName || session.subject}
                     </span>
-                    <span className={`text-[11px] font-semibold ${score >= 80 ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}`}>
+                    <span className={`text-[11px] font-semibold ${score >= 80 ? 'text-[#3D7A5A] dark:text-[#6BA38E]' : 'text-[#C2703E] dark:text-[#E0A85B]'}`}>
                       {score}%
                     </span>
                   </div>
-                  <p className="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">
+                  <p className="text-sm font-semibold text-[#231F1A] dark:text-[#F4EDE4] truncate">
                     {sAny.topicName || session.topicId}
                   </p>
-                  <div className="h-1.5 w-full rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                  <div className="h-1.5 w-full rounded-full bg-[#705F4C]/15 dark:bg-[#F5EBDC]/12 overflow-hidden">
                     <div
-                      className={`h-full rounded-full ${score >= 80 ? 'bg-emerald-500' : 'bg-indigo-600'}`}
+                      className={`h-full rounded-full ${score >= 80 ? 'bg-[#3D7A5A] dark:bg-[#6BA38E]' : 'bg-[#2D5A4C] dark:bg-[#6BA38E]'}`}
                       style={{ width: `${Math.max(6, score)}%` }}
                     />
                   </div>
@@ -198,8 +198,8 @@ export const TopicMasteryLauncher: React.FC<TopicMasteryLauncherProps> = ({
                 }}
                 className={`px-3.5 py-2 rounded-lg text-xs font-medium transition-colors shrink-0 cursor-pointer ${
                   isSelected
-                    ? 'bg-indigo-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700'
+                    ? 'btn-sage shadow-sm'
+                    : 'bg-white dark:bg-slate-800 text-[#6B6054] dark:text-[#A89C8E] border border-[#705F4C]/16 dark:border-[#F5EBDC]/10 hover:bg-slate-50 dark:hover:bg-slate-700'
                 }`}
               >
                 {sub}
@@ -209,13 +209,13 @@ export const TopicMasteryLauncher: React.FC<TopicMasteryLauncherProps> = ({
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          <div className="inline-flex p-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+          <div className="inline-flex p-0.5 rounded-lg glass-pill">
             <button
               onClick={() => setMode('syllabus')}
               className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
                 mode === 'syllabus'
-                  ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm'
-                  : 'text-slate-500 dark:text-slate-400'
+                  ? 'bg-[#FFFDF9] dark:bg-[#26211C] text-[#231F1A] dark:text-[#F4EDE4] shadow-sm'
+                  : 'text-[#6B6054] dark:text-[#A89C8E]'
               }`}
             >
               Syllabus
@@ -224,8 +224,8 @@ export const TopicMasteryLauncher: React.FC<TopicMasteryLauncherProps> = ({
               onClick={() => setMode('custom')}
               className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
                 mode === 'custom'
-                  ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm'
-                  : 'text-slate-500 dark:text-slate-400'
+                  ? 'bg-[#FFFDF9] dark:bg-[#26211C] text-[#231F1A] dark:text-[#F4EDE4] shadow-sm'
+                  : 'text-[#6B6054] dark:text-[#A89C8E]'
               }`}
             >
               Custom Topic
@@ -235,7 +235,7 @@ export const TopicMasteryLauncher: React.FC<TopicMasteryLauncherProps> = ({
           {onOpenHistory && activeUnfinishedSessions.length === 0 && (
             <button
               onClick={onOpenHistory}
-              className="px-3 py-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 inline-flex items-center gap-1.5 cursor-pointer"
+              className="px-3 py-2 rounded-lg glass-card text-xs font-medium text-[#6B6054] dark:text-[#A89C8E] hover:bg-slate-50 dark:hover:bg-slate-700 inline-flex items-center gap-1.5 cursor-pointer"
             >
               <History className="w-3.5 h-3.5" />
               <span>History</span>
@@ -248,13 +248,13 @@ export const TopicMasteryLauncher: React.FC<TopicMasteryLauncherProps> = ({
       {mode === 'custom' ? (
         <form
           onSubmit={handleLaunchCustom}
-          className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm p-6 space-y-5 max-w-2xl"
+          className="glass-card rounded-2xl p-6 space-y-5 max-w-2xl"
         >
           <div>
-            <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+            <h3 className="text-base font-semibold text-[#231F1A] dark:text-[#F4EDE4]">
               Start Any Custom {selectedSubject} Topic
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            <p className="text-xs text-[#6B6054] dark:text-[#A89C8E] mt-1">
               Enter any concept to generate smart notes, formulas, a mind map, practice MCQs, flashcards, and a final mastery test.
             </p>
           </div>
@@ -269,7 +269,7 @@ export const TopicMasteryLauncher: React.FC<TopicMasteryLauncherProps> = ({
                 value={customTopicName}
                 onChange={e => setCustomTopicName(e.target.value)}
                 placeholder="e.g. Action Potential, SN1 vs SN2, Doppler Effect..."
-                className="w-full px-3.5 py-2.5 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-indigo-500"
+                className="w-full px-3.5 py-2.5 rounded-lg bg-[#EFE8DC]/60 dark:bg-[#1E1A16]/75 border border-[#705F4C]/14 dark:border-[#F5EBDC]/10 text-sm text-[#231F1A] dark:text-[#F4EDE4] placeholder-slate-400 focus:outline-none focus:border-[#2D5A4C] dark:focus:border-[#6BA38E]"
               />
             </div>
             <div className="sm:col-span-4 space-y-1.5">
@@ -281,7 +281,7 @@ export const TopicMasteryLauncher: React.FC<TopicMasteryLauncherProps> = ({
                 value={customChapterName}
                 onChange={e => setCustomChapterName(e.target.value)}
                 placeholder={activeChapter || 'General Unit'}
-                className="w-full px-3.5 py-2.5 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-indigo-500"
+                className="w-full px-3.5 py-2.5 rounded-lg bg-[#EFE8DC]/60 dark:bg-[#1E1A16]/75 border border-[#705F4C]/14 dark:border-[#F5EBDC]/10 text-sm text-[#231F1A] dark:text-[#F4EDE4] placeholder-slate-400 focus:outline-none focus:border-[#2D5A4C] dark:focus:border-[#6BA38E]"
               />
             </div>
           </div>
@@ -290,7 +290,7 @@ export const TopicMasteryLauncher: React.FC<TopicMasteryLauncherProps> = ({
             <button
               type="submit"
               disabled={!customTopicName.trim()}
-              className="px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white text-sm font-medium inline-flex items-center gap-2 transition-colors cursor-pointer"
+              className="px-5 py-2.5 rounded-lg btn-sage disabled:opacity-40 text-sm font-medium inline-flex items-center gap-2 transition-colors cursor-pointer"
             >
               <Sparkles className="w-4 h-4" />
               <span>Start Mastery Session</span>
@@ -301,9 +301,9 @@ export const TopicMasteryLauncher: React.FC<TopicMasteryLauncherProps> = ({
         /* Mode B: Clean Subject -> Chapter -> Topic Browser */
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
           {/* Chapters Column */}
-          <div className="lg:col-span-4 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm p-4 space-y-2.5">
+          <div className="lg:col-span-4 glass-card rounded-2xl p-4 space-y-2.5">
             <div className="flex items-center justify-between px-1">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#6B6054] dark:text-[#A89C8E]">
                 Chapters ({chapters.length})
               </h3>
             </div>
@@ -321,7 +321,7 @@ export const TopicMasteryLauncher: React.FC<TopicMasteryLauncherProps> = ({
                     }}
                     className={`w-full px-3 py-2.5 rounded-lg text-left transition-colors flex items-center justify-between gap-2 cursor-pointer ${
                       isSelected
-                        ? 'bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 font-semibold'
+                        ? 'bg-[#2D5A4C]/10 dark:bg-[#6BA38E]/15 text-[#2D5A4C] dark:text-[#6BA38E] font-semibold'
                         : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/60'
                     }`}
                   >
@@ -336,9 +336,9 @@ export const TopicMasteryLauncher: React.FC<TopicMasteryLauncherProps> = ({
           </div>
 
           {/* Topics Column */}
-          <div className="lg:col-span-8 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm p-4 space-y-4">
+          <div className="lg:col-span-8 glass-card rounded-2xl p-4 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">
+              <h3 className="text-sm font-semibold text-[#231F1A] dark:text-[#F4EDE4] truncate">
                 {activeChapter || `${selectedSubject} Topics`}
               </h3>
               <div className="relative sm:w-64">
@@ -348,7 +348,7 @@ export const TopicMasteryLauncher: React.FC<TopicMasteryLauncherProps> = ({
                   value={searchQuery}
                   onChange={e => setSearchQuery(e.target.value)}
                   placeholder="Filter topics..."
-                  className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-indigo-500"
+                  className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-[#EFE8DC]/60 dark:bg-[#1E1A16]/75 border border-[#705F4C]/14 dark:border-[#F5EBDC]/10 text-xs text-[#231F1A] dark:text-[#F4EDE4] placeholder-slate-400 focus:outline-none focus:border-[#2D5A4C] dark:focus:border-[#6BA38E]"
                 />
               </div>
             </div>
@@ -356,7 +356,7 @@ export const TopicMasteryLauncher: React.FC<TopicMasteryLauncherProps> = ({
             {filteredTopics.length === 0 ? (
               <div className="py-12 text-center space-y-3">
                 <BookOpen className="w-8 h-8 text-slate-300 dark:text-slate-600 mx-auto" />
-                <p className="text-sm text-slate-500 dark:text-slate-400">
+                <p className="text-sm text-[#6B6054] dark:text-[#A89C8E]">
                   No syllabus topics match &ldquo;{searchQuery}&rdquo;.
                 </p>
                 <button
@@ -364,7 +364,7 @@ export const TopicMasteryLauncher: React.FC<TopicMasteryLauncherProps> = ({
                     setCustomTopicName(searchQuery);
                     setMode('custom');
                   }}
-                  className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium cursor-pointer"
+                  className="px-4 py-2 rounded-lg btn-sage text-xs font-medium cursor-pointer"
                 >
                   Study &ldquo;{searchQuery || 'Custom Topic'}&rdquo; Anyway
                 </button>
@@ -386,46 +386,46 @@ export const TopicMasteryLauncher: React.FC<TopicMasteryLauncherProps> = ({
                       }}
                       className={`p-3.5 rounded-lg border transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer ${
                         selectedTopicId === topic.id
-                          ? 'border-indigo-500 bg-indigo-50/40 dark:bg-indigo-500/10'
-                          : 'border-slate-200 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-indigo-500/60 bg-slate-50/50 dark:bg-slate-900/40'
+                          ? 'border-[#2D5A4C] dark:border-[#6BA38E] bg-[#2D5A4C]/10 dark:bg-[#6BA38E]/15'
+                          : 'border-[#705F4C]/16 dark:border-[#F5EBDC]/10 hover:border-[#2D5A4C]/40 dark:hover:border-[#6BA38E]/40/60 bg-slate-50/50 dark:bg-[#231F1A]/35 dark:bg-black/60'
                       }`}
                     >
                       <div className="min-w-0 flex-1 space-y-1.5">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                          <span className="text-sm font-semibold text-[#231F1A] dark:text-[#F4EDE4]">
                             {topic.topic}
                           </span>
                           {isMastered ? (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-50 dark:bg-[#3D7A5A] dark:bg-[#6BA38E]/15 text-[#2D5A4C] dark:text-[#6BA38E]">
                               <CheckCircle2 className="w-3 h-3" /> Mastered
                             </span>
                           ) : isInProgress ? (
-                            <span className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300">
+                            <span className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-amber-50 dark:bg-[#C88A3B] dark:bg-[#E0A85B]/15 text-[#A95C2F] dark:text-[#E0A85B]">
                               In Progress
                             </span>
                           ) : (
-                            <span className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
+                            <span className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-[#6B6054] dark:text-[#A89C8E]">
                               Not Started
                             </span>
                           )}
                         </div>
 
                         <div className="flex items-center gap-3">
-                          <div className="h-1.5 w-32 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                          <div className="h-1.5 w-32 rounded-full bg-[#705F4C]/15 dark:bg-[#F5EBDC]/12 overflow-hidden">
                             <div
                               className={`h-full rounded-full ${
-                                isMastered ? 'bg-emerald-500' : isInProgress ? 'bg-amber-500' : 'bg-slate-300 dark:bg-slate-600'
+                                isMastered ? 'bg-[#3D7A5A] dark:bg-[#6BA38E]' : isInProgress ? 'bg-[#C88A3B] dark:bg-[#E0A85B]' : 'bg-slate-300 dark:bg-slate-600'
                               }`}
                               style={{ width: `${isMastered ? Math.max(80, score) : score}%` }}
                             />
                           </div>
-                          <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                          <span className="text-[11px] font-medium text-[#6B6054] dark:text-[#A89C8E]">
                             {session ? `${score}% accuracy` : `${topic.weightagePercentage || 5}% weight`}
                           </span>
                         </div>
                       </div>
 
-                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400 shrink-0">
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#2D5A4C] dark:text-[#6BA38E] shrink-0">
                         <span>{isInProgress ? 'Resume' : 'Open'}</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </span>

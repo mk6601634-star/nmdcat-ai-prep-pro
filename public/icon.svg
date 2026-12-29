@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#4F46E5"/>
-  <path d="M128 164c0-20 16-36 36-36h184c20 0 36 16 36 36v184c0 20-16 36-36 36H164c-20 0-36-16-36-36V164z" fill="#FFFFFF" fill-opacity="0.14"/>
-  <text x="256" y="294" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="168" font-weight="800" fill="#FFFFFF">M</text>
-  <text x="256" y="378" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="44" font-weight="700" letter-spacing="6" fill="#E0E7FF">NMDCAT</text>
+  <rect width="512" height="512" rx="116" fill="#2D5A4C"/>
+  <rect x="44" y="44" width="424" height="424" rx="84" fill="#F5F0E6" fill-opacity="0.10" stroke="#F5F0E6" stroke-opacity="0.22" stroke-width="4"/>
+  <text x="256" y="292" text-anchor="middle" font-family="Georgia, Cambria, serif" font-size="178" font-weight="700" fill="#F5F0E6">M</text>
+  <text x="256" y="382" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="42" font-weight="700" letter-spacing="7" fill="#DFEAE3">NMDCAT</text>
 </svg>

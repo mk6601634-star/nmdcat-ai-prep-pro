@@ -11,10 +11,12 @@ import {
   ChevronDown,
   RefreshCw,
   Check,
-  ShieldCheck
+  ShieldCheck,
+  LayoutGrid
 } from 'lucide-react';
 import { ExamAttempt, SavedMistake } from '../types';
 import { OfflineSyncBanner } from './OfflineSyncBanner';
+import { AllToolsDrawer } from './AllToolsDrawer';
 
 export interface TopBarProps {
   onOpenSearch: () => void;
@@ -55,6 +57,7 @@ export const TopBar: React.FC<TopBarProps> = ({
 }) => {
   const [showNotifications, setShowNotifications] = useState(false);
   const [showProfileMenu, setShowProfileMenu] = useState(false);
+  const [showAllTools, setShowAllTools] = useState(false);
   const [isSyncing, setIsSyncing] = useState(false);
   const [lastSynced, setLastSynced] = useState('Just now');
   const [syncToast, setSyncToast] = useState<string | null>(null);
@@ -106,9 +109,9 @@ export const TopBar: React.FC<TopBarProps> = ({
   const unreadCount = dynamicNotifications.filter(n => !readNotificationIds.includes(n.id)).length;
 
   return (
-    <header className="sticky top-0 z-30 h-16 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md px-4 sm:px-6 flex items-center justify-between gap-4">
+    <header className="sticky top-3 z-30 mx-3 sm:mx-5 mt-3 h-16 rounded-2xl glass-panel px-4 sm:px-5 flex items-center justify-between gap-3">
       {syncToast && (
-        <div className="absolute top-16 left-1/2 -translate-x-1/2 mt-2 px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-medium shadow-sm flex items-center gap-2 z-50">
+        <div className="absolute top-16 left-1/2 -translate-x-1/2 mt-2 px-4 py-2 rounded-xl btn-sage text-xs font-medium flex items-center gap-2 z-50">
           <Check className="w-3.5 h-3.5" />
           <span>{syncToast}</span>
         </div>
@@ -119,7 +122,7 @@ export const TopBar: React.FC<TopBarProps> = ({
         <button
           id="mobile-hamburger-btn"
           onClick={onToggleMobileMenu}
-          className="lg:hidden p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+          className="lg:hidden p-2 rounded-xl text-[#6B6054] dark:text-[#A89C8E] hover:bg-[#231F1A]/5 dark:hover:bg-[#F4EDE4]/5 transition-colors cursor-pointer"
           aria-label="Open menu"
         >
           <Menu className="w-5 h-5" />
@@ -127,11 +130,11 @@ export const TopBar: React.FC<TopBarProps> = ({
 
         <div className="flex items-center gap-2 min-w-0">
           {activeTabCategory && (
-            <span className="hidden sm:inline text-xs font-medium text-slate-400 dark:text-slate-500">
+            <span className="hidden sm:inline text-xs font-medium text-[#6B6054]/80 dark:text-[#A89C8E]/75">
               {activeTabCategory} /
             </span>
           )}
-          <h1 className="text-base font-semibold text-slate-900 dark:text-slate-100 tracking-tight truncate">
+          <h1 className="font-serif text-base sm:text-lg font-semibold text-[#231F1A] dark:text-[#F4EDE4] tracking-tight truncate">
             {activeTabTitle}
           </h1>
         </div>
@@ -142,13 +145,13 @@ export const TopBar: React.FC<TopBarProps> = ({
         <button
           id="universal-search-trigger"
           onClick={onOpenSearch}
-          className="w-full flex items-center justify-between px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:border-indigo-400 dark:hover:border-indigo-500 text-xs text-slate-500 dark:text-slate-400 transition-colors cursor-pointer"
+          className="w-full flex items-center justify-between px-3.5 py-2 rounded-xl glass-pill hover:border-[#2D5A4C]/40 dark:hover:border-[#6BA38E]/40 text-xs text-[#6B6054] dark:text-[#A89C8E] transition-colors cursor-pointer"
         >
           <div className="flex items-center gap-2 truncate">
             <Search className="w-3.5 h-3.5 shrink-0" />
-            <span className="truncate">Search topics, MCQs, formulas...</span>
+            <span className="truncate">Search topics, tools, units, notes...</span>
           </div>
-          <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 text-[10px] font-mono shrink-0">
+          <kbd className="px-1.5 py-0.5 rounded-md bg-[#F5F0E6] dark:bg-[#141210] text-[#6B6054] dark:text-[#A89C8E] border border-[#705F4C]/18 dark:border-[#F5EBDC]/10 text-[10px] font-mono shrink-0">
             Ctrl K
           </kbd>
         </button>
@@ -158,8 +161,18 @@ export const TopBar: React.FC<TopBarProps> = ({
       <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <OfflineSyncBanner />
         <button
+          type="button"
+          onClick={() => setShowAllTools(true)}
+          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl glass-pill hover:border-[#2D5A4C]/40 dark:hover:border-[#6BA38E]/40 text-xs font-semibold text-[#231F1A] dark:text-[#F4EDE4] transition-all active:scale-[0.98] cursor-pointer"
+          title="All Tools (1-click feature launcher)"
+          aria-label="Open All Tools"
+        >
+          <LayoutGrid className="w-4 h-4 text-[#2D5A4C] dark:text-[#6BA38E]" />
+          <span className="hidden sm:inline">All Tools</span>
+        </button>
+        <button
           onClick={onOpenSearch}
-          className="sm:hidden p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+          className="sm:hidden p-2 rounded-xl text-[#6B6054] dark:text-[#A89C8E] hover:bg-[#231F1A]/5 dark:hover:bg-[#F4EDE4]/5 transition-colors cursor-pointer"
           aria-label="Search"
         >
           <Search className="w-5 h-5" />
@@ -169,12 +182,12 @@ export const TopBar: React.FC<TopBarProps> = ({
           onClick={handleSyncClick}
           disabled={isSyncing}
           title={`Last synced: ${lastSynced}`}
-          className="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs text-slate-600 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600 transition-colors cursor-pointer"
+          className="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl glass-pill text-xs text-[#6B6054] dark:text-[#A89C8E] hover:border-[#2D5A4C]/40 transition-colors cursor-pointer"
         >
           {isSyncing ? (
-            <RefreshCw className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 animate-spin" />
+            <RefreshCw className="w-3.5 h-3.5 text-[#2D5A4C] dark:text-[#6BA38E] animate-spin" />
           ) : (
-            <CloudCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+            <CloudCheck className="w-3.5 h-3.5 text-[#3D7A5A] dark:text-[#6BA38E]" />
           )}
           <span>{isSyncing ? 'Syncing' : 'Synced'}</span>
         </button>
@@ -192,7 +205,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           >
             <Bell className="w-4 h-4" />
             {unreadCount > 0 && (
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-indigo-600" />
+              <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#2D5A4C] dark:bg-[#6BA38E]" />
             )}
           </button>
 
@@ -202,7 +215,7 @@ export const TopBar: React.FC<TopBarProps> = ({
                 <h3 className="text-xs font-semibold text-slate-900 dark:text-slate-100">Notifications</h3>
                 <button
                   onClick={() => setReadNotificationIds(dynamicNotifications.map(n => n.id))}
-                  className="text-[11px] font-medium text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+                  className="text-[11px] font-medium text-[#2D5A4C] dark:text-[#6BA38E] hover:underline cursor-pointer"
                 >
                   Mark all read
                 </button>
@@ -244,7 +257,7 @@ export const TopBar: React.FC<TopBarProps> = ({
         {!isFirebaseAuthenticated && onSignInGoogle && (
           <button
             onClick={onSignInGoogle}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg btn-sage text-white text-xs font-medium transition-colors cursor-pointer"
           >
             <User className="w-3.5 h-3.5" />
             <span>Sign In</span>
@@ -263,7 +276,7 @@ export const TopBar: React.FC<TopBarProps> = ({
             {userPhotoUrl ? (
               <img src={userPhotoUrl} alt={userName} className="w-7 h-7 rounded-full object-cover" />
             ) : (
-              <div className="w-7 h-7 rounded-full bg-indigo-600 text-white flex items-center justify-center font-semibold text-xs">
+              <div className="w-7 h-7 rounded-full btn-sage flex items-center justify-center font-semibold text-xs">
                 {userInitials}
               </div>
             )}
@@ -286,7 +299,7 @@ export const TopBar: React.FC<TopBarProps> = ({
                       setShowProfileMenu(false);
                       onSignInGoogle();
                     }}
-                    className="w-full text-left px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-medium flex items-center gap-2 cursor-pointer"
+                    className="w-full text-left px-3 py-2 rounded-lg btn-sage text-white font-medium flex items-center gap-2 cursor-pointer"
                   >
                     <User className="w-3.5 h-3.5" />
                     <span>Sign In with Google</span>
@@ -329,6 +342,12 @@ export const TopBar: React.FC<TopBarProps> = ({
           )}
         </div>
       </div>
+
+      <AllToolsDrawer
+        isOpen={showAllTools}
+        onClose={() => setShowAllTools(false)}
+        onNavigateToTab={(tabId) => onNavigateToTab?.(tabId)}
+      />
     </header>
   );
 };

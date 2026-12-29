@@ -49,7 +49,17 @@ export const PomodoroTimerBar: React.FC<PomodoroTimerBarProps> = ({
     const unsub = subscribeToDailyStudyMinutes(resolvedUid, (mins) => {
       setTodayMinutes(mins);
     });
-    return () => unsub();
+    const handler = (e: Event) => {
+      const detail = (e as CustomEvent).detail;
+      if (detail?.type === 'open_timer') {
+        setExpanded(true);
+      }
+    };
+    window.addEventListener('nmdcat:action', handler);
+    return () => {
+      unsub();
+      window.removeEventListener('nmdcat:action', handler);
+    };
   }, [resolvedUid]);
 
   const commitStudyMinutes = (mins: number) => {
@@ -113,19 +123,19 @@ export const PomodoroTimerBar: React.FC<PomodoroTimerBarProps> = ({
   const formatted = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
 
   return (
-    <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm overflow-hidden">
+    <div className="glass-card rounded-2xl overflow-hidden">
       <div className="px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
         <button
           type="button"
           onClick={() => setExpanded((prev) => !prev)}
-          className="flex items-center gap-2 text-xs font-semibold text-slate-800 dark:text-slate-100 cursor-pointer"
+          className="flex items-center gap-2 text-xs font-semibold text-[#231F1A] dark:text-[#F4EDE4] cursor-pointer"
         >
-          <Timer className={`w-4 h-4 ${isRunning ? 'text-emerald-600 dark:text-emerald-400' : 'text-indigo-600 dark:text-indigo-400'}`} />
+          <Timer className={`w-4 h-4 ${isRunning ? 'text-[#3D7A5A] dark:text-[#6BA38E]' : 'text-[#2D5A4C] dark:text-[#6BA38E]'}`} />
           <span>Study Timer</span>
-          <span className="font-mono text-sm font-bold text-slate-900 dark:text-white px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+          <span className="font-mono text-sm font-bold text-[#231F1A] dark:text-[#F4EDE4] px-2 py-0.5 rounded bg-[#EFE8DC]/80 dark:bg-[#1E1A16]/80 border border-[#705F4C]/16 dark:border-[#F5EBDC]/10">
             {formatted}
           </span>
-          <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+          <span className="text-[11px] font-medium text-[#6B6054] dark:text-[#A89C8E]">
             {phase === 'focus' ? 'Focus' : 'Break'}
           </span>
           {expanded ? <ChevronUp className="w-3.5 h-3.5 text-slate-400" /> : <ChevronDown className="w-3.5 h-3.5 text-slate-400" />}
@@ -133,12 +143,12 @@ export const PomodoroTimerBar: React.FC<PomodoroTimerBarProps> = ({
 
         <div className="flex items-center gap-2">
           {justLoggedMsg && (
-            <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 inline-flex items-center gap-1">
+            <span className="text-[11px] font-semibold text-[#3D7A5A] dark:text-[#6BA38E] inline-flex items-center gap-1">
               <CheckCircle2 className="w-3.5 h-3.5" />
               {justLoggedMsg}
             </span>
           )}
-          <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">
+          <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-[#2D5A4C]/10 dark:bg-[#6BA38E]/15 text-[#2D5A4C] dark:text-[#6BA38E]">
             Today: {todayMinutes}m
           </span>
           <button
@@ -146,8 +156,8 @@ export const PomodoroTimerBar: React.FC<PomodoroTimerBarProps> = ({
             onClick={() => setIsRunning((prev) => !prev)}
             className={`px-3 py-1 rounded-lg text-xs font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors ${
               isRunning
-                ? 'bg-amber-500 hover:bg-amber-600 text-white'
-                : 'bg-indigo-600 hover:bg-indigo-700 text-white'
+                ? 'bg-[#C88A3B] dark:bg-[#E0A85B] hover:bg-amber-600 text-white'
+                : 'btn-sage'
             }`}
           >
             {isRunning ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
@@ -157,9 +167,9 @@ export const PomodoroTimerBar: React.FC<PomodoroTimerBarProps> = ({
       </div>
 
       {expanded && (
-        <div className="px-4 py-3 border-t border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div className="px-4 py-3 border-t border-[#705F4C]/16 dark:border-[#F5EBDC]/10 bg-slate-50 dark:bg-slate-900/50 flex flex-wrap items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2">
-            <span className="text-slate-500 dark:text-slate-400 font-medium">Preset:</span>
+            <span className="text-[#6B6054] dark:text-[#A89C8E] font-medium">Preset:</span>
             {(['25_5', '50_10'] as PresetKey[]).map((key) => (
               <button
                 key={key}
@@ -167,15 +177,15 @@ export const PomodoroTimerBar: React.FC<PomodoroTimerBarProps> = ({
                 onClick={() => handleSelectPreset(key)}
                 className={`px-2.5 py-1 rounded-md font-semibold cursor-pointer ${
                   preset === key
-                    ? 'bg-indigo-600 text-white'
-                    : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
+                    ? 'btn-sage'
+                    : 'bg-white dark:bg-slate-800 text-[#6B6054] dark:text-[#A89C8E] border border-[#705F4C]/16 dark:border-[#F5EBDC]/10'
                 }`}
               >
                 {PRESETS[key].label}
               </button>
             ))}
             {sessionLabel && (
-              <span className="hidden sm:inline text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-[200px]">
+              <span className="hidden sm:inline text-[11px] text-[#6B6054] dark:text-[#A89C8E] truncate max-w-[200px]">
                 &bull; {sessionLabel}
               </span>
             )}
@@ -194,7 +204,7 @@ export const PomodoroTimerBar: React.FC<PomodoroTimerBarProps> = ({
             <button
               type="button"
               onClick={handleReset}
-              className="px-2.5 py-1 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white inline-flex items-center gap-1 cursor-pointer"
+              className="px-2.5 py-1 rounded-md border border-[#705F4C]/16 dark:border-[#F5EBDC]/10 bg-white dark:bg-slate-800 text-[#6B6054] dark:text-[#A89C8E] hover:text-slate-900 dark:hover:text-white inline-flex items-center gap-1 cursor-pointer"
             >
               <RotateCcw className="w-3 h-3" />
               <span>Reset</span>

@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { FormattedMathContent } from './FormattedMathContent';
 import { NoCalcTrickBox } from './NoCalcTrickBox';
+import { dispatchAppAction } from '../utils/appActions';
 import { removeMistakeFromFirestore } from '../lib/firestoreService';
 import { auth } from '../lib/firebase';
 import { advanceSrsSchedule, isMistakeDue } from '../utils/srsScheduler';
@@ -413,18 +414,35 @@ export const MistakeVault: React.FC<MistakeVaultProps> = ({
                         </button>
                       </div>
                     ) : (
-                      <div className="flex items-center justify-between w-full text-xs text-slate-400">
+                      <div className="flex flex-wrap items-center justify-between gap-2 w-full text-xs text-slate-400">
                         <span className="italic">{item.notes ? `Note: "${item.notes}"` : 'No study notes added yet.'}</span>
-                        <button
-                          onClick={() => {
-                            setEditingNoteId(item.questionId);
-                            setNoteText(item.notes || '');
-                          }}
-                          className="text-amber-400 hover:underline text-xs flex items-center gap-1"
-                        >
-                          <FileText className="w-3.5 h-3.5" />
-                          <span>{item.notes ? 'Edit Note' : 'Add Note'}</span>
-                        </button>
+                        <div className="flex items-center gap-3">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const correctOpt = item.question.options?.[item.question.correctIndex] || '';
+                              const wrongOpt = item.wrongAnswerIndex >= 0 ? (item.question.options?.[item.wrongAnswerIndex] || '') : '';
+                              const prompt = `I missed this ${item.question.subject} NMDCAT question:\n"${item.question.question}"\n${wrongOpt ? `I chose: "${wrongOpt}"\n` : ''}Correct answer: "${correctOpt}"\nPlease explain why the correct option is right, why my choice was a trap, and give me 1 quick memory hook.`;
+                              dispatchAppAction('ask_ai_tutor_prompt', {
+                                subject: item.question.subject,
+                                prompt
+                              });
+                            }}
+                            className="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-[11px] inline-flex items-center gap-1 cursor-pointer transition-colors"
+                          >
+                            <span>Ask AI Tutor</span>
+                          </button>
+                          <button
+                            onClick={() => {
+                              setEditingNoteId(item.questionId);
+                              setNoteText(item.notes || '');
+                            }}
+                            className="text-amber-400 hover:underline text-xs flex items-center gap-1 cursor-pointer"
+                          >
+                            <FileText className="w-3.5 h-3.5" />
+                            <span>{item.notes ? 'Edit Note' : 'Add Note'}</span>
+                          </button>
+                        </div>
                       </div>
                     )}
                   </div>

@@ -83,6 +83,8 @@ import {
 } from './lib/firestoreService';
 import { usePresenceHeartbeat } from './hooks/usePresenceHeartbeat';
 import { GlobalQuickActionsMenu } from './components/GlobalQuickActionsMenu';
+import { ConstantsUnitsDrawer } from './components/ConstantsUnitsDrawer';
+import { SnapBookPageButton } from './components/SnapBookPageButton';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<string>(() => {
@@ -100,6 +102,23 @@ export default function App() {
       }
     } catch {}
   }, [activeTab]);
+
+  // Global cross-link listener for contextual 1-click actions
+  useEffect(() => {
+    const handler = (e: Event) => {
+      const detail = (e as CustomEvent).detail;
+      if (!detail?.type) return;
+      if (detail.type === 'ask_ai_tutor_prompt') {
+        setActiveTab('ai_chat');
+      } else if (detail.type === 'quiz_topic' || detail.type === 'open_traps_mode' || detail.type === 'open_saved_mcqs') {
+        setActiveTab('simple_ai_quiz');
+      } else if (detail.type === 'open_export_sheet' || detail.type === 'open_session_history') {
+        setActiveTab('topic_mastery');
+      }
+    };
+    window.addEventListener('nmdcat:action', handler);
+    return () => window.removeEventListener('nmdcat:action', handler);
+  }, []);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState<boolean>(false);
   const [isMobileOpen, setIsMobileOpen] = useState<boolean>(false);
   const [isSearchOpen, setIsSearchOpen] = useState<boolean>(false);
@@ -466,7 +485,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen font-sans transition-colors duration-200 flex flex-col bg-[#F8FAFC] text-[#0F172A] dark:bg-[#0F172A] dark:text-slate-100">
+    <div className="min-h-screen font-sans transition-colors duration-200 flex flex-col ambient-canvas text-[#231F1A] dark:text-[#F4EDE4]">
       <Sidebar
         activeTab={activeTab}
         setActiveTab={setActiveTab}
@@ -483,7 +502,7 @@ export default function App() {
       />
 
       <div className={`flex-1 flex flex-col transition-all duration-200 ease-in-out ${
-        isSidebarCollapsed ? 'lg:pl-[72px]' : 'lg:pl-64'
+        isSidebarCollapsed ? 'lg:pl-[92px]' : 'lg:pl-[280px]'
       }`}>
         <TopBar
           onOpenSearch={() => setIsSearchOpen(true)}
@@ -709,6 +728,8 @@ export default function App() {
       />
 
       <GlobalQuickActionsMenu onNavigateToTab={setActiveTab} />
+      <ConstantsUnitsDrawer headless />
+      <SnapBookPageButton headless subject="NMDCAT" />
 
       {isSearchOpen && (
         <Suspense fallback={null}>

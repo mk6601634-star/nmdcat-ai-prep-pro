@@ -2,12 +2,18 @@ import React from 'react';
 
 interface UiCardProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
+  interactive?: boolean;
 }
 
-export const UiCard: React.FC<UiCardProps> = ({ children, className = '', ...rest }) => {
+export const UiCard: React.FC<UiCardProps> = ({
+  children,
+  className = '',
+  interactive = false,
+  ...rest
+}) => {
   return (
     <div
-      className={`bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-5 rounded-xl shadow-sm ${className}`}
+      className={`${interactive ? 'glass-card-interactive' : 'glass-card'} p-5 rounded-2xl ${className}`}
       {...rest}
     >
       {children}
