@@ -485,7 +485,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen font-sans transition-colors duration-200 flex flex-col ambient-canvas text-[#231F1A] dark:text-[#F4EDE4]">
+    <div className="min-h-screen font-sans transition-colors duration-200 flex flex-col aurora-canvas text-slate-900 dark:text-slate-100">
       <Sidebar
         activeTab={activeTab}
         setActiveTab={setActiveTab}

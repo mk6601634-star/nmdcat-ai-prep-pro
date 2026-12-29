@@ -172,24 +172,24 @@ export const AllToolsDrawer: React.FC<AllToolsDrawerProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#231F1A]/40 dark:bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
+      className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-3xl max-h-[88vh] glass-panel rounded-3xl flex flex-col overflow-hidden"
+        className="w-full max-w-3xl max-h-[88vh] glass-surface rounded-3xl flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="px-6 py-4 border-b border-[#705F4C]/14 dark:border-[#F5EBDC]/10 flex items-center justify-between gap-2">
+        <div className="px-6 py-4 border-b border-slate-200/70 dark:border-white/10 flex items-center justify-between gap-2">
           <div>
-            <h3 className="font-serif text-lg font-semibold text-[#231F1A] dark:text-[#F4EDE4]">All Study Tools</h3>
-            <p className="text-xs text-[#6B6054] dark:text-[#A89C8E]">
+            <h3 className="font-serif text-lg font-bold text-slate-900 dark:text-white">All Study Tools</h3>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               Jump directly to any feature in 1 click
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-xl text-[#6B6054] dark:text-[#A89C8E] hover:text-[#231F1A] dark:hover:text-[#F4EDE4] hover:bg-[#231F1A]/5 dark:hover:bg-[#F4EDE4]/5 cursor-pointer"
+            className="p-1.5 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-violet-500/10 cursor-pointer"
             aria-label="Close All Tools"
           >
             <X className="w-4 h-4" />
@@ -197,38 +197,48 @@ export const AllToolsDrawer: React.FC<AllToolsDrawerProps> = ({
         </div>
 
         <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-5 custom-scrollbar">
-          {groups.map((group) => (
-            <div key={group.title} className="space-y-2.5">
-              <h4 className="text-[11px] font-bold uppercase tracking-widest text-[#C2703E] dark:text-[#D99B52]">
-                {group.title}
-              </h4>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                {group.tiles.map((tile) => {
-                  const Icon = tile.icon;
-                  return (
-                    <button
-                      key={tile.label}
-                      type="button"
-                      onClick={tile.onClick}
-                      className="min-h-[68px] p-3.5 rounded-2xl glass-card-interactive text-left flex items-start gap-2.5 cursor-pointer group"
-                    >
-                      <div className="w-8 h-8 rounded-xl bg-[#2D5A4C]/10 dark:bg-[#6BA38E]/15 text-[#2D5A4C] dark:text-[#6BA38E] flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-[#2D5A4C] group-hover:text-[#FFFDF9] dark:group-hover:bg-[#6BA38E] dark:group-hover:text-[#141210] transition-colors">
-                        <Icon className="w-4 h-4" />
-                      </div>
-                      <div className="min-w-0">
-                        <p className="text-xs font-bold text-[#231F1A] dark:text-[#F4EDE4] leading-tight">
-                          {tile.label}
-                        </p>
-                        <p className="text-[11px] text-[#6B6054] dark:text-[#A89C8E] mt-0.5 leading-snug">
-                          {tile.subtitle}
-                        </p>
-                      </div>
-                    </button>
-                  );
-                })}
+          {groups.map((group) => {
+            const grad =
+              group.title === 'Learn'
+                ? 'from-teal-500 to-cyan-500'
+                : group.title === 'Practice'
+                ? 'from-amber-500 to-rose-500'
+                : group.title === 'Review'
+                ? 'from-rose-600 to-fuchsia-600'
+                : 'from-violet-600 to-indigo-600';
+            return (
+              <div key={group.title} className="space-y-2.5">
+                <h4 className="text-[11px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                  {group.title}
+                </h4>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                  {group.tiles.map((tile) => {
+                    const Icon = tile.icon;
+                    return (
+                      <button
+                        key={tile.label}
+                        type="button"
+                        onClick={tile.onClick}
+                        className="min-h-[68px] p-3.5 rounded-2xl clay-card text-left flex items-start gap-2.5 cursor-pointer group"
+                      >
+                        <div className={`w-8 h-8 rounded-xl bg-gradient-to-br ${grad} text-white flex items-center justify-center shrink-0 mt-0.5 shadow-md`}>
+                          <Icon className="w-4 h-4" />
+                        </div>
+                        <div className="min-w-0">
+                          <p className="text-xs font-bold text-slate-900 dark:text-white leading-tight">
+                            {tile.label}
+                          </p>
+                          <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
+                            {tile.subtitle}
+                          </p>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </div>

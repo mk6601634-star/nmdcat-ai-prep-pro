@@ -34,7 +34,7 @@ export const OfflineSyncBanner: React.FC = () => {
   if (status === 'offline') {
     return (
       <div
-        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#C88A3B]/15 dark:bg-[#E0A85B]/15 text-[#9C651E] dark:text-[#E0A85B] border border-[#C88A3B]/30"
+        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30"
         title="No internet connection — all changes are saved locally and will sync when you reconnect"
       >
         <WifiOff className="w-3 h-3 shrink-0" />
@@ -47,7 +47,7 @@ export const OfflineSyncBanner: React.FC = () => {
   if (status === 'syncing') {
     return (
       <div
-        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#C2703E]/12 dark:bg-[#D99B52]/15 text-[#C2703E] dark:text-[#D99B52] border border-[#C2703E]/25"
+        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-violet-500/15 text-violet-700 dark:text-violet-300 border border-violet-500/30"
         title="Reconnected — syncing local progress to cloud"
       >
         <RefreshCw className="w-3 h-3 animate-spin shrink-0" />
@@ -58,7 +58,7 @@ export const OfflineSyncBanner: React.FC = () => {
 
   return (
     <div
-      className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#3D7A5A]/10 dark:bg-[#6BA38E]/14 text-[#2D5A4C] dark:text-[#6BA38E] border border-[#3D7A5A]/22"
+      className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-teal-500/12 dark:bg-cyan-500/15 text-teal-700 dark:text-cyan-300 border border-teal-500/25 dark:border-cyan-400/25"
       title="Connected — progress synced across devices"
     >
       <Cloud className="w-3 h-3 shrink-0" />

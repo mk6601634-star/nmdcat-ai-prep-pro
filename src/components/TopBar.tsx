@@ -109,9 +109,9 @@ export const TopBar: React.FC<TopBarProps> = ({
   const unreadCount = dynamicNotifications.filter(n => !readNotificationIds.includes(n.id)).length;
 
   return (
-    <header className="sticky top-3 z-30 mx-3 sm:mx-5 mt-3 h-16 rounded-2xl glass-panel px-4 sm:px-5 flex items-center justify-between gap-3">
+    <header className="sticky top-3 z-30 mx-3 sm:mx-5 mt-3 h-16 rounded-2xl glass-surface px-4 sm:px-5 flex items-center justify-between gap-3">
       {syncToast && (
-        <div className="absolute top-16 left-1/2 -translate-x-1/2 mt-2 px-4 py-2 rounded-xl btn-sage text-xs font-medium flex items-center gap-2 z-50">
+        <div className="absolute top-16 left-1/2 -translate-x-1/2 mt-2 px-4 py-2 rounded-xl clay-violet text-xs font-medium flex items-center gap-2 z-50">
           <Check className="w-3.5 h-3.5" />
           <span>{syncToast}</span>
         </div>
@@ -122,7 +122,7 @@ export const TopBar: React.FC<TopBarProps> = ({
         <button
           id="mobile-hamburger-btn"
           onClick={onToggleMobileMenu}
-          className="lg:hidden p-2 rounded-xl text-[#6B6054] dark:text-[#A89C8E] hover:bg-[#231F1A]/5 dark:hover:bg-[#F4EDE4]/5 transition-colors cursor-pointer"
+          className="lg:hidden p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-violet-500/10 transition-colors cursor-pointer"
           aria-label="Open menu"
         >
           <Menu className="w-5 h-5" />
@@ -130,44 +130,44 @@ export const TopBar: React.FC<TopBarProps> = ({
 
         <div className="flex items-center gap-2 min-w-0">
           {activeTabCategory && (
-            <span className="hidden sm:inline text-xs font-medium text-[#6B6054]/80 dark:text-[#A89C8E]/75">
+            <span className="hidden sm:inline text-xs font-medium text-slate-400 dark:text-slate-500">
               {activeTabCategory} /
             </span>
           )}
-          <h1 className="font-serif text-base sm:text-lg font-semibold text-[#231F1A] dark:text-[#F4EDE4] tracking-tight truncate">
+          <h1 className="font-serif text-base sm:text-lg font-bold text-slate-900 dark:text-white tracking-tight truncate">
             {activeTabTitle}
           </h1>
         </div>
       </div>
 
-      {/* Center: Clean Search Trigger */}
+      {/* Center: Neumorphic Search Trigger */}
       <div className="flex-1 max-w-md mx-2 hidden sm:flex items-center">
         <button
           id="universal-search-trigger"
           onClick={onOpenSearch}
-          className="w-full flex items-center justify-between px-3.5 py-2 rounded-xl glass-pill hover:border-[#2D5A4C]/40 dark:hover:border-[#6BA38E]/40 text-xs text-[#6B6054] dark:text-[#A89C8E] transition-colors cursor-pointer"
+          className="w-full flex items-center justify-between px-3.5 py-2 rounded-xl neu-well text-xs text-slate-500 dark:text-slate-400 hover:border-violet-400/50 transition-colors cursor-pointer"
         >
           <div className="flex items-center gap-2 truncate">
-            <Search className="w-3.5 h-3.5 shrink-0" />
+            <Search className="w-3.5 h-3.5 shrink-0 text-violet-500" />
             <span className="truncate">Search topics, tools, units, notes...</span>
           </div>
-          <kbd className="px-1.5 py-0.5 rounded-md bg-[#F5F0E6] dark:bg-[#141210] text-[#6B6054] dark:text-[#A89C8E] border border-[#705F4C]/18 dark:border-[#F5EBDC]/10 text-[10px] font-mono shrink-0">
+          <kbd className="px-1.5 py-0.5 rounded-md bg-white/80 dark:bg-slate-900/90 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-white/10 text-[10px] font-mono shrink-0">
             Ctrl K
           </kbd>
         </button>
       </div>
 
-      {/* Right Controls */}
+      {/* Right Controls (Single Sync Pill + All Tools + Notifications + Theme + Profile) */}
       <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <OfflineSyncBanner />
         <button
           type="button"
           onClick={() => setShowAllTools(true)}
-          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl glass-pill hover:border-[#2D5A4C]/40 dark:hover:border-[#6BA38E]/40 text-xs font-semibold text-[#231F1A] dark:text-[#F4EDE4] transition-all active:scale-[0.98] cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl neu-pill text-xs font-semibold text-slate-800 dark:text-slate-100 cursor-pointer"
           title="All Tools (1-click feature launcher)"
           aria-label="Open All Tools"
         >
-          <LayoutGrid className="w-4 h-4 text-[#2D5A4C] dark:text-[#6BA38E]" />
+          <LayoutGrid className="w-4 h-4 text-violet-600 dark:text-cyan-400" />
           <span className="hidden sm:inline">All Tools</span>
         </button>
         <button
@@ -233,15 +233,15 @@ export const TopBar: React.FC<TopBarProps> = ({
         {onToggleTheme && (
           <button
             onClick={onToggleTheme}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl glass-pill text-xs font-semibold text-[#231F1A] dark:text-[#F4EDE4] hover:border-[#2D5A4C]/40 dark:hover:border-[#6BA38E]/40 transition-all active:scale-[0.98] cursor-pointer"
-            title={isDarkMode ? 'Switch to Warm Linen Light Mode' : 'Switch to Midnight Espresso Dark Mode'}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl neu-pill text-xs font-semibold text-slate-800 dark:text-slate-100 cursor-pointer"
+            title={isDarkMode ? 'Switch to Sunrise Prism Light Mode' : 'Switch to Aurora Twilight Dark Mode'}
           >
             {isDarkMode ? (
-              <Sun className="w-3.5 h-3.5 text-[#D99B52]" />
+              <Sun className="w-3.5 h-3.5 text-amber-400" />
             ) : (
-              <Moon className="w-3.5 h-3.5 text-[#2D5A4C]" />
+              <Moon className="w-3.5 h-3.5 text-violet-600" />
             )}
-            <span className="hidden xl:inline">{isDarkMode ? 'Warm Linen' : 'Espresso'}</span>
+            <span className="hidden xl:inline">{isDarkMode ? 'Sunrise' : 'Twilight'}</span>
           </button>
         )}
 

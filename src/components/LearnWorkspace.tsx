@@ -105,7 +105,7 @@ export const LearnWorkspace: React.FC<LearnWorkspaceProps> = ({
 
   return (
     <div className="space-y-5">
-      <div className="flex items-center gap-2 pb-2 border-b border-[#705F4C]/14 dark:border-[#F5EBDC]/10 overflow-x-auto no-scrollbar">
+      <div className="flex items-center gap-2 pb-2 border-b border-slate-200/70 dark:border-white/10 overflow-x-auto no-scrollbar">
         {[
           { id: 'book_tracker', label: 'Physical Book Tracker', icon: BookOpen },
           { id: 'sequential_practice', label: 'Sequential Practice', icon: GitCommit },
@@ -122,7 +122,7 @@ export const LearnWorkspace: React.FC<LearnWorkspaceProps> = ({
               className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium transition-colors shrink-0 cursor-pointer ${
                 isActive
                   ? 'btn-sage shadow-sm'
-                  : 'glass-pill text-[#6B6054] dark:text-[#A89C8E] hover:text-[#231F1A] dark:hover:text-[#F4EDE4]'
+                  : 'glass-pill text-slate-500 dark:text-slate-400 hover:text-[#231F1A] dark:hover:text-[#F4EDE4]'
               }`}
             >
               <Icon className="w-3.5 h-3.5" />
@@ -172,12 +172,12 @@ export const LearnWorkspace: React.FC<LearnWorkspaceProps> = ({
       {effectiveSubTab === 'learning_paths' && (
         <div className="space-y-6">
           <div className="p-6 rounded-2xl glass-card space-y-3">
-            <div className="flex items-center gap-2 text-[#2D5A4C] dark:text-[#6BA38E] font-bold text-xs uppercase tracking-wider">
+            <div className="flex items-center gap-2 text-violet-600 dark:text-cyan-300 font-bold text-xs uppercase tracking-wider">
               <Compass className="w-4 h-4" />
               <span>PMDC Official Learning Paths &amp; Syllabus Tree</span>
             </div>
-            <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#231F1A] dark:text-[#F4EDE4]">Structured Chapter-by-Chapter Learning Roadmaps</h2>
-            <p className="text-xs text-[#6B6054] dark:text-[#A89C8E] max-w-3xl leading-relaxed">
+            <h2 className="font-serif text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white">Structured Chapter-by-Chapter Learning Roadmaps</h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400 max-w-3xl leading-relaxed">
               Master every topic in sequence. Follow PMDC weightage guidelines from Biology Cell Structure to Physics Electromagnetism.
             </p>
           </div>
@@ -190,8 +190,8 @@ export const LearnWorkspace: React.FC<LearnWorkspaceProps> = ({
                 onClick={() => setSelectedSubjectFilter(sub)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
                   selectedSubjectFilter === sub
-                    ? 'bg-[#3D7A5A] dark:bg-[#6BA38E]/20 text-emerald-300 border-emerald-500/40'
-                    : 'glass-pill text-[#6B6054] dark:text-[#A89C8E] hover:text-[#231F1A] dark:hover:text-[#F4EDE4]'
+                    ? 'bg-gradient-to-r from-teal-500 to-cyan-500/20 text-emerald-300 border-emerald-500/40'
+                    : 'glass-pill text-slate-500 dark:text-slate-400 hover:text-[#231F1A] dark:hover:text-[#F4EDE4]'
                 }`}
               >
                 {sub}
@@ -257,26 +257,26 @@ export const LearnWorkspace: React.FC<LearnWorkspaceProps> = ({
                   className={`p-4 rounded-xl bg-white dark:bg-slate-800 border transition-all flex flex-col justify-between space-y-3 shadow-sm ${
                     isMastered
                       ? 'border-emerald-300 dark:border-emerald-500/50'
-                      : 'border-[#705F4C]/16 dark:border-[#F5EBDC]/10 hover:border-[#2D5A4C]/40 dark:hover:border-[#6BA38E]/40/40'
+                      : 'border-slate-200/70 dark:border-white/10 hover:border-violet-500/40 dark:hover:border-cyan-400/40/40'
                   }`}
                 >
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#2D5A4C] dark:text-[#6BA38E] bg-[#2D5A4C]/10 dark:bg-[#6BA38E]/15 px-2 py-0.5 rounded">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-violet-600 dark:text-cyan-300 bg-violet-500/12 dark:bg-violet-500/20 px-2 py-0.5 rounded">
                         {t.subject} &bull; Unit {idx + 1}
                       </span>
                       {isMastered ? (
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 dark:bg-[#3D7A5A] dark:bg-[#6BA38E]/20 text-[#2D5A4C] dark:text-[#6BA38E] inline-flex items-center gap-1">
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 dark:bg-gradient-to-r from-teal-500 to-cyan-500/20 text-violet-600 dark:text-cyan-300 inline-flex items-center gap-1">
                           <CheckCircle2 className="w-3 h-3" />
                           Mastered
                         </span>
                       ) : (
-                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#EFE8DC]/80 dark:bg-[#1E1A16]/80 text-[#6B6054] dark:text-[#A89C8E]">
+                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded neu-well text-slate-500 dark:text-slate-400">
                           {passedCount}/4 Gates
                         </span>
                       )}
                     </div>
-                    <h3 className="text-sm font-bold text-[#231F1A] dark:text-[#F4EDE4]">
+                    <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                       {t.topic}
                     </h3>
 
@@ -292,9 +292,9 @@ export const LearnWorkspace: React.FC<LearnWorkspaceProps> = ({
                           }}
                           className={`px-2 py-1 rounded-md text-[10px] font-semibold flex items-center gap-1 border text-left transition-colors ${
                             gate.ok
-                              ? 'bg-emerald-50 dark:bg-[#3D7A5A] dark:bg-[#6BA38E]/15 text-[#2D5A4C] dark:text-[#6BA38E] border-emerald-200 dark:border-emerald-500/30'
-                              : 'bg-slate-50 dark:bg-[#231F1A]/45 dark:bg-black/65 text-[#6B6054] dark:text-[#A89C8E] border-[#705F4C]/16 dark:border-[#F5EBDC]/10'
-                          } ${gate.toggleable || gate.label === 'Pages Read' ? 'cursor-pointer hover:border-[#2D5A4C]/45 dark:hover:border-[#6BA38E]/45' : 'cursor-default'}`}
+                              ? 'bg-emerald-50 dark:bg-gradient-to-r from-teal-500 to-cyan-500/15 text-violet-600 dark:text-cyan-300 border-emerald-200 dark:border-emerald-500/30'
+                              : 'bg-slate-50 dark:bg-slate-950/65 text-slate-500 dark:text-slate-400 border-slate-200/70 dark:border-white/10'
+                          } ${gate.toggleable || gate.label === 'Pages Read' ? 'cursor-pointer hover:border-violet-500/45 dark:hover:border-cyan-400/45' : 'cursor-default'}`}
                           title={gate.toggleable ? 'Click to mark doubts cleared' : gate.label}
                         >
                           <CheckCircle2 className={`w-3 h-3 shrink-0 ${gate.ok ? 'text-emerald-500' : 'text-slate-300 dark:text-slate-600'}`} />
@@ -305,12 +305,12 @@ export const LearnWorkspace: React.FC<LearnWorkspaceProps> = ({
                   </div>
 
                   <div className="pt-2.5 border-t border-slate-100 dark:border-slate-700/70 flex items-center justify-between">
-                    <span className="text-[11px] text-[#6B6054] dark:text-[#A89C8E]">
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400">
                       {t.weightagePercentage}% PMDC Weight
                     </span>
                     <button
                       onClick={() => onNavigateToTab('topic_mastery')}
-                      className="flex items-center gap-1 text-xs font-semibold text-[#2D5A4C] dark:text-[#6BA38E] hover:underline cursor-pointer"
+                      className="flex items-center gap-1 text-xs font-semibold text-violet-600 dark:text-cyan-300 hover:underline cursor-pointer"
                     >
                       <span>Study</span>
                       <ArrowRight className="w-3.5 h-3.5" />

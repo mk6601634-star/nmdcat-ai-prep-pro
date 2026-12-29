@@ -333,38 +333,38 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
   const getMasteryColor = (pct: number, solved: number) => {
     if (solved === 0) return 'bg-slate-300 dark:bg-slate-600';
-    if (pct >= 80) return 'bg-[#3D7A5A] dark:bg-[#6BA38E]';
-    if (pct >= 55) return 'bg-[#C88A3B] dark:bg-[#E0A85B]';
-    return 'bg-[#B85447] dark:bg-[#D67A6E]';
+    if (pct >= 80) return 'bg-gradient-to-r from-teal-500 to-cyan-500';
+    if (pct >= 55) return 'bg-gradient-to-r from-amber-500 to-orange-500';
+    return 'bg-gradient-to-r from-rose-600 to-fuchsia-600';
   };
 
   const getMasteryTextClass = (pct: number, solved: number) => {
-    if (solved === 0) return 'text-[#6B6054]/75 dark:text-[#A89C8E]/75';
-    if (pct >= 80) return 'text-[#3D7A5A] dark:text-[#6BA38E]';
-    if (pct >= 55) return 'text-[#C2703E] dark:text-[#E0A85B]';
-    return 'text-[#B85447] dark:text-[#D67A6E]';
+    if (solved === 0) return 'text-slate-400 dark:text-slate-500';
+    if (pct >= 80) return 'text-teal-600 dark:text-cyan-300';
+    if (pct >= 55) return 'text-amber-600 dark:text-amber-300';
+    return 'text-rose-600 dark:text-rose-400';
   };
 
   return (
     <div className="space-y-6">
-      {/* Top Header Row: Warm Editorial Greeting + Single Compact Countdown Pill */}
+      {/* Top Header Row: Editorial Greeting + Single Compact Countdown Pill */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-1">
         <div>
-          <h2 className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-[#231F1A] dark:text-[#F4EDE4]">
+          <h2 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
             Welcome back, {firstName}
           </h2>
-          <p className="text-sm text-[#6B6054] dark:text-[#A89C8E] mt-1">
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
             Target {targetScore}/{NMDCAT_CONFIG.TOTAL_MCQS} &bull; {accuracyResult.hasData ? `${accuracyResult.formattedAccuracy} overall accuracy` : 'Ready for your first study block'}
           </p>
         </div>
 
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl glass-pill text-xs self-start sm:self-auto">
-          <Clock className="w-4 h-4 text-[#C2703E] dark:text-[#D99B52]" />
-          <span className="font-bold text-[#231F1A] dark:text-[#F4EDE4]">{daysRemaining} days</span>
-          <span className="text-[#6B6054] dark:text-[#A89C8E]">until NMDCAT</span>
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl neu-pill text-xs self-start sm:self-auto">
+          <Clock className="w-4 h-4 text-amber-500 dark:text-amber-400" />
+          <span className="font-bold text-slate-900 dark:text-white">{daysRemaining} days</span>
+          <span className="text-slate-500 dark:text-slate-400">until NMDCAT</span>
           <button
             onClick={() => setIsEditingQuickProfile(true)}
-            className="ml-1 p-1 rounded-lg text-[#6B6054] dark:text-[#A89C8E] hover:text-[#231F1A] dark:hover:text-[#F4EDE4] hover:bg-[#231F1A]/5 dark:hover:bg-[#F4EDE4]/5 transition-colors cursor-pointer"
+            className="ml-1 p-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-violet-500/10 transition-colors cursor-pointer"
             title="Edit name or exam date"
           >
             <Edit3 className="w-3.5 h-3.5" />
@@ -372,37 +372,38 @@ export const Dashboard: React.FC<DashboardProps> = ({
         </div>
       </div>
 
-      {/* Above-the-Fold Row 1: Main Hero Card (Left 2/3) + Compact Focus Timer Card (Right 1/3) */}
+      {/* Above-the-Fold Row 1: Main Hero Clay-Glass Card (Left 2/3) + Compact Focus Timer Card (Right 1/3) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        <div className="lg:col-span-8 glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-6">
-          <div className="space-y-2.5">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#2D5A4C] dark:text-[#6BA38E]">
-              <Play className="w-3.5 h-3.5 fill-current" />
+        <div className="lg:col-span-8 clay-card p-6 sm:p-7 flex flex-col justify-between gap-6 relative overflow-hidden">
+          <div className="pointer-events-none absolute -top-20 -right-20 w-56 h-56 rounded-full bg-gradient-to-br from-violet-500/20 via-indigo-500/15 to-cyan-400/20 blur-3xl" />
+          <div className="space-y-2.5 relative z-10">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-500/15 text-violet-700 dark:text-violet-300 text-xs font-bold uppercase tracking-wider">
+              <Play className="w-3 h-3 fill-current" />
               Continue Learning
             </span>
-            <h3 className="font-serif text-2xl font-semibold text-[#231F1A] dark:text-[#F4EDE4] leading-snug">
+            <h3 className="font-serif text-2xl font-bold text-slate-900 dark:text-white leading-snug">
               {lastAttempt
                 ? `Resume after "${lastAttempt.title || lastAttempt.subject}"`
                 : 'Pick a PMDC topic and start your Mastery Flow'}
             </h3>
-            <p className="text-sm text-[#6B6054] dark:text-[#A89C8E] max-w-xl leading-relaxed">
+            <p className="text-sm text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed">
               {lastAttempt
                 ? `Last score: ${lastAttempt.score}/${lastAttempt.totalQuestions} (${Math.round((lastAttempt.score / Math.max(1, lastAttempt.totalQuestions)) * 100)}%). Jump back into Topic Mastery or drill a fresh set of MCQs.`
-                : 'Review high-yield notes, equations, mind maps, and practice MCQs in one calm, focused sanctuary.'}
+                : 'Review high-yield notes, equations, mind maps, and practice MCQs in one luminous study hub.'}
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3 relative z-10">
             <button
               onClick={() => setActiveTab('topic_mastery')}
-              className="px-5 py-3 rounded-xl btn-sage text-sm font-semibold inline-flex items-center gap-2 cursor-pointer"
+              className="px-5 py-3 rounded-2xl clay-violet text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
             >
               <span>Continue Last Session</span>
               <ArrowRight className="w-4 h-4" />
             </button>
             <button
               onClick={() => setActiveTab('simple_ai_quiz')}
-              className="px-5 py-3 rounded-xl glass-pill text-[#231F1A] dark:text-[#F4EDE4] hover:border-[#2D5A4C]/40 dark:hover:border-[#6BA38E]/40 text-sm font-semibold transition-all active:scale-[0.98] cursor-pointer"
+              className="px-5 py-3 rounded-2xl neu-pill text-slate-800 dark:text-slate-100 text-sm font-bold cursor-pointer"
             >
               Quick Quiz
             </button>
@@ -414,26 +415,26 @@ export const Dashboard: React.FC<DashboardProps> = ({
         </div>
       </div>
 
-      {/* Above-the-Fold Row 2: Clean 2-Column Bento (Left: Quick Actions Tiles, Right: 2x2 Weekly Snapshot) */}
+      {/* Above-the-Fold Row 2: Clean 2-Column Bento (Left: Colorful Clay Quick Action Tiles, Right: 2x2 Weekly Snapshot Glass Card) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        {/* Left: Quick Actions Tactile Tile Grid */}
-        <div className="lg:col-span-6 glass-card rounded-3xl p-6 flex flex-col justify-between gap-4">
+        {/* Left: Colorful Clay Quick Actions Tiles */}
+        <div className="lg:col-span-6 glass-surface rounded-3xl p-6 flex flex-col justify-between gap-4">
           <div>
-            <h3 className="font-serif text-lg font-semibold text-[#231F1A] dark:text-[#F4EDE4]">
+            <h3 className="font-serif text-lg font-bold text-slate-900 dark:text-white">
               Quick Actions
             </h3>
-            <p className="text-xs text-[#6B6054] dark:text-[#A89C8E] mt-0.5">
-              1-click shortcuts for your daily study workflow
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              Color-coded 1-click shortcuts for daily study
             </p>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
             {[
-              { label: 'Log Page', icon: BookMarked, color: 'text-[#2D5A4C] dark:text-[#6BA38E]', onClick: () => setActiveTab('book_tracker') },
-              { label: 'Snap Doubt', icon: Camera, color: 'text-[#C2703E] dark:text-[#D99B52]', onClick: () => dispatchAppAction('open_snap_doubt') },
-              { label: 'Saved MCQs', icon: FolderOpen, color: 'text-[#3D7A5A] dark:text-[#6BA38E]', onClick: () => dispatchAppAction('open_saved_mcqs') },
-              { label: 'Mistakes', icon: AlertTriangle, color: 'text-[#B85447] dark:text-[#D67A6E]', onClick: () => setActiveTab('mistake_book') },
-              { label: 'Constants', icon: Atom, color: 'text-[#2D5A4C] dark:text-[#6BA38E]', onClick: () => dispatchAppAction('open_constants') }
+              { label: 'Log Page', icon: BookMarked, grad: 'from-teal-500 to-cyan-500', onClick: () => setActiveTab('book_tracker') },
+              { label: 'Snap Doubt', icon: Camera, grad: 'from-indigo-500 to-cyan-400', onClick: () => dispatchAppAction('open_snap_doubt') },
+              { label: 'Saved MCQs', icon: FolderOpen, grad: 'from-amber-500 to-rose-500', onClick: () => dispatchAppAction('open_saved_mcqs') },
+              { label: 'Mistakes', icon: AlertTriangle, grad: 'from-rose-600 to-fuchsia-600', onClick: () => setActiveTab('mistake_book') },
+              { label: 'Constants', icon: Atom, grad: 'from-violet-600 to-indigo-600', onClick: () => dispatchAppAction('open_constants') }
             ].map((act) => {
               const Icon = act.icon;
               return (
@@ -441,10 +442,12 @@ export const Dashboard: React.FC<DashboardProps> = ({
                   key={act.label}
                   type="button"
                   onClick={act.onClick}
-                  className="p-3.5 rounded-2xl glass-card-interactive flex flex-col items-center justify-center text-center gap-2 min-h-[84px] cursor-pointer"
+                  className="p-3 rounded-2xl clay-card flex flex-col items-center justify-center text-center gap-2 min-h-[88px] cursor-pointer"
                 >
-                  <Icon className={`w-5 h-5 ${act.color}`} />
-                  <span className="text-[11px] font-semibold text-[#231F1A] dark:text-[#F4EDE4] leading-tight">
+                  <span className={`w-9 h-9 rounded-xl bg-gradient-to-br ${act.grad} text-white flex items-center justify-center shadow-md`}>
+                    <Icon className="w-4 h-4" />
+                  </span>
+                  <span className="text-[11px] font-bold text-slate-800 dark:text-slate-100 leading-tight">
                     {act.label}
                   </span>
                 </button>
@@ -453,40 +456,42 @@ export const Dashboard: React.FC<DashboardProps> = ({
           </div>
         </div>
 
-        {/* Right: Weekly Snapshot 2x2 Stat Grid */}
-        <div className="lg:col-span-6 glass-card rounded-3xl p-6 space-y-4">
+        {/* Right: Weekly Snapshot 2x2 Glass Card with Neumorphic Stat Wells */}
+        <div className="lg:col-span-6 glass-surface rounded-3xl p-6 space-y-4">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <CalendarDays className="w-4 h-4 text-[#2D5A4C] dark:text-[#6BA38E]" />
-              <h3 className="font-serif text-lg font-semibold text-[#231F1A] dark:text-[#F4EDE4]">
+              <span className="w-7 h-7 rounded-xl bg-gradient-to-br from-teal-500 to-cyan-500 text-white flex items-center justify-center shadow-md">
+                <CalendarDays className="w-3.5 h-3.5" />
+              </span>
+              <h3 className="font-serif text-lg font-bold text-slate-900 dark:text-white">
                 Weekly Snapshot
               </h3>
             </div>
-            <span className="text-[11px] font-medium text-[#6B6054] dark:text-[#A89C8E]">
+            <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-teal-500/12 text-teal-700 dark:text-cyan-300">
               Last 7 days
             </span>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
-            <div className="p-3.5 rounded-2xl bg-[#EFE8DC]/55 dark:bg-[#1E1A16]/70">
-              <p className="text-[11px] text-[#6B6054] dark:text-[#A89C8E] font-medium">Pages Read</p>
-              <p className="font-serif text-xl font-semibold text-[#231F1A] dark:text-[#F4EDE4] mt-0.5">{weeklyPagesRead}</p>
+            <div className="p-3.5 rounded-2xl neu-well">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Pages Read</p>
+              <p className="font-serif text-xl font-bold text-teal-600 dark:text-cyan-300 mt-0.5">{weeklyPagesRead}</p>
             </div>
-            <div className="p-3.5 rounded-2xl bg-[#EFE8DC]/55 dark:bg-[#1E1A16]/70">
-              <p className="text-[11px] text-[#6B6054] dark:text-[#A89C8E] font-medium">Study Time</p>
-              <p className="font-serif text-xl font-semibold text-[#2D5A4C] dark:text-[#6BA38E] mt-0.5">
+            <div className="p-3.5 rounded-2xl neu-well">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Study Time</p>
+              <p className="font-serif text-xl font-bold text-violet-600 dark:text-violet-300 mt-0.5">
                 {totalWeeklyMinutes >= 60
                   ? `${Math.floor(totalWeeklyMinutes / 60)}h ${totalWeeklyMinutes % 60}m`
                   : `${totalWeeklyMinutes}m`}
               </p>
             </div>
-            <div className="p-3.5 rounded-2xl bg-[#EFE8DC]/55 dark:bg-[#1E1A16]/70">
-              <p className="text-[11px] text-[#6B6054] dark:text-[#A89C8E] font-medium">MCQs Solved</p>
-              <p className="font-serif text-xl font-semibold text-[#3D7A5A] dark:text-[#6BA38E] mt-0.5">{weeklyMcqsSolved}</p>
+            <div className="p-3.5 rounded-2xl neu-well">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">MCQs Solved</p>
+              <p className="font-serif text-xl font-bold text-amber-600 dark:text-amber-300 mt-0.5">{weeklyMcqsSolved}</p>
             </div>
-            <div className="p-3.5 rounded-2xl bg-[#EFE8DC]/55 dark:bg-[#1E1A16]/70">
-              <p className="text-[11px] text-[#6B6054] dark:text-[#A89C8E] font-medium">Top Weak Topic</p>
-              <p className="text-xs font-bold text-[#B85447] dark:text-[#D67A6E] mt-1.5 truncate" title={weeklyTopWeak}>
+            <div className="p-3.5 rounded-2xl neu-well">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Top Weak Topic</p>
+              <p className="text-xs font-bold text-rose-600 dark:text-rose-400 mt-1.5 truncate" title={weeklyTopWeak}>
                 {weeklyTopWeak}
               </p>
             </div>
@@ -496,13 +501,13 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
       {/* Quick Profile / Date Editor Modal */}
       {isEditingQuickProfile && (
-        <div className="fixed inset-0 z-50 bg-[#231F1A]/35 dark:bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-xs flex items-center justify-center p-4">
           <form
             onSubmit={handleSaveQuickProfile}
             className="w-full max-w-md glass-card rounded-2xl shadow-lg p-5 space-y-4"
           >
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-[#231F1A] dark:text-[#F4EDE4]">Update Study Goal</h3>
+              <h3 className="text-sm font-semibold text-slate-900 dark:text-white">Update Study Goal</h3>
               <button
                 type="button"
                 onClick={() => setIsEditingQuickProfile(false)}
@@ -513,21 +518,21 @@ export const Dashboard: React.FC<DashboardProps> = ({
             </div>
             <div className="space-y-3 text-xs">
               <div>
-                <label className="block font-medium text-[#6B6054] dark:text-[#A89C8E] mb-1">Your Name</label>
+                <label className="block font-medium text-slate-500 dark:text-slate-400 mb-1">Your Name</label>
                 <input
                   type="text"
                   value={tempName}
                   onChange={e => setTempName(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-[#EFE8DC]/60 dark:bg-[#1E1A16]/75 border border-[#705F4C]/14 dark:border-[#F5EBDC]/10 text-[#231F1A] dark:text-[#F4EDE4] focus:outline-none focus:border-[#2D5A4C] dark:focus:border-[#6BA38E]"
+                  className="w-full px-3 py-2 rounded-lg neu-well border border-slate-200/70 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:border-violet-500 dark:focus:border-cyan-400"
                 />
               </div>
               <div>
-                <label className="block font-medium text-[#6B6054] dark:text-[#A89C8E] mb-1">Target Exam Date</label>
+                <label className="block font-medium text-slate-500 dark:text-slate-400 mb-1">Target Exam Date</label>
                 <input
                   type="date"
                   value={tempDate}
                   onChange={e => setTempDate(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-[#EFE8DC]/60 dark:bg-[#1E1A16]/75 border border-[#705F4C]/14 dark:border-[#F5EBDC]/10 text-[#231F1A] dark:text-[#F4EDE4] focus:outline-none focus:border-[#2D5A4C] dark:focus:border-[#6BA38E]"
+                  className="w-full px-3 py-2 rounded-lg neu-well border border-slate-200/70 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:border-violet-500 dark:focus:border-cyan-400"
                 />
               </div>
             </div>
@@ -535,7 +540,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
               <button
                 type="button"
                 onClick={() => setIsEditingQuickProfile(false)}
-                className="px-3.5 py-2 rounded-lg text-xs font-medium text-[#6B6054] dark:text-[#A89C8E] hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer"
+                className="px-3.5 py-2 rounded-lg text-xs font-medium text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer"
               >
                 Cancel
               </button>
@@ -563,21 +568,21 @@ export const Dashboard: React.FC<DashboardProps> = ({
       <div className="glass-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#2D5A4C] dark:text-[#6BA38E]">
+            <span className="text-xs font-semibold uppercase tracking-wider text-violet-600 dark:text-cyan-300">
               Spaced Repetition (1d &rarr; 3d &rarr; 7d &rarr; 14d)
             </span>
             {dueMistakes.length > 0 && (
-              <span className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-50 dark:bg-[#C88A3B] dark:bg-[#E0A85B]/15 text-[#A95C2F] dark:text-[#E0A85B]">
+              <span className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-50 dark:bg-gradient-to-r from-amber-500 to-orange-500/15 text-amber-700 dark:text-amber-300">
                 {dueMistakes.length} due
               </span>
             )}
           </div>
-          <h3 className="text-sm font-bold text-[#231F1A] dark:text-[#F4EDE4]">
+          <h3 className="text-sm font-bold text-slate-900 dark:text-white">
             {dueMistakes.length > 0
               ? `Due for Review Today: ${dueMistakes.length} ${dueMistakes.length === 1 ? 'mistake' : 'mistakes'}`
               : 'All caught up on spaced repetition today'}
           </h3>
-          <p className="text-xs text-[#6B6054] dark:text-[#A89C8E]">
+          <p className="text-xs text-slate-500 dark:text-slate-400">
             {dueMistakes.length > 0
               ? 'Review overdue mistakes now to push them to the next interval.'
               : 'Every logged mistake is scheduled ahead. Great retention momentum!'}
@@ -589,7 +594,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
           className={`px-4 py-2 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer ${
             dueMistakes.length > 0
               ? 'btn-sage'
-              : 'bg-[#EFE8DC] dark:bg-[#2A241E] hover:bg-[#E5DCCB] dark:hover:bg-[#342D26] text-[#231F1A] dark:text-[#F4EDE4]'
+              : 'neu-pill text-slate-900 dark:text-white'
           }`}
         >
           <span>{dueMistakes.length > 0 ? 'Review Due Now' : 'Open Mistake Book'}</span>
@@ -614,11 +619,11 @@ export const Dashboard: React.FC<DashboardProps> = ({
         >
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Zap className="w-4 h-4 text-[#2D5A4C] dark:text-[#6BA38E]" />
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#231F1A] dark:text-[#F4EDE4]">
+              <Zap className="w-4 h-4 text-violet-600 dark:text-cyan-300" />
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-white">
                 60-Second Daily Recall ({recallIndex + 1}/{recallDeck.length})
               </h3>
-              <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[#2D5A4C]/10 dark:bg-[#6BA38E]/15 text-[#2D5A4C] dark:text-[#6BA38E]">
+              <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-violet-500/12 dark:bg-violet-500/20 text-violet-600 dark:text-cyan-300">
                 {activeRecallCard.subject} &bull; {activeRecallCard.kind}
               </span>
             </div>
@@ -653,22 +658,22 @@ export const Dashboard: React.FC<DashboardProps> = ({
           <button
             type="button"
             onClick={() => setRecallRevealed((prev) => !prev)}
-            className="w-full text-left p-4 rounded-xl bg-[#EFE8DC]/65 dark:bg-[#1E1A16]/80 border border-[#705F4C]/14 dark:border-[#F5EBDC]/10 hover:border-[#2D5A4C]/45 dark:hover:border-[#6BA38E]/45 transition-colors cursor-pointer space-y-2"
+            className="w-full text-left p-4 rounded-xl neu-well border border-slate-200/70 dark:border-white/10 hover:border-violet-500/45 dark:hover:border-cyan-400/45 transition-colors cursor-pointer space-y-2"
           >
-            <p className="text-sm font-bold text-[#231F1A] dark:text-[#F4EDE4]">
+            <p className="text-sm font-bold text-slate-900 dark:text-white">
               {activeRecallCard.prompt}
             </p>
             {recallRevealed ? (
-              <div className="pt-2 border-t border-[#705F4C]/16 dark:border-[#F5EBDC]/10 space-y-1">
-                <div className="text-sm font-mono font-semibold text-[#2D5A4C] dark:text-[#6BA38E]">
+              <div className="pt-2 border-t border-slate-200/70 dark:border-white/10 space-y-1">
+                <div className="text-sm font-mono font-semibold text-violet-600 dark:text-cyan-300">
                   <FormattedMathContent content={activeRecallCard.answer} />
                 </div>
                 {activeRecallCard.detail && (
-                  <p className="text-xs text-[#6B6054] dark:text-[#A89C8E]">{activeRecallCard.detail}</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">{activeRecallCard.detail}</p>
                 )}
               </div>
             ) : (
-              <p className="text-xs text-[#2D5A4C] dark:text-[#6BA38E] font-medium inline-flex items-center gap-1">
+              <p className="text-xs text-violet-600 dark:text-cyan-300 font-medium inline-flex items-center gap-1">
                 <Eye className="w-3.5 h-3.5" />
                 <span>Tap to reveal answer &bull; Swipe for next</span>
               </p>
@@ -683,8 +688,8 @@ export const Dashboard: React.FC<DashboardProps> = ({
         <div className="lg:col-span-7 glass-card rounded-2xl p-5 space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="font-serif text-base font-semibold text-[#231F1A] dark:text-[#F4EDE4]">Today&apos;s Focus</h3>
-              <p className="text-xs text-[#6B6054] dark:text-[#A89C8E]">Keep it manageable — 3 high-impact tasks</p>
+              <h3 className="font-serif text-base font-semibold text-slate-900 dark:text-white">Today&apos;s Focus</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Keep it manageable — 3 high-impact tasks</p>
             </div>
             <button
               onClick={handleRefreshTasks}
@@ -697,7 +702,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
           {visibleTasks.length === 0 ? (
             <div className="py-8 text-center space-y-3">
-              <p className="text-sm text-[#6B6054] dark:text-[#A89C8E]">No tasks scheduled for today yet.</p>
+              <p className="text-sm text-slate-500 dark:text-slate-400">No tasks scheduled for today yet.</p>
               <button
                 onClick={handleRefreshTasks}
                 className="px-4 py-2 rounded-lg btn-sage text-xs font-medium cursor-pointer"
@@ -713,21 +718,21 @@ export const Dashboard: React.FC<DashboardProps> = ({
                   onClick={() => toggleStudyTask(task.id)}
                   className={`w-full text-left p-3.5 rounded-lg border transition-colors flex items-start gap-3 cursor-pointer ${
                     task.completed
-                      ? 'bg-[#EFE8DC]/55 dark:bg-[#1E1A16]/70 border-[#705F4C]/16 dark:border-[#F5EBDC]/10/60'
-                      : 'bg-white dark:bg-slate-800 border-[#705F4C]/16 dark:border-[#F5EBDC]/10 hover:border-[#2D5A4C]/40 dark:hover:border-[#6BA38E]/40'
+                      ? 'neu-well border-slate-200/70 dark:border-white/10/60'
+                      : 'bg-white dark:bg-slate-800 border-slate-200/70 dark:border-white/10 hover:border-violet-500/40 dark:hover:border-cyan-400/40'
                   }`}
                 >
                   {task.completed ? (
-                    <CheckCircle2 className="w-4 h-4 text-[#3D7A5A] dark:text-[#6BA38E] mt-0.5 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-teal-600 dark:text-cyan-300 mt-0.5 shrink-0" />
                   ) : (
                     <Circle className="w-4 h-4 text-slate-300 dark:text-slate-600 mt-0.5 shrink-0" />
                   )}
                   <div className="min-w-0 flex-1">
-                    <p className={`text-sm font-medium ${task.completed ? 'line-through text-[#6B6054]/75 dark:text-[#A89C8E]/75' : 'text-[#231F1A] dark:text-[#F4EDE4]'}`}>
+                    <p className={`text-sm font-medium ${task.completed ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-900 dark:text-white'}`}>
                       {task.title}
                     </p>
                     {task.subject && (
-                      <span className="text-xs text-[#6B6054] dark:text-[#A89C8E]">{task.subject}</span>
+                      <span className="text-xs text-slate-500 dark:text-slate-400">{task.subject}</span>
                     )}
                   </div>
                 </button>
@@ -741,10 +746,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
           <div className="space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <AlertTriangle className="w-4 h-4 text-[#B85447] dark:text-[#D67A6E]" />
-                <h3 className="font-serif text-base font-semibold text-[#231F1A] dark:text-[#F4EDE4]">Weak Topics</h3>
+                <AlertTriangle className="w-4 h-4 text-rose-600 dark:text-rose-400" />
+                <h3 className="font-serif text-base font-semibold text-slate-900 dark:text-white">Weak Topics</h3>
               </div>
-              <span className="text-xs font-medium px-2 py-0.5 rounded-md bg-rose-50 dark:bg-[#B85447] dark:bg-[#D67A6E]/15 text-[#B85447] dark:text-[#D67A6E]">
+              <span className="text-xs font-medium px-2 py-0.5 rounded-md bg-rose-50 dark:bg-gradient-to-r from-rose-600 to-fuchsia-600/15 text-rose-600 dark:text-rose-400">
                 {unresolvedMistakes.length} open
               </span>
             </div>
@@ -752,10 +757,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
             {unresolvedMistakes.length > 0 && (
               <div className="flex flex-wrap gap-1.5">
                 {([
-                  { label: 'Concept Gap', count: errorTagCounts['Concept Gap'], cls: 'bg-[#2D5A4C]/10 dark:bg-[#6BA38E]/15 text-[#2D5A4C] dark:text-[#6BA38E]' },
-                  { label: 'Silly Error', count: errorTagCounts['Silly Error'], cls: 'bg-amber-50 dark:bg-[#C88A3B] dark:bg-[#E0A85B]/15 text-[#A95C2F] dark:text-[#E0A85B]' },
-                  { label: 'Formula/Unit', count: errorTagCounts['Formula/Unit'], cls: 'bg-emerald-50 dark:bg-[#3D7A5A] dark:bg-[#6BA38E]/15 text-[#2D5A4C] dark:text-[#6BA38E]' },
-                  { label: 'Calc Error', count: errorTagCounts['Calc Error'], cls: 'bg-rose-50 dark:bg-[#B85447] dark:bg-[#D67A6E]/15 text-rose-700 dark:text-rose-300' }
+                  { label: 'Concept Gap', count: errorTagCounts['Concept Gap'], cls: 'bg-violet-500/12 dark:bg-violet-500/20 text-violet-600 dark:text-cyan-300' },
+                  { label: 'Silly Error', count: errorTagCounts['Silly Error'], cls: 'bg-amber-50 dark:bg-gradient-to-r from-amber-500 to-orange-500/15 text-amber-700 dark:text-amber-300' },
+                  { label: 'Formula/Unit', count: errorTagCounts['Formula/Unit'], cls: 'bg-emerald-50 dark:bg-gradient-to-r from-teal-500 to-cyan-500/15 text-violet-600 dark:text-cyan-300' },
+                  { label: 'Calc Error', count: errorTagCounts['Calc Error'], cls: 'bg-rose-50 dark:bg-gradient-to-r from-rose-600 to-fuchsia-600/15 text-rose-700 dark:text-rose-300' }
                 ] as const).map((pill) => (
                   <span
                     key={pill.label}
@@ -769,12 +774,12 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
             {topWeakTopics.length === 0 ? (
               <div className="py-6 text-center space-y-2.5">
-                <p className="text-xs text-[#6B6054] dark:text-[#A89C8E]">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   No unresolved mistakes logged yet. Your review queue is clear.
                 </p>
                 <button
                   onClick={() => setActiveTab('simple_ai_quiz')}
-                  className="px-3.5 py-2 rounded-lg bg-[#EFE8DC] dark:bg-[#2A241E] hover:bg-[#E5DCCB] dark:hover:bg-[#342D26] text-[#231F1A] dark:text-[#F4EDE4] text-xs font-medium cursor-pointer"
+                  className="px-3.5 py-2 rounded-lg neu-pill text-slate-900 dark:text-white text-xs font-medium cursor-pointer"
                 >
                   Start a Practice Quiz
                 </button>
@@ -784,13 +789,13 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 {topWeakTopics.map((item, idx) => (
                   <div
                     key={idx}
-                    className="p-3 rounded-lg bg-[#EFE8DC]/60 dark:bg-[#1E1A16]/75 border border-[#705F4C]/14 dark:border-[#F5EBDC]/10 flex items-center justify-between gap-3"
+                    className="p-3 rounded-lg neu-well border border-slate-200/70 dark:border-white/10 flex items-center justify-between gap-3"
                   >
                     <div className="min-w-0">
-                      <p className="text-xs font-semibold text-[#231F1A] dark:text-[#F4EDE4] truncate">{item.topic}</p>
-                      <p className="text-[11px] text-[#6B6054] dark:text-[#A89C8E]">{item.subject}</p>
+                      <p className="text-xs font-semibold text-slate-900 dark:text-white truncate">{item.topic}</p>
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400">{item.subject}</p>
                     </div>
-                    <span className="text-xs font-semibold text-[#B85447] dark:text-[#D67A6E] shrink-0">
+                    <span className="text-xs font-semibold text-rose-600 dark:text-rose-400 shrink-0">
                       {item.count} missed
                     </span>
                   </div>
@@ -801,7 +806,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
           <button
             onClick={() => setActiveTab('review')}
-            className="w-full py-2.5 px-4 rounded-lg border border-[#705F4C]/16 dark:border-[#F5EBDC]/10 hover:bg-slate-50 dark:hover:bg-slate-700/60 text-xs font-semibold text-[#231F1A] dark:text-[#F4EDE4] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+            className="w-full py-2.5 px-4 rounded-lg border border-slate-200/70 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-slate-700/60 text-xs font-semibold text-slate-900 dark:text-white flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
           >
             <span>Open Mistake Book</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -812,10 +817,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
       {/* Subject Mastery Strip (Thin Progress Bars + Semantic States) */}
       <div className="glass-card rounded-2xl p-5 space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="font-serif text-base font-semibold text-[#231F1A] dark:text-[#F4EDE4]">Subject Mastery</h3>
+          <h3 className="font-serif text-base font-semibold text-slate-900 dark:text-white">Subject Mastery</h3>
           <button
             onClick={() => setActiveTab('progress')}
-            className="text-xs font-medium text-[#2D5A4C] dark:text-[#6BA38E] hover:underline cursor-pointer"
+            className="text-xs font-medium text-violet-600 dark:text-cyan-300 hover:underline cursor-pointer"
           >
             View analytics
           </button>
@@ -826,21 +831,21 @@ export const Dashboard: React.FC<DashboardProps> = ({
             <button
               key={sub.name}
               onClick={() => setActiveTab('topic_mastery')}
-              className="text-left p-3.5 rounded-lg bg-[#EFE8DC]/55 dark:bg-[#1E1A16]/70 border border-[#705F4C]/14 dark:border-[#F5EBDC]/10 hover:border-[#2D5A4C]/40 dark:hover:border-[#6BA38E]/40 transition-colors space-y-2 cursor-pointer"
+              className="text-left p-3.5 rounded-lg neu-well border border-slate-200/70 dark:border-white/10 hover:border-violet-500/40 dark:hover:border-cyan-400/40 transition-colors space-y-2 cursor-pointer"
             >
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-[#231F1A] dark:text-[#F4EDE4] truncate">{sub.name}</span>
+                <span className="text-xs font-semibold text-slate-900 dark:text-white truncate">{sub.name}</span>
                 <span className={`text-xs font-semibold ${getMasteryTextClass(sub.pct, sub.solved)}`}>
                   {sub.solved > 0 ? `${sub.pct}%` : '—'}
                 </span>
               </div>
-              <div className="h-1.5 w-full rounded-full bg-[#705F4C]/15 dark:bg-[#F5EBDC]/12 overflow-hidden">
+              <div className="h-1.5 w-full rounded-full bg-slate-200/80 dark:bg-white/10 overflow-hidden">
                 <div
                   className={`h-full rounded-full transition-all ${getMasteryColor(sub.pct, sub.solved)}`}
                   style={{ width: `${sub.solved > 0 ? Math.max(4, sub.pct) : 0}%` }}
                 />
               </div>
-              <p className="text-[11px] text-[#6B6054] dark:text-[#A89C8E]">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">
                 {sub.solved > 0 ? `${sub.solved} questions solved` : 'Not practiced yet'}
               </p>
             </button>
@@ -852,40 +857,40 @@ export const Dashboard: React.FC<DashboardProps> = ({
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <button
           onClick={() => setActiveTab('topic_mastery')}
-          className="p-4 rounded-xl glass-card hover:border-[#2D5A4C]/40 dark:hover:border-[#6BA38E]/40 shadow-sm text-left flex items-center gap-3 transition-colors cursor-pointer"
+          className="p-4 rounded-xl glass-card hover:border-violet-500/40 dark:hover:border-cyan-400/40 shadow-sm text-left flex items-center gap-3 transition-colors cursor-pointer"
         >
-          <div className="w-9 h-9 rounded-lg bg-[#2D5A4C]/10 dark:bg-[#6BA38E]/15 text-[#2D5A4C] dark:text-[#6BA38E] flex items-center justify-center shrink-0">
+          <div className="w-9 h-9 rounded-lg bg-violet-500/12 dark:bg-violet-500/20 text-violet-600 dark:text-cyan-300 flex items-center justify-center shrink-0">
             <BookOpen className="w-4 h-4" />
           </div>
           <div className="min-w-0">
-            <p className="text-sm font-semibold text-[#231F1A] dark:text-[#F4EDE4]">Study a Topic</p>
-            <p className="text-xs text-[#6B6054] dark:text-[#A89C8E] truncate">Notes, formulas, mind map &amp; drills</p>
+            <p className="text-sm font-semibold text-slate-900 dark:text-white">Study a Topic</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400 truncate">Notes, formulas, mind map &amp; drills</p>
           </div>
         </button>
 
         <button
           onClick={() => setActiveTab('simple_ai_quiz')}
-          className="p-4 rounded-xl glass-card hover:border-[#2D5A4C]/40 dark:hover:border-[#6BA38E]/40 shadow-sm text-left flex items-center gap-3 transition-colors cursor-pointer"
+          className="p-4 rounded-xl glass-card hover:border-violet-500/40 dark:hover:border-cyan-400/40 shadow-sm text-left flex items-center gap-3 transition-colors cursor-pointer"
         >
-          <div className="w-9 h-9 rounded-lg bg-[#2D5A4C]/10 dark:bg-[#6BA38E]/15 text-[#2D5A4C] dark:text-[#6BA38E] flex items-center justify-center shrink-0">
+          <div className="w-9 h-9 rounded-lg bg-violet-500/12 dark:bg-violet-500/20 text-violet-600 dark:text-cyan-300 flex items-center justify-center shrink-0">
             <FileQuestion className="w-4 h-4" />
           </div>
           <div className="min-w-0">
-            <p className="text-sm font-semibold text-[#231F1A] dark:text-[#F4EDE4]">Quiz &amp; MCQ Bank</p>
-            <p className="text-xs text-[#6B6054] dark:text-[#A89C8E] truncate">AI generator, saved bank &amp; mocks</p>
+            <p className="text-sm font-semibold text-slate-900 dark:text-white">Quiz &amp; MCQ Bank</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400 truncate">AI generator, saved bank &amp; mocks</p>
           </div>
         </button>
 
         <button
           onClick={() => setActiveTab('ai')}
-          className="p-4 rounded-xl glass-card hover:border-[#2D5A4C]/40 dark:hover:border-[#6BA38E]/40 shadow-sm text-left flex items-center gap-3 transition-colors cursor-pointer"
+          className="p-4 rounded-xl glass-card hover:border-violet-500/40 dark:hover:border-cyan-400/40 shadow-sm text-left flex items-center gap-3 transition-colors cursor-pointer"
         >
-          <div className="w-9 h-9 rounded-lg bg-[#2D5A4C]/10 dark:bg-[#6BA38E]/15 text-[#2D5A4C] dark:text-[#6BA38E] flex items-center justify-center shrink-0">
+          <div className="w-9 h-9 rounded-lg bg-violet-500/12 dark:bg-violet-500/20 text-violet-600 dark:text-cyan-300 flex items-center justify-center shrink-0">
             <Bot className="w-4 h-4" />
           </div>
           <div className="min-w-0">
-            <p className="text-sm font-semibold text-[#231F1A] dark:text-[#F4EDE4]">AI Tutor &amp; PRISM</p>
-            <p className="text-xs text-[#6B6054] dark:text-[#A89C8E] truncate">Doubt resolution &amp; source synthesis</p>
+            <p className="text-sm font-semibold text-slate-900 dark:text-white">AI Tutor &amp; PRISM</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400 truncate">Doubt resolution &amp; source synthesis</p>
           </div>
         </button>
       </div>

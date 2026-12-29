@@ -51,7 +51,7 @@ export const ReviewWorkspace: React.FC<ReviewWorkspaceProps> = ({
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#705F4C]/14 dark:border-[#F5EBDC]/10">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200/70 dark:border-white/10">
         <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
           {[
             { id: 'mistake_book', label: 'Mistake Book', icon: AlertTriangle, count: unresolvedCount },
@@ -69,13 +69,13 @@ export const ReviewWorkspace: React.FC<ReviewWorkspaceProps> = ({
                 className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium transition-colors shrink-0 cursor-pointer ${
                   isActive
                     ? 'btn-sage shadow-sm'
-                    : 'glass-pill text-[#6B6054] dark:text-[#A89C8E] hover:text-[#231F1A] dark:hover:text-[#F4EDE4]'
+                    : 'glass-pill text-slate-500 dark:text-slate-400 hover:text-[#231F1A] dark:hover:text-[#F4EDE4]'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
                 <span>{sub.label}</span>
                 {typeof sub.count === 'number' && sub.count > 0 && (
-                  <span className={`text-[10px] px-1.5 py-0.5 rounded font-semibold ${isActive ? 'bg-white/20 text-white' : 'bg-rose-50 dark:bg-[#B85447] dark:bg-[#D67A6E]/15 text-[#B85447] dark:text-[#D67A6E]'}`}>
+                  <span className={`text-[10px] px-1.5 py-0.5 rounded font-semibold ${isActive ? 'bg-white/20 text-white' : 'bg-rose-50 dark:bg-gradient-to-r from-rose-600 to-fuchsia-600/15 text-rose-600 dark:text-rose-400'}`}>
                     {sub.count}
                   </span>
                 )}
@@ -84,7 +84,7 @@ export const ReviewWorkspace: React.FC<ReviewWorkspaceProps> = ({
           })}
         </div>
 
-        <span className="text-xs text-[#6B6054] dark:text-[#A89C8E] shrink-0">
+        <span className="text-xs text-slate-500 dark:text-slate-400 shrink-0">
           {savedMistakes.length} total &bull; {unresolvedCount} unresolved
         </span>
       </div>

@@ -21,9 +21,9 @@ export const GlobalQuickActionsMenu: React.FC<GlobalQuickActionsMenuProps> = ({
               setIsOpen(false);
               onNavigateToTab('book_tracker');
             }}
-            className="w-full min-h-[44px] px-3 py-2 rounded-xl hover:bg-[#2D5A4C]/10 dark:hover:bg-[#6BA38E]/15 text-left text-xs font-semibold text-[#231F1A] dark:text-[#F4EDE4] flex items-center gap-2.5 transition-colors cursor-pointer"
+            className="w-full min-h-[44px] px-3 py-2 rounded-xl hover:bg-[#2D5A4C]/10 dark:hover:bg-[#6BA38E]/15 text-left text-xs font-semibold text-slate-900 dark:text-white flex items-center gap-2.5 transition-colors cursor-pointer"
           >
-            <BookMarked className="w-4 h-4 text-[#2D5A4C] dark:text-[#6BA38E] shrink-0" />
+            <BookMarked className="w-4 h-4 text-violet-600 dark:text-cyan-300 shrink-0" />
             <span>Update Book Page</span>
           </button>
 
@@ -40,7 +40,7 @@ export const GlobalQuickActionsMenu: React.FC<GlobalQuickActionsMenuProps> = ({
               setIsOpen(false);
               onNavigateToTab('simple_ai_quiz');
             }}
-            className="w-full min-h-[44px] px-3 py-2 rounded-xl hover:bg-[#2D5A4C]/10 dark:hover:bg-[#6BA38E]/15 text-left text-xs font-semibold text-[#231F1A] dark:text-[#F4EDE4] flex items-center gap-2.5 transition-colors cursor-pointer"
+            className="w-full min-h-[44px] px-3 py-2 rounded-xl hover:bg-[#2D5A4C]/10 dark:hover:bg-[#6BA38E]/15 text-left text-xs font-semibold text-slate-900 dark:text-white flex items-center gap-2.5 transition-colors cursor-pointer"
           >
             <FileQuestion className="w-4 h-4 text-[#C2703E] dark:text-[#D99B52] shrink-0" />
             <span>5-MCQ Quick Check</span>
