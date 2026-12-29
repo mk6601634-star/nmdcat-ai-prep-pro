@@ -323,14 +323,14 @@ export const PrismWorkspace: React.FC<PrismWorkspaceProps> = ({
           </div>
         </div>
 
-        {/* Stepper Tabs */}
-        <div className="flex items-center gap-2 pt-2 border-t border-slate-800/80 overflow-x-auto no-scrollbar">
+        {/* Clean Friendly Result Tabs */}
+        <div className="flex items-center gap-2 pt-2 border-t border-white/20 overflow-x-auto no-scrollbar relative z-10">
           {[
-            { id: 'input', label: '1. Input & Sources', icon: FileText },
-            { id: 'evidence', label: '2. Audited Evidence & Conflicts', icon: ShieldCheck, disabled: !knowledgeLayer },
-            { id: 'materials', label: '3. Generated Materials', icon: Layers, disabled: !materials },
-            { id: 'quiz', label: '4. Practice Drill & Mistake Vault', icon: Brain, disabled: !materials?.mcqs?.length },
-            { id: 'saved', label: '5. Session Vault', icon: FolderOpen }
+            { id: 'input', label: 'Setup', icon: FileText },
+            { id: 'evidence', label: 'Summary & Conflicts', icon: ShieldCheck, disabled: !knowledgeLayer },
+            { id: 'materials', label: 'Notes, Formulas & Flashcards', icon: Layers, disabled: !materials },
+            { id: 'quiz', label: 'Quick Quiz', icon: Brain, disabled: !materials?.mcqs?.length },
+            { id: 'saved', label: `Saved Packs (${savedSessions.length})`, icon: FolderOpen }
           ].map(stg => {
             const Icon = stg.icon;
             const isActive = activeStage === stg.id;
@@ -340,12 +340,12 @@ export const PrismWorkspace: React.FC<PrismWorkspaceProps> = ({
                 key={stg.id}
                 onClick={() => !stg.disabled && setActiveStage(stg.id as any)}
                 disabled={stg.disabled}
-                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all shrink-0 ${
+                className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold transition-all shrink-0 cursor-pointer ${
                   isActive
-                    ? 'bg-[#22C997] text-slate-950 shadow-lg shadow-[#22C997] font-extrabold'
+                    ? 'bg-white text-[#14122B] shadow-md font-extrabold'
                     : stg.disabled
-                      ? 'bg-slate-950/40 text-slate-600 border border-slate-900 cursor-not-allowed'
-                      : 'bg-slate-950 text-slate-400 hover:text-white border border-slate-800'
+                      ? 'bg-white/10 text-white/40 cursor-not-allowed'
+                      : 'bg-white/15 text-white hover:bg-white/25 border border-white/20'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -423,25 +423,40 @@ export const PrismWorkspace: React.FC<PrismWorkspaceProps> = ({
               }
             />
 
-            {/* Optional Reference Paste Toggle (Simplified from 3 large boxes) */}
-            <div className="space-y-2">
+            {/* Collapsible Optional Settings (Excerpt & Depth Mode tucked neatly out of the way) */}
+            <div className="space-y-3 pt-1">
               <button
                 type="button"
                 onClick={() => setShowOptionalReferences(prev => !prev)}
-                className="text-xs font-medium text-[#141416] dark:text-[#BCA7FF] dark:text-[#141416] dark:text-[#BCA7FF] hover:underline flex items-center gap-1.5 cursor-pointer"
+                className="text-xs font-bold text-violet-600 dark:text-cyan-300 hover:underline flex items-center gap-1.5 cursor-pointer"
               >
                 <FileText className="w-3.5 h-3.5" />
-                <span>{showOptionalReferences ? 'Hide optional textbook / syllabus excerpt' : 'Add optional textbook or syllabus excerpt'}</span>
+                <span>{showOptionalReferences ? 'Hide Optional Settings (Excerpt & Depth)' : 'Optional Settings: Paste Textbook Excerpt or Change Depth'}</span>
               </button>
 
               {showOptionalReferences && (
-                <div className="space-y-3 pt-1">
+                <div className="space-y-3 p-4 rounded-2xl studio-well">
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <span className="font-bold">Depth Mode:</span>
+                    {(['SIMPLE', 'ADVANCED', 'ULTRA_ADVANCED'] as const).map(m => (
+                      <button
+                        key={m}
+                        type="button"
+                        onClick={() => setGenerationMode(m)}
+                        className={`px-3 py-1 rounded-full text-[11px] font-bold cursor-pointer ${
+                          generationMode === m ? 'clay-lavender' : 'studio-btn-secondary'
+                        }`}
+                      >
+                        {m.replace('_', ' ')}
+                      </button>
+                    ))}
+                  </div>
                   <textarea
-                    rows={4}
+                    rows={3}
                     value={textbookContent}
                     onChange={(e) => setTextbookContent(e.target.value)}
                     placeholder="Paste optional textbook sentences, formulas, or syllabus notes..."
-                    className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#BCA7FF] leading-relaxed"
+                    className="w-full rounded-xl p-3 text-xs leading-relaxed focus:outline-none"
                   />
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <input
@@ -449,44 +464,29 @@ export const PrismWorkspace: React.FC<PrismWorkspaceProps> = ({
                       value={examReferences}
                       onChange={(e) => setExamReferences(e.target.value)}
                       placeholder="Optional PMDC exam reference..."
-                      className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#BCA7FF]"
+                      className="w-full rounded-xl px-3 py-2 text-xs focus:outline-none"
                     />
                     <input
                       type="text"
                       value={externalSnippets}
                       onChange={(e) => setExternalSnippets(e.target.value)}
                       placeholder="Optional scientific literature note..."
-                      className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#BCA7FF]"
+                      className="w-full rounded-xl px-3 py-2 text-xs focus:outline-none"
                     />
                   </div>
                 </div>
               )}
             </div>
 
-            {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-slate-800">
-              <div className="flex items-center gap-2 text-xs text-slate-400">
-                <span>Mode:</span>
-                {(['SIMPLE', 'ADVANCED', 'ULTRA_ADVANCED'] as const).map(m => (
-                  <button
-                    key={m}
-                    onClick={() => setGenerationMode(m)}
-                    className={`px-2 py-1 rounded-md text-[10px] font-bold ${
-                      generationMode === m ? 'bg-[#BCA7FF]/25 text-[#141416] dark:text-[#BCA7FF] border border-[#BCA7FF]/40' : 'text-slate-500 hover:text-slate-300'
-                    }`}
-                  >
-                    {m}
-                  </button>
-                ))}
-              </div>
-
+            {/* Single Prominent 1-Click Primary Action */}
+            <div className="flex justify-end pt-3 border-t border-black/5 dark:border-white/10">
               <button
                 onClick={handleRunPrismSynthesis}
                 disabled={prismAction.isLoading || !scopeValid}
-                className="px-6 py-3 bg-gradient-to-r from-[#22C997] via-teal-400 to-emerald-400 hover:scale-105 text-slate-950 font-black rounded-xl text-xs shadow-xl shadow-[#22C997] flex items-center justify-center gap-2 transition-transform disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                className="w-full sm:w-auto px-7 py-3.5 clay-mint font-extrabold rounded-full text-sm flex items-center justify-center gap-2 transition-all disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
               >
                 {prismAction.isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
-                <span>{prismAction.isLoading ? 'Synthesizing Knowledge...' : 'Execute PRISM Synthesis'}</span>
+                <span>{prismAction.isLoading ? 'Generating Verified Pack...' : 'Generate Verified Study Pack'}</span>
               </button>
             </div>
           </div>

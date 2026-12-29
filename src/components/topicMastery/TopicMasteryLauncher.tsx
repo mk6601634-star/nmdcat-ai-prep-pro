@@ -249,79 +249,69 @@ export const TopicMasteryLauncher: React.FC<TopicMasteryLauncherProps> = ({
         </div>
       )}
 
-      {/* Subject Pills + Mode Toggle + History */}
+      {/* Single Clean Mode Bar (Subject Pills ONLY shown in PMDC Syllabus mode — zero duplicates!) */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
-          {SUBJECTS.map(sub => {
-            const isSelected = selectedSubject === sub;
-            const jewelGradient =
-              sub === 'Biology'
-                ? 'linear-gradient(135deg, #10B981 0%, #06B6D4 100%)'
-                : sub === 'Chemistry'
-                ? 'linear-gradient(135deg, #F59E0B 0%, #EC4899 100%)'
-                : sub === 'Physics'
-                ? 'linear-gradient(135deg, #2563EB 0%, #06B6D4 100%)'
-                : sub === 'English'
-                ? 'linear-gradient(135deg, #F43F5E 0%, #F97316 100%)'
-                : 'linear-gradient(135deg, #7C3AED 0%, #EC4899 100%)';
-            return (
-              <button
-                key={sub}
-                onClick={() => {
-                  setSelectedSubject(sub);
-                  setSelectedChapter('');
-                  setSelectedTopicId('');
-                  setScope(prev => ({ ...prev, subject: sub }));
-                }}
-                style={isSelected ? { background: jewelGradient } : undefined}
-                className={`px-4 py-2 rounded-full text-xs font-bold transition-all active:scale-[0.98] shrink-0 cursor-pointer ${
-                  isSelected
-                    ? 'text-white border border-white/25 shadow-md -translate-y-0.5'
-                    : 'studio-btn-secondary text-[#495954] dark:text-[#98AAA3]'
-                }`}
-              >
-                {sub}
-              </button>
-            );
-          })}
+        <div className="inline-flex p-1.5 rounded-2xl studio-well shrink-0">
+          <button
+            onClick={() => setMode('scope')}
+            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1.5 ${
+              mode === 'scope'
+                ? 'clay-mint shadow-md'
+                : 'text-[#4B4870] dark:text-[#B4BEE0] hover:text-[#14122B] dark:hover:text-white'
+            }`}
+          >
+            <Layers className="w-3.5 h-3.5" />
+            <span>Start New (Topic / KP Chapter)</span>
+          </button>
+          <button
+            onClick={() => setMode('syllabus')}
+            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1.5 ${
+              mode === 'syllabus'
+                ? 'clay-lavender shadow-md'
+                : 'text-[#4B4870] dark:text-[#B4BEE0] hover:text-[#14122B] dark:hover:text-white'
+            }`}
+          >
+            <BookOpen className="w-3.5 h-3.5" />
+            <span>Browse PMDC Syllabus</span>
+          </button>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
-          <div className="inline-flex p-1 rounded-xl studio-well">
-            <button
-              onClick={() => setMode('scope')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer inline-flex items-center gap-1.5 ${
-                mode === 'scope'
-                  ? 'clay-mint shadow-sm'
-                  : 'text-slate-500 dark:text-slate-400'
-              }`}
-            >
-              <Layers className="w-3.5 h-3.5" />
-              <span>Topic / Full Chapter</span>
-            </button>
-            <button
-              onClick={() => setMode('syllabus')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer inline-flex items-center gap-1.5 ${
-                mode === 'syllabus'
-                  ? 'clay-mint shadow-sm'
-                  : 'text-slate-500 dark:text-slate-400'
-              }`}
-            >
-              <BookOpen className="w-3.5 h-3.5" />
-              <span>PMDC Syllabus</span>
-            </button>
+        {mode === 'syllabus' && (
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
+            {SUBJECTS.map(sub => {
+              const isSelected = selectedSubject === sub;
+              const jewelGradient =
+                sub === 'Biology'
+                  ? 'linear-gradient(135deg, #10B981 0%, #06B6D4 100%)'
+                  : sub === 'Chemistry'
+                  ? 'linear-gradient(135deg, #F59E0B 0%, #EC4899 100%)'
+                  : sub === 'Physics'
+                  ? 'linear-gradient(135deg, #2563EB 0%, #06B6D4 100%)'
+                  : sub === 'English'
+                  ? 'linear-gradient(135deg, #F43F5E 0%, #F97316 100%)'
+                  : 'linear-gradient(135deg, #7C3AED 0%, #EC4899 100%)';
+              return (
+                <button
+                  key={sub}
+                  onClick={() => {
+                    setSelectedSubject(sub);
+                    setSelectedChapter('');
+                    setSelectedTopicId('');
+                    setScope(prev => ({ ...prev, subject: sub }));
+                  }}
+                  style={isSelected ? { background: jewelGradient } : undefined}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all active:scale-[0.98] shrink-0 cursor-pointer ${
+                    isSelected
+                      ? 'text-white border border-white/25 shadow-md -translate-y-0.5'
+                      : 'studio-btn-secondary text-[#495954] dark:text-[#98AAA3]'
+                  }`}
+                >
+                  {sub}
+                </button>
+              );
+            })}
           </div>
-
-          {onOpenHistory && activeUnfinishedSessions.length === 0 && (
-            <button
-              onClick={onOpenHistory}
-              className="px-3 py-2 rounded-lg studio-card text-xs font-medium text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700 inline-flex items-center gap-1.5 cursor-pointer"
-            >
-              <History className="w-3.5 h-3.5" />
-              <span>History</span>
-            </button>
-          )}
-        </div>
+        )}
       </div>
 
       {/* Mode A: Shared 2-Mode Study Scope Selector (Specific Topic OR Full KP Board Chapter) */}

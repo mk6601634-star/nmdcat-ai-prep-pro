@@ -771,111 +771,81 @@ export const AiTutor: React.FC<AiTutorProps> = ({
           {/* Main Chat Pane (3 Cols in standard view, full width & height in Focus Chat) */}
           <div className={`${isFocusChat ? 'flex-1 min-h-0 h-full' : 'lg:col-span-3 h-[680px]'} flex flex-col overflow-hidden rounded-[24px] border border-slate-800/80 bg-slate-900/90 shadow-2xl relative`}>
             
-            {/* Top Toolbar: Subject & Teaching Strategy */}
-            <div className="p-3 bg-slate-950/90 border-b border-slate-800 flex flex-col gap-2">
-              <div className="flex items-center justify-between gap-2">
-                {/* Mobile History Toggle & Subject Selector */}
-                <div className="flex items-center gap-1.5 overflow-x-auto min-w-0 max-w-full no-scrollbar py-0.5">
-                  <button
-                    onClick={() => setShowHistoryDrawer(true)}
-                    className={`${isFocusChat ? 'flex' : 'lg:hidden flex'} px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-xs font-bold items-center gap-1 shrink-0 whitespace-nowrap shadow-sm cursor-pointer`}
-                  >
-                    <History className="w-3.5 h-3.5 text-[#22C997]" />
-                    <span>Chats</span>
-                  </button>
+            {/* Clean Single-Row Toolbar: Subject Dropdown + Teaching Mode Dropdown + New Chat + Full Screen */}
+            <div className="p-3 bg-slate-950/90 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2 min-w-0">
+                <button
+                  onClick={() => setShowHistoryDrawer(true)}
+                  className={`${isFocusChat ? 'flex' : 'lg:hidden flex'} px-2.5 py-1.5 studio-btn-secondary rounded-xl text-xs font-bold items-center gap-1 shrink-0 cursor-pointer`}
+                >
+                  <History className="w-3.5 h-3.5 text-emerald-500" />
+                  <span>Chats</span>
+                </button>
 
-                  <span className="text-[10px] font-bold text-slate-500 uppercase mr-1 hidden sm:inline shrink-0">Subject:</span>
+                <select
+                  aria-label="Select Subject"
+                  value={subject}
+                  onChange={(e) => setSubject(e.target.value as SubjectType)}
+                  className="px-3 py-1.5 rounded-xl studio-well text-xs font-bold text-[#14122B] dark:text-[#F5F7FF] focus:outline-none focus:border-violet-500 cursor-pointer"
+                >
                   {(['Biology', 'Chemistry', 'Physics', 'English', 'Logical Reasoning'] as SubjectType[]).map(sub => (
-                    <button
-                      key={sub}
-                      onClick={() => setSubject(sub)}
-                      className={`text-[11px] px-2.5 py-1.5 rounded-lg font-bold transition-all shrink-0 whitespace-nowrap cursor-pointer ${
-                        subject === sub 
-                          ? 'bg-emerald-500 text-slate-950 shadow-sm font-black' 
-                          : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
-                      }`}
-                    >
-                      {sub}
-                    </button>
+                    <option key={sub} value={sub} className="bg-slate-900 text-white">
+                      Subject: {sub}
+                    </option>
                   ))}
-                </div>
+                </select>
 
-                <div className="flex items-center gap-1.5 shrink-0">
-                  <button
-                    onClick={handleNewConversation}
-                    className="hidden sm:flex px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold rounded-lg items-center gap-1 border border-slate-700 transition-all shrink-0 whitespace-nowrap cursor-pointer"
-                  >
-                    <Plus className="w-3.5 h-3.5 text-[#22C997]" />
-                    <span>New Chat</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleToggleFullScreen}
-                    className={`px-2.5 py-1.5 text-xs font-bold rounded-lg flex items-center gap-1.5 border transition-all shrink-0 whitespace-nowrap cursor-pointer ${
-                      isFocusChat
-                        ? 'clay-lavender border-[#BCA7FF]'
-                        : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700'
-                    }`}
-                    title={isFocusChat ? 'Exit Full Screen (Esc)' : 'Expand to Full Screen'}
-                  >
-                    {isFocusChat ? (
-                      <>
-                        <Minimize2 className="w-3.5 h-3.5" />
-                        <span>Exit Full Screen</span>
-                        <span className="hidden sm:inline text-[10px] opacity-70 font-mono ml-0.5">Esc</span>
-                      </>
-                    ) : (
-                      <>
-                        <Maximize2 className="w-3.5 h-3.5 text-[#BCA7FF]" />
-                        <span className="hidden md:inline">Expand</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-              </div>
+                <select
+                  aria-label="Select Teaching Mode"
+                  value={teachingMode}
+                  onChange={(e) => handleModeChange(e.target.value as AiTeachingMode)}
+                  className="px-3 py-1.5 rounded-xl studio-well text-xs font-bold text-[#14122B] dark:text-[#F5F7FF] focus:outline-none focus:border-violet-500 cursor-pointer"
+                >
+                  <option value="standard" className="bg-slate-900 text-white">Mode: Standard</option>
+                  <option value="socratic" className="bg-slate-900 text-white">Mode: Socratic (Guided Qs)</option>
+                  <option value="stepByStep" className="bg-slate-900 text-white">Mode: Step-by-Step</option>
+                  <option value="analogy" className="bg-slate-900 text-white">Mode: Everyday Analogy</option>
+                  <option value="teachUntilUnderstand" className="bg-slate-900 text-white">Mode: Teach Until Mastery</option>
+                </select>
 
-              {/* Teaching Strategy Mode Tabs */}
-              <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-slate-800/80">
-                <div className="flex items-center gap-1.5 overflow-x-auto min-w-0 max-w-full no-scrollbar py-0.5">
-                  <span className="text-[10px] font-bold text-slate-500 uppercase mr-1 shrink-0">Strategy:</span>
-                  {[
-                    { id: 'standard', label: 'Standard' },
-                    { id: 'socratic', label: 'Socratic' },
-                    { id: 'stepByStep', label: 'Step-by-Step' },
-                    { id: 'analogy', label: 'Analogy' },
-                    { id: 'teachUntilUnderstand', label: 'Teach Until Mastery' }
-                  ].map(m => {
-                    const isSelected = teachingMode === m.id;
-                    return (
-                      <button
-                        key={m.id}
-                        type="button"
-                        onClick={() => handleModeChange(m.id as AiTeachingMode)}
-                        className={`text-[11px] px-2.5 py-1 rounded-lg font-bold transition-all border shrink-0 whitespace-nowrap cursor-pointer ${
-                          isSelected
-                            ? 'clay-lavender border-[#BCA7FF] shadow-md ring-1 ring-[#BCA7FF]'
-                            : 'bg-slate-900/90 text-slate-300 hover:text-white hover:bg-slate-800 border-slate-700/80 hover:border-slate-600'
-                        }`}
-                      >
-                        {m.label}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full border hidden md:inline-block shrink-0 whitespace-nowrap ${modeMetadata[teachingMode].color}`}>
-                  {modeMetadata[teachingMode].badge}
-                </span>
-              </div>
-
-              {/* Mode Description Bar */}
-              <div className="text-[11px] text-slate-400 flex items-center justify-between bg-slate-900/60 px-3 py-1 rounded-lg border border-slate-800/60">
-                <span className="truncate mr-2">{modeMetadata[teachingMode].desc}</span>
                 {teachingMode === 'teachUntilUnderstand' && (
-                  <span className="text-purple-300 font-bold text-[10px] shrink-0">
-                    Mastery Stage: {masteryState.currentStage}/{masteryState.totalStages}
+                  <span className="text-[10px] font-bold px-2.5 py-1 rounded-full clay-lavender shrink-0">
+                    Stage {masteryState.currentStage}/{masteryState.totalStages}
                   </span>
                 )}
+              </div>
+
+              <div className="flex items-center gap-1.5 shrink-0">
+                <button
+                  onClick={handleNewConversation}
+                  className="hidden sm:flex px-3 py-1.5 studio-btn-secondary text-xs font-bold rounded-full items-center gap-1 shrink-0 cursor-pointer"
+                >
+                  <Plus className="w-3.5 h-3.5 text-emerald-500" />
+                  <span>New Chat</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleToggleFullScreen}
+                  className={`px-3 py-1.5 text-xs font-bold rounded-full flex items-center gap-1.5 transition-all shrink-0 cursor-pointer ${
+                    isFocusChat
+                      ? 'clay-lavender'
+                      : 'studio-btn-secondary'
+                  }`}
+                  title={isFocusChat ? 'Exit Full Screen (Esc)' : 'Expand to Full Screen'}
+                >
+                  {isFocusChat ? (
+                    <>
+                      <Minimize2 className="w-3.5 h-3.5" />
+                      <span>Exit Full Screen</span>
+                      <span className="hidden sm:inline text-[10px] opacity-80 font-mono ml-0.5">Esc</span>
+                    </>
+                  ) : (
+                    <>
+                      <Maximize2 className="w-3.5 h-3.5 text-violet-500 dark:text-cyan-300" />
+                      <span className="hidden md:inline">Full Screen</span>
+                    </>
+                  )}
+                </button>
               </div>
             </div>
 

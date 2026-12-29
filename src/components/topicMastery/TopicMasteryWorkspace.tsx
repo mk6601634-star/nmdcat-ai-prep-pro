@@ -18,7 +18,9 @@ import {
   Network,
   Trophy,
   Printer,
-  BookOpen
+  BookOpen,
+  MoreHorizontal,
+  Timer
 } from 'lucide-react';
 import {
   TopicMasterySession,
@@ -115,6 +117,8 @@ export const TopicMasteryWorkspace: React.FC<TopicMasteryWorkspaceProps> = ({
   const [assistantQuestion, setAssistantQuestion] = useState<string>('');
   const [initialTutorPrompt, setInitialTutorPrompt] = useState<string | undefined>(undefined);
   const [isExportModalOpen, setIsExportModalOpen] = useState<boolean>(false);
+  const [showStudyToolsMenu, setShowStudyToolsMenu] = useState<boolean>(false);
+  const [showInlineTimer, setShowInlineTimer] = useState<boolean>(false);
   const hasAutoResumedLastRef = useRef<boolean>(false);
   const [isReadingQuizOpen, setIsReadingQuizOpen] = useState<boolean>(false);
   const [readingSubheading, setReadingSubheading] = useState<string>('');
@@ -685,138 +689,162 @@ export const TopicMasteryWorkspace: React.FC<TopicMasteryWorkspaceProps> = ({
         </div>
       )}
 
-      {/* Top Workspace Header */}
-      <div className="p-5 rounded-xl studio-card shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      {/* Single Clean Workspace Header + Collapsible Study Tools Menu */}
+      <div className="p-4 sm:p-5 rounded-2xl studio-card flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-20">
         <div className="space-y-1 min-w-0">
-          <div className="flex items-center gap-2 flex-wrap text-xs text-slate-500 dark:text-slate-400">
+          <div className="flex items-center gap-2 flex-wrap text-xs text-[#76729A] dark:text-[#98A6D4]">
             <button
               onClick={() => setViewState('launcher')}
-              className="hover:text-[#22C997] dark:hover:text-[#22C997] inline-flex items-center gap-1 font-medium cursor-pointer"
+              className="hover:text-violet-600 dark:hover:text-cyan-300 inline-flex items-center gap-1 font-bold cursor-pointer"
             >
-              <ArrowLeft className="w-3.5 h-3.5" /> Topics
+              <ArrowLeft className="w-3.5 h-3.5" /> Back to Topics
             </button>
-            <span>/</span>
-            <span className="font-semibold text-[#22C997] dark:text-[#22C997]">{currentSession.subjectName}</span>
-            <span>/</span>
+            <span>&middot;</span>
+            <span className="font-bold text-emerald-600 dark:text-emerald-300">{currentSession.subjectName}</span>
+            <span>&middot;</span>
             <span className="truncate max-w-xs">{currentSession.chapterName}</span>
           </div>
-          <h1 className="tracking-[-0.025em] text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white tracking-tight flex items-center gap-2.5 flex-wrap">
+          <h1 className="font-display text-xl sm:text-2xl font-bold text-[#14122B] dark:text-[#F5F7FF] tracking-tight flex items-center gap-2.5 flex-wrap">
             <span>{currentSession.topicName}</span>
+            <span className="px-2.5 py-0.5 rounded-full studio-well text-[11px] font-mono font-bold text-violet-600 dark:text-cyan-300">
+              Step {Math.max(1, currentSubjectStages.findIndex(s => s.id === activeStageId) + 1)} of {currentSubjectStages.length}
+            </span>
             {currentSession.status === 'completed' && (
-              <span className="px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-[#22C997] dark:bg-[#22C997]/15 text-[#22C997] dark:text-[#22C997] text-xs font-semibold inline-flex items-center gap-1">
-                <CheckCircle2 className="w-3.5 h-3.5" /> {currentSession.masteryStatus}
+              <span className="px-2.5 py-0.5 rounded-full clay-mint text-[11px] font-bold inline-flex items-center gap-1">
+                <CheckCircle2 className="w-3 h-3" /> {currentSession.masteryStatus}
               </span>
             )}
           </h1>
         </div>
 
-        <div className="flex items-center gap-2.5 flex-wrap">
-          <div className="px-3.5 py-2 rounded-lg studio-well border border-slate-200/70 dark:border-white/10 flex items-center gap-2.5">
-            <Award className="w-4 h-4 text-[#22C997] dark:text-[#22C997]" />
-            <div className="text-xs">
-              <span className="text-slate-500 dark:text-slate-400 mr-1.5">Mastery:</span>
-              <strong className={activeMasteryScore >= 80 ? 'text-[#22C997] dark:text-[#22C997]' : 'text-slate-900 dark:text-white'}>
-                {activeMasteryScore}%
-              </strong>
-            </div>
+        <div className="flex items-center gap-2 shrink-0 relative">
+          <div className="px-3 py-2 rounded-full studio-well flex items-center gap-1.5 text-xs font-bold tabular-nums">
+            <Award className="w-3.5 h-3.5 text-emerald-500" />
+            <span>{activeMasteryScore}%</span>
           </div>
-
-          <button
-            onClick={() => setIsExportModalOpen(true)}
-            className="px-3 py-2 rounded-lg studio-btn-primary text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
-          >
-            <Printer className="w-3.5 h-3.5" />
-            <span>Export Study Sheet</span>
-          </button>
-
-          <button
-            onClick={() => setViewState('history')}
-            className="px-3 py-2 rounded-lg studio-btn-secondary text-slate-900 dark:text-white hover:border-black/[0.14] dark:hover:border-white/[0.14] text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
-          >
-            <History className="w-3.5 h-3.5" />
-            <span>History</span>
-          </button>
 
           <ConstantsUnitsDrawer />
 
-          <button
-            onClick={() => handlePracticeAgain(currentSession)}
-            className="px-3 py-2 rounded-lg studio-btn-secondary text-slate-900 dark:text-white hover:border-black/[0.14] dark:hover:border-white/[0.14] text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-            <span>Restart</span>
-          </button>
-        </div>
-      </div>
-
-      {/* View Mode Switcher + Skip Shortcut */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="inline-flex items-center p-1 rounded-xl studio-btn-secondary">
-          <button
-            onClick={() => setViewMode('focus')}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
-              viewMode === 'focus'
-                ? 'bg-white/90 dark:bg-slate-800/90 text-[#22C997] dark:text-[#22C997] shadow-xs'
-                : 'text-slate-500 dark:text-slate-400'
-            }`}
-          >
-            <Target className="w-3.5 h-3.5" />
-            <span>6-Step Focus</span>
-          </button>
-          <button
-            onClick={() => setViewMode('fast_track')}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
-              viewMode === 'fast_track'
-                ? 'bg-white/90 dark:bg-slate-800/90 text-[#22C997] dark:text-[#22C997] shadow-xs'
-                : 'text-slate-500 dark:text-slate-400'
-            }`}
-          >
-            <Zap className="w-3.5 h-3.5" />
-            <span>Fast-Track Overview</span>
-          </button>
-        </div>
-
-        {!isReviewMode && (
-          <div className="flex flex-wrap items-center gap-2">
+          {/* Single Unified "Study Tools" Menu (keeps every power feature 1 click away without clutter) */}
+          <div className="relative">
             <button
               type="button"
-              onClick={() => {
-                setReadingSubheading(currentSession.topicName || '');
-                setReadingPageRange('');
-                setReadingQuizItems([]);
-                setReadingQuizAnswers({});
-                setReadingQuizSubmitted(false);
-                setReadingQuizError(null);
-                setIsReadingQuizOpen(true);
-              }}
-              className="px-3.5 py-2 rounded-lg studio-btn-primary text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
-              title="Test comprehension on the exact textbook pages you just read on paper"
+              onClick={() => setShowStudyToolsMenu(prev => !prev)}
+              className="px-3.5 py-2 rounded-full studio-btn-secondary text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
             >
-              <BookOpen className="w-3.5 h-3.5" />
-              <span>Test Me on What I Just Read</span>
+              <MoreHorizontal className="w-4 h-4 text-violet-600 dark:text-cyan-300" />
+              <span>Study Tools</span>
             </button>
-            <button
-              onClick={handleMarkAllPreReadingsComplete}
-              className="px-3.5 py-2 rounded-lg bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-[#22C997] dark:text-[#22C997] border border-slate-200/70 dark:border-white/10 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Skip to Practice MCQs</span>
-            </button>
+
+            {showStudyToolsMenu && (
+              <div className="absolute right-0 mt-2 w-64 studio-card rounded-2xl p-2 shadow-2xl z-40 space-y-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowStudyToolsMenu(false);
+                    setIsExportModalOpen(true);
+                  }}
+                  className="w-full text-left px-3 py-2 rounded-xl hover:bg-violet-500/10 text-xs font-semibold flex items-center gap-2.5 cursor-pointer"
+                >
+                  <Printer className="w-4 h-4 text-violet-500" />
+                  <span>Export A5 / A4 Study Sheet</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowStudyToolsMenu(false);
+                    setShowInlineTimer(prev => !prev);
+                  }}
+                  className="w-full text-left px-3 py-2 rounded-xl hover:bg-violet-500/10 text-xs font-semibold flex items-center gap-2.5 cursor-pointer"
+                >
+                  <Timer className="w-4 h-4 text-emerald-500" />
+                  <span>{showInlineTimer ? 'Hide Pomodoro Timer' : 'Show Pomodoro Timer'}</span>
+                </button>
+                {!isReviewMode && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShowStudyToolsMenu(false);
+                        setReadingSubheading(currentSession.topicName || '');
+                        setReadingPageRange('');
+                        setReadingQuizItems([]);
+                        setReadingQuizAnswers({});
+                        setReadingQuizSubmitted(false);
+                        setReadingQuizError(null);
+                        setIsReadingQuizOpen(true);
+                      }}
+                      className="w-full text-left px-3 py-2 rounded-xl hover:bg-violet-500/10 text-xs font-semibold flex items-center gap-2.5 cursor-pointer"
+                    >
+                      <BookOpen className="w-4 h-4 text-amber-500" />
+                      <span>Test Me on What I Just Read</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShowStudyToolsMenu(false);
+                        handleMarkAllPreReadingsComplete();
+                      }}
+                      className="w-full text-left px-3 py-2 rounded-xl hover:bg-violet-500/10 text-xs font-semibold flex items-center gap-2.5 cursor-pointer"
+                    >
+                      <Sparkles className="w-4 h-4 text-cyan-500" />
+                      <span>Skip to Practice MCQs</span>
+                    </button>
+                  </>
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowStudyToolsMenu(false);
+                    setViewMode(prev => (prev === 'focus' ? 'fast_track' : 'focus'));
+                  }}
+                  className="w-full text-left px-3 py-2 rounded-xl hover:bg-violet-500/10 text-xs font-semibold flex items-center gap-2.5 cursor-pointer"
+                >
+                  <Zap className="w-4 h-4 text-pink-500" />
+                  <span>{viewMode === 'focus' ? 'Switch to Fast-Track Overview' : 'Switch to 6-Step Focus'}</span>
+                </button>
+                <div className="border-t border-black/5 dark:border-white/10 my-1" />
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowStudyToolsMenu(false);
+                    setViewState('history');
+                  }}
+                  className="w-full text-left px-3 py-2 rounded-xl hover:bg-violet-500/10 text-xs font-semibold flex items-center gap-2.5 cursor-pointer"
+                >
+                  <History className="w-4 h-4 text-indigo-400" />
+                  <span>Session History</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowStudyToolsMenu(false);
+                    handlePracticeAgain(currentSession);
+                  }}
+                  className="w-full text-left px-3 py-2 rounded-xl hover:bg-rose-500/10 text-rose-500 text-xs font-semibold flex items-center gap-2.5 cursor-pointer"
+                >
+                  <RotateCcw className="w-4 h-4" />
+                  <span>Restart Session</span>
+                </button>
+              </div>
+            )}
           </div>
-        )}
+        </div>
       </div>
 
-      {/* Collapsible Pomodoro Study Timer (logs directly to daily stats + active session) */}
-      <PomodoroTimerBar
-        firebaseUser={firebaseUser}
-        sessionLabel={currentSession.topicName}
-        onLogMinutes={(mins) => {
-          updateSession((prev) => ({
-            ...prev,
-            timeSpentMinutes: (prev.timeSpentMinutes || 0) + mins
-          }));
-        }}
-      />
+      {/* Collapsible Pomodoro Study Timer (toggled cleanly from Study Tools) */}
+      {showInlineTimer && (
+        <PomodoroTimerBar
+          firebaseUser={firebaseUser}
+          sessionLabel={currentSession.topicName}
+          onLogMinutes={(mins) => {
+            updateSession((prev) => ({
+              ...prev,
+              timeSpentMinutes: (prev.timeSpentMinutes || 0) + mins
+            }));
+          }}
+        />
+      )}
 
       {/* Numbered Horizontal 6-Step Indicator (Frosted Glass + Glowing Nodes) */}
       <div className="studio-card p-3 rounded-2xl overflow-x-auto no-scrollbar">

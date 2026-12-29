@@ -182,139 +182,63 @@ export const AIWorkspace: React.FC<AIWorkspaceProps> = ({
         </div>
       </div>
 
-      {/* Split-View Workspace: Left History Sidebar + Main Active View */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        {/* Left History Sidebar */}
-        <aside className="lg:col-span-3 studio-card rounded-xl p-4 space-y-3">
-          <div className="flex items-center justify-between">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5" />
-              <span>Saved History</span>
-            </h3>
-            <span className="text-[11px] text-slate-400">
-              {savedConversations.length + savedPrismSessions.length}
-            </span>
-          </div>
+      {/* Full-Width Active View (No duplicate outer Saved History sidebar — AI Tutor & PRISM each have their own clean history) */}
+      <div className="w-full min-w-0">
+        {effectiveSubTab === 'prism' && (
+          <PrismWorkspace
+            firebaseUser={firebaseUser}
+            onSignIn={onSignIn}
+            savedMistakes={savedMistakes}
+            setSavedMistakes={setSavedMistakes}
+            setExamHistory={setExamHistory}
+          />
+        )}
 
-          <div className="grid grid-cols-3 gap-1 p-0.5 rounded-lg studio-well">
-            {(['all', 'chats', 'prism'] as const).map(f => (
-              <button
-                key={f}
-                onClick={() => setHistoryFilter(f)}
-                className={`py-1 rounded-md text-[11px] font-medium capitalize transition-colors cursor-pointer ${
-                  historyFilter === f
-                    ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm'
-                    : 'text-slate-500 dark:text-slate-400'
-                }`}
-              >
-                {f}
-              </button>
-            ))}
-          </div>
+        {effectiveSubTab === 'ai_chat' && (
+          <AiTutor
+            savedMistakes={savedMistakes}
+            topics={topics}
+            examHistory={examHistory}
+            isFullScreen={isChatFullScreen}
+            onToggleFullScreen={() => setIsChatFullScreen((prev) => !prev)}
+          />
+        )}
 
-          <div className="space-y-2 max-h-[540px] overflow-y-auto custom-scrollbar pr-0.5">
-            {savedConversations.length === 0 && savedPrismSessions.length === 0 ? (
-              <div className="py-8 text-center space-y-2">
-                <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Your saved AI chats and PRISM sessions will appear here.
-                </p>
-              </div>
-            ) : (
-              <>
-                {showChats && savedConversations.map(conv => (
-                  <button
-                    key={conv.id}
-                    onClick={() => onNavigateToTab('ai_chat')}
-                    className="w-full text-left p-2.5 rounded-lg border border-slate-200/70 dark:border-white/10/80 hover:border-black/[0.14] dark:hover:border-white/[0.14] dark:hover:border-[#22C997] dark:border-[#22C997] bg-slate-50/70 dark:studio-card/50 transition-colors cursor-pointer"
-                  >
-                    <div className="flex items-center justify-between gap-1.5">
-                      <span className="text-[10px] font-semibold text-[#22C997] dark:text-[#22C997]">Chat</span>
-                      <span className="text-[10px] text-slate-400">{conv.subject}</span>
-                    </div>
-                    <p className="text-xs font-medium text-slate-900 dark:text-white truncate mt-0.5">
-                      {conv.title || 'AI Tutor Session'}
-                    </p>
-                  </button>
-                ))}
+        {effectiveSubTab === 'ai_strategy' && (
+          <AdvancedAiAndExamStrategy />
+        )}
 
-                {showPrism && savedPrismSessions.map(sess => (
-                  <button
-                    key={sess.id}
-                    onClick={() => onNavigateToTab('prism')}
-                    className="w-full text-left p-2.5 rounded-lg border border-slate-200/70 dark:border-white/10/80 hover:border-black/[0.14] dark:hover:border-white/[0.14] dark:hover:border-[#22C997] dark:border-[#22C997] bg-slate-50/70 dark:studio-card/50 transition-colors cursor-pointer"
-                  >
-                    <div className="flex items-center justify-between gap-1.5">
-                      <span className="text-[10px] font-semibold text-[#22C997] dark:text-[#22C997]">PRISM</span>
-                      <span className="text-[10px] text-slate-400">{sess.subject}</span>
-                    </div>
-                    <p className="text-xs font-medium text-slate-900 dark:text-white truncate mt-0.5">
-                      {sess.topic}
-                    </p>
-                  </button>
-                ))}
-              </>
-            )}
-          </div>
-        </aside>
+        {effectiveSubTab === 'ai_question_gen' && (
+          <UiCard className="max-w-xl mx-auto p-8 text-center space-y-4">
+            <div className="w-12 h-12 rounded-xl bg-[#22C997]/10 dark:bg-[#22C997]/12 text-[#22C997] dark:text-[#22C997] flex items-center justify-center mx-auto">
+              <ShieldCheck className="w-6 h-6" />
+            </div>
+            <div>
+              <h3 className="text-lg font-bold text-slate-900 dark:text-white">AI Content Studio Moved to Admin Portal</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">
+                Material extraction and batch publishing controls are managed in the Admin Portal.
+              </p>
+            </div>
+            <button
+              onClick={() => onNavigateToTab('admin')}
+              className="px-4 py-2.5 studio-btn-primary font-medium rounded-lg text-xs inline-flex items-center gap-2 transition-colors cursor-pointer"
+            >
+              <span>Open Admin Portal</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </UiCard>
+        )}
 
-        {/* Main Content Area */}
-        <div className="lg:col-span-9 min-w-0">
-          {effectiveSubTab === 'prism' && (
-            <PrismWorkspace
-              firebaseUser={firebaseUser}
-              onSignIn={onSignIn}
-              savedMistakes={savedMistakes}
-              setSavedMistakes={setSavedMistakes}
-              setExamHistory={setExamHistory}
-            />
-          )}
-
-          {effectiveSubTab === 'ai_chat' && (
-            <AiTutor
-              savedMistakes={savedMistakes}
-              topics={topics}
-              examHistory={examHistory}
-              isFullScreen={isChatFullScreen}
-              onToggleFullScreen={() => setIsChatFullScreen((prev) => !prev)}
-            />
-          )}
-
-          {effectiveSubTab === 'ai_strategy' && (
-            <AdvancedAiAndExamStrategy />
-          )}
-
-          {effectiveSubTab === 'ai_question_gen' && (
-            <UiCard className="max-w-xl mx-auto p-8 text-center space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-[#22C997]/10 dark:bg-[#22C997]/12 text-[#22C997] dark:text-[#22C997] flex items-center justify-center mx-auto">
-                <ShieldCheck className="w-6 h-6" />
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-slate-900 dark:text-white">AI Content Studio Moved to Admin Portal</h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">
-                  Material extraction and batch publishing controls are managed in the Admin Portal.
-                </p>
-              </div>
-              <button
-                onClick={() => onNavigateToTab('admin')}
-                className="px-4 py-2.5 studio-btn-primary font-medium rounded-lg text-xs inline-flex items-center gap-2 transition-colors cursor-pointer"
-              >
-                <span>Open Admin Portal</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </UiCard>
-          )}
-
-          {effectiveSubTab === 'ai_study_planner' && (
-            <StudyPlanner
-              dailyTargets={dailyTargets}
-              setDailyTargets={setDailyTargets}
-              daysRemaining={daysRemaining}
-              topics={topics}
-              savedMistakes={savedMistakes}
-              examHistory={examHistory}
-            />
-          )}
-        </div>
+        {effectiveSubTab === 'ai_study_planner' && (
+          <StudyPlanner
+            dailyTargets={dailyTargets}
+            setDailyTargets={setDailyTargets}
+            daysRemaining={daysRemaining}
+            topics={topics}
+            savedMistakes={savedMistakes}
+            examHistory={examHistory}
+          />
+        )}
       </div>
     </div>
   );
