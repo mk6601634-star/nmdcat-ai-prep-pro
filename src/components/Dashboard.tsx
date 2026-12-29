@@ -354,140 +354,205 @@ export const Dashboard: React.FC<DashboardProps> = ({
     return 'text-rose-600 dark:text-rose-400';
   };
 
+  const renderSubjectArtwork = (name: SubjectType) => {
+    switch (name) {
+      case 'Biology':
+        return (
+          <svg viewBox="0 0 120 120" className="w-32 h-32 opacity-[0.16] pointer-events-none select-none" fill="none" stroke="currentColor" strokeWidth="2.2">
+            <path d="M35 12 C75 30, 45 55, 85 75 C45 92, 75 108, 35 114" strokeLinecap="round" />
+            <path d="M85 12 C45 30, 75 55, 35 75 C75 92, 45 108, 85 114" strokeLinecap="round" />
+            <line x1="48" y1="26" x2="72" y2="26" strokeLinecap="round" />
+            <line x1="46" y1="44" x2="74" y2="44" strokeLinecap="round" />
+            <line x1="48" y1="62" x2="72" y2="62" strokeLinecap="round" />
+            <line x1="46" y1="82" x2="74" y2="82" strokeLinecap="round" />
+            <line x1="50" y1="100" x2="70" y2="100" strokeLinecap="round" />
+          </svg>
+        );
+      case 'Chemistry':
+        return (
+          <svg viewBox="0 0 120 120" className="w-28 h-28 opacity-[0.17] pointer-events-none select-none" fill="none" stroke="currentColor" strokeWidth="2.2">
+            <polygon points="60,18 94,38 94,78 60,98 26,78 26,38" />
+            <circle cx="60" cy="58" r="21" strokeDasharray="5 4" />
+            <circle cx="60" cy="18" r="4" fill="currentColor" />
+            <circle cx="94" cy="78" r="4" fill="currentColor" />
+            <circle cx="26" cy="78" r="4" fill="currentColor" />
+          </svg>
+        );
+      case 'Physics':
+        return (
+          <svg viewBox="0 0 120 120" className="w-28 h-28 opacity-[0.17] pointer-events-none select-none" fill="none" stroke="currentColor" strokeWidth="2">
+            <ellipse cx="60" cy="60" rx="44" ry="18" transform="rotate(28 60 60)" />
+            <ellipse cx="60" cy="60" rx="44" ry="18" transform="rotate(-28 60 60)" />
+            <ellipse cx="60" cy="60" rx="44" ry="18" transform="rotate(90 60 60)" />
+            <circle cx="60" cy="60" r="6" fill="currentColor" />
+          </svg>
+        );
+      case 'English':
+        return (
+          <svg viewBox="0 0 120 120" className="w-28 h-28 opacity-[0.16] pointer-events-none select-none" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M96 18 C72 22, 46 46, 30 88 L22 104 L38 96 C78 80, 98 52, 96 18 Z" />
+            <path d="M30 88 L88 26" strokeLinecap="round" />
+            <path d="M46 98 H100" strokeLinecap="round" strokeDasharray="4 5" />
+          </svg>
+        );
+      default:
+        return (
+          <svg viewBox="0 0 120 120" className="w-28 h-28 opacity-[0.16] pointer-events-none select-none" fill="none" stroke="currentColor" strokeWidth="2">
+            <polygon points="60,14 104,92 16,92" />
+            <polygon points="60,36 86,82 34,82" />
+            <line x1="60" y1="14" x2="60" y2="92" strokeDasharray="4 4" />
+            <circle cx="60" cy="64" r="5" fill="currentColor" />
+          </svg>
+        );
+    }
+  };
+
   return (
-    <div className="space-y-6">
-      {/* Interactive Tactile Editorial Hero + Tilted 3D OMR Bubble-Sheet Card */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pt-1">
-        {/* Left: Bold Editorial Headline + Live Stats + Marigold Tactile CTA */}
-        <div className="lg:col-span-7 space-y-5">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full studio-card text-xs font-semibold tabular-nums">
-              <Clock className="w-3.5 h-3.5 text-[#FF5A6E]" strokeWidth={2} />
-              <span className="text-[#141416] dark:text-[#F5F2EB]">{daysRemaining} days</span>
-              <span className="text-[#5A5854] dark:text-[#9A968E]">until NMDCAT</span>
-              <button
-                onClick={() => setIsEditingQuickProfile(true)}
-                className="ml-0.5 p-0.5 rounded-full text-[#5A5854] dark:text-[#9A968E] hover:text-[#141416] dark:hover:text-[#F5F2EB] cursor-pointer"
-                title="Edit name or exam date"
-              >
-                <Edit3 className="w-3 h-3" strokeWidth={1.75} />
-              </button>
-            </span>
-            <span className="text-xs font-semibold text-[#5A5854] dark:text-[#9A968E] tabular-nums">
-              Target {targetScore}/{NMDCAT_CONFIG.TOTAL_MCQS} &middot; {accuracyResult.hasData ? `${accuracyResult.formattedAccuracy} accuracy` : 'Fresh start'}
-            </span>
-          </div>
+    <div className="space-y-7">
+      {/* Luxury Atelier Editorial Hero + Executive Glass OMR Card */}
+      <div className="atelier-hero p-6 sm:p-8 lg:p-10">
+        {/* Ambient Decorative Radial Spotlights & Subtle Architectural Lines */}
+        <div className="pointer-events-none absolute -top-24 -left-16 w-80 h-80 rounded-full bg-emerald-500/15 dark:bg-emerald-400/18 blur-3xl atelier-glow" />
+        <div className="pointer-events-none absolute -bottom-24 right-1/4 w-72 h-72 rounded-full bg-amber-400/15 dark:bg-amber-300/12 blur-3xl" />
 
-          <div className="space-y-2">
-            <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] text-[#141416] dark:text-[#F5F2EB] leading-[1.06]">
-              Welcome back, {firstName}.
-            </h2>
-            <p className="text-base sm:text-lg font-medium text-[#5A5854] dark:text-[#9A968E]">
-              White coat starts with one bubble.
-            </p>
-            {lastAttempt && (
-              <p className="text-xs sm:text-sm text-[#5A5854] dark:text-[#9A968E] tabular-nums pt-0.5">
-                Last session: <strong className="text-[#141416] dark:text-[#F5F2EB]">{lastAttempt.title || lastAttempt.subject}</strong> &middot; {lastAttempt.score}/{lastAttempt.totalQuestions} ({Math.round((lastAttempt.score / Math.max(1, lastAttempt.totalQuestions)) * 100)}%)
-              </p>
-            )}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3 pt-1">
-            <button
-              onClick={() => setActiveTab('topic_mastery')}
-              className="px-6 py-3 rounded-full clay-mint text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer"
-            >
-              <Target className="w-4 h-4" strokeWidth={2.25} />
-              <span>Topic Mastery</span>
-              <ArrowRight className="w-4 h-4" strokeWidth={2.25} />
-            </button>
-            <button
-              onClick={() => setActiveTab('topic_mastery')}
-              className="px-5 py-3 rounded-full clay-pill-marigold text-sm inline-flex items-center gap-2 cursor-pointer"
-            >
-              <span>Continue Last Session</span>
-            </button>
-            <button
-              onClick={() => setActiveTab('simple_ai_quiz')}
-              className="px-5 py-3 rounded-full studio-btn-secondary text-sm font-semibold cursor-pointer"
-            >
-              Quick Quiz
-            </button>
-          </div>
-        </div>
-
-        {/* Right: Interactive 3D OMR Bubble-Sheet Card (Slightly Tilted) */}
-        <div className="lg:col-span-5 flex justify-center lg:justify-end">
-          <div className="w-full max-w-sm omr-card p-5 sm:p-6 rotate-[2deg] hover:rotate-0 transition-transform duration-300 space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-black/[0.08] dark:border-white/[0.08]">
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#5A5854] dark:text-[#9A968E]">
-                  PMDC OMR Response Sheet
-                </p>
-                <p className="font-display text-sm font-bold text-[#141416] dark:text-[#F5F2EB]">
-                  Tap any bubble to shade
-                </p>
-              </div>
-              <span className="px-2.5 py-1 rounded-full bg-[#22C997] text-[#141416] text-[11px] font-extrabold tabular-nums">
-                {Object.keys(omrBubbles).length}/6
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          {/* Left: Editorial Fraunces Serif Headline + Live Metrics + Silk Pill CTAs */}
+          <div className="lg:col-span-7 space-y-5">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full studio-well text-xs font-semibold tabular-nums">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)]" />
+                <Clock className="w-3.5 h-3.5 text-[#0F766E] dark:text-[#E2B35A]" strokeWidth={2} />
+                <span className="text-[#0F1A17] dark:text-[#F2F6F4]">{daysRemaining} days</span>
+                <span className="text-[#495954] dark:text-[#98AAA3]">until NMDCAT</span>
+                <button
+                  onClick={() => setIsEditingQuickProfile(true)}
+                  className="ml-0.5 p-0.5 rounded-full text-[#7B8A84] hover:text-[#0F1A17] dark:hover:text-[#F2F6F4] cursor-pointer"
+                  title="Edit name or exam date"
+                >
+                  <Edit3 className="w-3 h-3" strokeWidth={1.75} />
+                </button>
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#C6933E]/12 border border-[#C6933E]/25 text-xs font-semibold text-[#8A611C] dark:text-[#E2B35A] tabular-nums">
+                Target {targetScore}/{NMDCAT_CONFIG.TOTAL_MCQS} &middot; {accuracyResult.hasData ? `${accuracyResult.formattedAccuracy} accuracy` : 'Fresh start'}
               </span>
             </div>
 
             <div className="space-y-2.5">
-              {[0, 1, 2, 3, 4, 5].map((rowIdx) => {
-                const selectedOpt = omrBubbles[rowIdx];
-                const isCoralRow = rowIdx === 1 || rowIdx === 4;
-                return (
-                  <div key={rowIdx} className="flex items-center justify-between gap-2">
-                    <span className="w-6 text-xs font-bold tabular-nums text-[#5A5854] dark:text-[#9A968E]">
-                      0{rowIdx + 1}
-                    </span>
-                    <div className="flex items-center gap-2.5 flex-1 justify-end">
-                      {['A', 'B', 'C', 'D'].map((letter, optIdx) => {
-                        const isFilled = selectedOpt === optIdx;
-                        return (
-                          <button
-                            key={letter}
-                            type="button"
-                            onClick={() =>
-                              setOmrBubbles((prev) => ({ ...prev, [rowIdx]: optIdx }))
-                            }
-                            className={`w-9 h-9 omr-bubble text-xs font-extrabold flex items-center justify-center cursor-pointer ${
-                              isFilled
-                                ? isCoralRow
-                                  ? 'omr-bubble-coral'
-                                  : 'omr-bubble-jade'
-                                : ''
-                            }`}
-                            aria-label={`Question ${rowIdx + 1} Option ${letter}`}
-                          >
-                            {letter}
-                          </button>
-                        );
-                      })}
+              <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-[-0.025em] text-[#0F1A17] dark:text-[#F2F6F4] leading-[1.06]">
+                Welcome back,{' '}
+                <span className="italic bg-gradient-to-r from-[#0F766E] via-[#059669] to-[#C6933E] dark:from-[#34D399] dark:via-[#6EE7B7] dark:to-[#E2B35A] bg-clip-text text-transparent">
+                  {firstName}.
+                </span>
+              </h2>
+              <p className="text-sm sm:text-base font-medium text-[#495954] dark:text-[#98AAA3] max-w-xl leading-relaxed">
+                Every white coat begins with deliberate mastery. Pick a chapter, sharpen your recall, and conquer the exam with calm precision.
+              </p>
+              {lastAttempt && (
+                <p className="text-xs text-[#7B8A84] dark:text-[#98AAA3] tabular-nums pt-0.5 flex items-center gap-1.5">
+                  <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#C6933E]" />
+                  Last session: <strong className="text-[#0F1A17] dark:text-[#F2F6F4]">{lastAttempt.title || lastAttempt.subject}</strong> &middot; {lastAttempt.score}/{lastAttempt.totalQuestions} ({Math.round((lastAttempt.score / Math.max(1, lastAttempt.totalQuestions)) * 100)}%)
+                </p>
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <button
+                onClick={() => setActiveTab('topic_mastery')}
+                className="px-6 py-3 rounded-full clay-mint text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
+              >
+                <Target className="w-4 h-4" strokeWidth={2.1} />
+                <span>Topic Mastery</span>
+                <ArrowRight className="w-4 h-4" strokeWidth={2.1} />
+              </button>
+              <button
+                onClick={() => setActiveTab('topic_mastery')}
+                className="px-5 py-3 rounded-full clay-pill-marigold text-sm inline-flex items-center gap-2 cursor-pointer"
+              >
+                <span>Continue Session</span>
+              </button>
+              <button
+                onClick={() => setActiveTab('simple_ai_quiz')}
+                className="px-5 py-3 rounded-full studio-btn-secondary text-sm font-semibold cursor-pointer"
+              >
+                Quick Quiz
+              </button>
+            </div>
+          </div>
+
+          {/* Right: Executive Glass OMR Response Card */}
+          <div className="lg:col-span-5 flex justify-center lg:justify-end">
+            <div className="w-full max-w-sm omr-card p-5 sm:p-6 lg:rotate-[1.5deg] hover:rotate-0 transition-transform duration-300 space-y-4">
+              <div className="flex items-center justify-between pb-3 border-b border-black/[0.07] dark:border-white/[0.08]">
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#0F766E] dark:text-[#E2B35A]">
+                    PMDC OMR Sheet
+                  </p>
+                  <p className="font-display text-sm font-semibold text-[#0F1A17] dark:text-[#F2F6F4]">
+                    Interactive Bubble Check
+                  </p>
+                </div>
+                <span className="px-3 py-1 rounded-full bg-gradient-to-r from-[#0F766E] to-[#059669] text-white text-[11px] font-bold font-mono tabular-nums shadow-sm">
+                  {Object.keys(omrBubbles).length}/6
+                </span>
+              </div>
+
+              <div className="space-y-2.5">
+                {[0, 1, 2, 3, 4, 5].map((rowIdx) => {
+                  const selectedOpt = omrBubbles[rowIdx];
+                  const isCoralRow = rowIdx === 1 || rowIdx === 4;
+                  return (
+                    <div key={rowIdx} className="flex items-center justify-between gap-2">
+                      <span className="w-6 text-xs font-mono font-semibold tabular-nums text-[#7B8A84] dark:text-[#647770]">
+                        0{rowIdx + 1}
+                      </span>
+                      <div className="flex items-center gap-2.5 flex-1 justify-end">
+                        {['A', 'B', 'C', 'D'].map((letter, optIdx) => {
+                          const isFilled = selectedOpt === optIdx;
+                          return (
+                            <button
+                              key={letter}
+                              type="button"
+                              onClick={() =>
+                                setOmrBubbles((prev) => ({ ...prev, [rowIdx]: optIdx }))
+                              }
+                              className={`w-9 h-9 omr-bubble text-xs font-bold flex items-center justify-center cursor-pointer ${
+                                isFilled
+                                  ? isCoralRow
+                                    ? 'omr-bubble-coral'
+                                    : 'omr-bubble-jade'
+                                  : ''
+                              }`}
+                              aria-label={`Question ${rowIdx + 1} Option ${letter}`}
+                            >
+                              {letter}
+                            </button>
+                          );
+                        })}
+                      </div>
                     </div>
-                  </div>
-                );
-              })}
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Iconic 5-Subject "Pick Your Battle" 3D Clay Bento Grid */}
-      <div className="space-y-3 pt-2">
-        <div className="flex items-center justify-between">
+      {/* Bespoke 5-Subject Jewel Silk Bento Grid with Custom Scientific SVG Artwork */}
+      <div className="space-y-3.5">
+        <div className="flex items-end justify-between">
           <div>
-            <p className="studio-eyebrow">Pick Your Battle</p>
-            <h3 className="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-[#141416] dark:text-[#F5F2EB]">
+            <p className="studio-eyebrow">Pick Your Discipline</p>
+            <h3 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#0F1A17] dark:text-[#F2F6F4] mt-0.5">
               5 NMDCAT Subjects
             </h3>
           </div>
           <button
             onClick={() => setActiveTab('topic_mastery')}
-            className="text-xs font-bold text-[#141416] dark:text-[#F5F2EB] hover:underline cursor-pointer"
+            className="text-xs font-semibold text-[#0F766E] dark:text-[#34D399] hover:underline inline-flex items-center gap-1 cursor-pointer"
           >
-            Browse full syllabus &rarr;
+            <span>Open full syllabus</span>
+            <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
 
@@ -495,36 +560,41 @@ export const Dashboard: React.FC<DashboardProps> = ({
           {([
             {
               name: 'Biology' as SubjectType,
-              subtitle: 'Cells, genetics, human physiology',
-              bg: '#22C997',
+              subtitle: 'Cell biology, genetics & human physiology',
+              gradient: 'linear-gradient(135deg, #0B5246 0%, #0F766E 52%, #064E3B 100%)',
+              orbColor: 'rgba(52, 211, 153, 0.35)',
               span: 'md:col-span-2 lg:col-span-2',
               weight: '45% Weight'
             },
             {
               name: 'Chemistry' as SubjectType,
-              subtitle: 'Organic, physical, inorganic',
-              bg: '#FFB703',
+              subtitle: 'Organic, physical & inorganic equilibria',
+              gradient: 'linear-gradient(135deg, #7C2D12 0%, #B45309 52%, #78350F 100%)',
+              orbColor: 'rgba(251, 191, 36, 0.32)',
               span: 'lg:col-span-1',
               weight: '25% Weight'
             },
             {
               name: 'Physics' as SubjectType,
-              subtitle: 'Concepts and numericals',
-              bg: '#FF5A6E',
+              subtitle: 'Laws, derivations & fast numericals',
+              gradient: 'linear-gradient(135deg, #1E293B 0%, #1D4ED8 55%, #312E81 100%)',
+              orbColor: 'rgba(96, 165, 250, 0.35)',
               span: 'lg:col-span-1',
               weight: '20% Weight'
             },
             {
               name: 'English' as SubjectType,
-              subtitle: 'Grammar and vocabulary',
-              bg: '#FFF8E7',
+              subtitle: 'Grammar precision, syntax & vocabulary',
+              gradient: 'linear-gradient(135deg, #4C1D3D 0%, #831843 55%, #500724 100%)',
+              orbColor: 'rgba(244, 114, 182, 0.30)',
               span: 'lg:col-span-2',
               weight: '5% Weight'
             },
             {
               name: 'Logical Reasoning' as SubjectType,
-              subtitle: 'Patterns and logic',
-              bg: '#BCA7FF',
+              subtitle: 'Deductive patterns, series & critical logic',
+              gradient: 'linear-gradient(135deg, #2E1065 0%, #5B21B6 55%, #3B0764 100%)',
+              orbColor: 'rgba(167, 139, 250, 0.35)',
               span: 'lg:col-span-2',
               weight: '5% Weight'
             }
@@ -532,6 +602,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
             const stat = subjects.find((s) => s.name === tile.name);
             const pct = stat?.pct || 0;
             const solved = stat?.solved || 0;
+            const radius = 19;
+            const circumference = 2 * Math.PI * radius;
+            const strokeOffset = circumference - ((solved > 0 ? Math.max(8, pct) : 8) / 100) * circumference;
+
             return (
               <button
                 key={tile.name}
@@ -540,37 +614,70 @@ export const Dashboard: React.FC<DashboardProps> = ({
                   dispatchAppAction('open_topic_mastery_subject', { subject: tile.name });
                   setActiveTab('topic_mastery');
                 }}
-                style={{ backgroundColor: tile.bg }}
-                className={`${tile.span} clay-block p-5 sm:p-6 text-left flex flex-col justify-between gap-4 min-h-[144px] cursor-pointer text-[#141416]`}
+                style={{ background: tile.gradient }}
+                className={`${tile.span} jewel-card clay-block group p-5 sm:p-6 text-left flex flex-col justify-between gap-5 min-h-[158px] cursor-pointer text-white`}
               >
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <span className="inline-block px-2.5 py-0.5 rounded-full bg-black/10 text-[#141416] text-[10px] font-bold uppercase tracking-wider mb-2">
+                {/* Luminous Corner Orb */}
+                <div
+                  className="pointer-events-none absolute -top-12 -right-10 w-40 h-40 rounded-full blur-2xl transition-transform duration-500 group-hover:scale-125"
+                  style={{ backgroundColor: tile.orbColor }}
+                />
+
+                {/* Bespoke Translucent Vector Artwork */}
+                <div className="pointer-events-none absolute right-2 bottom-1 text-white transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-3">
+                  {renderSubjectArtwork(tile.name)}
+                </div>
+
+                <div className="relative z-10 flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <span className="inline-block px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-[10px] font-bold uppercase tracking-widest mb-2.5">
                       {tile.weight}
                     </span>
-                    <h4 className="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-[#141416] leading-tight">
+                    <h4 className="font-display text-2xl font-semibold tracking-tight leading-tight">
                       {tile.name}
                     </h4>
-                    <p className="text-xs font-medium text-[#141416]/75 mt-1">
+                    <p className="jewel-muted text-xs font-medium mt-1 max-w-[260px] leading-relaxed">
                       {tile.subtitle}
                     </p>
                   </div>
-                  <span className="font-display text-2xl font-extrabold tabular-nums text-[#141416]">
-                    {solved > 0 ? `${pct}%` : 'Start'}
-                  </span>
+
+                  {/* SVG Radial Progress Ring */}
+                  <div className="relative w-12 h-12 shrink-0 flex items-center justify-center">
+                    <svg className="w-12 h-12 -rotate-90" viewBox="0 0 48 48">
+                      <circle
+                        cx="24"
+                        cy="24"
+                        r={radius}
+                        stroke="rgba(255,255,255,0.20)"
+                        strokeWidth="3.2"
+                        fill="none"
+                      />
+                      <circle
+                        cx="24"
+                        cy="24"
+                        r={radius}
+                        stroke="#F6E2B3"
+                        strokeWidth="3.2"
+                        strokeLinecap="round"
+                        fill="none"
+                        strokeDasharray={circumference}
+                        strokeDashoffset={strokeOffset}
+                      />
+                    </svg>
+                    <span className="absolute text-[10.5px] font-mono font-bold tabular-nums">
+                      {solved > 0 ? `${pct}%` : 'Go'}
+                    </span>
+                  </div>
                 </div>
 
-                <div className="space-y-1.5">
-                  <div className="h-2 w-full rounded-full bg-black/12 overflow-hidden">
-                    <div
-                      className="h-full rounded-full bg-[#141416] transition-all"
-                      style={{ width: `${solved > 0 ? Math.max(8, pct) : 8}%` }}
-                    />
-                  </div>
-                  <div className="flex items-center justify-between text-[11px] font-semibold text-[#141416]/80 tabular-nums">
-                    <span>{solved > 0 ? `${solved} MCQs solved` : '1-click Topic Mastery'}</span>
-                    <span>Launch &rarr;</span>
-                  </div>
+                <div className="relative z-10 flex items-center justify-between pt-2 border-t border-white/15 text-[11px] font-semibold tabular-nums">
+                  <span className="jewel-muted">
+                    {solved > 0 ? `${solved} MCQs mastered` : '1-click Topic Mastery'}
+                  </span>
+                  <span className="inline-flex items-center gap-1 transition-transform duration-200 group-hover:translate-x-1">
+                    <span>Launch</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
                 </div>
               </button>
             );
@@ -578,7 +685,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
         </div>
       </div>
 
-      {/* Organized Tools Bento Row: Compact Focus Timer + Quick Actions + Weekly Snapshot */}
+      {/* Organized Tools Bento Row: Focus Timer + Quick Actions + Weekly Snapshot */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
         <div className="lg:col-span-4">
           <PomodoroTimerBar firebaseUser={firebaseUser} variant="card" />
@@ -588,12 +695,12 @@ export const Dashboard: React.FC<DashboardProps> = ({
         <div className="lg:col-span-4 studio-card p-5 flex flex-col justify-between gap-4">
           <div>
             <p className="studio-eyebrow">Quick Actions</p>
-            <h3 className="font-display text-base font-bold text-[#141416] dark:text-[#F5F2EB] mt-0.5">
+            <h3 className="font-display text-lg font-semibold text-[#0F1A17] dark:text-[#F2F6F4] mt-0.5">
               Daily Study Shortcuts
             </h3>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
             {[
               { label: 'Topic Mastery', icon: Target, featured: true, onClick: () => setActiveTab('topic_mastery') },
               { label: 'Log Page', icon: BookMarked, featured: false, onClick: () => setActiveTab('book_tracker') },
@@ -608,17 +715,17 @@ export const Dashboard: React.FC<DashboardProps> = ({
                   key={act.label}
                   type="button"
                   onClick={act.onClick}
-                  className={`p-2.5 rounded-2xl flex flex-col items-center justify-center text-center gap-1.5 min-h-[68px] transition-transform active:scale-[0.98] cursor-pointer ${
+                  className={`p-2.5 rounded-2xl flex flex-col items-center justify-center text-center gap-1.5 min-h-[68px] transition-all active:scale-[0.97] cursor-pointer ${
                     act.featured
-                      ? 'clay-mint font-extrabold'
-                      : 'studio-well hover:border-black/20 dark:hover:border-white/20'
+                      ? 'clay-mint font-bold'
+                      : 'studio-well hover:border-[#0F766E]/35 dark:hover:border-[#34D399]/35'
                   }`}
                 >
                   <Icon
-                    className={`w-4 h-4 ${act.featured ? 'text-[#141416]' : 'text-[#141416] dark:text-[#FFB703]'}`}
+                    className={`w-4 h-4 ${act.featured ? 'text-white' : 'text-[#0F766E] dark:text-[#E2B35A]'}`}
                     strokeWidth={1.85}
                   />
-                  <span className={`text-[11px] leading-tight ${act.featured ? 'font-extrabold text-[#141416]' : 'font-semibold text-[#141416] dark:text-[#F5F2EB]'}`}>
+                  <span className={`text-[11px] leading-tight ${act.featured ? 'font-bold text-white' : 'font-semibold text-[#0F1A17] dark:text-[#F2F6F4]'}`}>
                     {act.label}
                   </span>
                 </button>
@@ -632,33 +739,33 @@ export const Dashboard: React.FC<DashboardProps> = ({
           <div className="flex items-center justify-between gap-2">
             <div>
               <p className="studio-eyebrow">Weekly Snapshot</p>
-              <h3 className="font-display text-base font-bold text-[#141416] dark:text-[#F5F2EB] mt-0.5">
+              <h3 className="font-display text-lg font-semibold text-[#0F1A17] dark:text-[#F2F6F4] mt-0.5">
                 Last 7 Days
               </h3>
             </div>
-            <CalendarDays className="w-4 h-4 text-[#5A5854] dark:text-[#9A968E]" strokeWidth={1.75} />
+            <CalendarDays className="w-4 h-4 text-[#0F766E] dark:text-[#E2B35A]" strokeWidth={1.75} />
           </div>
 
           <div className="grid grid-cols-2 gap-2.5">
-            <div className="p-3 rounded-2xl studio-well">
-              <p className="text-[11px] font-medium text-[#5A5854] dark:text-[#9A968E]">Pages Read</p>
-              <p className="font-display text-lg font-extrabold text-[#141416] dark:text-[#F5F2EB] mt-0.5 tabular-nums">{weeklyPagesRead}</p>
+            <div className="p-3.5 rounded-2xl studio-well">
+              <p className="text-[11px] font-medium text-[#7B8A84] dark:text-[#98AAA3]">Pages Read</p>
+              <p className="font-display text-xl font-semibold text-[#0F1A17] dark:text-[#F2F6F4] mt-0.5 tabular-nums">{weeklyPagesRead}</p>
             </div>
-            <div className="p-3 rounded-2xl studio-well">
-              <p className="text-[11px] font-medium text-[#5A5854] dark:text-[#9A968E]">Study Time</p>
-              <p className="font-display text-lg font-extrabold text-[#141416] dark:text-[#F5F2EB] mt-0.5 tabular-nums">
+            <div className="p-3.5 rounded-2xl studio-well">
+              <p className="text-[11px] font-medium text-[#7B8A84] dark:text-[#98AAA3]">Study Time</p>
+              <p className="font-display text-xl font-semibold text-[#0F1A17] dark:text-[#F2F6F4] mt-0.5 tabular-nums">
                 {totalWeeklyMinutes >= 60
                   ? `${Math.floor(totalWeeklyMinutes / 60)}h ${totalWeeklyMinutes % 60}m`
                   : `${totalWeeklyMinutes}m`}
               </p>
             </div>
-            <div className="p-3 rounded-2xl studio-well">
-              <p className="text-[11px] font-medium text-[#5A5854] dark:text-[#9A968E]">MCQs Solved</p>
-              <p className="font-display text-lg font-extrabold text-[#22C997] mt-0.5 tabular-nums">{weeklyMcqsSolved}</p>
+            <div className="p-3.5 rounded-2xl studio-well">
+              <p className="text-[11px] font-medium text-[#7B8A84] dark:text-[#98AAA3]">MCQs Solved</p>
+              <p className="font-display text-xl font-semibold text-[#0F766E] dark:text-[#34D399] mt-0.5 tabular-nums">{weeklyMcqsSolved}</p>
             </div>
-            <div className="p-3 rounded-2xl studio-well">
-              <p className="text-[11px] font-medium text-[#5A5854] dark:text-[#9A968E]">Top Weak</p>
-              <p className="text-xs font-bold text-[#FF5A6E] mt-1.5 truncate" title={weeklyTopWeak}>
+            <div className="p-3.5 rounded-2xl studio-well">
+              <p className="text-[11px] font-medium text-[#7B8A84] dark:text-[#98AAA3]">Top Weak</p>
+              <p className="text-xs font-bold text-[#E11D48] dark:text-[#FB7185] mt-1.5 truncate" title={weeklyTopWeak}>
                 {weeklyTopWeak}
               </p>
             </div>

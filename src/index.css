@@ -2,45 +2,69 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-display: 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-serif: 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
+
+/* =====================================================================
+   ATELIER MEDICAL SANCTUARY — PORCELAIN ALABASTER & OBSIDIAN EMERALD
+   Luxury Editorial Typography + Luminous Frosted Glass + Jewel Accents
+   ===================================================================== */
 
 :root {
   color-scheme: light;
-  --bg-canvas: #F4F4F0;
-  --canvas: #F4F4F0;
-  --chrome: #EBEAE4;
-  --surface: #FFFDF8;
-  --surface-hover: #FAF6EC;
-  --surface-subtle: #EFEBE1;
-  --hairline: rgba(20, 20, 22, 0.08);
-  --hairline-hover: rgba(20, 20, 22, 0.16);
-  --text-primary: #141416;
-  --text-secondary: #5A5854;
-  --text-muted: #7C7871;
-  --accent: #FFB703;
-  --accent-ink: #141416;
-  --card-shadow: 0 10px 24px -10px rgba(20, 20, 22, 0.10), 0 2px 6px rgba(20, 20, 22, 0.04);
+  --bg-canvas: #F6F4EF;
+  --canvas: #F6F4EF;
+  --chrome: rgba(250, 248, 244, 0.82);
+  --surface: rgba(255, 255, 255, 0.86);
+  --surface-solid: #FFFFFF;
+  --surface-hover: rgba(255, 255, 255, 0.96);
+  --surface-subtle: rgba(241, 238, 231, 0.78);
+  --hairline: rgba(15, 28, 24, 0.08);
+  --hairline-hover: rgba(15, 118, 110, 0.28);
+  --text-primary: #0F1A17;
+  --text-secondary: #495954;
+  --text-muted: #7B8A84;
+  --accent: #0F766E;
+  --accent-gold: #C6933E;
+  --accent-ink: #FFFFFF;
+  --card-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 1px 2px rgba(15, 26, 23, 0.04),
+    0 12px 32px -12px rgba(15, 26, 23, 0.09);
+  --card-shadow-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 4px 12px rgba(15, 26, 23, 0.06),
+    0 20px 40px -14px rgba(15, 118, 110, 0.16);
 }
 
 html.dark {
   color-scheme: dark;
-  --bg-canvas: #0E1117;
-  --canvas: #0E1117;
-  --chrome: #161B22;
-  --surface: #1B1B20;
-  --surface-hover: #222229;
-  --surface-subtle: #141418;
+  --bg-canvas: #070B0D;
+  --canvas: #070B0D;
+  --chrome: rgba(12, 18, 21, 0.80);
+  --surface: rgba(17, 25, 29, 0.76);
+  --surface-solid: #11191D;
+  --surface-hover: rgba(24, 35, 41, 0.88);
+  --surface-subtle: rgba(11, 17, 20, 0.82);
   --hairline: rgba(255, 255, 255, 0.08);
-  --hairline-hover: rgba(255, 255, 255, 0.16);
-  --text-primary: #F5F2EB;
-  --text-secondary: #9A968E;
-  --text-muted: #6E6A63;
-  --accent: #FFB703;
-  --accent-ink: #141416;
-  --card-shadow: 0 14px 28px -10px rgba(0, 0, 0, 0.55), 0 4px 10px rgba(0, 0, 0, 0.30);
+  --hairline-hover: rgba(52, 211, 153, 0.30);
+  --text-primary: #F2F6F4;
+  --text-secondary: #98AAA3;
+  --text-muted: #647770;
+  --accent: #10B981;
+  --accent-gold: #E2B35A;
+  --accent-ink: #07130F;
+  --card-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 2px 6px rgba(0, 0, 0, 0.35),
+    0 18px 42px -14px rgba(0, 0, 0, 0.65);
+  --card-shadow-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.13),
+    0 6px 16px rgba(0, 0, 0, 0.45),
+    0 24px 48px -12px rgba(16, 185, 129, 0.18);
 }
 
 html {
@@ -53,8 +77,11 @@ html {
 body {
   min-height: 100vh;
   background-color: var(--bg-canvas);
-  background-image: radial-gradient(rgba(20, 20, 22, 0.06) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background-image:
+    radial-gradient(ellipse 72% 48% at 12% -6%, rgba(15, 118, 110, 0.10), transparent 62%),
+    radial-gradient(ellipse 58% 42% at 90% 4%, rgba(198, 147, 62, 0.11), transparent 58%),
+    radial-gradient(ellipse 46% 36% at 52% 102%, rgba(99, 102, 241, 0.06), transparent 60%);
+  background-attachment: fixed;
   color: var(--text-primary);
   font-family: var(--font-sans);
   overflow-x: hidden;
@@ -65,323 +92,379 @@ body {
 
 html.dark body {
   background-color: var(--bg-canvas);
-  background-image: none;
+  background-image:
+    radial-gradient(ellipse 70% 45% at 14% -8%, rgba(16, 185, 129, 0.14), transparent 60%),
+    radial-gradient(ellipse 55% 42% at 88% 2%, rgba(226, 179, 90, 0.10), transparent 56%),
+    radial-gradient(ellipse 52% 38% at 48% 108%, rgba(99, 102, 241, 0.08), transparent 62%);
+  background-attachment: fixed;
 }
 
 ::selection {
-  background: #FFB703;
-  color: #141416;
+  background: rgba(16, 185, 129, 0.25);
+  color: var(--text-primary);
 }
 
 .font-display {
   font-family: var(--font-display);
 }
 
+.font-mono {
+  font-family: var(--font-mono);
+}
+
 /* =====================================================================
-   GALLERY PAPER / MIDNIGHT INK CANVAS + 3D CLAY-OMR TACTILE SYSTEM
+   ATMOSPHERIC CANVAS & FROSTED CHROME
    ===================================================================== */
 
 .studio-canvas {
   background-color: var(--bg-canvas);
-  background-image: radial-gradient(rgba(20, 20, 22, 0.06) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background-image:
+    radial-gradient(ellipse 72% 48% at 12% -6%, rgba(15, 118, 110, 0.09), transparent 62%),
+    radial-gradient(ellipse 58% 42% at 90% 4%, rgba(198, 147, 62, 0.10), transparent 58%);
   color: var(--text-primary);
 }
 
 html.dark .studio-canvas {
   background-color: var(--bg-canvas);
-  background-image: none;
+  background-image:
+    radial-gradient(ellipse 70% 45% at 14% -8%, rgba(16, 185, 129, 0.14), transparent 60%),
+    radial-gradient(ellipse 55% 42% at 88% 2%, rgba(226, 179, 90, 0.10), transparent 56%);
 }
 
 .studio-chrome,
 #app-sidebar,
 header.sticky {
   background-color: var(--chrome) !important;
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
   border-color: var(--hairline);
 }
 
-/* Matte Ceramic Desk Card (Neutral Widgets) */
+/* =====================================================================
+   LUMINOUS GLASS CARDS & EDITORIAL SURFACES
+   ===================================================================== */
+
 .studio-card,
 .clay-surface {
-  background-color: var(--surface);
+  background: var(--surface);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
   border: 1px solid var(--hairline);
-  border-radius: 1.25rem;
-  box-shadow:
-    inset 0 2px 3px rgba(255, 255, 255, 0.55),
-    inset 0 -4px 8px rgba(20, 20, 22, 0.06),
-    0 12px 24px -10px rgba(20, 20, 22, 0.14),
-    0 3px 8px rgba(20, 20, 22, 0.05);
-  transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
-}
-
-html.dark .studio-card,
-html.dark .clay-surface {
-  box-shadow:
-    inset 0 1px 2px rgba(255, 255, 255, 0.08),
-    inset 0 -5px 10px rgba(0, 0, 0, 0.35),
-    0 14px 28px -10px rgba(0, 0, 0, 0.55);
-}
-
-/* Exact 5-Color Matte-Satin 3D Clay Blocks & Pills (#141416 sharp ink) */
-.clay-mint {
-  background-color: #22C997 !important;
-  color: #141416 !important;
-  border: 1px solid rgba(20, 20, 22, 0.10) !important;
-  box-shadow:
-    inset 0 2px 3px rgba(255, 255, 255, 0.45),
-    inset 0 -5px 10px rgba(0, 0, 0, 0.14),
-    0 12px 24px -8px rgba(20, 20, 22, 0.18);
-}
-.clay-marigold {
-  background-color: #FFB703 !important;
-  color: #141416 !important;
-  border: 1px solid rgba(20, 20, 22, 0.10) !important;
-  box-shadow:
-    inset 0 2px 3px rgba(255, 255, 255, 0.50),
-    inset 0 -5px 10px rgba(0, 0, 0, 0.14),
-    0 12px 24px -8px rgba(20, 20, 22, 0.18);
-}
-.clay-coral {
-  background-color: #FF5A6E !important;
-  color: #141416 !important;
-  border: 1px solid rgba(20, 20, 22, 0.10) !important;
-  box-shadow:
-    inset 0 2px 3px rgba(255, 255, 255, 0.42),
-    inset 0 -5px 10px rgba(0, 0, 0, 0.16),
-    0 12px 24px -8px rgba(20, 20, 22, 0.18);
-}
-.clay-buttercream {
-  background-color: #FFF8E7 !important;
-  color: #141416 !important;
-  border: 1px solid rgba(20, 20, 22, 0.10) !important;
-  box-shadow:
-    inset 0 2px 3px rgba(255, 255, 255, 0.75),
-    inset 0 -5px 10px rgba(20, 20, 22, 0.08),
-    0 12px 24px -8px rgba(20, 20, 22, 0.14);
-}
-.clay-lavender {
-  background-color: #BCA7FF !important;
-  color: #141416 !important;
-  border: 1px solid rgba(20, 20, 22, 0.10) !important;
-  box-shadow:
-    inset 0 2px 3px rgba(255, 255, 255, 0.48),
-    inset 0 -5px 10px rgba(0, 0, 0, 0.14),
-    0 12px 24px -8px rgba(20, 20, 22, 0.18);
-}
-.clay-mint *,
-.clay-marigold *,
-.clay-coral *,
-.clay-buttercream *,
-.clay-lavender * {
-  color: #141416 !important;
+  border-radius: 1.35rem;
+  box-shadow: var(--card-shadow);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, background-color 180ms ease, box-shadow 200ms ease;
 }
 
 .studio-card-interactive {
-  background-color: var(--surface);
+  background: var(--surface);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
   border: 1px solid var(--hairline);
-  border-radius: 1rem;
+  border-radius: 1.35rem;
   box-shadow: var(--card-shadow);
-  transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, background-color 180ms ease, box-shadow 220ms ease;
 }
 
 .studio-card-interactive:hover {
   transform: translateY(-2px);
   border-color: var(--hairline-hover);
-  box-shadow: 0 16px 30px -10px rgba(20, 20, 22, 0.14), 0 4px 10px rgba(20, 20, 22, 0.06);
+  box-shadow: var(--card-shadow-hover);
 }
 
 .studio-card-interactive:active {
-  transform: translateY(1px) scale(0.985);
+  transform: translateY(0px) scale(0.99);
 }
 
-/* Signature 3D Clay / Matte-Satin Tactile Subject Blocks */
-.clay-block {
-  border-radius: 28px;
-  border: 1px solid rgba(20, 20, 22, 0.08);
+.studio-well {
+  background: var(--surface-subtle);
+  border: 1px solid var(--hairline);
+  border-radius: 1rem;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+html.dark .studio-well {
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.studio-eyebrow {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+}
+
+/* =====================================================================
+   JEWEL SILK BUTTONS & REFINED ACCENT PILLS (100/100 HARMONY)
+   ===================================================================== */
+
+/* Imperial Emerald Silk Pill (Primary Mastery & Success) */
+.clay-mint {
+  background: linear-gradient(135deg, #0D9488 0%, #059669 52%, #047857 100%) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
   box-shadow:
-    inset 0 2px 3px rgba(255, 255, 255, 0.45),
-    inset 0 -5px 10px rgba(0, 0, 0, 0.14),
-    0 14px 28px -8px rgba(20, 20, 22, 0.18),
-    0 4px 10px rgba(20, 20, 22, 0.08);
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease;
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 10px 24px -8px rgba(5, 150, 105, 0.45),
+    0 2px 6px rgba(5, 150, 105, 0.20);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, filter 180ms ease;
 }
 
-.clay-block:hover {
-  transform: translateY(-4px);
+.clay-mint:hover {
+  transform: translateY(-1.5px);
+  filter: brightness(1.06);
   box-shadow:
-    inset 0 2px 4px rgba(255, 255, 255, 0.52),
-    inset 0 -5px 10px rgba(0, 0, 0, 0.14),
-    0 20px 34px -8px rgba(20, 20, 22, 0.24),
-    0 6px 14px rgba(20, 20, 22, 0.10);
+    inset 0 1px 0 rgba(255, 255, 255, 0.40),
+    0 14px 28px -8px rgba(5, 150, 105, 0.55);
 }
 
-.clay-block:active {
-  transform: translateY(2px) scale(0.985);
-  box-shadow:
-    inset 0 2px 4px rgba(0, 0, 0, 0.14),
-    inset 0 -2px 4px rgba(255, 255, 255, 0.30),
-    0 6px 14px -6px rgba(20, 20, 22, 0.16);
-}
-
-/* Tactile Marigold Primary Pill CTA (#FFB703 + Deep Ink #141416) */
+/* Brushed Champagne Gold Pill (Primary CTA & Highlights) */
+.clay-marigold,
 .clay-pill-marigold,
 .studio-btn-primary {
-  background-color: #FFB703;
-  color: #141416 !important;
-  border: 1px solid rgba(20, 20, 22, 0.10);
+  background: linear-gradient(135deg, #E2B35A 0%, #C6933E 55%, #A67527 100%) !important;
+  color: #14110A !important;
+  border: 1px solid rgba(255, 244, 214, 0.45) !important;
   border-radius: 9999px;
   font-weight: 700;
   box-shadow:
-    inset 0 2px 3px rgba(255, 255, 255, 0.55),
-    inset 0 -4px 8px rgba(140, 82, 0, 0.18),
-    0 10px 20px -6px rgba(20, 20, 22, 0.18),
-    0 3px 8px rgba(20, 20, 22, 0.08);
-  transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
+    inset 0 1px 0 rgba(255, 250, 235, 0.55),
+    0 10px 24px -8px rgba(198, 147, 62, 0.42),
+    0 2px 6px rgba(166, 117, 39, 0.22);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, filter 180ms ease;
 }
 
+.clay-marigold:hover,
 .clay-pill-marigold:hover,
 .studio-btn-primary:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.03);
+  transform: translateY(-1.5px);
+  filter: brightness(1.05);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 235, 0.65),
+    0 14px 28px -8px rgba(198, 147, 62, 0.52);
 }
 
+/* Velvet Ruby / Rose Silk Pill (Mistakes & Alerts) */
+.clay-coral {
+  background: linear-gradient(135deg, #E11D48 0%, #BE123C 100%) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.20) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 10px 24px -8px rgba(225, 29, 72, 0.42);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, filter 180ms ease;
+}
+
+.clay-coral:hover {
+  transform: translateY(-1.5px);
+  filter: brightness(1.06);
+}
+
+/* Ivory Parchment Pill */
+.clay-buttercream {
+  background: linear-gradient(135deg, #FFFDF8 0%, #F4EFE3 100%) !important;
+  color: #161412 !important;
+  border: 1px solid rgba(20, 20, 22, 0.10) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 8px 20px -8px rgba(20, 20, 22, 0.14);
+}
+
+/* Royal Amethyst / Indigo Silk Pill (AI Tutor & PRISM) */
+.clay-lavender {
+  background: linear-gradient(135deg, #6366F1 0%, #7C3AED 100%) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    0 10px 24px -8px rgba(99, 102, 241, 0.44);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, filter 180ms ease;
+}
+
+.clay-lavender:hover {
+  transform: translateY(-1.5px);
+  filter: brightness(1.06);
+}
+
+.clay-mint *,
+.clay-coral *,
+.clay-lavender * {
+  color: #FFFFFF !important;
+}
+
+.clay-marigold *,
+.clay-pill-marigold *,
+.studio-btn-primary * {
+  color: #14110A !important;
+}
+
+.clay-buttercream * {
+  color: #161412 !important;
+}
+
+.clay-mint:active,
+.clay-marigold:active,
 .clay-pill-marigold:active,
-.studio-btn-primary:active {
-  transform: translateY(1px) scale(0.985);
+.studio-btn-primary:active,
+.clay-coral:active,
+.clay-lavender:active {
+  transform: translateY(0px) scale(0.98);
 }
 
-.studio-btn-primary *,
-.clay-pill-marigold * {
-  color: #141416 !important;
-}
-
-/* Secondary Tactile Neutral Pill */
+/* Secondary Frosted Glass Button */
 .studio-btn-secondary {
-  background-color: var(--surface);
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   color: var(--text-primary);
   border: 1px solid var(--hairline);
   border-radius: 9999px;
   box-shadow:
-    inset 0 1px 2px rgba(255, 255, 255, 0.55),
-    inset 0 -3px 6px rgba(20, 20, 22, 0.06),
-    0 4px 10px -4px rgba(20, 20, 22, 0.10);
-  transition: transform 150ms ease, border-color 150ms ease, background-color 150ms ease;
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 2px 8px -2px rgba(15, 26, 23, 0.08);
+  transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
 }
 
 html.dark .studio-btn-secondary {
   box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.08),
-    inset 0 -3px 6px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
     0 4px 12px -4px rgba(0, 0, 0, 0.45);
 }
 
 .studio-btn-secondary:hover {
   transform: translateY(-1px);
   border-color: var(--hairline-hover);
+  background: var(--surface-hover);
 }
 
 .studio-btn-secondary:active {
-  transform: translateY(1px) scale(0.985);
+  transform: translateY(0px) scale(0.985);
 }
 
-.studio-well {
-  background-color: var(--surface-subtle);
-  border: 1px solid var(--hairline);
-  border-radius: 1rem;
-}
-
-.studio-eyebrow {
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
-}
-
-/* 3D Interactive OMR Bubble-Sheet Card & Raised Tactile Bubbles */
-.omr-card {
-  background-color: #FFFDF8;
-  border: 1px solid rgba(20, 20, 22, 0.10);
-  border-radius: 28px;
+/* Luxury Jewel Subject Cards */
+.clay-block {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow:
-    inset 0 2px 4px rgba(255, 255, 255, 0.85),
-    inset 0 -6px 12px rgba(20, 20, 22, 0.06),
-    0 20px 38px -12px rgba(20, 20, 22, 0.22),
-    0 6px 14px rgba(20, 20, 22, 0.08);
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 18px 36px -14px rgba(7, 11, 13, 0.35),
+    0 4px 12px rgba(7, 11, 13, 0.12);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease, border-color 240ms ease;
+}
+
+.clay-block:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.30);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 26px 48px -12px rgba(7, 11, 13, 0.45),
+    0 8px 20px rgba(7, 11, 13, 0.16);
+}
+
+.clay-block:active {
+  transform: translateY(-1px) scale(0.985);
+}
+
+/* Executive Glass OMR Card & Precision Tactile Bubbles */
+.omr-card {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.94) 0%, rgba(246, 243, 236, 0.90) 100%);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid rgba(15, 26, 23, 0.09);
+  border-radius: 1.75rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 24px 50px -16px rgba(15, 26, 23, 0.18),
+    0 4px 12px rgba(15, 26, 23, 0.06);
 }
 
 html.dark .omr-card {
-  background-color: #1D1D23;
+  background: linear-gradient(160deg, rgba(21, 31, 36, 0.92) 0%, rgba(12, 18, 22, 0.94) 100%);
   border: 1px solid rgba(255, 255, 255, 0.10);
   box-shadow:
-    inset 0 1px 2px rgba(255, 255, 255, 0.10),
-    inset 0 -6px 14px rgba(0, 0, 0, 0.45),
-    0 22px 40px -10px rgba(0, 0, 0, 0.65);
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 26px 56px -14px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(16, 185, 129, 0.08);
 }
 
 .omr-bubble {
   border-radius: 9999px;
-  background-color: #F4EFE4;
-  color: #5A5854;
-  border: 1px solid rgba(20, 20, 22, 0.12);
-  box-shadow:
-    inset 0 2px 3px rgba(255, 255, 255, 0.80),
-    inset 0 -3px 6px rgba(20, 20, 22, 0.10),
-    0 3px 6px rgba(20, 20, 22, 0.08);
-  transition: transform 140ms ease, background-color 140ms ease, box-shadow 140ms ease, color 140ms ease;
+  background: rgba(15, 26, 23, 0.04);
+  color: var(--text-secondary);
+  border: 1px solid rgba(15, 26, 23, 0.12);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.80);
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), background 150ms ease, box-shadow 150ms ease, color 150ms ease;
 }
 
 html.dark .omr-bubble {
-  background-color: #26262F;
-  color: #9A968E;
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  box-shadow:
-    inset 0 1px 2px rgba(255, 255, 255, 0.10),
-    inset 0 -3px 6px rgba(0, 0, 0, 0.45),
-    0 3px 6px rgba(0, 0, 0, 0.35);
+  background: rgba(255, 255, 255, 0.04);
+  color: #98AAA3;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.07);
 }
 
 .omr-bubble:hover {
-  transform: translateY(-1px);
+  transform: translateY(-1px) scale(1.04);
+  border-color: rgba(16, 185, 129, 0.45);
 }
 
 .omr-bubble:active {
-  transform: translateY(1px) scale(0.94);
+  transform: scale(0.92);
 }
 
 .omr-bubble-coral {
-  background-color: #FF5A6E !important;
-  color: #141416 !important;
-  border-color: rgba(20, 20, 22, 0.12) !important;
+  background: linear-gradient(135deg, #F43F5E 0%, #BE123C 100%) !important;
+  color: #FFFFFF !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
   box-shadow:
-    inset 0 2px 3px rgba(255, 255, 255, 0.45),
-    inset 0 -4px 7px rgba(140, 15, 35, 0.25),
-    0 6px 14px -2px rgba(255, 90, 110, 0.42) !important;
+    inset 0 1px 1px rgba(255, 255, 255, 0.35),
+    0 6px 16px -2px rgba(225, 29, 72, 0.48) !important;
 }
 
 .omr-bubble-jade {
-  background-color: #22C997 !important;
-  color: #141416 !important;
-  border-color: rgba(20, 20, 22, 0.12) !important;
+  background: linear-gradient(135deg, #10B981 0%, #047857 100%) !important;
+  color: #FFFFFF !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
   box-shadow:
-    inset 0 2px 3px rgba(255, 255, 255, 0.48),
-    inset 0 -4px 7px rgba(8, 92, 66, 0.22),
-    0 6px 14px -2px rgba(34, 201, 151, 0.38) !important;
+    inset 0 1px 1px rgba(255, 255, 255, 0.35),
+    0 6px 16px -2px rgba(16, 185, 129, 0.45) !important;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
+/* Luxury Atmospheric Hero Container */
+.atelier-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(247, 244, 237, 0.85) 100%);
+  border: 1px solid rgba(15, 26, 23, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 24px 60px -20px rgba(15, 26, 23, 0.14);
+}
+
+html.dark .atelier-hero {
+  background: linear-gradient(135deg, rgba(16, 27, 30, 0.92) 0%, rgba(10, 16, 19, 0.94) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    0 28px 64px -18px rgba(0, 0, 0, 0.72);
+}
+
 /* =====================================================================
-   GLOBAL WARM CREAM / MATTE CARBON HARMONIZATION FOR NESTED SCREENS
+   GLOBAL HARMONIZATION FOR NESTED SCREENS (LIGHT & DARK COHESION)
    ===================================================================== */
 
 html:not(.dark) main .bg-slate-950,
 html:not(.dark) main .bg-slate-950\/95,
 html:not(.dark) main .bg-slate-950\/90,
 html:not(.dark) main .bg-slate-950\/80 {
-  background-color: #EFECE3 !important;
+  background-color: #EFECE5 !important;
 }
 
 html:not(.dark) main .bg-slate-900,
@@ -389,7 +472,7 @@ html:not(.dark) main .bg-slate-900\/95,
 html:not(.dark) main .bg-slate-900\/90,
 html:not(.dark) main .bg-slate-900\/80,
 html:not(.dark) main .bg-slate-900\/60 {
-  background-color: #FFFDF8 !important;
+  background-color: rgba(255, 255, 255, 0.88) !important;
 }
 
 html:not(.dark) main .bg-slate-800,
@@ -398,32 +481,41 @@ html:not(.dark) main .bg-slate-800\/80,
 html:not(.dark) main .bg-slate-800\/70,
 html:not(.dark) main .bg-slate-800\/60,
 html:not(.dark) main .bg-slate-800\/40 {
-  background-color: #EFEBE1 !important;
+  background-color: #F2EFE8 !important;
 }
 
 html:not(.dark) main .border-slate-800,
 html:not(.dark) main .border-slate-700,
 html:not(.dark) main .border-slate-700\/80,
 html:not(.dark) main .border-slate-200 {
-  border-color: rgba(20, 20, 22, 0.08) !important;
+  border-color: rgba(15, 26, 23, 0.08) !important;
 }
 
 html:not(.dark) main .text-white,
 html:not(.dark) main .text-slate-100,
 html:not(.dark) main .text-slate-200 {
-  color: #141416 !important;
+  color: #0F1A17 !important;
 }
 
 html:not(.dark) main .text-slate-300,
 html:not(.dark) main .text-slate-400 {
-  color: #5A5854 !important;
+  color: #495954 !important;
+}
+
+/* Preserve white text inside dark jewel subject cards even in Light Mode */
+html:not(.dark) main .jewel-card,
+html:not(.dark) main .jewel-card * {
+  color: #FFFFFF !important;
+}
+html:not(.dark) main .jewel-card .jewel-muted {
+  color: rgba(255, 255, 255, 0.78) !important;
 }
 
 html.dark main .bg-slate-950,
 html.dark main .bg-slate-950\/95,
 html.dark main .bg-slate-950\/90,
 html.dark main .bg-slate-950\/80 {
-  background-color: #111114 !important;
+  background-color: #0A1013 !important;
 }
 
 html.dark main .bg-slate-900,
@@ -431,7 +523,7 @@ html.dark main .bg-slate-900\/95,
 html.dark main .bg-slate-900\/90,
 html.dark main .bg-slate-900\/80,
 html.dark main .bg-slate-900\/60 {
-  background-color: #1B1B20 !important;
+  background-color: rgba(17, 25, 29, 0.84) !important;
 }
 
 html.dark main .bg-slate-800,
@@ -440,60 +532,61 @@ html.dark main .bg-slate-800\/80,
 html.dark main .bg-slate-800\/70,
 html.dark main .bg-slate-800\/60,
 html.dark main .bg-slate-800\/40 {
-  background-color: #23232A !important;
+  background-color: rgba(24, 35, 41, 0.82) !important;
 }
 
-/* Tactile MCQ option bubble overrides for Quizzes & Topic Mastery */
+/* Tactile MCQ option bubbles */
 main .mcq-option-btn {
   border-radius: 1rem !important;
-  transition: transform 140ms ease, background-color 140ms ease, box-shadow 140ms ease !important;
+  transition: transform 150ms ease, background-color 150ms ease, box-shadow 150ms ease, border-color 150ms ease !important;
   box-shadow:
-    inset 0 2px 3px rgba(255, 255, 255, 0.35),
-    inset 0 -3px 6px rgba(20, 20, 22, 0.08) !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 4px 12px -6px rgba(0, 0, 0, 0.18);
 }
+
+main .mcq-option-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(16, 185, 129, 0.35) !important;
+}
+
 main .mcq-option-btn:active {
-  transform: translateY(1px) scale(0.985) !important;
+  transform: scale(0.99);
 }
 
-/* Replace legacy indigo CTA with Tactile Marigold */
-.bg-indigo-600,
-.bg-indigo-500 {
-  background-color: #FFB703 !important;
-  color: #141416 !important;
-}
-.bg-indigo-600 *,
-.bg-indigo-500 * {
-  color: #141416 !important;
-}
-
-/* Mobile thumb ergonomics: >= 44px touch targets */
-@media (max-width: 768px) {
-  main button[type="submit"],
-  main button.studio-btn-primary,
-  main button.clay-pill-marigold,
-  main button.bg-emerald-600,
-  main button.bg-indigo-600,
-  main [role="radio"],
-  main .mcq-option-btn {
-    min-height: 44px;
-  }
-}
-
+/* Refined Scrollbar */
 .custom-scrollbar::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
+
 .custom-scrollbar::-webkit-scrollbar-track {
   background: transparent;
 }
+
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(90, 88, 84, 0.25);
-  border-radius: 999px;
+  background: rgba(123, 138, 132, 0.28);
+  border-radius: 9999px;
 }
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 185, 129, 0.48);
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* Subtle breathing spotlight animation */
+@keyframes atelier-pulse {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.04); }
+}
+
+.atelier-glow {
+  animation: atelier-pulse 7s ease-in-out infinite;
 }

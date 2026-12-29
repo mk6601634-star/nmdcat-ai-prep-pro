@@ -226,16 +226,16 @@ export const TopicMasteryLauncher: React.FC<TopicMasteryLauncherProps> = ({
         <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
           {SUBJECTS.map(sub => {
             const isSelected = selectedSubject === sub;
-            const clayColor =
+            const jewelGradient =
               sub === 'Biology'
-                ? '#22C997'
+                ? 'linear-gradient(135deg, #0D9488 0%, #047857 100%)'
                 : sub === 'Chemistry'
-                ? '#FFB703'
+                ? 'linear-gradient(135deg, #D97706 0%, #92400E 100%)'
                 : sub === 'Physics'
-                ? '#FF5A6E'
+                ? 'linear-gradient(135deg, #2563EB 0%, #3730A3 100%)'
                 : sub === 'English'
-                ? '#FFF8E7'
-                : '#BCA7FF';
+                ? 'linear-gradient(135deg, #9D174D 0%, #701A3E 100%)'
+                : 'linear-gradient(135deg, #6D28D9 0%, #4C1D95 100%)';
             return (
               <button
                 key={sub}
@@ -245,11 +245,11 @@ export const TopicMasteryLauncher: React.FC<TopicMasteryLauncherProps> = ({
                   setSelectedTopicId('');
                   setScope(prev => ({ ...prev, subject: sub }));
                 }}
-                style={isSelected ? { backgroundColor: clayColor } : undefined}
+                style={isSelected ? { background: jewelGradient } : undefined}
                 className={`px-4 py-2 rounded-full text-xs font-bold transition-all active:scale-[0.98] shrink-0 cursor-pointer ${
                   isSelected
-                    ? 'text-[#141416] border border-black/10 shadow-md -translate-y-0.5'
-                    : 'studio-btn-secondary text-[#5A5854] dark:text-[#9A968E]'
+                    ? 'text-white border border-white/25 shadow-md -translate-y-0.5'
+                    : 'studio-btn-secondary text-[#495954] dark:text-[#98AAA3]'
                 }`}
               >
                 {sub}

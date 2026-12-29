@@ -738,18 +738,19 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <div className="overflow-hidden rounded-[28px] border border-[#BCA7FF]/20 bg-gradient-to-br from-[#BCA7FF] via-slate-900 to-slate-950 p-6 shadow-[0_24px_80px_-32px_rgba(99,102,241,0.4)]">
-        <div className="mb-2 flex items-center gap-2 text-[#141416] dark:text-[#BCA7FF] text-[11px] font-semibold uppercase tracking-[0.25em]">
+      <div className="jewel-card relative overflow-hidden rounded-[28px] border border-white/12 bg-gradient-to-br from-[#231942] via-[#131C2B] to-[#0B2E2B] p-6 sm:p-7 shadow-2xl text-white">
+        <div className="pointer-events-none absolute -top-20 -right-12 w-64 h-64 rounded-full bg-amber-300/15 blur-3xl" />
+        <div className="relative z-10 mb-2 flex items-center gap-2 text-[#F6E2B3] text-[11px] font-bold uppercase tracking-[0.22em]">
           <Sparkles className="w-4 h-4" />
-          <span>AI-Powered Quiz Generator</span>
+          <span>AI-Powered Quiz Atelier</span>
         </div>
-        <div className="flex items-center justify-between">
+        <div className="relative z-10 flex items-center justify-between gap-4">
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+            <h1 className="font-display text-2xl sm:text-3xl font-semibold text-white tracking-tight">
               AI Quiz Generator
             </h1>
-            <p className="mt-2 max-w-2xl text-sm text-slate-300">
-              Generate NMDCAT-style questions instantly using AI for any topic, chapter, or concept.
+            <p className="jewel-muted mt-1.5 max-w-2xl text-sm">
+              Generate balanced NMDCAT-style questions for any specific topic or complete KP Textbook Board chapter.
             </p>
           </div>
           {firebaseUser && (

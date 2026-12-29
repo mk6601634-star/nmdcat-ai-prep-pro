@@ -26,10 +26,10 @@ export const UiCard: React.FC<UiCardProps> = ({
       ? 'clay-block clay-lavender'
       : interactive
       ? 'studio-card-interactive'
-      : 'clay-surface';
+      : 'studio-card';
 
   return (
-    <div className={`${toneClass} rounded-2xl p-5 ${className}`} {...rest}>
+    <div className={`${toneClass} rounded-[1.35rem] p-5 ${className}`} {...rest}>
       {children}
     </div>
   );

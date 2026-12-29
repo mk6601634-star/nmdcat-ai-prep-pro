@@ -28,12 +28,12 @@ export function isStudyScopeValid(value: StudyScopeValue): boolean {
   return Boolean(value.chapterName.trim() && value.topicName.trim());
 }
 
-const SUBJECT_CLAY_COLORS: Record<SubjectType, string> = {
-  Biology: '#22C997',
-  Chemistry: '#FFB703',
-  Physics: '#FF5A6E',
-  English: '#FFF8E7',
-  'Logical Reasoning': '#BCA7FF'
+const SUBJECT_JEWEL_GRADIENTS: Record<SubjectType, string> = {
+  Biology: 'linear-gradient(135deg, #0D9488 0%, #047857 100%)',
+  Chemistry: 'linear-gradient(135deg, #D97706 0%, #92400E 100%)',
+  Physics: 'linear-gradient(135deg, #2563EB 0%, #3730A3 100%)',
+  English: 'linear-gradient(135deg, #9D174D 0%, #701A3E 100%)',
+  'Logical Reasoning': 'linear-gradient(135deg, #6D28D9 0%, #4C1D95 100%)'
 };
 
 interface StudyScopeSelectorProps {
@@ -118,11 +118,11 @@ export const StudyScopeSelector: React.FC<StudyScopeSelectorProps> = ({
                 key={sub}
                 type="button"
                 onClick={() => update({ subject: sub })}
-                style={isSelected ? { backgroundColor: SUBJECT_CLAY_COLORS[sub] } : undefined}
-                className={`px-3.5 py-2 rounded-full text-xs font-extrabold transition-all active:scale-[0.98] cursor-pointer ${
+                style={isSelected ? { background: SUBJECT_JEWEL_GRADIENTS[sub] } : undefined}
+                className={`px-3.5 py-2 rounded-full text-xs font-bold transition-all active:scale-[0.98] cursor-pointer ${
                   isSelected
-                    ? 'text-[#141416] border border-black/10 shadow-md -translate-y-0.5'
-                    : 'studio-btn-secondary text-[#5A5854] dark:text-[#9A968E]'
+                    ? 'text-white border border-white/25 shadow-md -translate-y-0.5'
+                    : 'studio-btn-secondary text-[#495954] dark:text-[#98AAA3]'
                 }`}
               >
                 {sub}

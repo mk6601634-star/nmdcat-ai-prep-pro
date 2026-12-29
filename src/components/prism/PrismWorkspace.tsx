@@ -297,16 +297,17 @@ export const PrismWorkspace: React.FC<PrismWorkspaceProps> = ({
   return (
     <div className="space-y-6">
       {/* PRISM Top Navigation Banner */}
-      <div className="bg-gradient-to-r from-[#22C997] via-slate-900 to-slate-950 border border-[#22C997]/30 rounded-3xl p-6 shadow-2xl space-y-4">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="jewel-card relative overflow-hidden bg-gradient-to-br from-[#0B3B34] via-[#0F1F24] to-[#17122B] border border-white/12 rounded-3xl p-6 shadow-2xl space-y-4 text-white">
+        <div className="pointer-events-none absolute -top-20 -right-12 w-64 h-64 rounded-full bg-emerald-400/15 blur-3xl" />
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 relative z-10">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#22C997]/15 border border-[#22C997]/30 text-[#141416] dark:text-[#22C997] text-xs font-bold uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[#F6E2B3] text-[11px] font-bold uppercase tracking-wider">
               <ShieldCheck className="w-3.5 h-3.5" />
-              <span>PRISM Engine &bull; Precision Reference & Integrated Source-verified Material</span>
+              <span>PRISM Engine &bull; Source-Verified Synthesis</span>
             </div>
-            <h2 className="text-2xl font-black text-white tracking-tight">Source-Audited Knowledge Synthesis</h2>
-            <p className="text-xs text-slate-300 max-w-2xl leading-relaxed">
-              Synthesizes textbooks, PMDC exam standards, and peer-reviewed science with zero hallucinations and explicit conflict preservation.
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold text-white tracking-tight">Source-Audited Knowledge Synthesis</h2>
+            <p className="jewel-muted text-xs max-w-2xl leading-relaxed">
+              Synthesizes KP Textbook Board &amp; PMDC standards with zero hallucinations and explicit conflict preservation.
             </p>
           </div>
 

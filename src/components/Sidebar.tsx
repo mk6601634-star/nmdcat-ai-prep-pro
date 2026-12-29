@@ -109,28 +109,32 @@ export const Sidebar: React.FC<SidebarProps> = ({
         />
       )}
 
-      {/* Matte Neutral Studio Sidebar Frame */}
+      {/* Frosted Atelier Sidebar Frame */}
       <aside
         id="app-sidebar"
-        className={`fixed top-0 left-0 bottom-0 z-50 bg-[#EFECE3] dark:bg-[#16161A] border-r border-black/[0.08] dark:border-white/[0.08] flex flex-col transition-all duration-150 ease-out ${
+        className={`fixed top-0 left-0 bottom-0 z-50 border-r border-black/[0.07] dark:border-white/[0.08] flex flex-col transition-all duration-200 ease-out ${
           isCollapsed ? 'w-[68px]' : 'w-60'
         } ${
           isMobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
-        {/* Brand Header */}
-        <div className="h-14 px-4 border-b border-black/[0.08] dark:border-white/[0.08] flex items-center justify-between shrink-0">
-          <div className="flex items-center gap-2.5 overflow-hidden">
-            <div className="w-8 h-8 rounded-full bg-[#FFB703] text-[#141416] border border-black/10 flex items-center justify-center shrink-0 font-display font-extrabold text-sm shadow-xs">
-              M
+        {/* Luxury Brand Crest Header */}
+        <div className="h-16 px-4 border-b border-black/[0.07] dark:border-white/[0.08] flex items-center justify-between shrink-0">
+          <div className="flex items-center gap-3 overflow-hidden">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0F766E] via-[#059669] to-[#064E3B] text-white border border-[#E2B35A]/50 flex items-center justify-center shrink-0 shadow-[0_8px_20px_-6px_rgba(5,150,105,0.55)] relative">
+              <svg viewBox="0 0 24 24" className="w-4.5 h-4.5 text-[#F6E2B3]" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 2v20" />
+                <path d="M7 6c0-2 2.2-3 5-3s5 1 5 3-2.2 3-5 3-5 1-5 3 2.2 3 5 3 5 1 5 3" />
+                <circle cx="12" cy="4" r="1.2" fill="currentColor" />
+              </svg>
             </div>
             {!isCollapsed && (
               <div className="flex flex-col truncate leading-tight">
-                <span className="font-display text-sm font-extrabold tracking-tight text-[#141416] dark:text-[#F5F2EB] truncate">
-                  NMDCAT Pro
+                <span className="font-display text-[15px] font-semibold tracking-tight text-[#0F1A17] dark:text-[#F2F6F4] truncate">
+                  NMDCAT <span className="italic text-[#0F766E] dark:text-[#E2B35A]">Pro</span>
                 </span>
-                <span className="text-[11px] font-medium text-[#5A5854] dark:text-[#9A968E]">
-                  Mehran&apos;s Studio
+                <span className="text-[10.5px] font-medium tracking-wide text-[#7B8A84] dark:text-[#647770]">
+                  Mehran&apos;s Atelier
                 </span>
               </div>
             )}
@@ -174,23 +178,23 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 id={`nav-item-${item.id}`}
                 onClick={() => handleItemClick(item.id)}
                 title={isCollapsed ? item.label : undefined}
-                className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-full text-[13px] transition-all duration-150 active:scale-[0.985] cursor-pointer ${
+                className={`w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-[13px] transition-all duration-200 active:scale-[0.985] cursor-pointer ${
                   isActive
                     ? `${activePillClass} font-bold`
-                    : 'text-[#5A5854] dark:text-[#9A968E] hover:text-[#141416] dark:hover:text-[#F5F2EB] hover:bg-black/[0.04] dark:hover:bg-white/[0.05] font-semibold'
+                    : 'text-[#495954] dark:text-[#98AAA3] hover:text-[#0F1A17] dark:hover:text-[#F2F6F4] hover:bg-black/[0.04] dark:hover:bg-white/[0.05] font-medium'
                 } ${isCollapsed ? 'justify-center px-0' : ''}`}
               >
                 <Icon
                   className={`w-4 h-4 shrink-0 ${
-                    isActive ? 'text-[#141416]' : 'text-[#5A5854] dark:text-[#9A968E]'
+                    isActive ? '' : 'text-[#7B8A84] dark:text-[#647770]'
                   }`}
-                  strokeWidth={1.85}
+                  strokeWidth={1.8}
                 />
                 {!isCollapsed && (
                   <div className="flex-1 flex items-center justify-between truncate">
                     <span className="truncate">{item.label}</span>
                     {mistakeCount > 0 && (
-                      <span className={`text-[11px] font-extrabold tabular-nums px-2 py-0.5 rounded-full ${isActive ? 'bg-black/15 text-[#141416]' : 'bg-[#FF5A6E] text-[#141416]'}`}>
+                      <span className={`text-[10.5px] font-bold tabular-nums px-2 py-0.5 rounded-full ${isActive ? 'bg-black/20' : 'bg-[#E11D48]/15 text-[#E11D48] dark:text-[#FB7185]'}`}>
                         {mistakeCount}
                       </span>
                     )}
@@ -228,17 +232,17 @@ export const Sidebar: React.FC<SidebarProps> = ({
           {onToggleTheme && (
             <button
               onClick={onToggleTheme}
-              title={isDarkMode ? 'Switch to Gallery Paper Light Mode' : 'Switch to Obsidian Studio Dark Mode'}
-              className={`w-full mt-2 flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[12px] font-medium studio-btn-secondary cursor-pointer ${
+              title={isDarkMode ? 'Switch to Porcelain Alabaster Light Mode' : 'Switch to Obsidian Velvet Dark Mode'}
+              className={`w-full mt-2 flex items-center gap-2.5 px-3 py-2 rounded-xl text-[12px] font-semibold studio-btn-secondary cursor-pointer ${
                 isCollapsed ? 'justify-center px-0' : ''
               }`}
             >
               {isDarkMode ? (
-                <Sun className="w-3.5 h-3.5 text-[#9A9AA5] shrink-0" strokeWidth={1.5} />
+                <Sun className="w-3.5 h-3.5 text-[#E2B35A] shrink-0" strokeWidth={1.75} />
               ) : (
-                <Moon className="w-3.5 h-3.5 text-[#5C5C66] shrink-0" strokeWidth={1.5} />
+                <Moon className="w-3.5 h-3.5 text-[#0F766E] shrink-0" strokeWidth={1.75} />
               )}
-              {!isCollapsed && <span className="truncate">{isDarkMode ? 'Warm Cream' : 'Matte Carbon'}</span>}
+              {!isCollapsed && <span className="truncate">{isDarkMode ? 'Porcelain Light' : 'Obsidian Dark'}</span>}
             </button>
           )}
         </div>
