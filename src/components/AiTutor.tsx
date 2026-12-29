@@ -769,7 +769,7 @@ export const AiTutor: React.FC<AiTutorProps> = ({
           )}
 
           {/* Main Chat Pane (3 Cols in standard view, full width & height in Focus Chat) */}
-          <div className={`${isFocusChat ? 'flex-1 min-h-0 h-full' : 'lg:col-span-3 h-[680px]'} flex flex-col overflow-hidden rounded-[24px] border border-slate-800/80 bg-slate-900/90 shadow-2xl relative`}>
+          <div className={`${isFocusChat ? 'flex-1 min-h-0 h-full w-full' : 'lg:col-span-3 h-[680px]'} flex flex-col overflow-hidden rounded-[24px] border border-slate-800/80 bg-slate-900/90 shadow-2xl relative`}>
             
             {/* Clean Single-Row Toolbar: Subject Dropdown + Teaching Mode Dropdown + New Chat + Full Screen */}
             <div className="p-3 bg-slate-950/90 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">

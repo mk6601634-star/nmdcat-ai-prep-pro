@@ -108,28 +108,12 @@ export const AIWorkspace: React.FC<AIWorkspaceProps> = ({
     };
   }, [firebaseUser?.uid]);
 
-  const showChats = historyFilter === 'all' || historyFilter === 'chats';
-  const showPrism = historyFilter === 'all' || historyFilter === 'prism';
-
-  if (isChatFullScreen && effectiveSubTab === 'ai_chat') {
-    return (
-      <div className="fixed inset-0 z-50 studio-canvas p-2 sm:p-4 flex flex-col overflow-hidden">
-        <div className="flex-1 min-h-0 flex flex-col max-w-6xl w-full mx-auto">
-          <AiTutor
-            savedMistakes={savedMistakes}
-            topics={topics}
-            examHistory={examHistory}
-            isFullScreen={true}
-            onToggleFullScreen={() => setIsChatFullScreen(false)}
-          />
-        </div>
-      </div>
-    );
-  }
+  const isFocusOverlay = isChatFullScreen && effectiveSubTab === 'ai_chat';
 
   return (
     <div className="space-y-5">
-      {/* Top Mode Toggle: AI Tutor Chat vs PRISM Synthesis (Soft Iris Lavender #BCA7FF Pillar) */}
+      {/* Top Mode Toggle: AI Tutor Chat vs PRISM Synthesis (hidden while in Full-Screen Focus Chat) */}
+      {!isFocusOverlay && (
       <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-black/[0.08] dark:border-white/[0.08]">
         <div className="inline-flex items-center gap-1.5 p-1.5 rounded-full studio-well">
           <button
@@ -181,9 +165,17 @@ export const AIWorkspace: React.FC<AIWorkspaceProps> = ({
           </button>
         </div>
       </div>
+      )}
 
-      {/* Full-Width Active View (No duplicate outer Saved History sidebar — AI Tutor & PRISM each have their own clean history) */}
-      <div className="w-full min-w-0">
+      {/* Full-Width Active View — keeps AiTutor mounted across Full Screen toggles so state & in-flight AI requests are never lost! */}
+      <div
+        className={
+          isFocusOverlay
+            ? 'fixed inset-0 z-[70] h-[100dvh] w-screen studio-canvas p-2 sm:p-4 flex flex-col overflow-hidden'
+            : 'w-full min-w-0'
+        }
+      >
+        <div className={isFocusOverlay ? 'flex-1 min-h-0 flex flex-col max-w-6xl w-full mx-auto h-full' : 'w-full min-w-0'}>
         {effectiveSubTab === 'prism' && (
           <PrismWorkspace
             firebaseUser={firebaseUser}
@@ -239,6 +231,7 @@ export const AIWorkspace: React.FC<AIWorkspaceProps> = ({
             examHistory={examHistory}
           />
         )}
+        </div>
       </div>
     </div>
   );
