@@ -104,6 +104,7 @@ export const TopicMasteryWorkspace: React.FC<TopicMasteryWorkspaceProps> = ({
 
   // Navigation View State
   const [viewState, setViewState] = useState<'launcher' | 'workspace' | 'history'>('launcher');
+  const [preselectedSubject, setPreselectedSubject] = useState<SyllabusTopic['subject'] | null>(null);
   const [userSessions, setUserSessions] = useState<TopicMasterySession[]>([]);
   const [currentSession, setCurrentSession] = useState<TopicMasterySession | null>(null);
   const [isReviewMode, setIsReviewMode] = useState<boolean>(false);
@@ -210,11 +211,16 @@ export const TopicMasteryWorkspace: React.FC<TopicMasteryWorkspaceProps> = ({
     } catch {}
   }, [viewState, currentSession?.sessionId]);
 
-  // Listen for direct actions from All Tools & Ctrl+K (Export Sheet / Session History)
+  // Listen for direct actions from All Tools, Ctrl+K & Home Subject Cards
   useEffect(() => {
-    const applyAction = (type: string) => {
+    const applyAction = (type: string, payload?: Record<string, any>) => {
       if (type === 'open_session_history') {
         setViewState('history');
+      } else if (type === 'open_topic_mastery_subject') {
+        if (payload?.subject) {
+          setPreselectedSubject(payload.subject);
+        }
+        setViewState('launcher');
       } else if (type === 'open_export_sheet') {
         if (currentSession) {
           setIsExportModalOpen(true);
@@ -226,13 +232,17 @@ export const TopicMasteryWorkspace: React.FC<TopicMasteryWorkspaceProps> = ({
       }
     };
 
-    const pending = consumePendingAppAction(['open_session_history', 'open_export_sheet']);
-    if (pending) applyAction(pending.type);
+    const pending = consumePendingAppAction(['open_session_history', 'open_export_sheet', 'open_topic_mastery_subject']);
+    if (pending) applyAction(pending.type, pending.payload);
 
     const handler = (e: Event) => {
       const detail = (e as CustomEvent).detail;
-      if (detail?.type === 'open_session_history' || detail?.type === 'open_export_sheet') {
-        applyAction(detail.type);
+      if (
+        detail?.type === 'open_session_history' ||
+        detail?.type === 'open_export_sheet' ||
+        detail?.type === 'open_topic_mastery_subject'
+      ) {
+        applyAction(detail.type, detail.payload);
       }
     };
     window.addEventListener('nmdcat:action', handler);
@@ -313,6 +323,8 @@ export const TopicMasteryWorkspace: React.FC<TopicMasteryWorkspaceProps> = ({
       topicId: context.topicId,
       topic: context.topicName,
       topicName: context.topicName,
+      studyMode: context.studyMode || 'single_topic',
+      classLevel: context.classLevel,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
       status: 'in_progress',
@@ -485,6 +497,7 @@ export const TopicMasteryWorkspace: React.FC<TopicMasteryWorkspaceProps> = ({
         inProgressSessions={userSessions}
         onResumeSession={handleResumeSession}
         onOpenHistory={() => setViewState('history')}
+        preselectedSubject={preselectedSubject}
       />
     );
   }
@@ -535,7 +548,27 @@ export const TopicMasteryWorkspace: React.FC<TopicMasteryWorkspaceProps> = ({
     chapterName: currentSession.chapterName,
     topicId: currentSession.topicId,
     topicName: currentSession.topicName,
+    studyMode: currentSession.studyMode || 'single_topic',
+    classLevel: currentSession.classLevel,
     sessionId: currentSession.sessionId
+  };
+
+  const handleDeepDiveSection = (sectionTitle: string) => {
+    const clean = sectionTitle.trim();
+    if (!clean) return;
+    handleStartNewSession(
+      {
+        subjectId: currentSession.subjectId,
+        subjectName: currentSession.subjectName,
+        chapterId: currentSession.chapterId,
+        chapterName: currentSession.chapterName,
+        topicId: `deep_${clean.toLowerCase().replace(/[^a-z0-9]/g, '_')}`,
+        topicName: clean,
+        studyMode: 'single_topic',
+        sessionId: `tms_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`
+      },
+      false
+    );
   };
 
   const subjLower = (currentSession.subjectName || '').toLowerCase();
@@ -838,6 +871,9 @@ export const TopicMasteryWorkspace: React.FC<TopicMasteryWorkspaceProps> = ({
               onNavigateStage={handleStageSelect}
               savedData={stageData.notes}
               onSaveData={(items) => updateStageData('notes', items)}
+              savedChapterSequence={stageData.chapterSequence}
+              onSaveChapterSequence={(seq) => updateStageData('chapterSequence', seq)}
+              onDeepDiveSection={handleDeepDiveSection}
             />
           </section>
 
@@ -921,6 +957,9 @@ export const TopicMasteryWorkspace: React.FC<TopicMasteryWorkspaceProps> = ({
                 onNavigateStage={handleStageSelect}
                 savedData={stageData.notes}
                 onSaveData={(items) => updateStageData('notes', items)}
+                savedChapterSequence={stageData.chapterSequence}
+                onSaveChapterSequence={(seq) => updateStageData('chapterSequence', seq)}
+                onDeepDiveSection={handleDeepDiveSection}
               />
             )}
 

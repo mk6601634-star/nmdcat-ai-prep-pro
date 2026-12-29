@@ -1,7 +1,7 @@
 import React from 'react';
 import {
   Home,
-  BookOpen,
+  Target,
   FileQuestion,
   RotateCcw,
   Bot
@@ -29,7 +29,7 @@ export const BottomMobileNav: React.FC<BottomMobileNavProps> = ({
 
   const navItems = [
     { id: 'dashboard', label: 'Home', icon: Home },
-    { id: 'topic_mastery', label: 'Study', icon: BookOpen },
+    { id: 'topic_mastery', label: 'Mastery', icon: Target },
     { id: 'simple_ai_quiz', label: 'Quizzes', icon: FileQuestion },
     { id: 'review', label: 'Mistakes', icon: RotateCcw },
     { id: 'ai', label: 'AI & PRISM', icon: Bot }

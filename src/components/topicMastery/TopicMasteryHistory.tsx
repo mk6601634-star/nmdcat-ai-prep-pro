@@ -174,6 +174,17 @@ export const TopicMasteryHistory: React.FC<TopicMasteryHistoryProps> = ({
                     <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">
                       {subjectLabel}
                     </span>
+                    <span
+                      className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full ${
+                        s.studyMode === 'full_chapter'
+                          ? 'bg-[#FFB703] text-[#141416]'
+                          : 'bg-[#22C997]/20 text-[#141416] dark:text-[#22C997]'
+                      }`}
+                    >
+                      {s.studyMode === 'full_chapter'
+                        ? `Full Chapter • ${s.classLevel || '12th'} KP`
+                        : 'Topic'}
+                    </span>
                     <span className="text-xs text-slate-500 dark:text-slate-400">
                       {chapterLabel}
                     </span>

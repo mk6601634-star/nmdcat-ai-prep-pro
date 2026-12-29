@@ -39,6 +39,11 @@ import { FormattedMathContent } from './FormattedMathContent';
 import { NoCalcTrickBox } from './NoCalcTrickBox';
 import { ConstantsUnitsDrawer } from './ConstantsUnitsDrawer';
 import { consumePendingAppAction } from '../utils/appActions';
+import {
+  StudyScopeSelector,
+  StudyScopeMode,
+  KPClassLevel
+} from './shared/StudyScopeSelector';
 
 interface GeneratedQuestion {
   question: string;
@@ -69,6 +74,8 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
   onSignIn
 }) => {
   const [subject, setSubject] = useState<SubjectType>('Biology');
+  const [studyMode, setStudyMode] = useState<StudyScopeMode>('single_topic');
+  const [classLevel, setClassLevel] = useState<KPClassLevel>('12th');
   const [topic, setTopic] = useState('');
   const [chapterInput, setChapterInput] = useState('');
   const [pageRangeInput, setPageRangeInput] = useState('');
@@ -398,8 +405,11 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
   };
 
   const generateQuiz = async () => {
-    const effectiveTopic = topic.trim();
     const effectiveChapter = chapterInput.trim();
+    const effectiveTopic =
+      studyMode === 'full_chapter'
+        ? `${effectiveChapter} (Full Chapter — ${classLevel} KP Board)`
+        : topic.trim();
     const effectivePageRange = pageRangeInput.trim();
     const effectiveQty = questionCount;
 
@@ -414,9 +424,15 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
     setDeepInsights(null);
     setInsightsError(null);
 
-    // AI Generated Mode
-    if (!effectiveTopic) {
-      setError('Please enter a topic or concept for AI Question Generation');
+    // Validate required fields by mode
+    if (studyMode === 'full_chapter') {
+      if (!effectiveChapter) {
+        setError('Please enter a Chapter / Big Topic Name for Full Chapter KP Board quiz generation.');
+        setIsGenerating(false);
+        return;
+      }
+    } else if (!effectiveTopic || (!showReadingCheckPanel && !effectiveChapter)) {
+      setError('Please enter both the Chapter Name and Topic / Subtopic.');
       setIsGenerating(false);
       return;
     }
@@ -430,6 +446,8 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
           topic: effectivePageRange ? `${effectiveTopic} (${effectivePageRange})` : effectiveTopic,
           chapter: effectiveChapter,
           pageRange: effectivePageRange,
+          studyMode,
+          classLevel,
           difficultyMode,
           quantity: effectiveQty,
           edgeCaseMode
@@ -973,42 +991,29 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
             </div>
           )}
 
-          {/* Subject Selection */}
-          <div className="space-y-2">
-            <label className="text-xs font-semibold text-slate-300">Select Subject:</label>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-              {(['Biology', 'Chemistry', 'Physics', 'English', 'Logical Reasoning'] as SubjectType[]).map(sub => (
-                <button
-                  key={sub}
-                  type="button"
-                  onClick={() => setSubject(sub)}
-                  className={`flex items-center gap-2 p-3 rounded-xl text-xs font-bold transition-all ${
-                    subject === sub
-                      ? 'clay-lavender shadow-md shadow-none'
-                      : 'bg-slate-800/80 text-slate-300 hover:bg-slate-800 border border-slate-700/60'
-                  }`}
-                >
-                  {getSubjectIcon(sub)}
-                  <span>{sub}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Topic Input */}
-          <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <label className="text-xs font-semibold text-slate-300">Topic or Concept:</label>
-              <span className="text-[10px] text-slate-400">Specify any NMDCAT topic</span>
-            </div>
-            <input
-              type="text"
-              value={topic}
-              onChange={(e) => setTopic(e.target.value)}
-              placeholder="e.g., Cell membrane transport, Photosynthesis, Thermodynamics, Organic reactions"
-              className="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-white placeholder-slate-500 focus:outline-none focus:border-[#BCA7FF] transition-all"
-            />
-          </div>
+          {/* Shared 2-Mode Study Scope Selector (Specific Topic OR Full Chapter KP Board Sequence) */}
+          <StudyScopeSelector
+            value={{
+              studyMode,
+              subject,
+              classLevel,
+              chapterName: chapterInput,
+              topicName: topic
+            }}
+            onChange={(next) => {
+              setStudyMode(next.studyMode);
+              setSubject(next.subject);
+              setClassLevel(next.classLevel);
+              setChapterInput(next.chapterName);
+              setTopic(next.topicName);
+            }}
+            accent="lavender"
+            helperHint={
+              studyMode === 'full_chapter'
+                ? `Generates balanced exam-style MCQs covering every sub-topic across the full ${classLevel} KP Board chapter in textbook order.`
+                : 'Generates targeted NMDCAT MCQs focused strictly on this subtopic within the specified chapter.'
+            }
+          />
 
           {/* Difficulty Mode */}
           <div className="space-y-2">

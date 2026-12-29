@@ -10,7 +10,7 @@ import {
   ListChecks,
   AlertCircle
 } from 'lucide-react';
-import { TopicMasteryContext } from '../../../types/topicMastery';
+import { TopicMasteryContext, ChapterSequenceSection } from '../../../types/topicMastery';
 import { SyllabusTopic } from '../../../types';
 import { PMDC_SYLLABUS_TOPICS } from '../../../data/nmdcatData';
 import { FormattedMathContent } from '../../FormattedMathContent';
@@ -29,6 +29,9 @@ interface SmartNotesStageProps {
   onNavigateStage?: (stageId: any) => void;
   savedData?: string[];
   onSaveData?: (items: string[]) => void;
+  savedChapterSequence?: ChapterSequenceSection[];
+  onSaveChapterSequence?: (sections: ChapterSequenceSection[]) => void;
+  onDeepDiveSection?: (sectionTitle: string) => void;
 }
 
 export const SmartNotesStage: React.FC<SmartNotesStageProps> = ({
@@ -38,48 +41,78 @@ export const SmartNotesStage: React.FC<SmartNotesStageProps> = ({
   onToggleComplete,
   onNavigateStage,
   savedData,
-  onSaveData
+  onSaveData,
+  savedChapterSequence,
+  onSaveChapterSequence,
+  onDeepDiveSection
 }) => {
+  const isFullChapter = context.studyMode === 'full_chapter';
   const [activeTab, setActiveTab] = useState<'high_yield' | 'textbook' | 'checklist'>('high_yield');
   const [customKeyPoints, setCustomKeyPoints] = useState<string[]>(savedData && savedData.length > 0 ? savedData : []);
+  const [chapterSequence, setChapterSequence] = useState<ChapterSequenceSection[]>(
+    savedChapterSequence && savedChapterSequence.length > 0 ? savedChapterSequence : []
+  );
   const notesAction = useAiRequestAction();
 
   // Find syllabus topic metadata
-  const syllabusEntry = PMDC_SYLLABUS_TOPICS.find(t => 
-    t.subject === context.subjectName && 
-    (t.topic.toLowerCase().includes(context.topicName.toLowerCase()) || context.topicName.toLowerCase().includes(t.topic.toLowerCase()))
-  );
+  const syllabusEntry = !isFullChapter
+    ? PMDC_SYLLABUS_TOPICS.find(t =>
+        t.subject === context.subjectName &&
+        (t.topic.toLowerCase().includes(context.topicName.toLowerCase()) || context.topicName.toLowerCase().includes(t.topic.toLowerCase()))
+      )
+    : undefined;
 
   React.useEffect(() => {
+    if (savedChapterSequence && savedChapterSequence.length > 0) {
+      setChapterSequence(savedChapterSequence);
+    }
     if (savedData && savedData.length > 0) {
       setCustomKeyPoints(savedData);
-      return;
+      if (!isFullChapter || (savedChapterSequence && savedChapterSequence.length > 0)) {
+        return;
+      }
     }
-    if (!syllabusEntry) {
+    if (isFullChapter || !syllabusEntry) {
       loadCustomNotes();
     }
-  }, [context.topicName, context.subjectName]);
+  }, [context.topicName, context.subjectName, context.studyMode, context.classLevel]);
 
   const loadCustomNotes = async () => {
     try {
       const data = await notesAction.runRequest(
         async (signal) =>
-          await aiFetch<{ keyPoints?: string[]; points?: string[]; summary?: string }>('/api/multilevel-notes', {
+          await aiFetch<{
+            keyPoints?: string[];
+            points?: string[];
+            summary?: string;
+            chapterSequence?: ChapterSequenceSection[];
+          }>('/api/multilevel-notes', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               subject: context.subjectName,
+              topicName: context.topicName,
               topic: context.topicName,
-              chapter: context.chapterName
+              chapter: context.chapterName,
+              unit: context.chapterName,
+              studyMode: context.studyMode || 'single_topic',
+              classLevel: context.classLevel || '12th'
             })
           }, { signal }),
         {
-          pending: `Preparing high-yield study sheet for ${context.topicName}...`,
-          success: 'Smart notes ready.',
+          pending: isFullChapter
+            ? `Building ${context.classLevel || '12th'} KP Board chapter sequence for ${context.chapterName}...`
+            : `Preparing high-yield study sheet for ${context.topicName}...`,
+          success: isFullChapter ? 'KP Board chapter roadmap ready.' : 'Smart notes ready.',
           cancelled: 'Cancelled notes request.',
           failure: 'Failed to generate study notes.'
         }
       );
+
+      if (data?.chapterSequence && Array.isArray(data.chapterSequence) && data.chapterSequence.length > 0) {
+        setChapterSequence(data.chapterSequence);
+        onSaveChapterSequence?.(data.chapterSequence);
+      }
 
       if (data && (data.keyPoints || data.points)) {
         const pts = data.keyPoints || data.points || [];
@@ -121,9 +154,18 @@ export const SmartNotesStage: React.FC<SmartNotesStageProps> = ({
             <FileText className="w-6 h-6" />
           </div>
           <div>
-            <h2 className="text-base sm:text-lg font-black text-white tracking-tight">Smart Notes & Revision Sheet</h2>
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="text-base sm:text-lg font-black text-white tracking-tight">
+                {isFullChapter ? 'KP Board Chapter Roadmap & Notes' : 'Smart Notes & Revision Sheet'}
+              </h2>
+              <span className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${isFullChapter ? 'bg-[#FFB703] text-[#141416]' : 'bg-[#22C997] text-[#141416]'}`}>
+                {isFullChapter ? `Full Chapter • ${context.classLevel || '12th'} KP` : 'Specific Topic'}
+              </span>
+            </div>
             <p className="text-xs text-slate-400 mt-0.5">
-              Curated PMDC High-Yield Study Notes for <strong className="text-[#141416] dark:text-[#22C997]">{context.topicName}</strong>
+              {isFullChapter
+                ? `Complete KP Textbook Board (BISE Swat) sequence for ${context.chapterName}`
+                : <>Curated PMDC High-Yield Study Notes for <strong className="text-[#22C997]">{context.topicName}</strong></>}
             </p>
           </div>
         </div>
@@ -180,6 +222,111 @@ export const SmartNotesStage: React.FC<SmartNotesStageProps> = ({
       </div>
 
       <AiActionStatus action={notesAction} />
+
+      {/* Full Chapter Mode: KP Textbook Board Numbered Sequence Roadmap */}
+      {isFullChapter && chapterSequence.length > 0 && (
+        <div className="p-5 rounded-2xl bg-slate-900/90 border border-[#FFB703]/40 space-y-4 shadow-xl">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <span className="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FFB703] text-[#141416]">
+                {context.classLevel || '12th'} KP Textbook Board / BISE Swat Sequence
+              </span>
+              <h3 className="text-base font-extrabold text-white mt-1.5">
+                {context.chapterName} — Complete Chapter Roadmap ({chapterSequence.length} Sections)
+              </h3>
+            </div>
+            <button
+              type="button"
+              onClick={loadCustomNotes}
+              className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 border border-slate-700 cursor-pointer"
+            >
+              Regenerate Roadmap
+            </button>
+          </div>
+
+          <div className="space-y-3">
+            {chapterSequence.map((sec, idx) => (
+              <div
+                key={`${sec.headingNumber}_${idx}`}
+                className="p-4 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-[#22C997]/40 transition-colors space-y-2.5"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span className="px-2.5 py-1 rounded-lg bg-[#22C997] text-[#141416] text-xs font-black tabular-nums shrink-0">
+                      {sec.headingNumber || `${idx + 1}`}
+                    </span>
+                    <h4 className="text-sm font-bold text-white truncate">{sec.title}</h4>
+                  </div>
+
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => onAskTutor(`Teach me section "${sec.headingNumber} ${sec.title}" from ${context.classLevel || '12th'} KP Board ${context.subjectName} chapter "${context.chapterName}" with clear examples and exam traps.`)}
+                      className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[#BCA7FF] text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"
+                    >
+                      <MessageSquare className="w-3 h-3" />
+                      <span>Ask Tutor</span>
+                    </button>
+                    {onDeepDiveSection && (
+                      <button
+                        type="button"
+                        onClick={() => onDeepDiveSection(sec.title)}
+                        className="px-3 py-1.5 rounded-lg clay-pill-marigold text-[11px] font-extrabold inline-flex items-center gap-1 cursor-pointer"
+                      >
+                        <Sparkles className="w-3 h-3" />
+                        <span>Deep-Dive This Section</span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                {sec.summary && (
+                  <div className="text-xs text-slate-300 leading-relaxed">
+                    <FormattedMathContent content={sec.summary} />
+                  </div>
+                )}
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-1 text-[11px]">
+                  {sec.subtopics && sec.subtopics.length > 0 && (
+                    <div className="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800/80">
+                      <span className="font-bold text-[#22C997] block mb-1">Sub-topics</span>
+                      <ul className="list-disc list-inside text-slate-300 space-y-0.5">
+                        {sec.subtopics.map((st, i) => <li key={i}>{st}</li>)}
+                      </ul>
+                    </div>
+                  )}
+                  {sec.keyFormulas && sec.keyFormulas.length > 0 && (
+                    <div className="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800/80">
+                      <span className="font-bold text-[#FFB703] block mb-1">Formulas & Equations</span>
+                      <ul className="space-y-1 text-slate-200">
+                        {sec.keyFormulas.map((fm, i) => (
+                          <li key={i}><FormattedMathContent content={fm} /></li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  {sec.derivations && sec.derivations.length > 0 && (
+                    <div className="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800/80">
+                      <span className="font-bold text-[#BCA7FF] block mb-1">Key Derivations / Mechanisms</span>
+                      <ul className="list-disc list-inside text-slate-300 space-y-0.5">
+                        {sec.derivations.map((dv, i) => <li key={i}>{dv}</li>)}
+                      </ul>
+                    </div>
+                  )}
+                  {sec.examples && sec.examples.length > 0 && (
+                    <div className="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800/80">
+                      <span className="font-bold text-[#FF5A6E] block mb-1">Textbook Examples & Exam Traps</span>
+                      <ul className="list-disc list-inside text-slate-300 space-y-0.5">
+                        {sec.examples.map((ex, i) => <li key={i}>{ex}</li>)}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Saved Book Doubts (Synced in stageData.notes) */}
       {savedBookDoubts.length > 0 && (

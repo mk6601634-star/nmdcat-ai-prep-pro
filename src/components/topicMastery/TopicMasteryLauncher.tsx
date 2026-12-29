@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   BookOpen,
   ArrowRight,
@@ -6,12 +6,18 @@ import {
   History,
   Search,
   Sparkles,
-  CheckCircle2
+  CheckCircle2,
+  Layers
 } from 'lucide-react';
 import { SyllabusTopic, SubjectType } from '../../types';
 import { TopicMasteryContext, TopicMasterySession } from '../../types/topicMastery';
 import { PMDC_SYLLABUS_TOPICS } from '../../data/nmdcatData';
 import { calculateTopicMasteryScore } from '../../utils/topicMasteryUtils';
+import {
+  StudyScopeSelector,
+  StudyScopeValue,
+  isStudyScopeValid
+} from '../shared/StudyScopeSelector';
 
 interface TopicMasteryLauncherProps {
   topics?: SyllabusTopic[];
@@ -19,6 +25,7 @@ interface TopicMasteryLauncherProps {
   inProgressSessions?: TopicMasterySession[];
   onResumeSession?: (session: TopicMasterySession) => void;
   onOpenHistory?: () => void;
+  preselectedSubject?: SubjectType | null;
 }
 
 const SUBJECTS: SubjectType[] = ['Biology', 'Chemistry', 'Physics', 'English', 'Logical Reasoning'];
@@ -28,15 +35,30 @@ export const TopicMasteryLauncher: React.FC<TopicMasteryLauncherProps> = ({
   onStartMastery,
   inProgressSessions = [],
   onResumeSession,
-  onOpenHistory
+  onOpenHistory,
+  preselectedSubject
 }) => {
-  const [selectedSubject, setSelectedSubject] = useState<SubjectType>('Biology');
+  const [selectedSubject, setSelectedSubject] = useState<SubjectType>(preselectedSubject || 'Biology');
   const [selectedChapter, setSelectedChapter] = useState<string>('');
   const [selectedTopicId, setSelectedTopicId] = useState<string>('');
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [mode, setMode] = useState<'syllabus' | 'custom'>('syllabus');
-  const [customTopicName, setCustomTopicName] = useState<string>('');
-  const [customChapterName, setCustomChapterName] = useState<string>('');
+  const [mode, setMode] = useState<'scope' | 'syllabus'>('scope');
+  const [scope, setScope] = useState<StudyScopeValue>({
+    studyMode: 'single_topic',
+    subject: preselectedSubject || 'Biology',
+    classLevel: '12th',
+    chapterName: '',
+    topicName: ''
+  });
+
+  useEffect(() => {
+    if (preselectedSubject) {
+      setSelectedSubject(preselectedSubject);
+      setSelectedChapter('');
+      setSelectedTopicId('');
+      setScope(prev => ({ ...prev, subject: preselectedSubject }));
+    }
+  }, [preselectedSubject]);
 
   const subjectTopics = useMemo(() => {
     const raw = Array.isArray(topics) && topics.length > 0 ? topics : PMDC_SYLLABUS_TOPICS;
@@ -107,22 +129,31 @@ export const TopicMasteryLauncher: React.FC<TopicMasteryLauncherProps> = ({
       chapterName: topicObj.unit || 'General Chapter',
       topicId: topicObj.id,
       topicName: topicObj.topic,
+      studyMode: 'single_topic',
       sessionId: `tms_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`
     };
     onStartMastery(context);
   };
 
-  const handleLaunchCustom = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!customTopicName.trim()) return;
-    const cleanName = customTopicName.trim();
+  const handleLaunchScope = () => {
+    if (!isStudyScopeValid(scope)) return;
+    const cleanChapter = scope.chapterName.trim();
+    const cleanTopic = scope.studyMode === 'full_chapter' ? cleanChapter : scope.topicName.trim();
     const context: TopicMasteryContext = {
-      subjectId: selectedSubject.toLowerCase() as any,
-      subjectName: selectedSubject,
-      chapterId: (customChapterName.trim() || activeChapter || 'general').toLowerCase().replace(/\s+/g, '-'),
-      chapterName: customChapterName.trim() || activeChapter || 'General Unit',
-      topicId: `custom_${cleanName.toLowerCase().replace(/[^a-z0-9]/g, '_')}`,
-      topicName: cleanName,
+      subjectId: scope.subject.toLowerCase() as any,
+      subjectName: scope.subject,
+      chapterId: cleanChapter.toLowerCase().replace(/\s+/g, '-'),
+      chapterName: cleanChapter,
+      topicId:
+        scope.studyMode === 'full_chapter'
+          ? `kp_chapter_${scope.classLevel}_${cleanChapter.toLowerCase().replace(/[^a-z0-9]/g, '_')}`
+          : `custom_${cleanTopic.toLowerCase().replace(/[^a-z0-9]/g, '_')}`,
+      topicName:
+        scope.studyMode === 'full_chapter'
+          ? `${cleanChapter} (Full Chapter — ${scope.classLevel} KP)`
+          : cleanTopic,
+      studyMode: scope.studyMode,
+      classLevel: scope.studyMode === 'full_chapter' ? scope.classLevel : undefined,
       sessionId: `tms_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`
     };
     onStartMastery(context);
@@ -160,9 +191,16 @@ export const TopicMasteryLauncher: React.FC<TopicMasteryLauncherProps> = ({
                   className="text-left p-3.5 rounded-lg bg-slate-50 dark:bg-slate-950/65 border border-slate-200/70 dark:border-white/10 hover:border-black/[0.14] dark:hover:border-white/[0.14] dark:hover:border-[#22C997] dark:border-[#22C997] transition-colors space-y-2 cursor-pointer"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">
-                      {sAny.subjectName || session.subject}
-                    </span>
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">
+                        {sAny.subjectName || session.subject}
+                      </span>
+                      {session.studyMode === 'full_chapter' && (
+                        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#FFB703]/25 text-[#141416] dark:text-[#FFB703] shrink-0">
+                          {session.classLevel || '12th'} KP
+                        </span>
+                      )}
+                    </div>
                     <span className={`text-[11px] font-semibold ${score >= 80 ? 'text-[#22C997] dark:text-[#22C997]' : 'text-amber-600 dark:text-[#141416] dark:text-[#FFB703]'}`}>
                       {score}%
                     </span>
@@ -205,6 +243,7 @@ export const TopicMasteryLauncher: React.FC<TopicMasteryLauncherProps> = ({
                   setSelectedSubject(sub);
                   setSelectedChapter('');
                   setSelectedTopicId('');
+                  setScope(prev => ({ ...prev, subject: sub }));
                 }}
                 style={isSelected ? { backgroundColor: clayColor } : undefined}
                 className={`px-4 py-2 rounded-full text-xs font-bold transition-all active:scale-[0.98] shrink-0 cursor-pointer ${
@@ -220,26 +259,28 @@ export const TopicMasteryLauncher: React.FC<TopicMasteryLauncherProps> = ({
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          <div className="inline-flex p-0.5 rounded-lg studio-btn-secondary">
+          <div className="inline-flex p-1 rounded-xl studio-well">
             <button
-              onClick={() => setMode('syllabus')}
-              className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
-                mode === 'syllabus'
-                  ? 'bg-white/90 dark:bg-slate-800/90 text-slate-900 dark:text-white shadow-sm'
+              onClick={() => setMode('scope')}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer inline-flex items-center gap-1.5 ${
+                mode === 'scope'
+                  ? 'clay-mint shadow-sm'
                   : 'text-slate-500 dark:text-slate-400'
               }`}
             >
-              Syllabus
+              <Layers className="w-3.5 h-3.5" />
+              <span>Topic / Full Chapter</span>
             </button>
             <button
-              onClick={() => setMode('custom')}
-              className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
-                mode === 'custom'
-                  ? 'bg-white/90 dark:bg-slate-800/90 text-slate-900 dark:text-white shadow-sm'
+              onClick={() => setMode('syllabus')}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer inline-flex items-center gap-1.5 ${
+                mode === 'syllabus'
+                  ? 'clay-mint shadow-sm'
                   : 'text-slate-500 dark:text-slate-400'
               }`}
             >
-              Custom Topic
+              <BookOpen className="w-3.5 h-3.5" />
+              <span>PMDC Syllabus</span>
             </button>
           </div>
 
@@ -255,59 +296,36 @@ export const TopicMasteryLauncher: React.FC<TopicMasteryLauncherProps> = ({
         </div>
       </div>
 
-      {/* Mode A: Custom Topic Creator */}
-      {mode === 'custom' ? (
-        <form
-          onSubmit={handleLaunchCustom}
-          className="studio-card rounded-xl p-6 space-y-5 max-w-2xl"
-        >
+      {/* Mode A: Shared 2-Mode Study Scope Selector (Specific Topic OR Full KP Board Chapter) */}
+      {mode === 'scope' ? (
+        <div className="studio-card rounded-2xl p-5 sm:p-6 space-y-5 max-w-3xl">
           <div>
-            <h3 className="text-base font-semibold text-slate-900 dark:text-white">
-              Start Any Custom {selectedSubject} Topic
+            <h3 className="font-display text-lg font-extrabold text-[#141416] dark:text-[#F5F2EB]">
+              Start Topic Mastery
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-              Enter any concept to generate smart notes, formulas, a mind map, practice MCQs, flashcards, and a final mastery test.
+            <p className="text-xs text-[#5A5854] dark:text-[#9A968E] mt-1">
+              Master a specific subtopic or run the complete KP Textbook Board (BISE Swat) chapter sequence through our 6-step progression.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
-            <div className="sm:col-span-8 space-y-1.5">
-              <label className="text-xs font-medium text-slate-700 dark:text-slate-300 block">
-                Topic Name
-              </label>
-              <input
-                type="text"
-                value={customTopicName}
-                onChange={e => setCustomTopicName(e.target.value)}
-                placeholder="e.g. Action Potential, SN1 vs SN2, Doppler Effect..."
-                className="w-full px-3.5 py-2.5 rounded-lg studio-well border border-slate-200/70 dark:border-white/10 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-[#22C997] dark:focus:border-[#22C997]"
-              />
-            </div>
-            <div className="sm:col-span-4 space-y-1.5">
-              <label className="text-xs font-medium text-slate-700 dark:text-slate-300 block">
-                Chapter (Optional)
-              </label>
-              <input
-                type="text"
-                value={customChapterName}
-                onChange={e => setCustomChapterName(e.target.value)}
-                placeholder={activeChapter || 'General Unit'}
-                className="w-full px-3.5 py-2.5 rounded-lg studio-well border border-slate-200/70 dark:border-white/10 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-[#22C997] dark:focus:border-[#22C997]"
-              />
-            </div>
-          </div>
-
-          <div className="flex justify-end">
-            <button
-              type="submit"
-              disabled={!customTopicName.trim()}
-              className="px-5 py-2.5 rounded-lg studio-btn-primary disabled:opacity-40 text-sm font-medium inline-flex items-center gap-2 transition-colors cursor-pointer"
-            >
-              <Sparkles className="w-4 h-4" />
-              <span>Start Mastery Session</span>
-            </button>
-          </div>
-        </form>
+          <StudyScopeSelector
+            value={scope}
+            onChange={(next) => {
+              setScope(next);
+              if (next.subject !== selectedSubject) {
+                setSelectedSubject(next.subject);
+                setSelectedChapter('');
+              }
+            }}
+            accent="mint"
+            submitLabel={
+              scope.studyMode === 'full_chapter'
+                ? `Start Full ${scope.classLevel} KP Chapter`
+                : 'Start 6-Step Topic Mastery'
+            }
+            onSubmit={handleLaunchScope}
+          />
+        </div>
       ) : (
         /* Mode B: Clean Subject -> Chapter -> Topic Browser */
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
@@ -372,8 +390,14 @@ export const TopicMasteryLauncher: React.FC<TopicMasteryLauncherProps> = ({
                 </p>
                 <button
                   onClick={() => {
-                    setCustomTopicName(searchQuery);
-                    setMode('custom');
+                    setScope(prev => ({
+                      ...prev,
+                      studyMode: 'single_topic',
+                      subject: selectedSubject,
+                      chapterName: activeChapter || prev.chapterName,
+                      topicName: searchQuery
+                    }));
+                    setMode('scope');
                   }}
                   className="px-4 py-2 rounded-lg studio-btn-primary text-xs font-medium cursor-pointer"
                 >

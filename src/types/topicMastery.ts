@@ -55,6 +55,8 @@ export interface TopicMasteryContext {
   topicId: string;
   topicName: string;
   sessionId: string;
+  studyMode?: 'single_topic' | 'full_chapter';
+  classLevel?: '11th' | '12th';
 }
 
 export interface TopicMasteryMCQResult {
@@ -84,8 +86,19 @@ export interface TopicMasteryFinalTestResult {
   questions: MCQQuestion[];
 }
 
+export interface ChapterSequenceSection {
+  headingNumber: string;
+  title: string;
+  summary: string;
+  subtopics?: string[];
+  keyFormulas?: string[];
+  derivations?: string[];
+  examples?: string[];
+}
+
 export interface TopicMasteryStageData {
   notes?: string[];
+  chapterSequence?: ChapterSequenceSection[];
   formulas?: FormulaItem[];
   reactions?: ReactionItem[];
   definitions?: DefinitionItem[];
@@ -108,6 +121,8 @@ export interface TopicMasterySession {
   topicId: string;
   topic: string;
   topicName: string;
+  studyMode?: 'single_topic' | 'full_chapter';
+  classLevel?: '11th' | '12th';
   status: 'in_progress' | 'completed' | 'abandoned' | 'not_started';
   currentStage: TopicMasteryStageId;
   completedStages: TopicMasteryStageId[];

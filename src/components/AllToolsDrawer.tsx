@@ -53,9 +53,9 @@ export const AllToolsDrawer: React.FC<AllToolsDrawerProps> = ({
       title: 'Learn',
       tiles: [
         {
-          label: 'Topic Mastery',
-          subtitle: '6-step guided mastery flow',
-          icon: BookOpen,
+          label: 'Topic Mastery ★',
+          subtitle: 'Topic or Full KP Board chapter',
+          icon: Target,
           onClick: () => go('topic_mastery')
         },
         {

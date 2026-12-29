@@ -338,6 +338,8 @@ export function normalizeTopicMasterySession(raw: Partial<TopicMasterySession> |
     topicId: raw.topicId || topicName.toLowerCase().replace(/[^a-z0-9]/g, '_'),
     topic: topicName,
     topicName,
+    studyMode: raw.studyMode === 'full_chapter' ? 'full_chapter' : 'single_topic',
+    classLevel: raw.classLevel === '11th' || raw.classLevel === '12th' ? raw.classLevel : undefined,
     status: raw.status === 'completed' ? 'completed' : raw.status === 'abandoned' ? 'abandoned' : 'in_progress',
     currentStage: normalizeStageId(raw.currentStage),
     completedStages: normalizedCompleted,

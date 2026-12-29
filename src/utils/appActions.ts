@@ -7,7 +7,8 @@ export type AppActionType =
   | 'open_saved_mcqs'
   | 'open_session_history'
   | 'ask_ai_tutor_prompt'
-  | 'quiz_topic';
+  | 'quiz_topic'
+  | 'open_topic_mastery_subject';
 
 export interface AppActionEventDetail {
   type: AppActionType;

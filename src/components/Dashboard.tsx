@@ -30,7 +30,8 @@ import {
   BookMarked,
   Camera,
   FolderOpen,
-  Atom
+  Atom,
+  Target
 } from 'lucide-react';
 import { dispatchAppAction } from '../utils/appActions';
 import type { User } from '../lib/firebase';
@@ -394,10 +395,17 @@ export const Dashboard: React.FC<DashboardProps> = ({
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <button
               onClick={() => setActiveTab('topic_mastery')}
-              className="px-6 py-3 rounded-full clay-pill-marigold text-sm inline-flex items-center gap-2 cursor-pointer"
+              className="px-6 py-3 rounded-full clay-mint text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer"
+            >
+              <Target className="w-4 h-4" strokeWidth={2.25} />
+              <span>Topic Mastery</span>
+              <ArrowRight className="w-4 h-4" strokeWidth={2.25} />
+            </button>
+            <button
+              onClick={() => setActiveTab('topic_mastery')}
+              className="px-5 py-3 rounded-full clay-pill-marigold text-sm inline-flex items-center gap-2 cursor-pointer"
             >
               <span>Continue Last Session</span>
-              <ArrowRight className="w-4 h-4" strokeWidth={2.25} />
             </button>
             <button
               onClick={() => setActiveTab('simple_ai_quiz')}
@@ -528,7 +536,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
               <button
                 key={tile.name}
                 type="button"
-                onClick={() => setActiveTab('topic_mastery')}
+                onClick={() => {
+                  dispatchAppAction('open_topic_mastery_subject', { subject: tile.name });
+                  setActiveTab('topic_mastery');
+                }}
                 style={{ backgroundColor: tile.bg }}
                 className={`${tile.span} clay-block p-5 sm:p-6 text-left flex flex-col justify-between gap-4 min-h-[144px] cursor-pointer text-[#141416]`}
               >
@@ -584,11 +595,12 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
             {[
-              { label: 'Log Page', icon: BookMarked, onClick: () => setActiveTab('book_tracker') },
-              { label: 'Snap Doubt', icon: Camera, onClick: () => dispatchAppAction('open_snap_doubt') },
-              { label: 'Saved MCQs', icon: FolderOpen, onClick: () => dispatchAppAction('open_saved_mcqs') },
-              { label: 'Mistakes', icon: AlertTriangle, onClick: () => setActiveTab('mistake_book') },
-              { label: 'Constants', icon: Atom, onClick: () => dispatchAppAction('open_constants') }
+              { label: 'Topic Mastery', icon: Target, featured: true, onClick: () => setActiveTab('topic_mastery') },
+              { label: 'Log Page', icon: BookMarked, featured: false, onClick: () => setActiveTab('book_tracker') },
+              { label: 'Snap Doubt', icon: Camera, featured: false, onClick: () => dispatchAppAction('open_snap_doubt') },
+              { label: 'Saved MCQs', icon: FolderOpen, featured: false, onClick: () => dispatchAppAction('open_saved_mcqs') },
+              { label: 'Mistakes', icon: AlertTriangle, featured: false, onClick: () => setActiveTab('mistake_book') },
+              { label: 'Constants', icon: Atom, featured: false, onClick: () => dispatchAppAction('open_constants') }
             ].map((act) => {
               const Icon = act.icon;
               return (
@@ -596,10 +608,17 @@ export const Dashboard: React.FC<DashboardProps> = ({
                   key={act.label}
                   type="button"
                   onClick={act.onClick}
-                  className="p-2.5 rounded-2xl studio-well hover:border-black/20 dark:hover:border-white/20 flex flex-col items-center justify-center text-center gap-1.5 min-h-[68px] transition-transform active:scale-[0.98] cursor-pointer"
+                  className={`p-2.5 rounded-2xl flex flex-col items-center justify-center text-center gap-1.5 min-h-[68px] transition-transform active:scale-[0.98] cursor-pointer ${
+                    act.featured
+                      ? 'clay-mint font-extrabold'
+                      : 'studio-well hover:border-black/20 dark:hover:border-white/20'
+                  }`}
                 >
-                  <Icon className="w-4 h-4 text-[#141416] dark:text-[#FFB703]" strokeWidth={1.75} />
-                  <span className="text-[11px] font-semibold text-[#141416] dark:text-[#F5F2EB] leading-tight">
+                  <Icon
+                    className={`w-4 h-4 ${act.featured ? 'text-[#141416]' : 'text-[#141416] dark:text-[#FFB703]'}`}
+                    strokeWidth={1.85}
+                  />
+                  <span className={`text-[11px] leading-tight ${act.featured ? 'font-extrabold text-[#141416]' : 'font-semibold text-[#141416] dark:text-[#F5F2EB]'}`}>
                     {act.label}
                   </span>
                 </button>

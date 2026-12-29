@@ -32,6 +32,12 @@ import {
 import { aiFetch, getAiFriendlyMessage, isAiRequestCancelled } from '../../lib/aiRequest';
 import { useAiRequestAction } from '../../lib/useAiRequestAction';
 import { AiActionStatus } from '../AiActionStatus';
+import {
+  StudyScopeSelector,
+  StudyScopeMode,
+  KPClassLevel,
+  isStudyScopeValid
+} from '../shared/StudyScopeSelector';
 import { 
   saveUserPrismSession, 
   subscribeToUserPrismSessions, 
@@ -81,6 +87,9 @@ export const PrismWorkspace: React.FC<PrismWorkspaceProps> = ({
     }
   };
   const [topic, setTopic] = useState<string>('');
+  const [chapterName, setChapterName] = useState<string>('');
+  const [studyMode, setStudyMode] = useState<StudyScopeMode>('single_topic');
+  const [classLevel, setClassLevel] = useState<KPClassLevel>('12th');
   const [textbookContent, setTextbookContent] = useState<string>('');
   const [examReferences, setExamReferences] = useState<string>('');
   const [externalSnippets, setExternalSnippets] = useState<string>('');
@@ -130,6 +139,8 @@ export const PrismWorkspace: React.FC<PrismWorkspaceProps> = ({
   // Pre-fill quick preset topics
   const handleSelectPreset = (presetSubject: SubjectType, presetTopic: string, presetText: string, presetExam: string, presetExternal = '') => {
     handleSubjectChange(presetSubject, true);
+    setStudyMode('single_topic');
+    setChapterName(presetTopic);
     setTopic(presetTopic);
     setTextbookContent(presetText);
     setExamReferences(presetExam);
@@ -160,9 +171,21 @@ export const PrismWorkspace: React.FC<PrismWorkspaceProps> = ({
   };
 
   // Run PRISM Synthesis
+  const scopeValid = isStudyScopeValid({
+    studyMode,
+    subject,
+    classLevel,
+    chapterName,
+    topicName: topic
+  });
+
   const handleRunPrismSynthesis = async () => {
-    const cleanTopic = topic.trim();
-    if (prismAction.isLoading || !cleanTopic) return;
+    const cleanChapter = chapterName.trim();
+    const cleanTopic =
+      studyMode === 'full_chapter'
+        ? `${cleanChapter} (Full Chapter — ${classLevel} KP Board)`
+        : topic.trim();
+    if (prismAction.isLoading || !scopeValid || !cleanTopic) return;
 
     setPrismError(null);
     setKnowledgeLayer(null);
@@ -183,6 +206,9 @@ export const PrismWorkspace: React.FC<PrismWorkspaceProps> = ({
             body: JSON.stringify({
               subject,
               topic: cleanTopic,
+              chapterName: cleanChapter,
+              studyMode,
+              classLevel,
               excerpt: textbookContent.trim(),
               textbookContent: textbookContent.trim(),
               examReferences: examReferences.trim(),
@@ -364,39 +390,37 @@ export const PrismWorkspace: React.FC<PrismWorkspaceProps> = ({
           <div className="lg:col-span-8 space-y-5 bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-xl">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
               <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                <FileText className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
-                Study Topic & Source Excerpts
+                <FileText className="w-4 h-4 text-[#22C997]" />
+                Study Scope & Source Excerpts
               </h3>
-
-              {/* Subject Selector */}
-              <div className="flex items-center gap-1">
-                {(['Biology', 'Chemistry', 'Physics'] as SubjectType[]).map(subj => (
-                  <button
-                    key={subj}
-                    onClick={() => handleSubjectChange(subj)}
-                    className={`px-3 py-1 rounded-lg text-xs font-bold transition-all ${
-                      subject === subj
-                        ? 'bg-[#22C997] text-slate-950 font-black'
-                        : 'bg-slate-950 text-slate-400 hover:text-white border border-slate-800'
-                    }`}
-                  >
-                    {subj}
-                  </button>
-                ))}
-              </div>
             </div>
 
-            {/* Topic Input */}
-            <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-300">Topic or Concept Name:</label>
-              <input
-                type="text"
-                value={topic}
-                onChange={(e) => setTopic(e.target.value)}
-                placeholder="e.g. Chemical Equilibrium / Fluid Mosaic Model / Projectile Motion"
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#22C997] font-semibold"
-              />
-            </div>
+            {/* Shared 2-Mode Study Scope Selector */}
+            <StudyScopeSelector
+              value={{
+                studyMode,
+                subject,
+                classLevel,
+                chapterName,
+                topicName: topic
+              }}
+              onChange={(next) => {
+                if (next.subject !== subject) {
+                  handleSubjectChange(next.subject);
+                }
+                setStudyMode(next.studyMode);
+                setClassLevel(next.classLevel);
+                setChapterName(next.chapterName);
+                setTopic(next.topicName);
+              }}
+              subjects={['Biology', 'Chemistry', 'Physics']}
+              accent="lavender"
+              helperHint={
+                studyMode === 'full_chapter'
+                  ? `PRISM will synthesize the entire ${classLevel} KP Board chapter in exact sequence (Claims/Exceptions, Mind Map, Flashcards, Mnemonics, Formulas & Reactions).`
+                  : 'PRISM will audit and synthesize verified claims strictly for this topic within the given chapter.'
+              }
+            />
 
             {/* Optional Reference Paste Toggle (Simplified from 3 large boxes) */}
             <div className="space-y-2">
@@ -457,8 +481,8 @@ export const PrismWorkspace: React.FC<PrismWorkspaceProps> = ({
 
               <button
                 onClick={handleRunPrismSynthesis}
-                disabled={prismAction.isLoading || !topic.trim()}
-                className="px-6 py-3 bg-gradient-to-r from-[#22C997] via-teal-400 to-emerald-400 hover:scale-105 text-slate-950 font-black rounded-xl text-xs shadow-xl shadow-[#22C997] flex items-center justify-center gap-2 transition-transform disabled:opacity-50 disabled:cursor-not-allowed"
+                disabled={prismAction.isLoading || !scopeValid}
+                className="px-6 py-3 bg-gradient-to-r from-[#22C997] via-teal-400 to-emerald-400 hover:scale-105 text-slate-950 font-black rounded-xl text-xs shadow-xl shadow-[#22C997] flex items-center justify-center gap-2 transition-transform disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
               >
                 {prismAction.isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
                 <span>{prismAction.isLoading ? 'Synthesizing Knowledge...' : 'Execute PRISM Synthesis'}</span>

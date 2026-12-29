@@ -1,7 +1,7 @@
 import React from 'react';
 import {
   Home,
-  BookOpen,
+  Target,
   FileQuestion,
   RotateCcw,
   Bot,
@@ -48,7 +48,7 @@ export const NAV_CATEGORIES: NavCategory[] = [
     icon: Home,
     items: [
       { id: 'dashboard', label: 'Home', icon: Home },
-      { id: 'topic_mastery', label: 'Study', icon: BookOpen },
+      { id: 'topic_mastery', label: 'Topic Mastery', icon: Target },
       { id: 'simple_ai_quiz', label: 'Quiz & MCQ Bank', icon: FileQuestion },
       { id: 'review', label: 'Mistake Book', icon: RotateCcw },
       { id: 'ai', label: 'AI Tutor & PRISM', icon: Bot }

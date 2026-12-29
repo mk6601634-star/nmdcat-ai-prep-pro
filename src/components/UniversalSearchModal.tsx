@@ -86,6 +86,16 @@ export const UniversalSearchModal: React.FC<UniversalSearchModalProps> = ({
   const allItems = useMemo<CommandItem[]>(() => {
     const items: CommandItem[] = [
       {
+        id: 'act-topic-mastery',
+        category: 'Direct Actions',
+        title: 'Topic Mastery (Specific Topic or Full KP Board Chapter)',
+        subtitle: '6-step guided mastery flow for any subject or KP Textbook chapter',
+        keywords: 'topic mastery chapter kp board study notes formulas flashcards',
+        targetTab: 'topic_mastery',
+        icon: BookOpen,
+        badge: 'Featured'
+      },
+      {
         id: 'act-constants',
         category: 'Direct Actions',
         title: 'Open Physics & Chemistry Constants / SI Units',

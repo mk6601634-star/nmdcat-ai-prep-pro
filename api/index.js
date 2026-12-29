@@ -2505,9 +2505,20 @@ app.post("/api/generate-textbook-study-suite", async (req, res) => {
 });
 app.post("/api/multilevel-notes", async (req, res) => {
   try {
-    const { topicName, subject, unit = "General" } = req.body;
-    if (!topicName) {
-      return res.status(400).json({ error: "topicName is required" });
+    const {
+      topicName,
+      topic,
+      subject,
+      unit = "General",
+      chapter,
+      studyMode = "single_topic",
+      classLevel = "12th"
+    } = req.body;
+    const effectiveTopic = (topicName || topic || chapter || "").trim();
+    const effectiveChapter = (chapter || unit || effectiveTopic || "General").trim();
+    const isFullChapter = studyMode === "full_chapter";
+    if (!effectiveTopic) {
+      return res.status(400).json({ error: "topicName or chapter is required" });
     }
     const subjectValidation = validateSubjectParam(subject, true);
     if (!subjectValidation.valid) {
@@ -2517,14 +2528,47 @@ app.post("/api/multilevel-notes", async (req, res) => {
       });
     }
     const validatedSubject = subjectValidation.subject;
-    const prompt = `You are an expert NMDCAT professor and medical doctor.
-Generate comprehensive, 5-level tiered educational notes for:
+    const prompt = isFullChapter ? `You are an expert Pakistani FSc / NMDCAT professor specializing in the KP Textbook Board (BISE Swat / Peshawar) syllabus.
+Generate the COMPLETE, EXACT KP Textbook Board chapter sequence for:
 SUBJECT: ${validatedSubject.toUpperCase()} (AUTHORITATIVE)
-Unit / Chapter: ${unit}
-Topic: ${topicName}
+CLASS: ${classLevel} FSc (KP Textbook Board / BISE Swat)
+CHAPTER: ${effectiveChapter}
 
-Produce distinct, rich content for each of the 5 levels in JSON format:
+Return ONLY valid JSON with this exact schema:
 {
+  "chapterSequence": [
+    {
+      "headingNumber": "12.1",
+      "title": "Exact KP Board section heading in textbook order",
+      "summary": "Clear 2-3 sentence conceptual explanation aligned with KP Board & PMDC NMDCAT",
+      "subtopics": ["Sub-heading 1", "Sub-heading 2"],
+      "keyFormulas": ["Key formula / equation with units (if applicable)"],
+      "derivations": ["Important derivation or mechanism step"],
+      "examples": ["Worked example or high-yield NMDCAT exam trap"]
+    }
+  ],
+  "keyPoints": [
+    "6 to 10 high-yield PMDC NMDCAT takeaways spanning the entire chapter in sequence"
+  ],
+  "explanations": {
+    "basic": "Chapter-level overview and intuition.",
+    "intermediate": "KP FSc textbook depth.",
+    "advanced": "Exceptions and conceptual traps across the chapter.",
+    "nmdcatLevel": "High-yield NMDCAT past-paper focus for this chapter.",
+    "medicalLevel": "Clinical / applied relevance."
+  }
+}
+Provide 6 to 10 sequential sections in chapterSequence covering the full chapter from start to finish in exact KP Textbook Board order.` : `You are an expert NMDCAT professor and medical doctor.
+Generate comprehensive, 5-level tiered educational notes and high-yield bullet points for:
+SUBJECT: ${validatedSubject.toUpperCase()} (AUTHORITATIVE)
+Unit / Chapter: ${effectiveChapter}
+Topic: ${effectiveTopic}
+
+Produce distinct, rich content in JSON format:
+{
+  "keyPoints": [
+    "6 to 8 crisp, high-yield PMDC NMDCAT exam points strictly for ${effectiveTopic} in chapter ${effectiveChapter}"
+  ],
   "basic": "Foundational concept introduction with simple everyday analogies and core definitions.",
   "intermediate": "FSc textbook level depth, equations, and mechanisms.",
   "advanced": "Deep conceptual mechanism analysis, exceptions, and molecular-level insights.",
@@ -2534,15 +2578,19 @@ Produce distinct, rich content for each of the 5 levels in JSON format:
 Return ONLY valid JSON.`;
     const result = await callWithFallback({
       prompt,
-      temperature: 0.7,
-      maxTokens: 4096,
+      temperature: 0.6,
+      maxTokens: 6144,
       jsonMode: true
     });
     const parsed = extractJsonFromText(result.text) || {};
     const explanations = parsed.explanations || parsed;
+    const keyPoints = Array.isArray(parsed.keyPoints) ? parsed.keyPoints : [];
+    const chapterSequence = Array.isArray(parsed.chapterSequence) ? parsed.chapterSequence : [];
     res.json({
       success: true,
       explanations,
+      keyPoints,
+      chapterSequence,
       provider: result.provider
     });
   } catch (error) {
@@ -3236,7 +3284,17 @@ Return ONLY valid JSON.`;
 });
 app.post("/api/generate-quiz-simple", async (req, res) => {
   try {
-    const { subject, topic, chapter = "", pageRange = "", difficultyMode = "NORMAL", quantity = 5, edgeCaseMode = false } = req.body;
+    const {
+      subject,
+      topic,
+      chapter = "",
+      pageRange = "",
+      studyMode = "single_topic",
+      classLevel = "12th",
+      difficultyMode = "NORMAL",
+      quantity = 5,
+      edgeCaseMode = false
+    } = req.body;
     const subjectValidation = validateSubjectParam(subject, true);
     if (!subjectValidation.valid) {
       return res.status(subjectValidation.status).json({
@@ -3275,16 +3333,23 @@ PHYSICAL TEXTBOOK READING CHECK CONTEXT:
 - Textbook Pages Just Read: ${pageRange || "Current Section"}
 - Focus STRICTLY on verifying comprehension of the concepts, definitions, formulas, and exceptions in "${topic}"${pageRange ? ` (${pageRange})` : ""}.
 ` : "";
+    const fullChapterInstruction = studyMode === "full_chapter" ? `
+FULL CHAPTER COVERAGE MODE \u2014 KP TEXTBOOK BOARD / BISE SWAT (${classLevel} FSc) (MANDATORY):
+- Cover the ENTIRE chapter "${chapter || topic}" in exact KP Textbook Board textbook order from the first heading to the last heading.
+- Distribute the ${quantity} MCQs evenly across DIFFERENT sub-topics, headings, derivations, formulas, and exceptions in this chapter.
+- NEVER repeat multiple questions from only one sub-topic; tag each question's "concept" field with its exact chapter section/sub-topic in sequential order.
+` : "";
     const prompt = `You are an expert NMDCAT question generator for Pakistani medical college entrance tests.
 
 Generate ${quantity} multiple-choice questions for:
 SUBJECT: ${validatedSubject.toUpperCase()} (AUTHORITATIVE)
 Topic: ${topic}${chapter ? `
-Chapter: ${chapter}` : ""}${pageRange ? `
+Chapter: ${chapter}` : ""}${studyMode === "full_chapter" ? `
+Board & Class: ${classLevel} FSc \u2014 KP Textbook Board (BISE Swat)` : ""}${pageRange ? `
 Pages Read: ${pageRange}` : ""}
 Difficulty Mode: ${difficultyMode}${edgeCaseMode ? " (TRAPS & EXCEPTIONS RAPID-FIRE)" : ""}
 
-${difficultyInstruction}${edgeCaseInstruction}${readingSectionContext}
+${difficultyInstruction}${edgeCaseInstruction}${fullChapterInstruction}${readingSectionContext}
 
 CRITICAL REQUIREMENTS:
 1. Exactly ONE option must be correct (A, B, C, or D).
@@ -4071,6 +4136,9 @@ app.post("/api/prism/synthesize", async (req, res) => {
     const {
       subject,
       topic,
+      chapterName = "",
+      studyMode = "single_topic",
+      classLevel = "12th",
       excerpt = "",
       textbookContent = "",
       examReferences = "",
@@ -4080,6 +4148,7 @@ app.post("/api/prism/synthesize", async (req, res) => {
     } = req.body || {};
     const effectiveExcerpt = (textbookContent || excerpt || "").trim();
     const effectiveMode = mode || generationMode || "ADVANCED";
+    const isFullChapter = studyMode === "full_chapter";
     const subjectVal = validateSubjectParam(subject, false);
     if (!subjectVal.valid) {
       return res.status(400).json({ error: subjectVal.error, message: subjectVal.message });
@@ -4100,8 +4169,11 @@ CORE LAW:
 
 INPUT SPECIFICATIONS:
 - Subject: ${validatedSubject} (STRICT SUBJECT LOCK \u2014 EVERY claim, MCQ, flashcard, formula, reaction, and mind-map node MUST strictly belong to ${validatedSubject}: "${topic}". NEVER output unrelated subjects or generic Biology examples.)
-- Topic: ${topic}
-- Prescribed Textbook Content: ${effectiveExcerpt ? effectiveExcerpt : "Standard PMDC / Provincial FSc " + validatedSubject + " Textbook curriculum coverage for " + topic}
+- Study Scope: ${isFullChapter ? `FULL CHAPTER (${classLevel} FSc \u2014 KP Textbook Board / BISE Swat Sequence)` : `Specific Topic / Subtopic${chapterName ? ` within Chapter "${chapterName}"` : ""}`}
+- Topic / Chapter: ${topic}${chapterName && !isFullChapter ? `
+- Chapter Context: ${chapterName}` : ""}
+${isFullChapter ? `- FULL CHAPTER SEQUENCE REQUIREMENT: Synthesize the ENTIRE ${classLevel} KP Textbook Board chapter "${chapterName || topic}" in exact textbook order from start to finish. Ensure Claims & Exceptions, Mind Map branches, Flashcards, Mnemonics, Formulas, and Reactions span ALL major headings of the chapter sequentially rather than just the introduction.
+` : ""}- Prescribed Textbook Content: ${effectiveExcerpt ? effectiveExcerpt : "Standard KP Textbook Board (BISE Swat) / PMDC FSc " + validatedSubject + " curriculum coverage for " + topic}
 - Official Exam References: ${examReferences ? examReferences : "PMDC NMDCAT " + validatedSubject + " Syllabus guidelines & past exam standards for " + topic}
 - External Scientific Context: ${externalSnippets ? externalSnippets : "Standard peer-reviewed " + validatedSubject + " literature for " + topic}
 - Generation Mode: ${effectiveMode}
