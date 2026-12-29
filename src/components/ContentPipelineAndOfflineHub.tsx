@@ -205,7 +205,7 @@ export const ContentPipelineAndOfflineHub: React.FC = () => {
           <div className="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 space-y-4">
             <div>
               <h3 className="font-bold text-white text-base flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-amber-400" />
+                <ShieldCheck className="w-4 h-4 text-[#141416] dark:text-[#FFB703]" />
                 <span>Human Verification & Version Control Queue</span>
               </h3>
               <p className="text-xs text-slate-400 mt-0.5">
@@ -219,7 +219,7 @@ export const ContentPipelineAndOfflineHub: React.FC = () => {
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-white">{item.title}</span>
                     <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${
-                      item.status === 'Verified' ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30' : 'bg-amber-500/10 text-amber-400 border border-amber-500/30'
+                      item.status === 'Verified' ? 'bg-emerald-500/10 text-[#141416] dark:text-[#22C997] border border-[#22C997]/30' : 'bg-amber-500/10 text-[#141416] dark:text-[#FFB703] border border-[#FFB703]/30'
                     }`}>
                       {item.status}
                     </span>
@@ -244,7 +244,7 @@ export const ContentPipelineAndOfflineHub: React.FC = () => {
                         onClick={() => {
                           setVerificationQueue(prev => prev.map(q => q.id === item.id ? { ...q, status: 'Verified' } : q));
                         }}
-                        className="flex-1 py-1.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold rounded-lg text-[11px]"
+                        className="flex-1 py-1.5 clay-mint font-bold rounded-lg text-[11px]"
                       >
                         Approve & Publish to Master Bank
                       </button>
@@ -263,7 +263,7 @@ export const ContentPipelineAndOfflineHub: React.FC = () => {
           <div className="flex items-center justify-between border-b border-slate-800 pb-3">
             <div>
               <h3 className="font-bold text-white text-base flex items-center gap-2">
-                <WifiOff className="w-4 h-4 text-emerald-400" />
+                <WifiOff className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
                 <span>Offline Final Week Revision Package</span>
               </h3>
               <p className="text-xs text-slate-400 mt-0.5">
@@ -303,7 +303,7 @@ export const ContentPipelineAndOfflineHub: React.FC = () => {
             <button
               onClick={handleDownloadFinalWeekPackage}
               disabled={isDownloadingPackage}
-              className="w-full py-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs rounded-xl shadow-lg flex items-center justify-center gap-2"
+              className="w-full py-3 clay-mint font-bold text-xs rounded-xl shadow-lg flex items-center justify-center gap-2"
             >
               <Download className="w-4 h-4" />
               <span>{isDownloadingPackage ? `Downloading Package (${downloadProgress}%)...` : 'Download Offline Emergency Package'}</span>
@@ -318,7 +318,7 @@ export const ContentPipelineAndOfflineHub: React.FC = () => {
           <div className="flex items-center justify-between border-b border-slate-800 pb-3">
             <div>
               <h3 className="font-bold text-white text-base flex items-center gap-2">
-                <HardDrive className="w-4 h-4 text-indigo-400" />
+                <HardDrive className="w-4 h-4 text-[#141416] dark:text-[#BCA7FF]" />
                 <span>Cloud Synchronization & Multi-Device State</span>
               </h3>
               <p className="text-xs text-slate-400">
@@ -329,7 +329,7 @@ export const ContentPipelineAndOfflineHub: React.FC = () => {
             <button
               onClick={handleManualCloudSync}
               disabled={isSyncing}
-              className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs rounded-xl flex items-center gap-2"
+              className="px-4 py-2 clay-pill-marigold font-bold text-xs rounded-xl flex items-center gap-2"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin' : ''}`} />
               <span>{isSyncing ? 'Syncing Cloud...' : 'Sync Cloud Data Now'}</span>
@@ -339,7 +339,7 @@ export const ContentPipelineAndOfflineHub: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
             <div className="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-1">
               <span className="text-slate-400 block">Cloud Backup Status</span>
-              <span className="text-sm font-bold text-emerald-400 flex items-center gap-1">
+              <span className="text-sm font-bold text-[#141416] dark:text-[#22C997] flex items-center gap-1">
                 <CheckCircle className="w-4 h-4" />
                 <span>Backed Up</span>
               </span>
@@ -354,7 +354,7 @@ export const ContentPipelineAndOfflineHub: React.FC = () => {
 
             <div className="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-1">
               <span className="text-slate-400 block">Security & Role Auth</span>
-              <span className="text-sm font-bold text-indigo-300">Student Account (Full Access)</span>
+              <span className="text-sm font-bold text-[#141416] dark:text-[#BCA7FF]">Student Account (Full Access)</span>
               <span className="text-[10px] text-slate-500 block">Role-based Access Active</span>
             </div>
           </div>

@@ -136,9 +136,9 @@ export const MistakeVault: React.FC<MistakeVaultProps> = ({
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 overflow-hidden rounded-[28px] border border-amber-500/20 bg-gradient-to-br from-amber-950/80 via-slate-900 to-slate-950 p-6 shadow-[0_24px_80px_-32px_rgba(245,158,11,0.35)]">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 overflow-hidden rounded-[28px] border border-[#FFB703]/20 bg-gradient-to-br from-amber-950/80 via-slate-900 to-slate-950 p-6 shadow-[0_24px_80px_-32px_rgba(245,158,11,0.35)]">
         <div>
-          <div className="mb-2 flex items-center gap-2 text-amber-300 text-[11px] font-semibold uppercase tracking-[0.25em]">
+          <div className="mb-2 flex items-center gap-2 text-[#141416] dark:text-[#FFB703] text-[11px] font-semibold uppercase tracking-[0.25em]">
             <Bookmark className="w-4 h-4" />
             <span>Personal Error Revision Log</span>
           </div>
@@ -165,10 +165,10 @@ export const MistakeVault: React.FC<MistakeVaultProps> = ({
       {retestMode && currentRetestItem && (
         <div 
           key={currentQuestionId}
-          className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-amber-500/30 shadow-xl max-w-2xl mx-auto space-y-6"
+          className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-[#FFB703]/30 shadow-xl max-w-2xl mx-auto space-y-6"
         >
           <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-            <span className="text-xs font-bold text-amber-400">
+            <span className="text-xs font-bold text-[#141416] dark:text-[#FFB703]">
               Mistake Re-Test: Question {retestIndex + 1} of {retestQueue.length}
             </span>
             <button
@@ -180,7 +180,7 @@ export const MistakeVault: React.FC<MistakeVaultProps> = ({
           </div>
 
           <div className="space-y-2">
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-emerald-400 border border-slate-700">
+            <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-[#141416] dark:text-[#22C997] border border-slate-700">
               {currentRetestItem.question.subject}
             </span>
             <div className="text-base font-bold text-white leading-relaxed">
@@ -195,8 +195,8 @@ export const MistakeVault: React.FC<MistakeVaultProps> = ({
 
               let btnStyle = 'bg-slate-800/80 border-slate-700/80 text-slate-300 hover:border-slate-600';
               if (isRetestAnswered) {
-                if (isCorrect) btnStyle = 'bg-emerald-500/20 border-emerald-500 text-emerald-200 font-semibold';
-                else if (isSelected) btnStyle = 'bg-rose-500/20 border-rose-500 text-rose-200 font-semibold';
+                if (isCorrect) btnStyle = 'bg-emerald-500/20 border-[#22C997] text-emerald-200 font-semibold';
+                else if (isSelected) btnStyle = 'bg-rose-500/20 border-[#FF5A6E] text-rose-200 font-semibold';
                 else btnStyle = 'bg-slate-800/40 border-slate-800 text-slate-500';
               }
 
@@ -213,8 +213,8 @@ export const MistakeVault: React.FC<MistakeVaultProps> = ({
                       <FormattedMathContent content={opt} className="inline-block" />
                     </div>
                   </div>
-                  {isRetestAnswered && isCorrect && <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 ml-2" />}
-                  {isRetestAnswered && isSelected && !isCorrect && <XCircle className="w-5 h-5 text-rose-400 shrink-0 ml-2" />}
+                  {isRetestAnswered && isCorrect && <CheckCircle2 className="w-5 h-5 text-[#141416] dark:text-[#22C997] shrink-0 ml-2" />}
+                  {isRetestAnswered && isSelected && !isCorrect && <XCircle className="w-5 h-5 text-[#FF5A6E] shrink-0 ml-2" />}
                 </button>
               );
             })}
@@ -222,7 +222,7 @@ export const MistakeVault: React.FC<MistakeVaultProps> = ({
 
           {isRetestAnswered && (
             <div className="p-4 bg-slate-800/60 rounded-xl border border-slate-700/50 space-y-2 text-xs">
-              <div className="font-bold text-emerald-400">Explanation:</div>
+              <div className="font-bold text-[#141416] dark:text-[#22C997]">Explanation:</div>
               <FormattedMathContent content={currentRetestItem.question.explanation} className="text-slate-300 leading-relaxed" />
             </div>
           )}
@@ -240,7 +240,7 @@ export const MistakeVault: React.FC<MistakeVaultProps> = ({
 
               <button
                 onClick={handleNextRetestQuestion}
-                className="flex items-center gap-1.5 px-6 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs hover:bg-amber-400 transition-colors"
+                className="flex items-center gap-1.5 px-6 py-2.5 rounded-xl clay-marigold font-bold text-xs hover:bg-amber-400 transition-colors"
               >
                 <span>{retestIndex < retestQueue.length - 1 ? 'Next Question' : 'Finish Re-Test'}</span>
                 <ChevronRight className="w-4 h-4" />
@@ -292,13 +292,13 @@ export const MistakeVault: React.FC<MistakeVaultProps> = ({
                 <div
                   key={item.questionId}
                   className={`bg-slate-900/90 p-5 rounded-2xl border transition-all space-y-4 ${
-                    item.isResolved ? 'border-slate-800 opacity-60' : 'border-slate-800 hover:border-amber-500/40'
+                    item.isResolved ? 'border-slate-800 opacity-60' : 'border-slate-800 hover:border-[#FFB703]/40'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-amber-400 border border-slate-700">
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-[#141416] dark:text-[#FFB703] border border-slate-700">
                           {item.question.subject}
                         </span>
                         <span className="text-[10px] text-slate-500">Added: {item.dateAdded}</span>
@@ -313,7 +313,7 @@ export const MistakeVault: React.FC<MistakeVaultProps> = ({
                         onClick={() => toggleResolve(item.questionId)}
                         className={`px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 transition-colors ${
                           item.isResolved
-                            ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                            ? 'bg-[#22C997]/25 text-[#141416] dark:text-[#22C997] border border-[#22C997]/30'
                             : 'bg-slate-800 text-slate-400 border border-slate-700 hover:text-white'
                         }`}
                       >
@@ -323,7 +323,7 @@ export const MistakeVault: React.FC<MistakeVaultProps> = ({
 
                       <button
                         onClick={() => deleteMistake(item.questionId)}
-                        className="p-1.5 text-slate-500 hover:text-rose-400 rounded-lg bg-slate-800/60 hover:bg-slate-800"
+                        className="p-1.5 text-slate-500 hover:text-[#FF5A6E] rounded-lg bg-slate-800/60 hover:bg-slate-800"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -334,8 +334,8 @@ export const MistakeVault: React.FC<MistakeVaultProps> = ({
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                     {item.question.options.map((opt, oIdx) => {
                       let optStyle = 'bg-slate-800/40 text-slate-400 border-slate-800';
-                      if (oIdx === item.question.correctIndex) optStyle = 'bg-emerald-500/20 text-emerald-200 border-emerald-500/50 font-semibold';
-                      if (oIdx === item.wrongAnswerIndex) optStyle = 'bg-rose-500/20 text-rose-200 border-rose-500/50 font-semibold';
+                      if (oIdx === item.question.correctIndex) optStyle = 'bg-[#22C997]/25 text-[#141416] dark:text-[#22C997] border-[#22C997]/50 font-semibold';
+                      if (oIdx === item.wrongAnswerIndex) optStyle = 'bg-[#FF5A6E]/25 text-[#141416] dark:text-[#FF5A6E] border-[#FF5A6E]/50 font-semibold';
 
                       return (
                         <div key={oIdx} className={`p-2.5 rounded-lg border flex items-center gap-2 ${optStyle}`}>
@@ -351,7 +351,7 @@ export const MistakeVault: React.FC<MistakeVaultProps> = ({
                   {/* Explanation */}
                   <div className="bg-slate-800/60 p-3 rounded-xl border border-slate-700/50 text-xs text-slate-300 space-y-2">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                      <span className="font-bold text-amber-400">Scientific Reason:</span>
+                      <span className="font-bold text-[#141416] dark:text-[#FFB703]">Scientific Reason:</span>
                       <div className="flex items-center flex-wrap gap-1.5">
                         <span className="text-[10px] text-slate-400 mr-0.5">Error Tag:</span>
                         {(['Concept Gap', 'Silly Error', 'Formula/Unit', 'Calc Error'] as const).map((tag) => {
@@ -377,8 +377,8 @@ export const MistakeVault: React.FC<MistakeVaultProps> = ({
                               }}
                               className={`px-2 py-0.5 rounded-md text-[10px] font-semibold border transition-colors cursor-pointer ${
                                 isSelected
-                                  ? 'bg-indigo-600 text-white border-indigo-500'
-                                  : 'bg-slate-900/70 text-slate-300 border-slate-700 hover:border-indigo-400'
+                                  ? 'clay-lavender border-[#BCA7FF]'
+                                  : 'bg-slate-900/70 text-slate-300 border-slate-700 hover:border-[#BCA7FF]'
                               }`}
                             >
                               {tag}
@@ -404,11 +404,11 @@ export const MistakeVault: React.FC<MistakeVaultProps> = ({
                           placeholder="Add personal study note or trap reminder..."
                           value={noteText}
                           onChange={(e) => setNoteText(e.target.value)}
-                          className="flex-1 bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-amber-500"
+                          className="flex-1 bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-[#FFB703]"
                         />
                         <button
                           onClick={() => handleSaveNote(item.questionId)}
-                          className="px-3 py-1.5 bg-amber-500 text-slate-950 font-bold text-xs rounded-lg hover:bg-amber-400"
+                          className="px-3 py-1.5 clay-marigold font-bold text-xs rounded-lg hover:bg-amber-400"
                         >
                           Save
                         </button>
@@ -428,7 +428,7 @@ export const MistakeVault: React.FC<MistakeVaultProps> = ({
                                 prompt
                               });
                             }}
-                            className="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-[11px] inline-flex items-center gap-1 cursor-pointer transition-colors"
+                            className="px-2.5 py-1 rounded-lg clay-pill-marigold font-semibold text-[11px] inline-flex items-center gap-1 cursor-pointer transition-colors"
                           >
                             <span>Ask AI Tutor</span>
                           </button>
@@ -437,7 +437,7 @@ export const MistakeVault: React.FC<MistakeVaultProps> = ({
                               setEditingNoteId(item.questionId);
                               setNoteText(item.notes || '');
                             }}
-                            className="text-amber-400 hover:underline text-xs flex items-center gap-1 cursor-pointer"
+                            className="text-[#141416] dark:text-[#FFB703] hover:underline text-xs flex items-center gap-1 cursor-pointer"
                           >
                             <FileText className="w-3.5 h-3.5" />
                             <span>{item.notes ? 'Edit Note' : 'Add Note'}</span>

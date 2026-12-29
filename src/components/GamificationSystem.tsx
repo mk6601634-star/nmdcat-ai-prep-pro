@@ -72,7 +72,7 @@ export const GamificationSystem: React.FC<GamificationSystemProps> = ({ examHist
       {/* Header Banner */}
       <div className="bg-slate-900/90 p-6 rounded-2xl border border-slate-800 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-amber-400 text-xs font-semibold mb-1">
+          <div className="flex items-center gap-2 text-[#141416] dark:text-[#FFB703] text-xs font-semibold mb-1">
             <Trophy className="w-4 h-4" />
             <span>Gamification & Rewards Engine</span>
           </div>
@@ -87,7 +87,7 @@ export const GamificationSystem: React.FC<GamificationSystemProps> = ({ examHist
         {/* Level & XP Cards */}
         <div className="flex items-center gap-3 bg-slate-950 p-3 rounded-2xl border border-slate-800">
           <div className="text-center px-3 border-r border-slate-800">
-            <div className="flex items-center gap-1 text-amber-400 text-xs font-bold">
+            <div className="flex items-center gap-1 text-[#141416] dark:text-[#FFB703] text-xs font-bold">
               <Flame className="w-4 h-4 fill-amber-400" />
               <span>{gamification.streakDays} Days</span>
             </div>
@@ -95,7 +95,7 @@ export const GamificationSystem: React.FC<GamificationSystemProps> = ({ examHist
           </div>
 
           <div className="text-center px-3 border-r border-slate-800">
-            <div className="flex items-center gap-1 text-indigo-400 text-xs font-bold">
+            <div className="flex items-center gap-1 text-[#141416] dark:text-[#BCA7FF] text-xs font-bold">
               <Zap className="w-4 h-4 fill-indigo-400" />
               <span>Level {gamification.level}</span>
             </div>
@@ -103,8 +103,8 @@ export const GamificationSystem: React.FC<GamificationSystemProps> = ({ examHist
           </div>
 
           <div className="text-center px-3">
-            <div className="flex items-center gap-1 text-emerald-400 text-xs font-bold">
-              <Coins className="w-4 h-4 text-emerald-400" />
+            <div className="flex items-center gap-1 text-[#141416] dark:text-[#22C997] text-xs font-bold">
+              <Coins className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
               <span>{gamification.coins}</span>
             </div>
             <span className="text-[10px] text-slate-500 block">Coins</span>
@@ -117,7 +117,7 @@ export const GamificationSystem: React.FC<GamificationSystemProps> = ({ examHist
         <button
           onClick={() => setActiveTab('challenges')}
           className={`flex-1 py-2 rounded-lg text-xs font-bold transition-all ${
-            activeTab === 'challenges' ? 'bg-amber-500 text-slate-950 shadow-md' : 'text-slate-400 hover:text-slate-200'
+            activeTab === 'challenges' ? 'clay-marigold shadow-md' : 'text-slate-400 hover:text-slate-200'
           }`}
         >
           Daily Missions
@@ -125,7 +125,7 @@ export const GamificationSystem: React.FC<GamificationSystemProps> = ({ examHist
         <button
           onClick={() => setActiveTab('achievements')}
           className={`flex-1 py-2 rounded-lg text-xs font-bold transition-all ${
-            activeTab === 'achievements' ? 'bg-amber-500 text-slate-950 shadow-md' : 'text-slate-400 hover:text-slate-200'
+            activeTab === 'achievements' ? 'clay-marigold shadow-md' : 'text-slate-400 hover:text-slate-200'
           }`}
         >
           Badges & Milestones
@@ -133,7 +133,7 @@ export const GamificationSystem: React.FC<GamificationSystemProps> = ({ examHist
         <button
           onClick={() => setActiveTab('leaderboard')}
           className={`flex-1 py-2 rounded-lg text-xs font-bold transition-all ${
-            activeTab === 'leaderboard' ? 'bg-amber-500 text-slate-950 shadow-md' : 'text-slate-400 hover:text-slate-200'
+            activeTab === 'leaderboard' ? 'clay-marigold shadow-md' : 'text-slate-400 hover:text-slate-200'
           }`}
         >
           Leaderboard 🏆
@@ -148,7 +148,7 @@ export const GamificationSystem: React.FC<GamificationSystemProps> = ({ examHist
               <h3 className="font-bold text-white text-base">Daily Study Missions</h3>
               <p className="text-xs text-slate-400">Resets every 24 hours. Complete to earn XP and Coins.</p>
             </div>
-            <span className="text-xs font-bold text-amber-400 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/30">
+            <span className="text-xs font-bold text-[#141416] dark:text-[#FFB703] bg-amber-500/10 px-3 py-1 rounded-full border border-[#FFB703]/30">
               {gamification.dailyMissions.filter(m => m.completed).length} / {gamification.dailyMissions.length} Complete
             </span>
           </div>
@@ -158,14 +158,14 @@ export const GamificationSystem: React.FC<GamificationSystemProps> = ({ examHist
               <div key={m.id} className="p-4 bg-slate-950 rounded-xl border border-slate-800 flex items-center justify-between gap-4">
                 <div className="space-y-1">
                   <h4 className="font-bold text-xs text-slate-200">{m.task}</h4>
-                  <span className="text-[10px] text-amber-400 font-bold flex items-center gap-1">
+                  <span className="text-[10px] text-[#141416] dark:text-[#FFB703] font-bold flex items-center gap-1">
                     <Zap className="w-3 h-3 fill-amber-400" />
                     +{m.xpReward} XP &bull; +50 Coins
                   </span>
                 </div>
 
                 {m.completed ? (
-                  <span className="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-3 py-1.5 rounded-lg border border-emerald-500/30 flex items-center gap-1">
+                  <span className="text-xs font-bold text-[#141416] dark:text-[#22C997] bg-emerald-500/10 px-3 py-1.5 rounded-lg border border-[#22C997]/30 flex items-center gap-1">
                     <CheckCircle className="w-3.5 h-3.5" />
                     <span>Done</span>
                   </span>
@@ -200,7 +200,7 @@ export const GamificationSystem: React.FC<GamificationSystemProps> = ({ examHist
               <div className="space-y-1 pt-1">
                 <div className="flex justify-between text-[10px]">
                   <span className="text-slate-400">Progress</span>
-                  <span className="text-amber-400 font-bold">{a.progress} / {a.maxProgress}</span>
+                  <span className="text-[#141416] dark:text-[#FFB703] font-bold">{a.progress} / {a.maxProgress}</span>
                 </div>
                 <div className="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
                   <div 
@@ -220,7 +220,7 @@ export const GamificationSystem: React.FC<GamificationSystemProps> = ({ examHist
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div>
               <h3 className="font-bold text-white text-base flex items-center gap-2">
-                <Crown className="w-4 h-4 text-amber-400" />
+                <Crown className="w-4 h-4 text-[#141416] dark:text-[#FFB703]" />
                 <span>Provincial PMDC Aspirant Rankings</span>
               </h3>
               <p className="text-xs text-slate-400">Top medical admission candidates in Pakistan.</p>

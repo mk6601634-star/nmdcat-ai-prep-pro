@@ -129,7 +129,7 @@ export const PrismMaterialsView: React.FC<PrismMaterialsViewProps> = ({
               onClick={() => setActiveTab(tab.id as any)}
               className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all shrink-0 ${
                 isActive
-                  ? 'bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/20'
+                  ? 'bg-[#22C997] text-slate-950 shadow-lg shadow-[#22C997]'
                   : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
               }`}
             >
@@ -163,7 +163,7 @@ export const PrismMaterialsView: React.FC<PrismMaterialsViewProps> = ({
                 >
                   {!isFlipped ? (
                     <div className="space-y-2">
-                      <span className="text-[10px] uppercase tracking-widest text-cyan-400 font-bold">Question Prompt</span>
+                      <span className="text-[10px] uppercase tracking-widest text-[#141416] dark:text-[#22C997] font-bold">Question Prompt</span>
                       <div className="text-sm font-bold text-white">
                         <FormattedMathContent content={fc.front} />
                       </div>
@@ -171,7 +171,7 @@ export const PrismMaterialsView: React.FC<PrismMaterialsViewProps> = ({
                     </div>
                   ) : (
                     <div className="space-y-2">
-                      <span className="text-[10px] uppercase tracking-widest text-emerald-400 font-bold">Verified Explanation</span>
+                      <span className="text-[10px] uppercase tracking-widest text-[#141416] dark:text-[#22C997] font-bold">Verified Explanation</span>
                       <div className="text-xs text-slate-200 leading-relaxed text-left">
                         <FormattedMathContent content={fc.back} />
                       </div>
@@ -198,8 +198,8 @@ export const PrismMaterialsView: React.FC<PrismMaterialsViewProps> = ({
                     disabled={isSaved}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all ${
                       isSaved
-                        ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                        : 'bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/30'
+                        ? 'bg-[#22C997]/25 text-[#141416] dark:text-[#22C997] border border-[#22C997]/40'
+                        : 'bg-[#22C997]/15 hover:bg-[#22C997]/20 text-[#141416] dark:text-[#22C997] border border-[#22C997]/30'
                     }`}
                   >
                     <Bookmark className="w-3.5 h-3.5" />
@@ -217,7 +217,7 @@ export const PrismMaterialsView: React.FC<PrismMaterialsViewProps> = ({
         <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-2xl space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
             <div>
-              <span className="text-[10px] font-bold text-cyan-400 uppercase tracking-widest">Visual Knowledge Tree</span>
+              <span className="text-[10px] font-bold text-[#141416] dark:text-[#22C997] uppercase tracking-widest">Visual Knowledge Tree</span>
               <h4 className="text-lg font-black text-white">{materials.mindMap.centerConcept || topic}</h4>
             </div>
 
@@ -226,8 +226,8 @@ export const PrismMaterialsView: React.FC<PrismMaterialsViewProps> = ({
               disabled={savedStatus[`mm_${materials.mindMap.id}`]}
               className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all ${
                 savedStatus[`mm_${materials.mindMap.id}`]
-                  ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                  : 'bg-cyan-500 text-slate-950 hover:bg-cyan-400 shadow-md'
+                  ? 'bg-[#22C997]/25 text-[#141416] dark:text-[#22C997] border border-[#22C997]/40'
+                  : 'bg-[#22C997] text-slate-950 hover:bg-[#22C997]/20 shadow-md'
               }`}
             >
               <Network className="w-4 h-4" />
@@ -239,7 +239,7 @@ export const PrismMaterialsView: React.FC<PrismMaterialsViewProps> = ({
             {(materials.mindMap.nodes || []).map((node, nIdx) => (
               <div key={node.id || nIdx} className="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3">
                 <div className="flex items-center gap-2">
-                  <div className="w-6 h-6 rounded-md bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 flex items-center justify-center font-bold text-xs">
+                  <div className="w-6 h-6 rounded-md bg-[#22C997]/20 text-[#141416] dark:text-[#22C997] border border-[#22C997]/30 flex items-center justify-center font-bold text-xs">
                     {nIdx + 1}
                   </div>
                   <h5 className="font-bold text-white text-sm line-clamp-1">{node.label}</h5>
@@ -253,7 +253,7 @@ export const PrismMaterialsView: React.FC<PrismMaterialsViewProps> = ({
                     <span className="text-[10px] font-bold text-slate-400 block uppercase">Sub-Branches:</span>
                     {node.subNodes.map((sub, sIdx) => (
                       <div key={sub.id || sIdx} className="bg-slate-900/70 p-2 rounded-lg border border-slate-800/80 text-[11px] space-y-0.5">
-                        <strong className="text-cyan-300 block">{sub.label}</strong>
+                        <strong className="text-[#141416] dark:text-[#22C997] block">{sub.label}</strong>
                         <div className="text-slate-400 text-[10px]">
                           <FormattedMathContent content={sub.detail} />
                         </div>
@@ -276,7 +276,7 @@ export const PrismMaterialsView: React.FC<PrismMaterialsViewProps> = ({
             return (
               <div key={mn.id} className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 uppercase">
+                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FFB703]/25 text-[#141416] dark:text-[#FFB703] border border-[#FFB703]/30 uppercase">
                     {mn.type} Mnemonic
                   </span>
                   <span className="text-[10px] text-slate-400 font-semibold">{mn.concept || topic}</span>
@@ -284,7 +284,7 @@ export const PrismMaterialsView: React.FC<PrismMaterialsViewProps> = ({
 
                 <div className="bg-slate-950 p-4 rounded-xl border border-slate-800 text-center space-y-1">
                   <span className="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Memory Hook</span>
-                  <p className="text-base font-black text-amber-300 tracking-wider">{mn.mnemonic}</p>
+                  <p className="text-base font-black text-[#141416] dark:text-[#FFB703] tracking-wider">{mn.mnemonic}</p>
                 </div>
 
                 <div className="text-xs text-slate-300 leading-relaxed">
@@ -297,8 +297,8 @@ export const PrismMaterialsView: React.FC<PrismMaterialsViewProps> = ({
                     disabled={isSaved}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all ${
                       isSaved
-                        ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                        : 'bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30'
+                        ? 'bg-[#22C997]/25 text-[#141416] dark:text-[#22C997] border border-[#22C997]/40'
+                        : 'bg-amber-500/10 hover:bg-[#FFB703]/25 text-[#141416] dark:text-[#FFB703] border border-[#FFB703]/30'
                     }`}
                   >
                     <Lightbulb className="w-3.5 h-3.5" />
@@ -323,11 +323,11 @@ export const PrismMaterialsView: React.FC<PrismMaterialsViewProps> = ({
               {materials.formulas.map((f, idx) => (
                 <div key={f.id || idx} className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3 shadow-xl">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-cyan-400">{f.title}</span>
+                    <span className="text-xs font-bold text-[#141416] dark:text-[#22C997]">{f.title}</span>
                     <span className="text-[10px] text-slate-400">{f.chapter}</span>
                   </div>
                   <div className="bg-slate-950 p-3 rounded-xl border border-slate-800 text-center">
-                    <FormattedMathContent content={f.formula} className="text-emerald-300 font-bold" />
+                    <FormattedMathContent content={f.formula} className="text-[#141416] dark:text-[#22C997] font-bold" />
                   </div>
                   <div className="text-xs text-slate-300">
                     <FormattedMathContent content={f.derivationSummary} />
@@ -351,11 +351,11 @@ export const PrismMaterialsView: React.FC<PrismMaterialsViewProps> = ({
               {materials.reactions.map((r, idx) => (
                 <div key={r.id || idx} className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3 shadow-xl">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-cyan-400">{r.reactionName}</span>
+                    <span className="text-xs font-bold text-[#141416] dark:text-[#22C997]">{r.reactionName}</span>
                     <span className="text-[10px] text-slate-400">{r.chapter}</span>
                   </div>
                   <div className="bg-slate-950 p-3 rounded-xl border border-slate-800">
-                    <FormattedMathContent content={r.chemicalEquation} className="text-emerald-300 font-bold" />
+                    <FormattedMathContent content={r.chemicalEquation} className="text-[#141416] dark:text-[#22C997] font-bold" />
                   </div>
                   <div className="text-xs text-slate-300">
                     <FormattedMathContent content={r.mechanism} />

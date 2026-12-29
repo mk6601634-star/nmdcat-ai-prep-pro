@@ -122,7 +122,7 @@ export const SettingsWorkspace: React.FC<SettingsWorkspaceProps> = ({
               onClick={() => onNavigateToTab(sub.id)}
               className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition-all shrink-0 ${
                 isActive
-                  ? 'bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/20'
+                  ? 'bg-[#22C997] text-slate-950 shadow-lg shadow-[#22C997]'
                   : 'bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-800'
               }`}
             >
@@ -135,14 +135,14 @@ export const SettingsWorkspace: React.FC<SettingsWorkspaceProps> = ({
 
       {/* Sub Views */}
       {effectiveSubTab === 'profile' && (
-        <UiCard className="max-w-2xl space-y-6 border-cyan-500/20 bg-slate-950/95">
-          <div className="flex items-center gap-4 pb-4 border-b border-cyan-500/20">
-            <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-cyan-500 to-violet-500 flex items-center justify-center font-bold text-slate-950 text-xl shadow-lg">
+        <UiCard className="max-w-2xl space-y-6 border-[#22C997]/20 bg-slate-950/95">
+          <div className="flex items-center gap-4 pb-4 border-b border-[#22C997]/20">
+            <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-[#22C997] to-violet-500 flex items-center justify-center font-bold text-slate-950 text-xl shadow-lg">
               {getInitials(name)}
             </div>
             <div>
               <h2 className="text-lg font-bold text-slate-100">{name}</h2>
-              <p className="text-xs text-cyan-300 font-semibold">PMDC Medical Aspirant • Target: {dateInput}</p>
+              <p className="text-xs text-[#141416] dark:text-[#22C997] font-semibold">PMDC Medical Aspirant • Target: {dateInput}</p>
             </div>
           </div>
 
@@ -154,23 +154,23 @@ export const SettingsWorkspace: React.FC<SettingsWorkspaceProps> = ({
                 value={name}
                 onChange={e => setName(e.target.value)}
                 placeholder="Enter your full name"
-                className="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 outline-none focus:border-cyan-500 font-medium"
+                className="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 outline-none focus:border-[#22C997] font-medium"
               />
             </div>
 
             <div className="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-2">
               <label className="block text-slate-300 font-bold flex items-center gap-2">
-                <Calendar className="w-4 h-4 text-cyan-400" />
+                <Calendar className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
                 Target Exam Date (NMDCAT)
               </label>
               <input
                 type="date"
                 value={dateInput}
                 onChange={e => setDateInput(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 outline-none focus:border-cyan-500 font-medium cursor-pointer"
+                className="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 outline-none focus:border-[#22C997] font-medium cursor-pointer"
               />
               {daysRemaining !== undefined && (
-                <p className="text-[11px] text-cyan-300 font-semibold">
+                <p className="text-[11px] text-[#141416] dark:text-[#22C997] font-semibold">
                   ⏳ {daysRemaining} Days remaining from today until {dateInput}
                 </p>
               )}
@@ -183,7 +183,7 @@ export const SettingsWorkspace: React.FC<SettingsWorkspaceProps> = ({
                 value={email}
                 onChange={e => setEmail(e.target.value)}
                 placeholder="Your Google account email"
-                className="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 outline-none focus:border-cyan-500"
+                className="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 outline-none focus:border-[#22C997]"
                 disabled={Boolean(userEmail)}
               />
               {userEmail && (
@@ -199,12 +199,12 @@ export const SettingsWorkspace: React.FC<SettingsWorkspaceProps> = ({
                 max={180}
                 value={targetScoreInput}
                 onChange={e => setTargetScoreInput(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 outline-none focus:border-cyan-500"
+                className="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 outline-none focus:border-[#22C997]"
               />
             </div>
 
             {savedSuccess && (
-              <div className="p-3 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 font-semibold flex items-center gap-2 animate-in fade-in">
+              <div className="p-3 rounded-xl bg-[#22C997]/20 border border-[#22C997]/40 text-[#141416] dark:text-[#22C997] font-semibold flex items-center gap-2 animate-in fade-in">
                 <CheckCircle2 className="w-4 h-4" />
                 <span>Profile & Target Exam Date updated successfully!</span>
               </div>
@@ -212,7 +212,7 @@ export const SettingsWorkspace: React.FC<SettingsWorkspaceProps> = ({
 
             <button
               type="submit"
-              className="px-6 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold flex items-center gap-2 shadow-lg shadow-cyan-500/20 transition-all"
+              className="px-6 py-2.5 rounded-xl bg-[#22C997] hover:bg-[#22C997]/20 text-slate-950 font-bold flex items-center gap-2 shadow-lg shadow-[#22C997] transition-all"
             >
               <Save className="w-4 h-4" />
               <span>Save Changes</span>
@@ -226,13 +226,13 @@ export const SettingsWorkspace: React.FC<SettingsWorkspaceProps> = ({
       )}
 
       {effectiveSubTab === 'preferences' && (
-        <UiCard className="max-w-2xl space-y-6 text-xs border-cyan-500/20 bg-slate-950/95">
+        <UiCard className="max-w-2xl space-y-6 text-xs border-[#22C997]/20 bg-slate-950/95">
           <h2 className="text-lg font-bold text-slate-100">Application Preferences</h2>
 
           <div className="space-y-4">
-            <div className="flex items-center justify-between p-4 rounded-xl bg-slate-950 border border-cyan-500/20">
+            <div className="flex items-center justify-between p-4 rounded-xl bg-slate-950 border border-[#22C997]/20">
               <div className="flex items-center gap-3">
-                <Moon className="w-5 h-5 text-cyan-300" />
+                <Moon className="w-5 h-5 text-[#141416] dark:text-[#22C997]" />
                 <div>
                   <p className="font-bold text-slate-200">Dark High-Contrast Theme</p>
                   <p className="text-[11px] text-slate-500">Optimized for late-night study sessions</p>
@@ -242,11 +242,11 @@ export const SettingsWorkspace: React.FC<SettingsWorkspaceProps> = ({
                 type="checkbox"
                 checked={isDarkMode}
                 onChange={() => onToggleTheme?.()}
-                className="w-4 h-4 accent-indigo-600 cursor-pointer"
+                className="w-4 h-4 accent-[#BCA7FF] cursor-pointer"
               />
             </div>
 
-            <div className="flex items-center justify-between p-4 rounded-xl bg-slate-950 border border-cyan-500/20">
+            <div className="flex items-center justify-between p-4 rounded-xl bg-slate-950 border border-[#22C997]/20">
               <div className="flex items-center gap-3">
                 <Volume2 className="w-5 h-5 text-violet-300" />
                 <div>
@@ -286,9 +286,9 @@ export const SettingsWorkspace: React.FC<SettingsWorkspaceProps> = ({
           <textarea
             rows={4}
             placeholder="Tell us how we can make NMDCAT Prep Pro better for your study routine..."
-            className="w-full p-4 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 outline-none focus:border-cyan-500"
+            className="w-full p-4 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 outline-none focus:border-[#22C997]"
           />
-          <button className="px-6 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold">
+          <button className="px-6 py-2.5 rounded-xl bg-[#22C997] hover:bg-[#22C997]/20 text-slate-950 font-bold">
             Submit Feedback
           </button>
         </UiCard>
@@ -296,12 +296,12 @@ export const SettingsWorkspace: React.FC<SettingsWorkspaceProps> = ({
 
       {effectiveSubTab === 'logout' && (
         <UiCard className="max-w-md text-center space-y-4 p-8">
-          <LogOut className="w-10 h-10 text-rose-400 mx-auto" />
+          <LogOut className="w-10 h-10 text-[#FF5A6E] mx-auto" />
           <h2 className="text-lg font-bold text-slate-100">Logged Out</h2>
           <p className="text-xs text-slate-400">Your study data and local progress are securely saved.</p>
           <button
             onClick={() => onNavigateToTab('dashboard')}
-            className="px-6 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs"
+            className="px-6 py-2.5 rounded-xl bg-[#22C997] hover:bg-[#22C997]/20 text-slate-950 font-bold text-xs"
           >
             Return to Dashboard
           </button>

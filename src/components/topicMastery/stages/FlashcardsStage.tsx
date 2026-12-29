@@ -175,7 +175,7 @@ export const FlashcardsStage: React.FC<FlashcardsStageProps> = ({
 
         <div className="flex items-center gap-3 text-xs">
           <div className="px-3 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-300">
-            Retention: <strong className="text-emerald-400 font-bold">{attemptedCount > 0 ? Math.round((recalledCount / attemptedCount) * 100) : 0}%</strong> ({recalledCount}/{attemptedCount})
+            Retention: <strong className="text-[#141416] dark:text-[#22C997] font-bold">{attemptedCount > 0 ? Math.round((recalledCount / attemptedCount) * 100) : 0}%</strong> ({recalledCount}/{attemptedCount})
           </div>
           <button
             onClick={loadOrGenerateFlashcards}
@@ -203,13 +203,13 @@ export const FlashcardsStage: React.FC<FlashcardsStageProps> = ({
             onClick={() => setIsFlipped(f => !f)}
             className={`min-h-[260px] sm:min-h-[300px] p-6 sm:p-8 rounded-3xl cursor-pointer transition-all duration-300 select-none flex flex-col justify-between shadow-2xl border ${
               isFlipped
-                ? 'bg-gradient-to-b from-slate-900 to-indigo-950/80 border-indigo-500/60 ring-2 ring-indigo-500/20'
+                ? 'bg-gradient-to-b from-slate-900 to-[#BCA7FF] border-[#BCA7FF]/60 ring-2 ring-[#BCA7FF]/20'
                 : 'bg-gradient-to-b from-slate-900 to-slate-950 border-slate-700/80 hover:border-violet-500/50'
             }`}
           >
             <div className="flex items-center justify-between text-[11px] font-bold">
               <span className={`px-2.5 py-1 rounded-full ${
-                isFlipped ? 'bg-indigo-500/20 text-indigo-300' : 'bg-violet-500/20 text-violet-300'
+                isFlipped ? 'bg-[#BCA7FF]/25 text-[#141416] dark:text-[#BCA7FF]' : 'bg-violet-500/20 text-violet-300'
               }`}>
                 {isFlipped ? 'ANSWER / BACK' : 'QUESTION / FRONT'}
               </span>
@@ -231,16 +231,16 @@ export const FlashcardsStage: React.FC<FlashcardsStageProps> = ({
             <div className="grid grid-cols-2 gap-3 pt-2">
               <button
                 onClick={() => handleMarkRecall(false)}
-                className="py-3 px-4 rounded-2xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 text-xs font-bold flex items-center justify-center gap-2 transition-all shadow-md"
+                className="py-3 px-4 rounded-2xl bg-rose-500/20 hover:bg-rose-500/30 text-[#FF5A6E] border border-[#FF5A6E]/40 text-xs font-bold flex items-center justify-center gap-2 transition-all shadow-md"
               >
-                <X className="w-4 h-4 text-rose-400" />
+                <X className="w-4 h-4 text-[#FF5A6E]" />
                 <span>Review Again Later (Forgot)</span>
               </button>
               <button
                 onClick={() => handleMarkRecall(true)}
-                className="py-3 px-4 rounded-2xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-xs font-bold flex items-center justify-center gap-2 transition-all shadow-md"
+                className="py-3 px-4 rounded-2xl bg-emerald-500/20 hover:bg-emerald-500/30 text-[#141416] dark:text-[#22C997] border border-[#22C997]/40 text-xs font-bold flex items-center justify-center gap-2 transition-all shadow-md"
               >
-                <Check className="w-4 h-4 text-emerald-400" />
+                <Check className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
                 <span>I Knew This Well ✓</span>
               </button>
             </div>
@@ -269,7 +269,7 @@ export const FlashcardsStage: React.FC<FlashcardsStageProps> = ({
 
             <button
               onClick={() => onAskTutor(`Explain this flashcard question for ${context.topicName}: "${currentCard.front}". Answer: "${currentCard.back}". Why is this high yield for NMDCAT?`)}
-              className="py-2 px-3.5 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/30 text-xs font-bold flex items-center gap-1.5 transition-all"
+              className="py-2 px-3.5 rounded-xl bg-[#BCA7FF]/20 hover:bg-[#BCA7FF]/25 text-[#141416] dark:text-[#BCA7FF] border border-[#BCA7FF]/30 text-xs font-bold flex items-center gap-1.5 transition-all"
             >
               <MessageSquare className="w-3.5 h-3.5" />
               <span>Ask Tutor About This Card</span>
@@ -288,7 +288,7 @@ export const FlashcardsStage: React.FC<FlashcardsStageProps> = ({
           onClick={onToggleComplete}
           className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all ${
             isCompleted
-              ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shadow-md'
+              ? 'bg-[#22C997]/25 text-[#141416] dark:text-[#22C997] border border-[#22C997]/40 shadow-md'
               : 'bg-slate-800 text-slate-400 hover:text-white border border-slate-700'
           }`}
         >
@@ -299,7 +299,7 @@ export const FlashcardsStage: React.FC<FlashcardsStageProps> = ({
         {onNavigateStage && getNextStage(context.subjectName, 'flashcards_tutor') && (
           <button
             onClick={() => onNavigateStage(getNextStage(context.subjectName, 'flashcards_tutor'))}
-            className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-4 py-2 rounded-xl clay-pill-marigold text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <span>Next: Practice MCQs &amp; Weak Areas</span>
             <ArrowRight className="w-3.5 h-3.5" />

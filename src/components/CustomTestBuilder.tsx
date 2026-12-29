@@ -219,7 +219,7 @@ const AI_SMART_TEMPLATES: {
     description: 'Assertion-Reason, Clinical Case Scenarios, and Hard multi-step numericals.',
     icon: Cpu,
     badge: 'Hard Core',
-    color: 'from-purple-600 to-indigo-600',
+    color: 'from-purple-600 to-[#BCA7FF]',
     config: {
       title: 'Medical-Level High-Difficulty Challenge',
       selectedSubjects: ['Biology', 'Chemistry', 'Physics'],
@@ -252,7 +252,7 @@ const AI_SMART_TEMPLATES: {
     description: 'Quick 15-question sprint with instant answers for rapid memory reinforcement.',
     icon: Zap,
     badge: 'Fast Sprint',
-    color: 'from-blue-500 to-cyan-600',
+    color: 'from-blue-500 to-[#22C997]',
     config: {
       title: '15-Minute Rapid Memory Fire',
       selectedSubjects: ['Biology', 'Chemistry'],
@@ -779,13 +779,13 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
       {/* Top Header & Navigation Banner */}
       <div className="bg-slate-900/90 p-6 rounded-2xl border border-slate-800 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-emerald-400 text-xs font-semibold mb-1">
+          <div className="flex items-center gap-2 text-[#141416] dark:text-[#22C997] text-xs font-semibold mb-1">
             <SlidersHorizontal className="w-4 h-4" />
             <span>Material 3 AI-Assisted Custom Test Studio</span>
           </div>
           <h1 className="text-xl md:text-2xl font-bold text-white tracking-tight flex items-center gap-2">
             <span>Advanced Custom Test Builder</span>
-            <span className="text-xs bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2.5 py-0.5 rounded-full font-mono">
+            <span className="text-xs bg-emerald-500/20 text-[#141416] dark:text-[#22C997] border border-[#22C997]/30 px-2.5 py-0.5 rounded-full font-mono">
               NMDCAT Pro Engine
             </span>
           </h1>
@@ -809,7 +809,7 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
           <button
             onClick={() => setActiveTab('ai_templates')}
             className={`px-3 py-1.5 rounded-lg font-bold transition-all flex items-center gap-1.5 ${
-              activeTab === 'ai_templates' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200'
+              activeTab === 'ai_templates' ? 'clay-lavender shadow-md' : 'text-slate-400 hover:text-slate-200'
             }`}
           >
             <Sparkles className="w-3.5 h-3.5" />
@@ -819,7 +819,7 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
           <button
             onClick={() => setActiveTab('saved_templates')}
             className={`px-3 py-1.5 rounded-lg font-bold transition-all flex items-center gap-1.5 ${
-              activeTab === 'saved_templates' ? 'bg-amber-500 text-slate-950 shadow-md' : 'text-slate-400 hover:text-slate-200'
+              activeTab === 'saved_templates' ? 'clay-marigold shadow-md' : 'text-slate-400 hover:text-slate-200'
             }`}
           >
             <Bookmark className="w-3.5 h-3.5" />
@@ -843,7 +843,7 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
                   value={config.title}
                   onChange={(e) => setConfig({ ...config, title: e.target.value })}
                   placeholder="e.g., Biology Bioenergetics & Organic Kinetics Drill..."
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-white font-bold text-sm focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-white font-bold text-sm focus:outline-none focus:border-[#22C997]"
                 />
               </div>
 
@@ -852,7 +852,7 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
                   onClick={() => setShowSaveTemplateModal(true)}
                   className="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs rounded-xl flex items-center gap-1.5 border border-slate-700 transition-all"
                 >
-                  <Save className="w-3.5 h-3.5 text-amber-400" />
+                  <Save className="w-3.5 h-3.5 text-[#141416] dark:text-[#FFB703]" />
                   <span>Save Template</span>
                 </button>
               </div>
@@ -863,13 +863,13 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
               <div className="flex items-center justify-between border-b border-slate-800 pb-3">
                 <div>
                   <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                    <BookOpen className="w-4 h-4 text-emerald-400" />
+                    <BookOpen className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
                     <span>1. Subject Selection</span>
                   </h3>
                   <p className="text-[11px] text-slate-400">Choose single, multiple, or all NMDCAT subjects.</p>
                 </div>
                 <div className="flex items-center gap-2 text-xs">
-                  <button onClick={selectAllSubjects} className="text-emerald-400 hover:underline font-semibold">Select All</button>
+                  <button onClick={selectAllSubjects} className="text-[#141416] dark:text-[#22C997] hover:underline font-semibold">Select All</button>
                   <span className="text-slate-600">|</span>
                   <button onClick={clearAllSubjects} className="text-slate-400 hover:underline font-semibold">Clear</button>
                 </div>
@@ -885,13 +885,13 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
                       onClick={() => toggleSubject(sub)}
                       className={`p-3 rounded-xl border cursor-pointer transition-all flex flex-col justify-between space-y-2 ${
                         isSelected
-                          ? 'bg-emerald-950/40 border-emerald-500/60 shadow-md text-emerald-300'
+                          ? 'bg-emerald-950/40 border-[#22C997]/60 shadow-md text-[#141416] dark:text-[#22C997]'
                           : 'bg-slate-950 border-slate-800 hover:border-slate-700 text-slate-400'
                       }`}
                     >
                       <div className="flex items-center justify-between">
                         <span className="font-bold text-xs">{sub}</span>
-                        {isSelected ? <CheckSquare className="w-4 h-4 text-emerald-400" /> : <Square className="w-4 h-4 text-slate-600" />}
+                        {isSelected ? <CheckSquare className="w-4 h-4 text-[#141416] dark:text-[#22C997]" /> : <Square className="w-4 h-4 text-slate-600" />}
                       </div>
                       <span className="text-[10px] bg-slate-900 px-2 py-0.5 rounded font-mono border border-slate-800 text-slate-400">
                         {count.toLocaleString()} Qs
@@ -907,7 +907,7 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
               <div className="flex items-center justify-between border-b border-slate-800 pb-3">
                 <div>
                   <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                    <Layers className="w-4 h-4 text-indigo-400" />
+                    <Layers className="w-4 h-4 text-[#141416] dark:text-[#BCA7FF]" />
                     <span>2. Chapters, Topics & Subtopics Taxonomy</span>
                   </h3>
                   <p className="text-[11px] text-slate-400">Filter down to specific syllabus units and nested concepts.</p>
@@ -937,10 +937,10 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
                       <div key={sub} className="bg-slate-950 rounded-xl border border-slate-800 p-3 space-y-2 text-xs">
                         <div
                           onClick={() => setExpandedSubject({ ...expandedSubject, [sub]: !isSubExpanded })}
-                          className="flex items-center justify-between cursor-pointer font-bold text-white hover:text-emerald-400"
+                          className="flex items-center justify-between cursor-pointer font-bold text-white hover:text-[#141416] dark:text-[#22C997]"
                         >
                           <div className="flex items-center gap-2">
-                            {isSubExpanded ? <ChevronDown className="w-4 h-4 text-emerald-400" /> : <ChevronRight className="w-4 h-4 text-slate-500" />}
+                            {isSubExpanded ? <ChevronDown className="w-4 h-4 text-[#141416] dark:text-[#22C997]" /> : <ChevronRight className="w-4 h-4 text-slate-500" />}
                             <span>{sub} Taxonomy ({taxonomy.chapters.length} Chapters)</span>
                           </div>
                           <span className="text-[10px] text-slate-500 font-mono">{taxonomy.totalQuestions} Questions</span>
@@ -989,9 +989,9 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
                                                 type="checkbox"
                                                 checked={isTopicSelected}
                                                 onChange={() => toggleTopic(t.name)}
-                                                className="accent-indigo-500 rounded cursor-pointer"
+                                                className="accent-[#BCA7FF] rounded cursor-pointer"
                                               />
-                                              <span className="font-semibold text-indigo-300">{t.name}</span>
+                                              <span className="font-semibold text-[#141416] dark:text-[#BCA7FF]">{t.name}</span>
                                             </div>
 
                                             {/* Subtopic Fine Chips */}
@@ -1004,7 +1004,7 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
                                                     onClick={() => toggleSubtopic(st)}
                                                     className={`px-2 py-0.5 rounded-full text-[10px] font-medium transition-all ${
                                                       isStSelected
-                                                        ? 'bg-indigo-600 text-white font-bold'
+                                                        ? 'clay-lavender font-bold'
                                                         : 'bg-slate-950 text-slate-400 hover:bg-slate-800 border border-slate-800'
                                                     }`}
                                                   >
@@ -1035,7 +1035,7 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
               {/* Question Types */}
               <div className="bg-slate-900/80 p-5 rounded-2xl border border-slate-800 space-y-3">
                 <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                  <CheckSquare className="w-4 h-4 text-emerald-400" />
+                  <CheckSquare className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
                   <span>3. Question Types</span>
                 </h3>
                 <div className="space-y-1.5 text-xs">
@@ -1068,7 +1068,7 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
               {/* Difficulty Distribution */}
               <div className="bg-slate-900/80 p-5 rounded-2xl border border-slate-800 space-y-3">
                 <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                  <BarChart2 className="w-4 h-4 text-amber-400" />
+                  <BarChart2 className="w-4 h-4 text-[#141416] dark:text-[#FFB703]" />
                   <span>4. Difficulty Distribution</span>
                 </h3>
                 <div className="grid grid-cols-4 gap-2 text-xs">
@@ -1078,7 +1078,7 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
                       onClick={() => setConfig({ ...config, difficulty: diff })}
                       className={`py-2 rounded-xl font-bold transition-all text-center ${
                         config.difficulty === diff
-                          ? 'bg-amber-500 text-slate-950 shadow-md'
+                          ? 'clay-marigold shadow-md'
                           : 'bg-slate-950 text-slate-400 hover:bg-slate-800 border border-slate-800'
                       }`}
                     >
@@ -1099,9 +1099,9 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
                     <div className="h-full bg-rose-500" style={{ width: config.difficulty === 'Hard' ? '60%' : config.difficulty === 'Easy' ? '10%' : '25%' }}></div>
                   </div>
                   <div className="flex justify-between text-[10px] text-slate-400 font-mono">
-                    <span className="text-emerald-400">Easy: {config.difficulty === 'Easy' ? '70%' : '25%'}</span>
-                    <span className="text-amber-400">Medium: {config.difficulty === 'Medium' ? '60%' : '50%'}</span>
-                    <span className="text-rose-400">Hard: {config.difficulty === 'Hard' ? '60%' : '25%'}</span>
+                    <span className="text-[#141416] dark:text-[#22C997]">Easy: {config.difficulty === 'Easy' ? '70%' : '25%'}</span>
+                    <span className="text-[#141416] dark:text-[#FFB703]">Medium: {config.difficulty === 'Medium' ? '60%' : '50%'}</span>
+                    <span className="text-[#FF5A6E]">Hard: {config.difficulty === 'Hard' ? '60%' : '25%'}</span>
                   </div>
                 </div>
               </div>
@@ -1112,7 +1112,7 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
               {/* Question Sources */}
               <div className="bg-slate-900/80 p-5 rounded-2xl border border-slate-800 space-y-3">
                 <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                  <ShieldCheck className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
                   <span>5. Question Source Boards</span>
                 </h3>
                 <div className="flex flex-wrap gap-2 text-xs">
@@ -1124,7 +1124,7 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
                         onClick={() => toggleSource(src)}
                         className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                           isSelected
-                            ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold'
+                            ? 'bg-[#22C997]/25 text-[#141416] dark:text-[#22C997] border border-[#22C997]/40 font-bold'
                             : 'bg-slate-950 text-slate-400 border border-slate-800 hover:border-slate-700'
                         }`}
                       >
@@ -1138,7 +1138,7 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
               {/* High-Yield Filters */}
               <div className="bg-slate-900/80 p-5 rounded-2xl border border-slate-800 space-y-3">
                 <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                  <Flame className="w-4 h-4 text-amber-400" />
+                  <Flame className="w-4 h-4 text-[#141416] dark:text-[#FFB703]" />
                   <span>6. High-Yield Priority Tags</span>
                 </h3>
                 <div className="flex flex-wrap gap-2 text-xs">
@@ -1150,7 +1150,7 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
                         onClick={() => toggleHighYieldFilter(hy)}
                         className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                           isSelected
-                            ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold'
+                            ? 'bg-[#FFB703]/25 text-[#141416] dark:text-[#FFB703] border border-[#FFB703]/40 font-bold'
                             : 'bg-slate-950 text-slate-400 border border-slate-800 hover:border-slate-700'
                         }`}
                       >
@@ -1165,7 +1165,7 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
             {/* SECTION 10: PERFORMANCE FILTERS */}
             <div className="bg-slate-900/80 p-5 rounded-2xl border border-slate-800 space-y-3">
               <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                <Target className="w-4 h-4 text-indigo-400" />
+                <Target className="w-4 h-4 text-[#141416] dark:text-[#BCA7FF]" />
                 <span>7. Performance & SRS Adaptive Filters</span>
               </h3>
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2 text-xs">
@@ -1188,7 +1188,7 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
                       onClick={() => togglePerformanceFilter(pf)}
                       className={`p-2.5 rounded-xl text-left font-semibold transition-all flex items-center justify-between ${
                         isSelected
-                          ? 'bg-indigo-600 text-white font-bold shadow'
+                          ? 'clay-lavender font-bold shadow'
                           : 'bg-slate-950 text-slate-400 border border-slate-800 hover:border-slate-700'
                       }`}
                     >
@@ -1203,7 +1203,7 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
             {/* SECTION 12, 13, 14, 15: TEST SETTINGS & SLIDER */}
             <div className="bg-slate-900/80 p-5 rounded-2xl border border-slate-800 space-y-5">
               <h3 className="text-sm font-bold text-white flex items-center gap-2 border-b border-slate-800 pb-3">
-                <Clock className="w-4 h-4 text-emerald-400" />
+                <Clock className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
                 <span>8. Test Parameters, Timer & Marking Scheme</span>
               </h3>
 
@@ -1211,7 +1211,7 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
               <div className="space-y-2">
                 <div className="flex justify-between text-xs font-bold text-slate-200">
                   <span>Question Count: {config.questionCount} Questions</span>
-                  <span className="text-emerald-400 font-mono">Available Match: {availableQuestionCount.toLocaleString()}</span>
+                  <span className="text-[#141416] dark:text-[#22C997] font-mono">Available Match: {availableQuestionCount.toLocaleString()}</span>
                 </div>
                 <input
                   type="range"
@@ -1275,10 +1275,10 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
             <div className="bg-slate-900/90 p-5 rounded-2xl border border-slate-800 shadow-xl space-y-5 sticky top-20">
               <div className="flex items-center justify-between border-b border-slate-800 pb-3">
                 <h3 className="font-bold text-white text-sm flex items-center gap-2">
-                  <PieChart className="w-4 h-4 text-emerald-400" />
+                  <PieChart className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
                   <span>Live Test Blueprint Summary</span>
                 </h3>
-                <span className="text-[10px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded font-mono">
+                <span className="text-[10px] bg-emerald-500/20 text-[#141416] dark:text-[#22C997] border border-[#22C997]/30 px-2 py-0.5 rounded font-mono">
                   Ready
                 </span>
               </div>
@@ -1292,17 +1292,17 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
 
                 <div className="flex justify-between items-center bg-slate-950 p-2.5 rounded-xl border border-slate-800">
                   <span className="text-slate-400">Estimated Duration:</span>
-                  <span className="font-bold text-emerald-400 font-mono">~{estimatedStats.estTimeMins} Minutes</span>
+                  <span className="font-bold text-[#141416] dark:text-[#22C997] font-mono">~{estimatedStats.estTimeMins} Minutes</span>
                 </div>
 
                 <div className="flex justify-between items-center bg-slate-950 p-2.5 rounded-xl border border-slate-800">
                   <span className="text-slate-400">Difficulty Index:</span>
-                  <span className="font-bold text-amber-400">{estimatedStats.difficultyLabel}</span>
+                  <span className="font-bold text-[#141416] dark:text-[#FFB703]">{estimatedStats.difficultyLabel}</span>
                 </div>
 
                 <div className="flex justify-between items-center bg-slate-950 p-2.5 rounded-xl border border-slate-800">
                   <span className="text-slate-400">Predicted Score:</span>
-                  <span className="font-bold text-indigo-400">{estimatedStats.predictedScore} ({estimatedStats.predictedAccuracy})</span>
+                  <span className="font-bold text-[#141416] dark:text-[#BCA7FF]">{estimatedStats.predictedScore} ({estimatedStats.predictedAccuracy})</span>
                 </div>
               </div>
 
@@ -1311,10 +1311,10 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
                 <span className="text-slate-400 font-semibold block">Included Subjects ({config.selectedSubjects.length}):</span>
                 <div className="flex flex-wrap gap-1.5">
                   {config.selectedSubjects.length === 0 ? (
-                    <span className="text-rose-400 text-[11px] italic">No subject selected</span>
+                    <span className="text-[#FF5A6E] text-[11px] italic">No subject selected</span>
                   ) : (
                     config.selectedSubjects.map(s => (
-                      <span key={s} className="bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 px-2.5 py-1 rounded-lg text-[11px] font-bold">
+                      <span key={s} className="bg-emerald-500/10 text-[#141416] dark:text-[#22C997] border border-[#22C997]/30 px-2.5 py-1 rounded-lg text-[11px] font-bold">
                         {s}
                       </span>
                     ))
@@ -1326,7 +1326,7 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
               <div className="space-y-2 pt-2 border-t border-slate-800">
                 <button
                   onClick={handleGenerateTest}
-                  className="w-full py-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm rounded-xl shadow-lg flex items-center justify-center gap-2 transition-all transform active:scale-95"
+                  className="w-full py-3 clay-mint font-extrabold text-sm rounded-xl shadow-lg flex items-center justify-center gap-2 transition-all transform active:scale-95"
                 >
                   <Play className="w-4 h-4 fill-slate-950" />
                   <span>Generate & Start Custom Test</span>
@@ -1345,7 +1345,7 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
                     onClick={() => setShowShareModal(true)}
                     className="py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold rounded-xl border border-slate-700 flex items-center justify-center gap-1.5"
                   >
-                    <Share2 className="w-3.5 h-3.5 text-indigo-400" />
+                    <Share2 className="w-3.5 h-3.5 text-[#141416] dark:text-[#BCA7FF]" />
                     <span>Share Blueprint</span>
                   </button>
                 </div>
@@ -1360,7 +1360,7 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
         <div className="space-y-6">
           <div className="bg-slate-900/80 p-5 rounded-2xl border border-slate-800">
             <h2 className="text-base font-bold text-white flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-indigo-400" />
+              <Sparkles className="w-5 h-5 text-[#141416] dark:text-[#BCA7FF]" />
               <span>AI-Generated Smart Test Presets</span>
             </h2>
             <p className="text-xs text-slate-400 mt-1">
@@ -1381,12 +1381,12 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
                       <div className={`p-3 rounded-xl bg-gradient-to-tr ${tmpl.color} text-white shadow-md`}>
                         <Icon className="w-6 h-6" />
                       </div>
-                      <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-950 text-indigo-300 border border-slate-800">
+                      <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-950 text-[#141416] dark:text-[#BCA7FF] border border-slate-800">
                         {tmpl.badge}
                       </span>
                     </div>
 
-                    <h3 className="font-bold text-white text-base group-hover:text-emerald-400 transition-colors">
+                    <h3 className="font-bold text-white text-base group-hover:text-[#141416] dark:text-[#22C997] transition-colors">
                       {tmpl.name}
                     </h3>
                     <p className="text-xs text-slate-400 leading-relaxed">
@@ -1398,7 +1398,7 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
                     <span className="text-slate-500 font-mono">{tmpl.config.questionCount} Questions</span>
                     <button
                       onClick={() => handleApplyTemplate(tmpl.config, tmpl.name)}
-                      className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl flex items-center gap-1.5 shadow"
+                      className="px-4 py-2 clay-pill-marigold font-bold rounded-xl flex items-center gap-1.5 shadow"
                     >
                       <span>Load Template</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -1417,7 +1417,7 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
           <div className="bg-slate-900/80 p-5 rounded-2xl border border-slate-800 flex items-center justify-between">
             <div>
               <h2 className="text-base font-bold text-white flex items-center gap-2">
-                <Bookmark className="w-5 h-5 text-amber-400" />
+                <Bookmark className="w-5 h-5 text-[#141416] dark:text-[#FFB703]" />
                 <span>Saved Custom Test Templates</span>
               </h2>
               <p className="text-xs text-slate-400 mt-0.5">
@@ -1439,7 +1439,7 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
                 <div className="flex items-center justify-between">
                   <h3 className="font-bold text-white text-sm">{tmpl.title}</h3>
                   <div className="flex items-center gap-2">
-                    <button onClick={() => handleDeleteTemplate(tmpl.id)} className="text-rose-400 hover:text-rose-300 p-1">
+                    <button onClick={() => handleDeleteTemplate(tmpl.id)} className="text-[#FF5A6E] hover:text-[#FF5A6E] p-1">
                       <Trash2 className="w-4 h-4" />
                     </button>
                   </div>
@@ -1451,7 +1451,7 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
                       {s}
                     </span>
                   ))}
-                  <span className="bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded text-[10px] font-bold">
+                  <span className="bg-[#FFB703]/25 text-[#141416] dark:text-[#FFB703] px-2 py-0.5 rounded text-[10px] font-bold">
                     {tmpl.questionCount} Questions
                   </span>
                 </div>
@@ -1463,7 +1463,7 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
                       setConfig(tmpl);
                       setActiveTab('builder');
                     }}
-                    className="px-3.5 py-1.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold rounded-lg flex items-center gap-1.5"
+                    className="px-3.5 py-1.5 clay-mint font-bold rounded-lg flex items-center gap-1.5"
                   >
                     <Play className="w-3 h-3 fill-slate-950" />
                     <span>Launch Test</span>
@@ -1482,15 +1482,15 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
           <div className="bg-slate-900 p-4 rounded-2xl border border-slate-800 flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <span className="font-bold text-white text-sm">{config.title}</span>
-              <span className="text-xs bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 px-2.5 py-0.5 rounded-full">
+              <span className="text-xs bg-[#BCA7FF]/25 text-[#141416] dark:text-[#BCA7FF] border border-[#BCA7FF]/30 px-2.5 py-0.5 rounded-full">
                 Question {currentQIndex + 1} of {activeTestQuestions.length}
               </span>
             </div>
 
             <div className="flex items-center gap-4">
               {/* Timer */}
-              <div className="flex items-center gap-2 bg-slate-950 px-3 py-1.5 rounded-xl border border-slate-800 font-mono font-bold text-sm text-emerald-400">
-                <Clock className="w-4 h-4 text-emerald-400" />
+              <div className="flex items-center gap-2 bg-slate-950 px-3 py-1.5 rounded-xl border border-slate-800 font-mono font-bold text-sm text-[#141416] dark:text-[#22C997]">
+                <Clock className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
                 <span>{formatTime(timeRemainingSeconds)}</span>
               </div>
 
@@ -1525,9 +1525,9 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
                     isCurrent
                       ? 'ring-2 ring-emerald-400 bg-emerald-500 text-slate-950 scale-105'
                       : isAns
-                      ? 'bg-slate-800 text-emerald-400 border border-emerald-500/40'
+                      ? 'bg-slate-800 text-[#141416] dark:text-[#22C997] border border-[#22C997]/40'
                       : isFlg
-                      ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
+                      ? 'bg-[#FFB703]/25 text-[#141416] dark:text-[#FFB703] border border-[#FFB703]/40'
                       : 'bg-slate-950 text-slate-400 border border-slate-800'
                   }`}
                 >
@@ -1542,7 +1542,7 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
             <div className="bg-slate-900 p-6 rounded-2xl border border-slate-800 space-y-6">
               <div className="flex items-center justify-between border-b border-slate-800 pb-3">
                 <div className="flex items-center gap-2">
-                  <span className="font-bold text-emerald-400 text-xs">{activeTestQuestions[currentQIndex].subject}</span>
+                  <span className="font-bold text-[#141416] dark:text-[#22C997] text-xs">{activeTestQuestions[currentQIndex].subject}</span>
                   <span className="text-slate-500 text-xs">&bull; {activeTestQuestions[currentQIndex].chapter}</span>
                   <span className="text-[10px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded font-mono">
                     {activeTestQuestions[currentQIndex].type || 'Standard'}
@@ -1554,7 +1554,7 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
                     onClick={() => toggleFlag(activeTestQuestions[currentQIndex].id)}
                     className={`px-3 py-1 rounded-lg text-xs font-bold flex items-center gap-1 ${
                       flagged[activeTestQuestions[currentQIndex].id]
-                        ? 'bg-amber-500 text-slate-950'
+                        ? 'clay-marigold'
                         : 'bg-slate-800 text-slate-400 hover:text-white'
                     }`}
                   >
@@ -1580,10 +1580,10 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
                   let styleClass = 'bg-slate-950 border-slate-800 text-slate-300 hover:border-slate-700';
 
                   if (config.practiceMode === 'Learning' && isChecked) {
-                    if (isCorrect) styleClass = 'bg-emerald-950/60 border-emerald-500 text-emerald-200 font-bold';
-                    else if (isSelected) styleClass = 'bg-rose-950/60 border-rose-500 text-rose-200 font-bold';
+                    if (isCorrect) styleClass = 'bg-emerald-950/60 border-[#22C997] text-emerald-200 font-bold';
+                    else if (isSelected) styleClass = 'bg-rose-950/60 border-[#FF5A6E] text-rose-200 font-bold';
                   } else if (isSelected) {
-                    styleClass = 'bg-emerald-950/40 border-emerald-500 text-emerald-300 font-bold';
+                    styleClass = 'bg-emerald-950/40 border-[#22C997] text-[#141416] dark:text-[#22C997] font-bold';
                   }
 
                   return (
@@ -1598,7 +1598,7 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
                         </span>
                         <span>{opt}</span>
                       </div>
-                      {isSelected && <CheckCircle2 className="w-5 h-5 text-emerald-400" />}
+                      {isSelected && <CheckCircle2 className="w-5 h-5 text-[#141416] dark:text-[#22C997]" />}
                     </div>
                   );
                 })}
@@ -1610,14 +1610,14 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
                   {!checkedInLearningMode[activeTestQuestions[currentQIndex].id] ? (
                     <button
                       onClick={() => setCheckedInLearningMode(prev => ({ ...prev, [activeTestQuestions[currentQIndex].id]: true }))}
-                      className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs rounded-xl flex items-center gap-1.5"
+                      className="px-4 py-2 clay-pill-marigold font-bold text-xs rounded-xl flex items-center gap-1.5"
                     >
                       <Check className="w-4 h-4" />
                       <span>Verify Scientific Answer</span>
                     </button>
                   ) : (
                     <div className="p-4 bg-slate-950 rounded-xl border border-slate-800 space-y-2 text-xs">
-                      <span className="font-bold text-emerald-400 block">PMDC Verified Rationale:</span>
+                      <span className="font-bold text-[#141416] dark:text-[#22C997] block">PMDC Verified Rationale:</span>
                       <p className="text-slate-300 leading-relaxed">
                         {activeTestQuestions[currentQIndex].explanation}
                       </p>
@@ -1639,7 +1639,7 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
                 {currentQIndex < activeTestQuestions.length - 1 ? (
                   <button
                     onClick={() => setCurrentQIndex(prev => prev + 1)}
-                    className="px-5 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs rounded-xl"
+                    className="px-5 py-2 clay-mint font-extrabold text-xs rounded-xl"
                   >
                     Next Question
                   </button>
@@ -1663,7 +1663,7 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
           <div className="bg-slate-900/90 p-6 rounded-2xl border border-slate-800 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div>
-                <span className="text-emerald-400 text-xs font-bold uppercase block">Post-Test Performance Analytics</span>
+                <span className="text-[#141416] dark:text-[#22C997] text-xs font-bold uppercase block">Post-Test Performance Analytics</span>
                 <h2 className="text-xl font-extrabold text-white">{lastExamResult.attempt.title}</h2>
               </div>
               <button
@@ -1678,17 +1678,17 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
               <div className="p-4 bg-slate-950 rounded-2xl border border-slate-800 text-center">
                 <span className="text-xs text-slate-400 block font-semibold">Total Score</span>
-                <span className="text-2xl font-extrabold text-emerald-400">{lastExamResult.attempt.score} / {lastExamResult.attempt.totalMarks}</span>
+                <span className="text-2xl font-extrabold text-[#141416] dark:text-[#22C997]">{lastExamResult.attempt.score} / {lastExamResult.attempt.totalMarks}</span>
               </div>
 
               <div className="p-4 bg-slate-950 rounded-2xl border border-slate-800 text-center">
                 <span className="text-xs text-slate-400 block font-semibold">Percentage Accuracy</span>
-                <span className="text-2xl font-extrabold text-indigo-400">{lastExamResult.attempt.percentage}%</span>
+                <span className="text-2xl font-extrabold text-[#141416] dark:text-[#BCA7FF]">{lastExamResult.attempt.percentage}%</span>
               </div>
 
               <div className="p-4 bg-slate-950 rounded-2xl border border-slate-800 text-center">
                 <span className="text-xs text-slate-400 block font-semibold">Time Taken</span>
-                <span className="text-2xl font-extrabold text-amber-400">{Math.round(lastExamResult.attempt.timeSpentSeconds / 60)} mins</span>
+                <span className="text-2xl font-extrabold text-[#141416] dark:text-[#FFB703]">{Math.round(lastExamResult.attempt.timeSpentSeconds / 60)} mins</span>
               </div>
 
               <div className="p-4 bg-slate-950 rounded-2xl border border-slate-800 text-center">
@@ -1698,9 +1698,9 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
             </div>
 
             {/* AI Recommendations */}
-            <div className="bg-slate-950 p-5 rounded-2xl border border-indigo-500/30 space-y-3">
-              <h3 className="font-bold text-indigo-300 text-sm flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-indigo-400" />
+            <div className="bg-slate-950 p-5 rounded-2xl border border-[#BCA7FF]/30 space-y-3">
+              <h3 className="font-bold text-[#141416] dark:text-[#BCA7FF] text-sm flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-[#141416] dark:text-[#BCA7FF]" />
                 <span>AI Automated Remediation Recommendations</span>
               </h3>
               <p className="text-xs text-slate-300 leading-relaxed">
@@ -1735,13 +1735,13 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
 
               <div className="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1">
                 <span className="font-bold text-slate-300 block">Expected Difficulty Rating</span>
-                <p className="text-amber-400 font-bold">{config.difficulty} Mode</p>
+                <p className="text-[#141416] dark:text-[#FFB703] font-bold">{config.difficulty} Mode</p>
               </div>
             </div>
 
             <button
               onClick={handleGenerateTest}
-              className="w-full py-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs rounded-xl shadow"
+              className="w-full py-3 clay-mint font-bold text-xs rounded-xl shadow"
             >
               Confirm & Launch Test Now
             </button>
@@ -1755,7 +1755,7 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
           <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl text-xs">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <h3 className="font-bold text-white text-base flex items-center gap-2">
-                <Share2 className="w-4 h-4 text-indigo-400" />
+                <Share2 className="w-4 h-4 text-[#141416] dark:text-[#BCA7FF]" />
                 <span>Share Custom Test Blueprint</span>
               </h3>
               <button onClick={() => setShowShareModal(false)} className="text-slate-400 hover:text-white">
@@ -1765,7 +1765,7 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
 
             <div className="p-4 bg-slate-950 rounded-xl border border-slate-800 text-center space-y-2">
               <span className="text-slate-400 block font-semibold">Share Code:</span>
-              <span className="font-mono font-extrabold text-emerald-400 text-lg">NMDCAT-TEST-892F</span>
+              <span className="font-mono font-extrabold text-[#141416] dark:text-[#22C997] text-lg">NMDCAT-TEST-892F</span>
             </div>
 
             <div className="flex gap-2">
@@ -1774,7 +1774,7 @@ export const CustomTestBuilder: React.FC<CustomTestBuilderProps> = ({
                   navigator.clipboard.writeText('NMDCAT-TEST-892F');
                   alert('Share Code copied to clipboard!');
                 }}
-                className="flex-1 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl flex items-center justify-center gap-1.5"
+                className="flex-1 py-2 clay-pill-marigold font-bold rounded-xl flex items-center justify-center gap-1.5"
               >
                 <Copy className="w-3.5 h-3.5" />
                 <span>Copy Share Code</span>

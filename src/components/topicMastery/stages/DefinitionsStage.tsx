@@ -105,7 +105,7 @@ export const DefinitionsStage: React.FC<DefinitionsStageProps> = ({
 
   return (
     <div className="space-y-6">
-      <div className="p-5 rounded-2xl bg-gradient-to-r from-blue-950/70 via-slate-900/90 to-indigo-950/70 border border-blue-800/40 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="p-5 rounded-2xl bg-gradient-to-r from-blue-950/70 via-slate-900/90 to-[#BCA7FF] border border-blue-800/40 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
           <div className="w-12 h-12 rounded-2xl bg-blue-600/30 border border-blue-500/40 flex items-center justify-center text-blue-400 shadow-inner">
             <BookOpen className="w-6 h-6" />
@@ -152,8 +152,8 @@ export const DefinitionsStage: React.FC<DefinitionsStageProps> = ({
 
               {/* NMDCAT Short Definition */}
               {def.nmdcatShortDefinition && (
-                <div className="text-xs text-emerald-300 bg-emerald-500/10 p-2.5 rounded-xl border border-emerald-500/20">
-                  <strong className="text-emerald-400 block text-[11px] mb-0.5">Quick Memory Definition:</strong>
+                <div className="text-xs text-[#141416] dark:text-[#22C997] bg-emerald-500/10 p-2.5 rounded-xl border border-[#22C997]/20">
+                  <strong className="text-[#141416] dark:text-[#22C997] block text-[11px] mb-0.5">Quick Memory Definition:</strong>
                   <span>{def.nmdcatShortDefinition}</span>
                 </div>
               )}
@@ -168,7 +168,7 @@ export const DefinitionsStage: React.FC<DefinitionsStageProps> = ({
               {/* Ask Tutor */}
               <button
                 onClick={() => onAskTutor(`Explain the term "${def.term}" in depth. Provide its physiological significance, clinical correlations, and 2 sample NMDCAT questions.`)}
-                className="w-full py-2 px-3 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/30 text-xs font-bold flex items-center justify-center gap-1.5 transition-all"
+                className="w-full py-2 px-3 rounded-xl bg-[#BCA7FF]/20 hover:bg-[#BCA7FF]/25 text-[#141416] dark:text-[#BCA7FF] border border-[#BCA7FF]/30 text-xs font-bold flex items-center justify-center gap-1.5 transition-all"
               >
                 <MessageSquare className="w-3.5 h-3.5" />
                 <span>Ask Tutor About This Term</span>
@@ -188,7 +188,7 @@ export const DefinitionsStage: React.FC<DefinitionsStageProps> = ({
           onClick={onToggleComplete}
           className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all ${
             isCompleted
-              ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shadow-md'
+              ? 'bg-[#22C997]/25 text-[#141416] dark:text-[#22C997] border border-[#22C997]/40 shadow-md'
               : 'bg-slate-800 text-slate-400 hover:text-white border border-slate-700'
           }`}
         >
@@ -199,7 +199,7 @@ export const DefinitionsStage: React.FC<DefinitionsStageProps> = ({
         {onNavigateStage && getNextStage(context.subjectName, 'core_aids') && (
           <button
             onClick={() => onNavigateStage(getNextStage(context.subjectName, 'core_aids'))}
-            className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-4 py-2 rounded-xl clay-pill-marigold text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <span>Next: Mind Map &amp; Traps</span>
             <ArrowRight className="w-3.5 h-3.5" />

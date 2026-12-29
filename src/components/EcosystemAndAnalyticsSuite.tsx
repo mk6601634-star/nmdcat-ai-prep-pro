@@ -124,7 +124,7 @@ export const EcosystemAndAnalyticsSuite: React.FC = () => {
       {/* Header Banner */}
       <div className="bg-slate-900/90 p-6 rounded-2xl border border-slate-800 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-indigo-400 text-xs font-semibold mb-1">
+          <div className="flex items-center gap-2 text-[#141416] dark:text-[#BCA7FF] text-xs font-semibold mb-1">
             <GraduationCap className="w-4 h-4" />
             <span>Success Ecosystem & Analytics Suite</span>
           </div>
@@ -141,7 +141,7 @@ export const EcosystemAndAnalyticsSuite: React.FC = () => {
           <button
             onClick={() => setActiveTab('scientific_calc')}
             className={`px-3 py-1.5 rounded-lg font-bold transition-all ${
-              activeTab === 'scientific_calc' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-slate-200'
+              activeTab === 'scientific_calc' ? 'clay-lavender' : 'text-slate-400 hover:text-slate-200'
             }`}
           >
             Scientific Notation Practice
@@ -149,7 +149,7 @@ export const EcosystemAndAnalyticsSuite: React.FC = () => {
           <button
             onClick={() => setActiveTab('predictions')}
             className={`px-3 py-1.5 rounded-lg font-bold transition-all ${
-              activeTab === 'predictions' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-slate-200'
+              activeTab === 'predictions' ? 'clay-lavender' : 'text-slate-400 hover:text-slate-200'
             }`}
           >
             Merit & Score Predictor
@@ -157,7 +157,7 @@ export const EcosystemAndAnalyticsSuite: React.FC = () => {
           <button
             onClick={() => setActiveTab('community')}
             className={`px-3 py-1.5 rounded-lg font-bold transition-all ${
-              activeTab === 'community' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-slate-200'
+              activeTab === 'community' ? 'clay-lavender' : 'text-slate-400 hover:text-slate-200'
             }`}
           >
             Community Forum
@@ -165,7 +165,7 @@ export const EcosystemAndAnalyticsSuite: React.FC = () => {
           <button
             onClick={() => setActiveTab('career')}
             className={`px-3 py-1.5 rounded-lg font-bold transition-all ${
-              activeTab === 'career' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-slate-200'
+              activeTab === 'career' ? 'clay-lavender' : 'text-slate-400 hover:text-slate-200'
             }`}
           >
             AI Career Guidance
@@ -178,7 +178,7 @@ export const EcosystemAndAnalyticsSuite: React.FC = () => {
         <div className="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 space-y-6 max-w-2xl mx-auto">
           <div>
             <h3 className="font-bold text-white text-base flex items-center gap-2">
-              <Calculator className="w-4 h-4 text-emerald-400" />
+              <Calculator className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
               <span>Scientific Notation & Exponent Handling Trainer</span>
             </h3>
             <p className="text-xs text-slate-400 mt-0.5">
@@ -187,7 +187,7 @@ export const EcosystemAndAnalyticsSuite: React.FC = () => {
           </div>
 
           <div className="p-5 bg-slate-950 rounded-2xl border border-slate-800 space-y-4">
-            <span className="text-xs font-bold text-indigo-400 block">Exponents Multiplication Drill:</span>
+            <span className="text-xs font-bold text-[#141416] dark:text-[#BCA7FF] block">Exponents Multiplication Drill:</span>
             <div className="p-3 bg-slate-900 rounded-xl border border-slate-800 font-mono text-xs text-slate-200">
               Multiply: (3.0 × 10⁸) × (6.63 × 10⁻³⁴)
             </div>
@@ -200,7 +200,7 @@ export const EcosystemAndAnalyticsSuite: React.FC = () => {
                   value={userProduct}
                   onChange={(e) => setUserProduct(e.target.value)}
                   placeholder="e.g. 1.989e-25 or 1.99 x 10^-25..."
-                  className="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500"
+                  className="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#BCA7FF]"
                 />
                 <button
                   onClick={() => setCheckedExponent(true)}
@@ -212,9 +212,9 @@ export const EcosystemAndAnalyticsSuite: React.FC = () => {
             </div>
 
             {checkedExponent && (
-              <div className="p-3 bg-indigo-950/40 border border-indigo-500/30 rounded-xl text-xs space-y-2">
+              <div className="p-3 bg-[#BCA7FF]/12 border border-[#BCA7FF]/30 rounded-xl text-xs space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-emerald-400">Correct Scientific Solution:</span>
+                  <span className="font-bold text-[#141416] dark:text-[#22C997]">Correct Scientific Solution:</span>
                   <span className="font-mono text-white font-bold">1.989 × 10⁻²⁵</span>
                 </div>
                 <p className="text-[11px] text-slate-300">
@@ -234,7 +234,7 @@ export const EcosystemAndAnalyticsSuite: React.FC = () => {
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
             <div>
               <h3 className="font-bold text-white text-base flex items-center gap-2">
-                <TrendingUp className="w-4 h-4 text-emerald-400" />
+                <TrendingUp className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
                 <span>PMDC Score & College Merit Prediction Engine</span>
               </h3>
               <p className="text-xs text-slate-400">
@@ -280,10 +280,10 @@ export const EcosystemAndAnalyticsSuite: React.FC = () => {
             </div>
 
             {/* Calculated Aggregate & College Admission Probabilities */}
-            <div className="bg-slate-950 p-5 rounded-2xl border border-indigo-500/30 space-y-4 text-xs">
+            <div className="bg-slate-950 p-5 rounded-2xl border border-[#BCA7FF]/30 space-y-4 text-xs">
               <div>
                 <span className="text-slate-400 block text-[11px]">Calculated PMDC Merit Aggregate</span>
-                <p className="text-3xl font-black text-emerald-400">{aggregateScore}%</p>
+                <p className="text-3xl font-black text-[#141416] dark:text-[#22C997]">{aggregateScore}%</p>
               </div>
 
               <div className="space-y-2 pt-2 border-t border-slate-800">
@@ -295,7 +295,7 @@ export const EcosystemAndAnalyticsSuite: React.FC = () => {
                     <span className="text-[10px] text-slate-500">Historical Closing Merit: ~92.5%</span>
                   </div>
                   <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${
-                    Number(aggregateScore) >= 92.5 ? 'bg-emerald-500/10 text-emerald-400' : 'bg-amber-500/10 text-amber-400'
+                    Number(aggregateScore) >= 92.5 ? 'bg-emerald-500/10 text-[#141416] dark:text-[#22C997]' : 'bg-amber-500/10 text-[#141416] dark:text-[#FFB703]'
                   }`}>
                     {Number(aggregateScore) >= 92.5 ? 'High Chance' : 'Competitive Target'}
                   </span>
@@ -307,7 +307,7 @@ export const EcosystemAndAnalyticsSuite: React.FC = () => {
                     <span className="text-[10px] text-slate-500">Historical Closing Merit: ~91.2%</span>
                   </div>
                   <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${
-                    Number(aggregateScore) >= 91.2 ? 'bg-emerald-500/10 text-emerald-400' : 'bg-amber-500/10 text-amber-400'
+                    Number(aggregateScore) >= 91.2 ? 'bg-emerald-500/10 text-[#141416] dark:text-[#22C997]' : 'bg-amber-500/10 text-[#141416] dark:text-[#FFB703]'
                   }`}>
                     {Number(aggregateScore) >= 91.2 ? 'High Chance' : 'Target'}
                   </span>
@@ -319,7 +319,7 @@ export const EcosystemAndAnalyticsSuite: React.FC = () => {
                     <span className="text-[10px] text-slate-500">Historical Closing Merit: ~90.0%</span>
                   </div>
                   <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${
-                    Number(aggregateScore) >= 90.0 ? 'bg-emerald-500/10 text-emerald-400' : 'bg-rose-500/10 text-rose-400'
+                    Number(aggregateScore) >= 90.0 ? 'bg-emerald-500/10 text-[#141416] dark:text-[#22C997]' : 'bg-rose-500/10 text-[#FF5A6E]'
                   }`}>
                     {Number(aggregateScore) >= 90.0 ? 'High Chance' : 'Safe Reach'}
                   </span>
@@ -336,7 +336,7 @@ export const EcosystemAndAnalyticsSuite: React.FC = () => {
           {/* Post Question Form */}
           <div className="bg-slate-900/80 p-5 rounded-2xl border border-slate-800 space-y-4">
             <h3 className="font-bold text-white text-sm flex items-center gap-2">
-              <MessageSquare className="w-4 h-4 text-indigo-400" />
+              <MessageSquare className="w-4 h-4 text-[#141416] dark:text-[#BCA7FF]" />
               <span>Ask Community & AI Tutor</span>
             </h3>
 
@@ -366,7 +366,7 @@ export const EcosystemAndAnalyticsSuite: React.FC = () => {
               <button
                 type="submit"
                 disabled={forumAction.isLoading || !newQuestionText.trim()}
-                className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold rounded-xl shadow-md flex items-center justify-center gap-2"
+                className="w-full py-2.5 bg-[#BCA7FF]/20 hover:bg-[#BCA7FF]/20 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold rounded-xl shadow-md flex items-center justify-center gap-2"
               >
                 {forumAction.isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
                 <span>{forumAction.isLoading ? 'Asking Gemini AI...' : 'Post Doubt to Community'}</span>
@@ -399,8 +399,8 @@ export const EcosystemAndAnalyticsSuite: React.FC = () => {
                 <p className="font-bold text-slate-200 text-sm">{post.question}</p>
 
                 {/* AI Explanation Box */}
-                <div className="p-3 bg-indigo-950/30 border border-indigo-500/20 rounded-xl text-slate-300 space-y-1">
-                  <span className="font-bold text-indigo-400 flex items-center gap-1 text-[11px]">
+                <div className="p-3 bg-[#BCA7FF]/12 border border-[#BCA7FF]/20 rounded-xl text-slate-300 space-y-1">
+                  <span className="font-bold text-[#141416] dark:text-[#BCA7FF] flex items-center gap-1 text-[11px]">
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>AI Tutor Explanation:</span>
                   </span>
@@ -416,12 +416,12 @@ export const EcosystemAndAnalyticsSuite: React.FC = () => {
       {activeTab === 'career' && (
         <div className="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 space-y-4 max-w-2xl mx-auto">
           <h3 className="font-bold text-white text-base flex items-center gap-2">
-            <Compass className="w-4 h-4 text-emerald-400" />
+            <Compass className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
             <span>AI Medical Career Guidance & Quota Pathways</span>
           </h3>
 
           <div className="p-4 bg-slate-950 rounded-2xl border border-slate-800 space-y-3 text-xs text-slate-300">
-            <h4 className="font-bold text-indigo-300">MBBS vs BDS vs Allied Health Sciences (AHS)</h4>
+            <h4 className="font-bold text-[#141416] dark:text-[#BCA7FF]">MBBS vs BDS vs Allied Health Sciences (AHS)</h4>
             <p className="leading-relaxed">
               &bull; <strong>MBBS (Bachelor of Medicine & Surgery):</strong> 5 years + 1 year house job. Primary entry pathway for medical colleges across Punjab, Sindh, KPK, and Balochistan.
             </p>

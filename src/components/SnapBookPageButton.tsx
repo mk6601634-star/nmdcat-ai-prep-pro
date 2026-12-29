@@ -149,8 +149,8 @@ export const SnapBookPageButton: React.FC<SnapBookPageButtonProps> = ({
           onClick={() => fileInputRef.current?.click()}
           className={
             compact
-              ? 'shrink-0 px-3 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-indigo-300 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer'
-              : 'px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer'
+              ? 'shrink-0 px-3 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[#141416] dark:text-[#BCA7FF] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer'
+              : 'px-3.5 py-2 rounded-xl clay-pill-marigold text-xs font-semibold inline-flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer'
           }
           title="Snap a photo of a confusing paragraph, diagram, or numerical from your physical textbook"
         >
@@ -165,7 +165,7 @@ export const SnapBookPageButton: React.FC<SnapBookPageButtonProps> = ({
             {/* Header */}
             <div className="px-5 py-3.5 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Camera className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                <Camera className="w-4 h-4 text-[#141416] dark:text-[#BCA7FF] dark:text-[#141416] dark:text-[#BCA7FF]" />
                 <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">
                   Snap a Confusing Page &bull; First-Time Learner Mode
                 </h3>
@@ -219,7 +219,7 @@ export const SnapBookPageButton: React.FC<SnapBookPageButtonProps> = ({
                   type="button"
                   onClick={handleAnalyze}
                   disabled={isAnalyzing || !selectedFile}
-                  className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2 rounded-lg bg-[#BCA7FF]/20 hover:bg-[#BCA7FF]/20 disabled:opacity-50 text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   {isAnalyzing ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
                   <span>{isAnalyzing ? 'Analyzing Page...' : 'Explain in First-Time Learner Mode'}</span>
@@ -234,7 +234,7 @@ export const SnapBookPageButton: React.FC<SnapBookPageButtonProps> = ({
               </div>
 
               {error && (
-                <div className="p-3 rounded-lg bg-rose-50 dark:bg-rose-500/15 border border-rose-200 dark:border-rose-500/30 text-xs text-rose-700 dark:text-rose-300">
+                <div className="p-3 rounded-lg bg-rose-50 dark:bg-rose-500/15 border border-rose-200 dark:border-[#FF5A6E]/30 text-xs text-rose-700 dark:text-[#FF5A6E]">
                   {error}
                 </div>
               )}
@@ -242,7 +242,7 @@ export const SnapBookPageButton: React.FC<SnapBookPageButtonProps> = ({
               {explanation && (
                 <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-3 text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
                   <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-200 dark:border-slate-700">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#141416] dark:text-[#BCA7FF] dark:text-[#141416] dark:text-[#BCA7FF]">
                       Analogy &rarr; Simple Example &rarr; Exact Definition
                     </span>
                     {onSaveToNotes && (
@@ -252,8 +252,8 @@ export const SnapBookPageButton: React.FC<SnapBookPageButtonProps> = ({
                         disabled={savedToNotes}
                         className={`px-3 py-1 rounded-lg text-xs font-semibold inline-flex items-center gap-1 cursor-pointer ${
                           savedToNotes
-                            ? 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
-                            : 'bg-indigo-600 hover:bg-indigo-700 text-white'
+                            ? 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-[#141416] dark:text-[#22C997]'
+                            : 'clay-pill-marigold'
                         }`}
                       >
                         {savedToNotes ? <Check className="w-3.5 h-3.5" /> : <BookmarkPlus className="w-3.5 h-3.5" />}

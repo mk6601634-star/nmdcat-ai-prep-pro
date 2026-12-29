@@ -142,7 +142,7 @@ export const AiQuizGenerator: React.FC<AiQuizGeneratorProps> = ({ currentUser })
       {/* Header */}
       <div className="bg-slate-900 p-6 rounded-2xl border border-slate-800">
         <h2 className="text-xl font-bold text-white flex items-center gap-2">
-          <Sparkles className="w-5 h-5 text-indigo-400" />
+          <Sparkles className="w-5 h-5 text-[#141416] dark:text-[#BCA7FF]" />
           AI Quiz Generator
         </h2>
         <p className="text-sm text-slate-400 mt-2">
@@ -153,7 +153,7 @@ export const AiQuizGenerator: React.FC<AiQuizGeneratorProps> = ({ currentUser })
       {/* Generation Form */}
       <div className="bg-slate-900 p-6 rounded-2xl border border-slate-800 space-y-4">
         <h3 className="font-bold text-white text-sm flex items-center gap-2">
-          <Settings className="w-4 h-4 text-indigo-400" />
+          <Settings className="w-4 h-4 text-[#141416] dark:text-[#BCA7FF]" />
           Generation Parameters
         </h3>
 
@@ -289,7 +289,7 @@ export const AiQuizGenerator: React.FC<AiQuizGeneratorProps> = ({ currentUser })
         <button
           onClick={handleGenerate}
           disabled={generationAction.isLoading}
-          className="w-full bg-indigo-500 hover:bg-indigo-400 text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2 disabled:opacity-50"
+          className="w-full bg-[#BCA7FF]/20 hover:bg-[#BCA7FF]/20 text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2 disabled:opacity-50"
         >
           {generationAction.isLoading ? (
             <>
@@ -308,7 +308,7 @@ export const AiQuizGenerator: React.FC<AiQuizGeneratorProps> = ({ currentUser })
       {/* Staged Questions Review */}
       <div className="bg-slate-900 p-6 rounded-2xl border border-slate-800 space-y-4">
         <h3 className="font-bold text-white text-sm flex items-center gap-2">
-          <FileText className="w-4 h-4 text-emerald-400" />
+          <FileText className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
           Staged Questions ({stagedQuestions.length})
         </h3>
 
@@ -320,21 +320,21 @@ export const AiQuizGenerator: React.FC<AiQuizGeneratorProps> = ({ currentUser })
               <div key={q.id} className="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex-1">
-                    <p className="text-xs text-indigo-400 font-semibold">{q.subject} • {q.chapter} • {q.topic}</p>
+                    <p className="text-xs text-[#141416] dark:text-[#BCA7FF] font-semibold">{q.subject} • {q.chapter} • {q.topic}</p>
                     <p className="text-sm text-white mt-1">{q.question}</p>
                     <p className="text-xs text-slate-400 mt-2">Correct: {q.options[q.correctIndex]}</p>
                   </div>
                   <div className="flex gap-2">
                     <button
                       onClick={() => handleApprove(q.id)}
-                      className="p-2 bg-emerald-500/20 text-emerald-400 rounded-lg hover:bg-emerald-500/30"
+                      className="p-2 bg-emerald-500/20 text-[#141416] dark:text-[#22C997] rounded-lg hover:bg-emerald-500/30"
                       title="Approve & Publish"
                     >
                       <CheckSquare className="w-4 h-4" />
                     </button>
                     <button
                       onClick={() => handleReject(q.id)}
-                      className="p-2 bg-rose-500/20 text-rose-400 rounded-lg hover:bg-rose-500/30"
+                      className="p-2 bg-rose-500/20 text-[#FF5A6E] rounded-lg hover:bg-rose-500/30"
                       title="Reject"
                     >
                       <XSquare className="w-4 h-4" />

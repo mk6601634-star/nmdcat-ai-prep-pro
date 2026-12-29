@@ -255,14 +255,14 @@ export const FinalTestStage: React.FC<FinalTestStageProps> = ({
   if (!testStarted && !isSubmitted) {
     return (
       <div className="p-8 sm:p-12 rounded-3xl bg-slate-900/90 border border-slate-800 text-center space-y-6 max-w-xl mx-auto shadow-2xl">
-        <div className="w-16 h-16 rounded-3xl bg-amber-500/20 border border-amber-500/30 text-amber-400 flex items-center justify-center mx-auto shadow-lg">
+        <div className="w-16 h-16 rounded-3xl bg-amber-500/20 border border-[#FFB703]/30 text-[#141416] dark:text-[#FFB703] flex items-center justify-center mx-auto shadow-lg">
           <Trophy className="w-8 h-8" />
         </div>
 
         <div>
           <h2 className="text-xl sm:text-2xl font-black text-white">Final Topic Mastery Assessment</h2>
           <p className="text-xs sm:text-sm text-slate-400 mt-1">
-            Test your comprehensive mastery on <strong className="text-amber-300">{context.topicName}</strong>
+            Test your comprehensive mastery on <strong className="text-[#141416] dark:text-[#FFB703]">{context.topicName}</strong>
           </p>
         </div>
 
@@ -277,7 +277,7 @@ export const FinalTestStage: React.FC<FinalTestStageProps> = ({
           </div>
           <div className="p-3 rounded-2xl bg-slate-800/80 border border-slate-700/60">
             <span className="text-[10px] text-slate-400 block font-semibold">Passing Standard</span>
-            <strong className="text-sm font-bold text-emerald-400">&ge; 80%</strong>
+            <strong className="text-sm font-bold text-[#141416] dark:text-[#22C997]">&ge; 80%</strong>
           </div>
         </div>
 
@@ -323,20 +323,20 @@ export const FinalTestStage: React.FC<FinalTestStageProps> = ({
         {/* Results Banner */}
         <div className={`p-6 sm:p-8 rounded-3xl border shadow-2xl text-center space-y-4 ${
           isPassed 
-            ? 'bg-gradient-to-b from-emerald-950/80 via-slate-900 to-slate-950 border-emerald-500/50' 
-            : 'bg-gradient-to-b from-amber-950/80 via-slate-900 to-slate-950 border-amber-500/50'
+            ? 'bg-gradient-to-b from-emerald-950/80 via-slate-900 to-slate-950 border-[#22C997]/50' 
+            : 'bg-gradient-to-b from-amber-950/80 via-slate-900 to-slate-950 border-[#FFB703]/50'
         }`}>
           <div className="w-16 h-16 rounded-3xl bg-slate-800/80 border border-slate-700 flex items-center justify-center mx-auto shadow-inner">
             {isPassed ? (
-              <Trophy className="w-8 h-8 text-emerald-400 animate-bounce" />
+              <Trophy className="w-8 h-8 text-[#141416] dark:text-[#22C997] animate-bounce" />
             ) : (
-              <Award className="w-8 h-8 text-amber-400" />
+              <Award className="w-8 h-8 text-[#141416] dark:text-[#FFB703]" />
             )}
           </div>
 
           <div>
             <span className={`text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider ${
-              isPassed ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'
+              isPassed ? 'bg-[#22C997]/25 text-[#141416] dark:text-[#22C997]' : 'bg-[#FFB703]/25 text-[#141416] dark:text-[#FFB703]'
             }`}>
               {isPassed ? '★ TOPIC MASTERED ★' : 'PRACTICE NEEDED'}
             </span>
@@ -351,7 +351,7 @@ export const FinalTestStage: React.FC<FinalTestStageProps> = ({
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <button
               onClick={onPracticeAgain}
-              className="py-2.5 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs flex items-center gap-2 transition-all cursor-pointer"
+              className="py-2.5 px-5 rounded-xl clay-pill-marigold font-bold text-xs flex items-center gap-2 transition-all cursor-pointer"
             >
               <RotateCcw className="w-4 h-4" />
               <span>Practice This Topic Again</span>
@@ -370,7 +370,7 @@ export const FinalTestStage: React.FC<FinalTestStageProps> = ({
               onClick={() => onAskTutor(`Review my final mastery test on ${context.topicName}. I scored ${finalScore}/${totalQ} (${finalPercent}%). Give me a 3-step revision plan for remaining gaps.`)}
               className="py-2.5 px-5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs flex items-center gap-2 border border-slate-700 transition-all cursor-pointer"
             >
-              <Sparkles className="w-4 h-4 text-indigo-400" />
+              <Sparkles className="w-4 h-4 text-[#141416] dark:text-[#BCA7FF]" />
               <span>Get AI Tutor Revision Plan</span>
             </button>
           </div>
@@ -446,11 +446,11 @@ export const FinalTestStage: React.FC<FinalTestStageProps> = ({
                     Avg: {overallAvg}s/MCQ
                   </span>
                   {slowQuestionNums.length > 0 ? (
-                    <span className="px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 font-semibold">
+                    <span className="px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-[#141416] dark:text-[#FFB703] font-semibold">
                       {slowQuestionNums.length} slow (&gt;60s): Q{slowQuestionNums.join(', Q')}
                     </span>
                   ) : (
-                    <span className="px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-semibold">
+                    <span className="px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-[#141416] dark:text-[#22C997] font-semibold">
                       All MCQs within 60s
                     </span>
                   )}
@@ -466,11 +466,11 @@ export const FinalTestStage: React.FC<FinalTestStageProps> = ({
                     >
                       <span className="font-semibold text-slate-900 dark:text-slate-100">{subjLabel}</span>
                       <div className="flex items-center gap-2">
-                        <span className={`font-bold ${avg > 60 ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
+                        <span className={`font-bold ${avg > 60 ? 'text-amber-600 dark:text-[#141416] dark:text-[#FFB703]' : 'text-emerald-600 dark:text-[#141416] dark:text-[#22C997]'}`}>
                           {avg}s / MCQ
                         </span>
                         {st.slowCount > 0 && (
-                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 font-semibold">
+                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-[#141416] dark:text-[#FFB703] font-semibold">
                             {st.slowCount} &gt;60s
                           </span>
                         )}
@@ -486,7 +486,7 @@ export const FinalTestStage: React.FC<FinalTestStageProps> = ({
         {/* Detailed Question by Question Review */}
         <div className="space-y-4">
           <h3 className="text-sm font-bold text-white flex items-center gap-2">
-            <FileCheck className="w-4 h-4 text-emerald-400" />
+            <FileCheck className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
             <span>Question Review & Solution Breakdown</span>
           </h3>
 
@@ -498,7 +498,7 @@ export const FinalTestStage: React.FC<FinalTestStageProps> = ({
                 <div
                   key={idx}
                   className={`p-5 rounded-2xl border transition-all space-y-3 ${
-                    isCor ? 'bg-slate-900/90 border-emerald-500/30' : 'bg-slate-900/90 border-rose-500/30'
+                    isCor ? 'bg-slate-900/90 border-[#22C997]/30' : 'bg-slate-900/90 border-[#FF5A6E]/30'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 text-xs">
@@ -508,7 +508,7 @@ export const FinalTestStage: React.FC<FinalTestStageProps> = ({
                         <span
                           className={`text-[10px] font-bold px-2 py-0.5 rounded ${
                             questionTimeSeconds[idx] > 60
-                              ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
+                              ? 'bg-[#FFB703]/25 text-[#141416] dark:text-[#FFB703] border border-[#FFB703]/40'
                               : 'bg-slate-800 text-slate-300'
                           }`}
                         >
@@ -516,7 +516,7 @@ export const FinalTestStage: React.FC<FinalTestStageProps> = ({
                         </span>
                       )}
                       <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${
-                        isCor ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'
+                        isCor ? 'bg-[#22C997]/25 text-[#141416] dark:text-[#22C997]' : 'bg-[#FF5A6E]/25 text-[#141416] dark:text-[#FF5A6E]'
                       }`}>
                         {isCor ? 'Correct ✓' : 'Incorrect ✗'}
                       </span>
@@ -533,9 +533,9 @@ export const FinalTestStage: React.FC<FinalTestStageProps> = ({
                         key={optIdx}
                         className={`p-2.5 rounded-xl border flex items-center gap-2 ${
                           optIdx === q.correctIndex
-                            ? 'bg-emerald-500/20 border-emerald-500 text-emerald-200 font-bold'
+                            ? 'bg-emerald-500/20 border-[#22C997] text-emerald-200 font-bold'
                             : optIdx === userAns
-                            ? 'bg-rose-500/20 border-rose-500 text-rose-200'
+                            ? 'bg-rose-500/20 border-[#FF5A6E] text-rose-200'
                             : 'bg-slate-800/50 border-slate-800 text-slate-400'
                         }`}
                       >
@@ -549,7 +549,7 @@ export const FinalTestStage: React.FC<FinalTestStageProps> = ({
 
                   {q.explanation && (
                     <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300">
-                      <strong className="text-emerald-400 block text-[11px] mb-0.5">Explanation:</strong>
+                      <strong className="text-[#141416] dark:text-[#22C997] block text-[11px] mb-0.5">Explanation:</strong>
                       <FormattedMathContent content={q.explanation} />
                       <NoCalcTrickBox
                         subject={q.subject || context.subjectName}
@@ -573,12 +573,12 @@ export const FinalTestStage: React.FC<FinalTestStageProps> = ({
       {/* Test Status Header */}
       <div className="flex flex-wrap items-center justify-between gap-2 p-4 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 shadow-sm">
         <div className="flex items-center gap-2">
-          <Timer className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+          <Timer className="w-4 h-4 text-[#141416] dark:text-[#BCA7FF] dark:text-[#141416] dark:text-[#BCA7FF]" />
           <span className="font-mono font-bold text-slate-900 dark:text-white text-sm">{formatTimer(timeSpentSeconds)}</span>
           <span
             className={`text-[11px] font-mono px-2 py-0.5 rounded-md border ${
               (questionTimeSeconds[currentIndex] || 0) > 60
-                ? 'bg-amber-50 dark:bg-amber-500/20 border-amber-400 text-amber-700 dark:text-amber-300 font-bold'
+                ? 'bg-amber-50 dark:bg-amber-500/20 border-amber-400 text-amber-700 dark:text-[#141416] dark:text-[#FFB703] font-bold'
                 : 'bg-slate-100 dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
             }`}
             title="Time spent on current question"
@@ -588,7 +588,7 @@ export const FinalTestStage: React.FC<FinalTestStageProps> = ({
         </div>
 
         <span className="font-semibold">
-          Answered: <strong className="text-emerald-600 dark:text-emerald-400">{answeredCount}/{testQuestions.length}</strong>
+          Answered: <strong className="text-emerald-600 dark:text-[#141416] dark:text-[#22C997]">{answeredCount}/{testQuestions.length}</strong>
         </span>
 
         <div className="flex items-center gap-2">
@@ -597,7 +597,7 @@ export const FinalTestStage: React.FC<FinalTestStageProps> = ({
             onClick={() => setMarkedForReview(prev => ({ ...prev, [currentIndex]: !prev[currentIndex] }))}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
               markedForReview[currentIndex]
-                ? 'bg-amber-50 dark:bg-amber-500/20 border-amber-400 text-amber-700 dark:text-amber-300'
+                ? 'bg-amber-50 dark:bg-amber-500/20 border-amber-400 text-amber-700 dark:text-[#141416] dark:text-[#FFB703]'
                 : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
             }`}
           >
@@ -605,7 +605,7 @@ export const FinalTestStage: React.FC<FinalTestStageProps> = ({
           </button>
           <button
             onClick={handleSubmit}
-            className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs cursor-pointer"
+            className="px-4 py-1.5 rounded-lg clay-mint font-semibold text-xs cursor-pointer"
           >
             Submit Test
           </button>
@@ -634,11 +634,11 @@ export const FinalTestStage: React.FC<FinalTestStageProps> = ({
                 onClick={() => setCurrentIndex(idx)}
                 className={`w-8 h-8 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                   isCurr
-                    ? 'ring-2 ring-indigo-600 bg-indigo-600 text-white'
+                    ? 'ring-2 ring-[#BCA7FF] clay-lavender'
                     : isMarked
-                    ? 'bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-500/40'
+                    ? 'bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-[#141416] dark:text-[#FFB703] border border-amber-300 dark:border-[#FFB703]/40'
                     : isAns
-                    ? 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-500/40'
+                    ? 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-[#141416] dark:text-[#22C997] border border-emerald-300 dark:border-[#22C997]/40'
                     : 'bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700'
                 }`}
               >
@@ -702,14 +702,14 @@ export const FinalTestStage: React.FC<FinalTestStageProps> = ({
             {currentIndex === testQuestions.length - 1 ? (
               <button
                 onClick={handleSubmit}
-                className="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition-all shadow-lg shadow-emerald-600/30"
+                className="px-6 py-2.5 rounded-xl clay-mint font-bold text-xs transition-all shadow-lg shadow-emerald-600/30"
               >
                 Submit Test
               </button>
             ) : (
               <button
                 onClick={() => setCurrentIndex(i => Math.min(testQuestions.length - 1, i + 1))}
-                className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition-all shadow-md"
+                className="px-5 py-2 rounded-xl clay-pill-marigold text-xs font-bold transition-all shadow-md"
               >
                 Next Question
               </button>

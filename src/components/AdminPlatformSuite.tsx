@@ -842,7 +842,7 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
     return (
       <div className="min-h-screen bg-slate-950 text-white flex items-center justify-center p-4">
         <UiCard className="max-w-md w-full p-6 sm:p-8 space-y-4 shadow-2xl text-center">
-          <div className="w-16 h-16 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center mx-auto text-cyan-400 animate-pulse">
+          <div className="w-16 h-16 rounded-2xl bg-[#22C997]/15 border border-[#22C997]/30 flex items-center justify-center mx-auto text-[#141416] dark:text-[#22C997] animate-pulse">
             <ShieldCheck className="w-8 h-8" />
           </div>
           <h2 className="text-xl font-bold tracking-tight">Verifying Administrative Privileges</h2>
@@ -857,7 +857,7 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
       <div className="min-h-screen bg-slate-950 text-white flex items-center justify-center p-4">
         <UiCard className="max-w-md w-full p-6 sm:p-8 space-y-6 shadow-2xl">
           <div className="text-center space-y-2">
-            <div className="w-16 h-16 rounded-2xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center mx-auto text-rose-400">
+            <div className="w-16 h-16 rounded-2xl bg-rose-500/10 border border-[#FF5A6E]/30 flex items-center justify-center mx-auto text-[#FF5A6E]">
               <Lock className="w-8 h-8" />
             </div>
             <h2 className="text-2xl font-bold tracking-tight text-white">Access Restricted</h2>
@@ -869,17 +869,17 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                 <span className="truncate">Signed In: <strong>{currentUser.email}</strong></span>
               </div>
             ) : (
-              <div className="mt-2 text-xs bg-amber-500/10 border border-amber-500/30 text-amber-300 p-2.5 rounded-xl flex items-center justify-center gap-2 font-medium">
-                <UserX className="w-4 h-4 text-amber-400 shrink-0" />
+              <div className="mt-2 text-xs bg-amber-500/10 border border-[#FFB703]/30 text-[#141416] dark:text-[#FFB703] p-2.5 rounded-xl flex items-center justify-center gap-2 font-medium">
+                <UserX className="w-4 h-4 text-[#141416] dark:text-[#FFB703] shrink-0" />
                 <span>Anonymous / Non-Admin Session</span>
               </div>
             )}
           </div>
 
-          <div className="space-y-3 bg-rose-500/5 border border-rose-500/20 p-4 rounded-xl">
-            <p className="text-xs font-semibold text-rose-300">Administrator Access Required</p>
+          <div className="space-y-3 bg-rose-500/5 border border-[#FF5A6E]/20 p-4 rounded-xl">
+            <p className="text-xs font-semibold text-[#FF5A6E]">Administrator Access Required</p>
             <p className="text-xs text-slate-400 leading-relaxed">
-              You do not have administrative privileges for this workspace. Only authorized staff and the Super Administrator (<code className="text-cyan-400">mdcatquizbymehran@gmail.com</code>) are authorized to access the CMS and Question Bank management tools.
+              You do not have administrative privileges for this workspace. Only authorized staff and the Super Administrator (<code className="text-[#141416] dark:text-[#22C997]">mdcatquizbymehran@gmail.com</code>) are authorized to access the CMS and Question Bank management tools.
             </p>
           </div>
 
@@ -909,17 +909,17 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
             className="lg:hidden p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors shrink-0"
             aria-label="Toggle navigation drawer"
           >
-            {isMobileSidebarOpen ? <X className="w-5 h-5 text-cyan-300" /> : <Menu className="w-5 h-5 text-cyan-300" />}
+            {isMobileSidebarOpen ? <X className="w-5 h-5 text-[#141416] dark:text-[#22C997]" /> : <Menu className="w-5 h-5 text-[#141416] dark:text-[#22C997]" />}
           </button>
 
           <div className="flex items-center gap-2 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-500 to-violet-400 p-0.5 shadow-md flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#22C997] to-violet-400 p-0.5 shadow-md flex items-center justify-center shrink-0">
               <ShieldCheck className="w-5 h-5 text-slate-950" />
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <span className="font-bold text-white text-sm sm:text-base tracking-tight truncate">NMDCAT Admin Panel</span>
-                <span className="hidden sm:inline-block text-[10px] px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-bold border border-cyan-500/30 shrink-0">
+                <span className="hidden sm:inline-block text-[10px] px-2 py-0.5 rounded bg-[#22C997]/20 text-[#141416] dark:text-[#22C997] font-bold border border-[#22C997]/30 shrink-0">
                   CMS Enterprise
                 </span>
               </div>
@@ -931,12 +931,12 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
         <div className="flex items-center gap-2 sm:gap-3 text-xs shrink-0">
           {/* Active Role Selector */}
           <div className="hidden sm:flex items-center gap-2 bg-slate-950 px-3 py-1.5 rounded-xl border border-slate-800">
-            <Users className="w-3.5 h-3.5 text-indigo-400" />
+            <Users className="w-3.5 h-3.5 text-[#141416] dark:text-[#BCA7FF]" />
             <span className="text-slate-400 font-medium">Role:</span>
             <select
               value={currentRole}
               onChange={(e) => setCurrentRole(e.target.value as any)}
-              className="bg-transparent text-cyan-400 font-bold focus:outline-none cursor-pointer"
+              className="bg-transparent text-[#141416] dark:text-[#22C997] font-bold focus:outline-none cursor-pointer"
             >
               <option value="Super Admin">Super Admin</option>
               <option value="Content Admin">Content Admin</option>
@@ -948,12 +948,12 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
 
           {/* Authenticated user status indicator */}
           {authenticatedAdmin ? (
-            <div className="flex items-center gap-1.5 bg-cyan-500/10 border border-cyan-500/30 px-2.5 py-1.5 rounded-xl text-cyan-400 font-semibold text-xs max-w-[140px] sm:max-w-xs truncate">
+            <div className="flex items-center gap-1.5 bg-[#22C997]/15 border border-[#22C997]/30 px-2.5 py-1.5 rounded-xl text-[#141416] dark:text-[#22C997] font-semibold text-xs max-w-[140px] sm:max-w-xs truncate">
               <UserCheck className="w-3.5 h-3.5 shrink-0" />
               <span className="truncate">{authenticatedAdmin.name}</span>
             </div>
           ) : (
-            <div className="flex items-center gap-1.5 bg-rose-500/10 border border-rose-500/30 px-2.5 py-1.5 rounded-xl text-rose-300 font-semibold text-xs">
+            <div className="flex items-center gap-1.5 bg-rose-500/10 border border-[#FF5A6E]/30 px-2.5 py-1.5 rounded-xl text-[#FF5A6E] font-semibold text-xs">
               <UserX className="w-3.5 h-3.5 shrink-0" />
               <span className="hidden md:inline">No authenticated administrator</span>
             </div>
@@ -1005,7 +1005,7 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
           <nav className="flex-1 overflow-y-auto p-3 space-y-1 custom-scrollbar">
             {[
               { id: 'dashboard', label: 'Dashboard Overview', icon: BarChart3 },
-              { id: 'past_paper_manager', label: 'Past Papers Vault', icon: FileCheck, badge: 'Global', badgeColor: 'bg-emerald-500/20 text-emerald-300' },
+              { id: 'past_paper_manager', label: 'Past Papers Vault', icon: FileCheck, badge: 'Global', badgeColor: 'bg-[#22C997]/25 text-[#141416] dark:text-[#22C997]' },
               { id: 'mcq_manager', label: 'MCQ Manager', icon: CheckSquare, count: mcqList.length },
               { id: 'notes_manager', label: 'Notes Manager', icon: Layers, count: notesList.length },
               { id: 'flashcard_manager', label: 'Flashcard Manager', icon: BookOpen, count: flashcardList.length },
@@ -1016,8 +1016,8 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
               { id: 'mnemonic_manager', label: 'Mnemonic Manager', icon: BrainCircuit, count: mnemonicList.length },
               { id: 'ai_assistant', label: 'AI Content Studio', icon: Sparkles, badge: 'Pipeline' },
               { id: 'ai_quiz_generator', label: 'AI Quiz Generator', icon: Zap, badge: 'New' },
-              { id: 'ai_model_shifter', label: 'AI Model Shifter', icon: Cpu, badge: 'Multi-LLM', badgeColor: 'bg-indigo-500/20 text-indigo-300' },
-              { id: 'review_queue', label: 'Question Review Queue', icon: Clock, count: reviewQueue.filter(q => q.status === 'OPEN').length, badgeColor: 'bg-amber-500/20 text-amber-300' },
+              { id: 'ai_model_shifter', label: 'AI Model Shifter', icon: Cpu, badge: 'Multi-LLM', badgeColor: 'bg-[#BCA7FF]/25 text-[#141416] dark:text-[#BCA7FF]' },
+              { id: 'review_queue', label: 'Question Review Queue', icon: Clock, count: reviewQueue.filter(q => q.status === 'OPEN').length, badgeColor: 'bg-[#FFB703]/25 text-[#141416] dark:text-[#FFB703]' },
               { id: 'syllabus_manager', label: 'Syllabus & PMDC Mapping', icon: BookMarked },
               { id: 'user_manager', label: 'User & Role Control', icon: Users, count: adminUsers.length },
               { id: 'admin_analytics', label: 'Admin System Analytics', icon: PieChart },
@@ -1037,21 +1037,21 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                   }}
                   className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl font-medium transition-all text-xs ${
                     isActive
-                      ? 'bg-cyan-500/15 text-cyan-300 font-bold border border-cyan-500/30'
+                      ? 'bg-[#22C997]/15 text-[#141416] dark:text-[#22C997] font-bold border border-[#22C997]/30'
                       : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
                   }`}
                 >
                   <div className="flex items-center gap-2.5 truncate">
-                    <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-cyan-300' : 'text-slate-400'}`} />
+                    <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#141416] dark:text-[#22C997]' : 'text-slate-400'}`} />
                     <span className="truncate">{item.label}</span>
                   </div>
                   {item.count !== undefined && (
-                    <span className={`text-[10px] px-2 py-0.5 rounded-full font-mono font-bold ${isActive ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-400'}`}>
+                    <span className={`text-[10px] px-2 py-0.5 rounded-full font-mono font-bold ${isActive ? 'bg-[#22C997] text-slate-950' : 'bg-slate-800 text-slate-400'}`}>
                       {item.count}
                     </span>
                   )}
                   {item.badge && (
-                    <span className={`text-[10px] px-1.5 py-0.2 rounded font-bold ${item.badgeColor || 'bg-indigo-500/20 text-indigo-300'}`}>
+                    <span className={`text-[10px] px-1.5 py-0.2 rounded font-bold ${item.badgeColor || 'bg-[#BCA7FF]/25 text-[#141416] dark:text-[#BCA7FF]'}`}>
                       {item.badge}
                     </span>
                   )}
@@ -1064,17 +1064,17 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
           <div className="p-4 border-t border-slate-800/80 bg-slate-950/60 shrink-0">
             {authenticatedAdmin ? (
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-cyan-500 text-slate-950 font-bold flex items-center justify-center text-xs shrink-0">
+                <div className="w-8 h-8 rounded-full bg-[#22C997] text-slate-950 font-bold flex items-center justify-center text-xs shrink-0">
                   {authenticatedAdmin.name.split(' ').map((n: string) => n[0]).join('').toUpperCase().slice(0, 2) || 'AD'}
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="text-xs font-bold text-slate-200 truncate">{authenticatedAdmin.name}</p>
-                  <p className="text-[10px] text-cyan-300 truncate font-semibold">{authenticatedAdmin.role}</p>
+                  <p className="text-[10px] text-[#141416] dark:text-[#22C997] truncate font-semibold">{authenticatedAdmin.role}</p>
                 </div>
               </div>
             ) : (
-              <div className="p-2.5 bg-rose-500/10 border border-rose-500/20 rounded-xl space-y-1">
-                <div className="flex items-center gap-2 text-rose-400 font-bold text-xs">
+              <div className="p-2.5 bg-rose-500/10 border border-[#FF5A6E]/20 rounded-xl space-y-1">
+                <div className="flex items-center gap-2 text-[#FF5A6E] font-bold text-xs">
                   <UserX className="w-4 h-4 shrink-0" />
                   <span className="truncate">No authenticated administrator</span>
                 </div>
@@ -1092,13 +1092,13 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
               {/* Executive Overview Header */}
               <UiCard className="p-4 sm:p-6 rounded-3xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                 <div>
-                  <div className="flex items-center gap-2 text-cyan-300 text-xs font-bold mb-1">
+                  <div className="flex items-center gap-2 text-[#141416] dark:text-[#22C997] text-xs font-bold mb-1">
                     <ShieldCheck className="w-4 h-4" />
                     <span>Executive Real-Time Overview</span>
                   </div>
                   <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight flex flex-wrap items-center gap-2 sm:gap-3">
                     <span>NMDCAT Knowledge Architecture CMS</span>
-                    <span className="text-xs bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 px-2.5 py-0.5 rounded-full font-mono">
+                    <span className="text-xs bg-[#22C997]/20 text-[#141416] dark:text-[#22C997] border border-[#22C997]/30 px-2.5 py-0.5 rounded-full font-mono">
                       v4.5 Active
                     </span>
                   </h1>
@@ -1112,25 +1112,25 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                 <div className="p-4 bg-slate-900 rounded-2xl border border-slate-800 space-y-1">
                   <span className="text-slate-400 text-[10px] uppercase font-bold block">Flashcards</span>
                   <span className="text-2xl font-black text-white">{flashcardList.length}</span>
-                  <span className="text-[10px] text-indigo-400 block font-semibold">SRS Ready</span>
+                  <span className="text-[10px] text-[#141416] dark:text-[#BCA7FF] block font-semibold">SRS Ready</span>
                 </div>
 
                 <div className="p-4 bg-slate-900 rounded-2xl border border-slate-800 space-y-1">
                   <span className="text-slate-400 text-[10px] uppercase font-bold block">Formulas & Reactions</span>
                   <span className="text-2xl font-black text-white">{formulaList.length + reactionList.length}</span>
-                  <span className="text-[10px] text-cyan-300 block font-semibold">Indexed</span>
+                  <span className="text-[10px] text-[#141416] dark:text-[#22C997] block font-semibold">Indexed</span>
                 </div>
 
-                <div className="p-4 bg-amber-950/20 rounded-2xl border border-amber-500/30 space-y-1">
-                  <span className="text-amber-400 text-[10px] uppercase font-bold block">Pending Reviews</span>
-                  <span className="text-2xl font-black text-amber-300">{reviewQueue.filter(q => q.status === 'OPEN').length} Items</span>
-                  <span className="text-[10px] text-amber-400/80 block font-semibold">Requires Action</span>
+                <div className="p-4 bg-amber-950/20 rounded-2xl border border-[#FFB703]/30 space-y-1">
+                  <span className="text-[#141416] dark:text-[#FFB703] text-[10px] uppercase font-bold block">Pending Reviews</span>
+                  <span className="text-2xl font-black text-[#141416] dark:text-[#FFB703]">{reviewQueue.filter(q => q.status === 'OPEN').length} Items</span>
+                  <span className="text-[10px] text-[#141416] dark:text-[#FFB703]/80 block font-semibold">Requires Action</span>
                 </div>
 
                 <div className="p-4 bg-slate-900 rounded-2xl border border-slate-800 space-y-1">
                   <span className="text-slate-400 text-[10px] uppercase font-bold block">Active Users</span>
                   <span className="text-2xl font-black text-white">12,480</span>
-                  <span className="text-[10px] text-cyan-300 block font-semibold">Student App</span>
+                  <span className="text-[10px] text-[#141416] dark:text-[#22C997] block font-semibold">Student App</span>
                 </div>
               </div>
 
@@ -1139,10 +1139,10 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                 <div className="lg:col-span-2 bg-slate-900 p-4 sm:p-5 rounded-3xl border border-slate-800 space-y-4">
                   <div className="flex items-center justify-between border-b border-slate-800 pb-3">
                     <h3 className="font-bold text-white text-sm flex items-center gap-2">
-                      <History className="w-4 h-4 text-cyan-300" />
+                      <History className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
                       <span>Recent Administrative Audit Stream</span>
                     </h3>
-                    <button onClick={() => setActiveTab('audit_logs')} className="text-xs text-cyan-300 hover:underline font-semibold">View All Logs &rarr;</button>
+                    <button onClick={() => setActiveTab('audit_logs')} className="text-xs text-[#141416] dark:text-[#22C997] hover:underline font-semibold">View All Logs &rarr;</button>
                   </div>
 
                   <div className="space-y-2 text-xs">
@@ -1160,7 +1160,7 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
 
                 <div className="bg-slate-900 p-4 sm:p-5 rounded-3xl border border-slate-800 space-y-4">
                   <h3 className="font-bold text-white text-sm flex items-center gap-2">
-                    <Zap className="w-4 h-4 text-amber-400" />
+                    <Zap className="w-4 h-4 text-[#141416] dark:text-[#FFB703]" />
                     <span>Quick Admin Actions</span>
                   </h3>
 
@@ -1175,13 +1175,13 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
 
                     <button
                       onClick={() => setActiveTab('ai_assistant')}
-                      className="w-full p-3 bg-indigo-950/40 hover:bg-indigo-900/50 rounded-xl border border-indigo-500/30 text-left flex items-center justify-between text-indigo-300 transition-all font-bold"
+                      className="w-full p-3 bg-[#BCA7FF]/12 hover:bg-[#BCA7FF]/20 rounded-xl border border-[#BCA7FF]/30 text-left flex items-center justify-between text-[#141416] dark:text-[#BCA7FF] transition-all font-bold"
                     >
                       <span className="flex items-center gap-1.5">
                         <Sparkles className="w-3.5 h-3.5" />
                         <span>Launch AI Material Studio</span>
                       </span>
-                      <ArrowRight className="w-3.5 h-3.5 text-indigo-400" />
+                      <ArrowRight className="w-3.5 h-3.5 text-[#141416] dark:text-[#BCA7FF]" />
                     </button>
 
                     <button
@@ -1189,7 +1189,7 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                       className="w-full p-3 bg-slate-950 hover:bg-slate-850 rounded-xl border border-slate-800 text-left flex items-center justify-between text-slate-200 transition-all"
                     >
                       <span className="font-bold">Inspect Staging Review Queue</span>
-                      <span className="text-[10px] bg-amber-500/20 text-amber-400 px-2 py-0.5 rounded font-mono font-bold">Pending</span>
+                      <span className="text-[10px] bg-amber-500/20 text-[#141416] dark:text-[#FFB703] px-2 py-0.5 rounded font-mono font-bold">Pending</span>
                     </button>
 
                     <button
@@ -1216,13 +1216,13 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
               <div className="bg-slate-900 p-4 sm:p-5 rounded-3xl border border-slate-800 space-y-4">
                 <div className="flex items-center justify-between border-b border-slate-800 pb-2">
                   <h3 className="font-bold text-white text-sm flex items-center gap-2">
-                    <Plus className="w-4 h-4 text-cyan-300" />
+                    <Plus className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
                     <span>Create Single Question</span>
                   </h3>
                   <button
                     type="button"
                     onClick={() => setIsBulkImportOpen(true)}
-                    className="px-2.5 py-1 bg-gradient-to-r from-teal-500/20 to-cyan-500/20 hover:from-teal-500/30 hover:to-cyan-500/30 text-cyan-300 font-bold text-xs rounded-xl border border-cyan-500/30 flex items-center gap-1.5 transition-all shadow-sm cursor-pointer"
+                    className="px-2.5 py-1 bg-gradient-to-r from-teal-500/20 to-[#22C997] hover:from-teal-500/30 hover:to-[#22C997] text-[#141416] dark:text-[#22C997] font-bold text-xs rounded-xl border border-[#22C997]/30 flex items-center gap-1.5 transition-all shadow-sm cursor-pointer"
                   >
                     <FileSpreadsheet className="w-3.5 h-3.5 text-teal-400" />
                     <span>Bulk CSV / JSON</span>
@@ -1235,7 +1235,7 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                     <select
                       value={newMcq.subject}
                       onChange={(e) => setNewMcq({ ...newMcq, subject: e.target.value as any })}
-                      className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white focus:outline-none focus:border-cyan-500"
+                      className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white focus:outline-none focus:border-[#22C997]"
                     >
                       <option value="Biology">Biology</option>
                       <option value="Chemistry">Chemistry</option>
@@ -1252,7 +1252,7 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                       value={newMcq.chapter}
                       onChange={(e) => setNewMcq({ ...newMcq, chapter: e.target.value })}
                       placeholder="e.g. Bioenergetics / Photosynthesis..."
-                      className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white focus:outline-none focus:border-cyan-500"
+                      className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white focus:outline-none focus:border-[#22C997]"
                     />
                   </div>
 
@@ -1261,7 +1261,7 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                     <select
                       value={newMcq.type}
                       onChange={(e) => setNewMcq({ ...newMcq, type: e.target.value as any })}
-                      className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white focus:outline-none focus:border-cyan-500"
+                      className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white focus:outline-none focus:border-[#22C997]"
                     >
                       <option value="Standard">Standard Multiple Choice</option>
                       <option value="Assertion-Reason">Assertion & Reason Question</option>
@@ -1278,7 +1278,7 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                       value={newMcq.question}
                       onChange={(e) => setNewMcq({ ...newMcq, question: e.target.value })}
                       placeholder="Enter full question text..."
-                      className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white focus:outline-none focus:border-cyan-500"
+                      className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white focus:outline-none focus:border-[#22C997]"
                     />
                   </div>
 
@@ -1291,7 +1291,7 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                           name="correctChoice"
                           checked={newMcq.correctIndex === idx}
                           onChange={() => setNewMcq({ ...newMcq, correctIndex: idx })}
-                          className="accent-cyan-500 shrink-0"
+                          className="accent-[#22C997] shrink-0"
                         />
                         <input
                           type="text"
@@ -1302,7 +1302,7 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                             setNewMcq({ ...newMcq, options: opts });
                           }}
                           placeholder={`Option ${String.fromCharCode(65 + idx)}`}
-                          className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2 text-white text-xs focus:outline-none focus:border-cyan-500"
+                          className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2 text-white text-xs focus:outline-none focus:border-[#22C997]"
                         />
                       </div>
                     ))}
@@ -1315,13 +1315,13 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                       value={newMcq.explanation}
                       onChange={(e) => setNewMcq({ ...newMcq, explanation: e.target.value })}
                       placeholder="Provide scientific reasoning..."
-                      className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white focus:outline-none focus:border-cyan-500"
+                      className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white focus:outline-none focus:border-[#22C997]"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full py-2.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold rounded-xl text-xs shadow-lg transition-all"
+                    className="w-full py-2.5 bg-[#22C997] hover:bg-[#22C997]/20 text-slate-950 font-bold rounded-xl text-xs shadow-lg transition-all"
                   >
                     Save & Publish Question
                   </button>
@@ -1344,7 +1344,7 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder="Search questions..."
-                        className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-3 py-1.5 text-xs text-white focus:outline-none focus:border-cyan-500"
+                        className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#22C997]"
                       />
                     </div>
                   </div>
@@ -1357,7 +1357,7 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                       <div key={q.id} className="p-4 bg-slate-950 rounded-2xl border border-slate-800 space-y-3">
                         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-2">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <span className="text-[10px] bg-cyan-500/10 text-cyan-300 font-bold px-2 py-0.5 rounded border border-cyan-500/20">
+                            <span className="text-[10px] bg-[#22C997]/15 text-[#141416] dark:text-[#22C997] font-bold px-2 py-0.5 rounded border border-[#22C997]/20">
                               {q.subject}
                             </span>
                             <span className="text-[10px] bg-slate-800 text-slate-300 font-semibold px-2 py-0.5 rounded">
@@ -1371,7 +1371,7 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                             onClick={async () => {
                               await deleteAdminMcq(q.id);
                             }}
-                            className="text-rose-400 hover:text-rose-300 p-1"
+                            className="text-[#FF5A6E] hover:text-[#FF5A6E] p-1"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -1385,7 +1385,7 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                               key={idx}
                               className={`p-2 rounded-xl border ${
                                 idx === q.correctIndex
-                                  ? 'bg-cyan-950/40 border-cyan-500/40 text-cyan-300 font-semibold'
+                                  ? 'bg-[#22C997]/20 border-[#22C997]/40 text-[#141416] dark:text-[#22C997] font-semibold'
                                   : 'bg-slate-900 border-slate-800 text-slate-400'
                               }`}
                             >
@@ -1396,7 +1396,7 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                         </div>
 
                         <div className="p-2.5 bg-slate-900/60 rounded-xl border border-slate-800 text-slate-300 text-[11px] leading-relaxed">
-                          <strong className="text-cyan-300">Explanation:</strong> {q.explanation}
+                          <strong className="text-[#141416] dark:text-[#22C997]">Explanation:</strong> {q.explanation}
                         </div>
                       </div>
                     ))}
@@ -1437,7 +1437,7 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                       updatedBy: createdBy
                     });
                   }}
-                  className="px-4 py-2 bg-cyan-500 text-slate-950 font-bold rounded-xl text-xs flex items-center gap-1.5"
+                  className="px-4 py-2 bg-[#22C997] text-slate-950 font-bold rounded-xl text-xs flex items-center gap-1.5"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Create New Note Document</span>
@@ -1448,8 +1448,8 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                 {notesList.map((note) => (
                   <div key={note.id} className="p-4 bg-slate-950 rounded-2xl border border-slate-800 space-y-3">
                     <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-                      <span className="font-bold text-cyan-300">{note.subject} &bull; {note.chapter}</span>
-                      <span className="text-[10px] bg-cyan-500/20 text-cyan-300 px-2 py-0.5 rounded font-bold border border-cyan-500/30">
+                      <span className="font-bold text-[#141416] dark:text-[#22C997]">{note.subject} &bull; {note.chapter}</span>
+                      <span className="text-[10px] bg-[#22C997]/20 text-[#141416] dark:text-[#22C997] px-2 py-0.5 rounded font-bold border border-[#22C997]/30">
                         {note.status}
                       </span>
                     </div>
@@ -1492,7 +1492,7 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                       updatedBy: createdBy
                     });
                   }}
-                  className="px-4 py-2 bg-cyan-500 text-slate-950 font-bold rounded-xl text-xs flex items-center gap-1.5"
+                  className="px-4 py-2 bg-[#22C997] text-slate-950 font-bold rounded-xl text-xs flex items-center gap-1.5"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Add Flashcard</span>
@@ -1503,7 +1503,7 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                 {flashcardList.map((card) => (
                   <div key={card.id} className="p-4 bg-slate-950 rounded-2xl border border-slate-800 space-y-3">
                     <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-                      <span className="font-bold text-indigo-400">{card.subject} &bull; {card.topic}</span>
+                      <span className="font-bold text-[#141416] dark:text-[#BCA7FF]">{card.subject} &bull; {card.topic}</span>
                       <span className="text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded font-mono">
                         Ease: {card.easeFactor || 2.5}
                       </span>
@@ -1513,7 +1513,7 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                       <p className="font-bold text-white text-sm">{card.front}</p>
                     </div>
                     <div className="p-3 bg-slate-900 rounded-xl border border-slate-800">
-                      <span className="text-cyan-300 font-bold text-[10px] block uppercase">Back Answer:</span>
+                      <span className="text-[#141416] dark:text-[#22C997] font-bold text-[10px] block uppercase">Back Answer:</span>
                       <p className="text-slate-200">{card.back}</p>
                     </div>
                   </div>
@@ -1536,12 +1536,12 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                     value={vocabSearchQuery}
                     onChange={(e) => setVocabSearchQuery(e.target.value)}
                     placeholder="Search vocabulary..."
-                    className="min-w-[220px] bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-cyan-500"
+                    className="min-w-[220px] bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-[#22C997]"
                   />
                   <select
                     value={vocabStatusFilter}
                     onChange={(e) => setVocabStatusFilter(e.target.value as 'All' | AdminContentStatus)}
-                    className="bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-cyan-500"
+                    className="bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-[#22C997]"
                   >
                     <option value="All">All Statuses</option>
                     <option value="DRAFT">Draft</option>
@@ -1582,7 +1582,7 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                         updatedBy: createdBy
                       });
                     }}
-                    className="px-4 py-2 bg-cyan-500 text-slate-950 font-bold rounded-xl text-xs flex items-center gap-1.5"
+                    className="px-4 py-2 bg-[#22C997] text-slate-950 font-bold rounded-xl text-xs flex items-center gap-1.5"
                   >
                     <Plus className="w-4 h-4" />
                     <span>Add Vocabulary Entry</span>
@@ -1602,8 +1602,8 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                   .map((entry) => (
                   <div key={entry.id} className="p-4 bg-slate-950 rounded-2xl border border-slate-800 space-y-3">
                     <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-                      <span className="font-bold text-emerald-300">{entry.word}</span>
-                      <span className="text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded font-bold border border-emerald-500/30">
+                      <span className="font-bold text-[#141416] dark:text-[#22C997]">{entry.word}</span>
+                      <span className="text-[10px] bg-[#22C997]/25 text-[#141416] dark:text-[#22C997] px-2 py-0.5 rounded font-bold border border-[#22C997]/30">
                         {entry.status ?? 'UNKNOWN'}
                       </span>
                     </div>
@@ -1616,10 +1616,10 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                     </div>
                     <div className="grid grid-cols-1 gap-2 text-[10px] text-slate-300">
                       <div className="bg-slate-800/70 p-2 rounded-lg border border-slate-700/60">
-                        <span className="font-semibold text-emerald-300">Synonyms:</span> {entry.synonyms?.join(', ') || 'None'}
+                        <span className="font-semibold text-[#141416] dark:text-[#22C997]">Synonyms:</span> {entry.synonyms?.join(', ') || 'None'}
                       </div>
                       <div className="bg-slate-800/70 p-2 rounded-lg border border-slate-700/60">
-                        <span className="font-semibold text-rose-300">Antonyms:</span> {entry.antonyms?.join(', ') || 'None'}
+                        <span className="font-semibold text-[#FF5A6E]">Antonyms:</span> {entry.antonyms?.join(', ') || 'None'}
                       </div>
                     </div>
                     <div className="text-[11px] text-slate-400 italic">{entry.medicalSentence || entry.example || 'No example available.'}</div>
@@ -1710,7 +1710,7 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                       updatedBy: createdBy
                     });
                   }}
-                  className="px-4 py-2 bg-cyan-500 text-slate-950 font-bold rounded-xl text-xs flex items-center gap-1.5"
+                  className="px-4 py-2 bg-[#22C997] text-slate-950 font-bold rounded-xl text-xs flex items-center gap-1.5"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Add Formula</span>
@@ -1721,13 +1721,13 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                 {formulaList.map((item) => (
                   <div key={item.id} className="p-4 bg-slate-950 rounded-2xl border border-slate-800 space-y-3">
                     <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-                      <span className="font-bold text-cyan-300">{item.subject} &bull; {item.chapter}</span>
-                      <span className="text-[10px] bg-cyan-500/20 text-cyan-300 font-bold px-2 py-0.5 rounded">
+                      <span className="font-bold text-[#141416] dark:text-[#22C997]">{item.subject} &bull; {item.chapter}</span>
+                      <span className="text-[10px] bg-[#22C997]/20 text-[#141416] dark:text-[#22C997] font-bold px-2 py-0.5 rounded">
                         High Yield
                       </span>
                     </div>
                     <h4 className="font-bold text-white text-sm">{item.title}</h4>
-                    <div className="p-3 bg-slate-900 rounded-xl text-center font-mono font-bold text-cyan-300 text-base border border-cyan-500/30">
+                    <div className="p-3 bg-slate-900 rounded-xl text-center font-mono font-bold text-[#141416] dark:text-[#22C997] text-base border border-[#22C997]/30">
                       <FormattedMathContent content={item.formula} />
                     </div>
                     <div className="text-slate-400 space-y-1 text-[11px]">
@@ -1754,11 +1754,11 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                 {reactionList.map((rx) => (
                   <div key={rx.id} className="p-4 bg-slate-950 rounded-2xl border border-slate-800 space-y-3">
                     <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-                      <span className="font-bold text-amber-400">{rx.subject} &bull; {rx.chapter}</span>
+                      <span className="font-bold text-[#141416] dark:text-[#FFB703]">{rx.subject} &bull; {rx.chapter}</span>
                       <span className="text-[10px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded font-bold">{rx.category}</span>
                     </div>
                     <h4 className="font-bold text-white text-sm">{rx.reactionName}</h4>
-                    <div className="p-3 bg-slate-900 rounded-xl font-mono text-amber-300 font-bold border border-amber-500/30 overflow-x-auto">
+                    <div className="p-3 bg-slate-900 rounded-xl font-mono text-[#141416] dark:text-[#FFB703] font-bold border border-[#FFB703]/30 overflow-x-auto">
                       <FormattedMathContent content={rx.chemicalEquation} />
                     </div>
                     <p className="text-slate-300 text-[11px]"><strong>Mechanism:</strong> {rx.mechanism}</p>
@@ -1773,7 +1773,7 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
             <div className="bg-slate-900 p-4 sm:p-6 rounded-3xl border border-slate-800 space-y-6">
               <div className="border-b border-slate-800 pb-3">
                 <h3 className="font-bold text-white text-base flex items-center gap-2">
-                  <Sparkles className="w-5 h-5 text-indigo-400" />
+                  <Sparkles className="w-5 h-5 text-[#141416] dark:text-[#BCA7FF]" />
                   <span>Gemini AI Material Extraction & Ingestion Pipeline</span>
                 </h3>
                 <p className="text-xs text-slate-400">Paste raw textbook text, lecture notes, or past paper PDFs to automatically generate validated MCQs and flashcards.</p>
@@ -1790,7 +1790,7 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                           onClick={() => setAiTargetType(type)}
                           className={`px-3 py-1.5 rounded-xl font-bold transition-all ${
                             aiTargetType === type
-                              ? 'bg-indigo-600 text-white shadow-md'
+                              ? 'clay-lavender shadow-md'
                               : 'bg-slate-950 text-slate-400 hover:text-white border border-slate-800'
                           }`}
                         >
@@ -1807,14 +1807,14 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                       value={rawUploadText}
                       onChange={(e) => setRawUploadText(e.target.value)}
                       placeholder="Paste textbook chapter text, past paper notes, or raw scientific transcripts here..."
-                      className="w-full bg-slate-950 border border-slate-800 rounded-2xl p-4 text-white focus:outline-none focus:border-indigo-500 font-mono text-xs"
+                      className="w-full bg-slate-950 border border-slate-800 rounded-2xl p-4 text-white focus:outline-none focus:border-[#BCA7FF] font-mono text-xs"
                     />
                   </div>
 
                   <button
                     onClick={handleSimulateAiExtract}
                     disabled={isAiProcessing}
-                    className="px-6 py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 w-full sm:w-auto"
+                    className="px-6 py-3 clay-pill-marigold font-bold rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 w-full sm:w-auto"
                   >
                     {isAiProcessing ? (
                       <>
@@ -1864,11 +1864,11 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
                       <span className="font-bold text-slate-300">Source: {item.sourceTitle}</span>
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-bold bg-indigo-500/10 text-indigo-400 px-2.5 py-0.5 rounded border border-indigo-500/30">
+                        <span className="text-[10px] font-bold bg-[#BCA7FF]/15 text-[#141416] dark:text-[#BCA7FF] px-2.5 py-0.5 rounded border border-[#BCA7FF]/30">
                           Quality Score: {item.qualityScore ?? item.payload?.qualityScore ?? 'N/A'}/100
                         </span>
                         <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded ${
-                          item.status === 'APPROVED' ? 'bg-cyan-500/10 text-cyan-300 border border-cyan-500/30' : 'bg-amber-500/10 text-amber-400 border border-amber-500/30'
+                          item.status === 'APPROVED' ? 'bg-[#22C997]/15 text-[#141416] dark:text-[#22C997] border border-[#22C997]/30' : 'bg-amber-500/10 text-[#141416] dark:text-[#FFB703] border border-[#FFB703]/30'
                         }`}>
                           {item.status}
                         </span>
@@ -1881,7 +1881,7 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                         {(item.question?.options ?? item.payload?.question?.options ?? []).map((opt, idx) => (
                           <span
                             key={idx}
-                            className={`p-1.5 rounded ${idx === (item.question?.correctIndex ?? item.payload?.question?.correctIndex) ? 'text-cyan-300 font-bold bg-cyan-950/40' : 'text-slate-400'}`}
+                            className={`p-1.5 rounded ${idx === (item.question?.correctIndex ?? item.payload?.question?.correctIndex) ? 'text-[#141416] dark:text-[#22C997] font-bold bg-[#22C997]/20' : 'text-slate-400'}`}
                           >
                             {String.fromCharCode(65 + idx)}. {opt}
                           </span>
@@ -1896,7 +1896,7 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                       <div className="flex gap-2">
                         <button
                           onClick={() => handleApproveStagedItem(item.id)}
-                          className="px-4 py-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold rounded-xl flex items-center gap-1.5"
+                          className="px-4 py-2 bg-[#22C997] hover:bg-[#22C997]/20 text-slate-950 font-bold rounded-xl flex items-center gap-1.5"
                         >
                           <Check className="w-3.5 h-3.5" />
                           <span>Approve & Publish to Live App</span>
@@ -1924,7 +1924,7 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                       key={board}
                       onClick={() => setSelectedBoardMapping(board)}
                       className={`px-3 py-1 rounded-lg font-bold shrink-0 ${
-                        selectedBoardMapping === board ? 'bg-cyan-500 text-slate-950' : 'text-slate-400 hover:text-white'
+                        selectedBoardMapping === board ? 'bg-[#22C997] text-slate-950' : 'text-slate-400 hover:text-white'
                       }`}
                     >
                       {board}
@@ -1937,13 +1937,13 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                 {syllabusList.slice(0, 8).map(topic => (
                   <div key={topic.id} className="p-4 bg-slate-950 rounded-2xl border border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                     <div>
-                      <span className="font-bold text-cyan-300 block">{topic.subject} &bull; {topic.unit}</span>
+                      <span className="font-bold text-[#141416] dark:text-[#22C997] block">{topic.subject} &bull; {topic.unit}</span>
                       <span className="font-bold text-white text-sm">{topic.topic}</span>
                       <span className="text-slate-400 text-[11px] block mt-0.5">Key Points: {topic.keyPoints.slice(0, 3).join(', ')}</span>
                     </div>
 
                     <div className="text-left sm:text-right shrink-0">
-                      <span className="font-mono text-cyan-300 font-bold block">{topic.weightagePercentage}% Weightage</span>
+                      <span className="font-mono text-[#141416] dark:text-[#22C997] font-bold block">{topic.weightagePercentage}% Weightage</span>
                       <span className="text-[10px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded">{selectedBoardMapping} Aligned</span>
                     </div>
                   </div>
@@ -1999,7 +1999,7 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                           alert(`Request error: ${err.message}`);
                         }
                       }}
-                      className="px-4 py-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold rounded-xl text-xs flex items-center gap-1.5 shrink-0 transition-all cursor-pointer"
+                      className="px-4 py-2 bg-[#22C997] hover:bg-[#22C997]/20 text-slate-950 font-bold rounded-xl text-xs flex items-center gap-1.5 shrink-0 transition-all cursor-pointer"
                     >
                       <Plus className="w-4 h-4" />
                       <span>Add Admin User</span>
@@ -2013,7 +2013,7 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
 
                 {adminUsers.length === 0 ? (
                   <div className="p-8 text-center bg-slate-950 rounded-2xl border border-slate-800 space-y-3">
-                    <div className="w-12 h-12 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-400 flex items-center justify-center mx-auto">
+                    <div className="w-12 h-12 rounded-2xl bg-rose-500/10 border border-[#FF5A6E]/20 text-[#FF5A6E] flex items-center justify-center mx-auto">
                       <UserX className="w-6 h-6" />
                     </div>
                     <h4 className="font-bold text-white text-sm">No administrators found</h4>
@@ -2029,7 +2029,7 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                         <div key={user.id} className="p-4 bg-slate-950 rounded-2xl border border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                           <div className="flex items-center gap-3 min-w-0">
                             <div className={`w-9 h-9 rounded-full font-bold flex items-center justify-center shrink-0 ${
-                              isSuperAdminUser ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30' : 'bg-slate-800 text-cyan-300'
+                              isSuperAdminUser ? 'bg-[#FFB703]/25 text-[#141416] dark:text-[#FFB703] border border-[#FFB703]/30' : 'bg-slate-800 text-[#141416] dark:text-[#22C997]'
                             }`}>
                               {user.name ? user.name.slice(0, 2).toUpperCase() : 'AD'}
                             </div>
@@ -2042,12 +2042,12 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                           <div className="flex items-center gap-3 flex-wrap">
                             <span className={`font-bold px-2.5 py-1 rounded-lg border text-xs ${
                               isSuperAdminUser 
-                                ? 'bg-amber-500/10 text-amber-300 border-amber-500/30' 
-                                : 'bg-cyan-500/10 text-cyan-300 border-cyan-500/20'
+                                ? 'bg-amber-500/10 text-[#141416] dark:text-[#FFB703] border-[#FFB703]/30' 
+                                : 'bg-[#22C997]/15 text-[#141416] dark:text-[#22C997] border-[#22C997]/20'
                             }`}>
                               {user.role}
                             </span>
-                            <span className="text-[10px] bg-slate-800 text-cyan-300 px-2 py-0.5 rounded font-bold">{user.status}</span>
+                            <span className="text-[10px] bg-slate-800 text-[#141416] dark:text-[#22C997] px-2 py-0.5 rounded font-bold">{user.status}</span>
                             
                             {serverRole === 'super_admin' && !isSuperAdminUser && (
                               <button
@@ -2077,14 +2077,14 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                                     alert(`Request error: ${err.message}`);
                                   }
                                 }}
-                                className="p-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/20 transition-all cursor-pointer"
+                                className="p-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-[#FF5A6E] border border-[#FF5A6E]/20 transition-all cursor-pointer"
                                 title="Revoke Admin Access"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
                               </button>
                             )}
                             {isSuperAdminUser && (
-                              <span className="text-[10px] text-amber-400/80 font-medium">Permanent</span>
+                              <span className="text-[10px] text-[#141416] dark:text-[#FFB703]/80 font-medium">Permanent</span>
                             )}
                           </div>
                         </div>
@@ -2107,18 +2107,18 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
                 <div className="p-4 bg-slate-950 rounded-2xl border border-slate-800 space-y-2">
                   <span className="text-slate-400 font-bold block">Daily Active Students</span>
-                  <span className="text-3xl font-black text-cyan-300">8,450</span>
+                  <span className="text-3xl font-black text-[#141416] dark:text-[#22C997]">8,450</span>
                 </div>
 
                 <div className="p-4 bg-slate-950 rounded-2xl border border-slate-800 space-y-2">
                   <span className="text-slate-400 font-bold block">Questions Attempted Today</span>
-                  <span className="text-3xl font-black text-indigo-400">142,800</span>
+                  <span className="text-3xl font-black text-[#141416] dark:text-[#BCA7FF]">142,800</span>
                   <span className="text-slate-500 text-[11px] block">Avg score: 74.2%</span>
                 </div>
 
                 <div className="p-4 bg-slate-950 rounded-2xl border border-slate-800 space-y-2">
                   <span className="text-slate-400 font-bold block">AI Tutor Queries Handled</span>
-                  <span className="text-3xl font-black text-amber-300">19,420</span>
+                  <span className="text-3xl font-black text-[#141416] dark:text-[#FFB703]">19,420</span>
                   <span className="text-slate-500 text-[11px] block">Response latency: 240ms</span>
                 </div>
               </div>
@@ -2156,7 +2156,7 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
                 <div>
                   <h3 className="font-bold text-white text-base flex items-center gap-2">
-                    <HardDrive className="w-5 h-5 text-indigo-400" />
+                    <HardDrive className="w-5 h-5 text-[#141416] dark:text-[#BCA7FF]" />
                     <span>Database Maintenance, Backups & System Tools</span>
                   </h3>
                   <p className="text-xs text-slate-400">Disaster recovery, export/import tools, and cache operations.</p>
@@ -2164,7 +2164,7 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
 
                 <button
                   onClick={handleExportBackupJson}
-                  className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs rounded-xl flex items-center gap-2"
+                  className="px-4 py-2 clay-pill-marigold font-bold text-xs rounded-xl flex items-center gap-2"
                 >
                   <Download className="w-4 h-4" />
                   <span>Export Complete Database JSON</span>
@@ -2193,7 +2193,7 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                       setIsSyncingFirestore(false);
                       alert(success ? 'Cloud Firestore collections synchronized successfully!' : 'Firestore sync failed. Check console for details.');
                     }}
-                    className="px-3 py-1.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold rounded-lg cursor-pointer"
+                    className="px-3 py-1.5 bg-[#22C997] hover:bg-[#22C997]/20 text-slate-950 font-bold rounded-lg cursor-pointer"
                   >
                     {isSyncingFirestore ? 'Syncing...' : 'Sync Firestore Now'}
                   </button>
@@ -2209,7 +2209,7 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                   </p>
                   <button
                     onClick={() => setIsBulkImportOpen(true)}
-                    className="px-4 py-2 bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-400 hover:to-cyan-400 text-slate-950 font-bold rounded-xl text-xs flex items-center gap-2 shadow-lg transition-all cursor-pointer"
+                    className="px-4 py-2 bg-gradient-to-r from-teal-500 to-[#22C997] hover:from-teal-400 hover:to-[#22C997] text-slate-950 font-bold rounded-xl text-xs flex items-center gap-2 shadow-lg transition-all cursor-pointer"
                   >
                     <UploadCloud className="w-4 h-4" />
                     <span>Open Bulk CSV / JSON Uploader</span>
@@ -2243,7 +2243,7 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
             {/* Modal Header */}
             <div className="flex items-start justify-between gap-3 border-b border-slate-800 pb-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-teal-500 to-cyan-400 flex items-center justify-center text-slate-950 shadow-md shrink-0">
+                <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-teal-500 to-[#22C997] flex items-center justify-center text-slate-950 shadow-md shrink-0">
                   <FileSpreadsheet className="w-5 h-5" />
                 </div>
                 <div>
@@ -2268,7 +2268,7 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                     type="button"
                     onClick={() => setBulkInputMode('csv')}
                     className={`px-3 py-1 rounded-lg font-bold transition-all ${
-                      bulkInputMode === 'csv' ? 'bg-cyan-500 text-slate-950' : 'text-slate-400 hover:text-white'
+                      bulkInputMode === 'csv' ? 'bg-[#22C997] text-slate-950' : 'text-slate-400 hover:text-white'
                     }`}
                   >
                     CSV Spreadsheet
@@ -2277,7 +2277,7 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                     type="button"
                     onClick={() => setBulkInputMode('json')}
                     className={`px-3 py-1 rounded-lg font-bold transition-all ${
-                      bulkInputMode === 'json' ? 'bg-cyan-500 text-slate-950' : 'text-slate-400 hover:text-white'
+                      bulkInputMode === 'json' ? 'bg-[#22C997] text-slate-950' : 'text-slate-400 hover:text-white'
                     }`}
                   >
                     JSON Array
@@ -2290,7 +2290,7 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                 <select
                   value={bulkImportTarget}
                   onChange={(e) => setBulkImportTarget(e.target.value as any)}
-                  className="bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1 text-cyan-300 font-bold focus:outline-none cursor-pointer"
+                  className="bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1 text-[#141416] dark:text-[#22C997] font-bold focus:outline-none cursor-pointer"
                 >
                   <option value="publish">Direct Publish (Live App)</option>
                   <option value="staging">Staging Review Queue</option>
@@ -2313,7 +2313,7 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                 <button
                   type="button"
                   onClick={handleDownloadSampleJson}
-                  className="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-cyan-300 rounded-lg font-semibold flex items-center gap-1.5 transition-all cursor-pointer text-[11px]"
+                  className="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-[#141416] dark:text-[#22C997] rounded-lg font-semibold flex items-center gap-1.5 transition-all cursor-pointer text-[11px]"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Download Sample JSON</span>
@@ -2327,7 +2327,7 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                 <label className="text-slate-300 font-bold block">
                   Paste {bulkInputMode.toUpperCase()} Data or Choose File
                 </label>
-                <label className="px-3 py-1 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg font-bold text-[11px] cursor-pointer flex items-center gap-1.5 transition-all">
+                <label className="px-3 py-1 clay-pill-marigold rounded-lg font-bold text-[11px] cursor-pointer flex items-center gap-1.5 transition-all">
                   <FileUp className="w-3.5 h-3.5" />
                   <span>Upload .{bulkInputMode} File</span>
                   <input
@@ -2355,7 +2355,7 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                 placeholder={bulkInputMode === 'csv'
                   ? `subject,chapter,topic,question,optionA,optionB,optionC,optionD,correctAnswer,explanation,difficulty\nBiology,Cell Biology,Membrane,Which lipid provides fluidity?,Phospholipid,Cholesterol,Glycolipid,Triglyceride,B,Cholesterol buffers fluidity,Medium`
                   : `[\n  {\n    "subject": "Biology",\n    "chapter": "Cell Biology",\n    "question": "Sample question text?",\n    "options": ["A", "B", "C", "D"],\n    "correctIndex": 0,\n    "explanation": "Scientific explanation"\n  }\n]`}
-                className="w-full bg-slate-950 border border-slate-800 rounded-2xl p-3 text-white font-mono text-[11px] focus:outline-none focus:border-cyan-500 leading-relaxed custom-scrollbar"
+                className="w-full bg-slate-950 border border-slate-800 rounded-2xl p-3 text-white font-mono text-[11px] focus:outline-none focus:border-[#22C997] leading-relaxed custom-scrollbar"
               />
             </div>
 
@@ -2363,11 +2363,11 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
             <div className="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-2">
               <div className="flex items-center justify-between">
                 <span className="font-bold text-slate-300 flex items-center gap-2">
-                  <CheckCircle2 className={`w-4 h-4 ${parsedBulkQuestions.length > 0 ? 'text-emerald-400' : 'text-slate-600'}`} />
+                  <CheckCircle2 className={`w-4 h-4 ${parsedBulkQuestions.length > 0 ? 'text-[#141416] dark:text-[#22C997]' : 'text-slate-600'}`} />
                   <span>Detected Valid Questions:</span>
                 </span>
                 <span className={`font-mono font-bold px-2.5 py-0.5 rounded-full text-xs ${
-                  parsedBulkQuestions.length > 0 ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-slate-800 text-slate-500'
+                  parsedBulkQuestions.length > 0 ? 'bg-[#22C997]/25 text-[#141416] dark:text-[#22C997] border border-[#22C997]/30' : 'bg-slate-800 text-slate-500'
                 }`}>
                   {parsedBulkQuestions.length} Questions Ready
                 </span>
@@ -2378,10 +2378,10 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                   {parsedBulkQuestions.slice(0, 5).map((q, idx) => (
                     <div key={idx} className="p-2 bg-slate-900 rounded-xl border border-slate-800 text-[11px] flex items-center justify-between gap-2">
                       <div className="min-w-0 flex-1 truncate">
-                        <span className="font-bold text-cyan-300 mr-2">[{q.subject}]</span>
+                        <span className="font-bold text-[#141416] dark:text-[#22C997] mr-2">[{q.subject}]</span>
                         <span className="text-slate-200 truncate">{q.question}</span>
                       </div>
-                      <span className="text-[10px] bg-slate-800 px-2 py-0.5 rounded font-mono text-emerald-400 shrink-0">
+                      <span className="text-[10px] bg-slate-800 px-2 py-0.5 rounded font-mono text-[#141416] dark:text-[#22C997] shrink-0">
                         Ans: {String.fromCharCode(65 + q.correctIndex)}
                       </span>
                     </div>
@@ -2396,7 +2396,7 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
 
               {bulkImportStatus.message && (
                 <div className={`p-2.5 rounded-xl text-xs font-semibold ${
-                  bulkImportStatus.success ? 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/30' : 'bg-amber-500/10 text-amber-300 border border-amber-500/30'
+                  bulkImportStatus.success ? 'bg-emerald-500/10 text-[#141416] dark:text-[#22C997] border border-[#22C997]/30' : 'bg-amber-500/10 text-[#141416] dark:text-[#FFB703] border border-[#FFB703]/30'
                 }`}>
                   {bulkImportStatus.message}
                 </div>
@@ -2419,7 +2419,7 @@ Physics,Circular Motion,Centripetal Force,When a body moves along a circular pat
                 onClick={handleExecuteBulkImport}
                 className={`px-5 py-2.5 rounded-xl font-bold flex items-center gap-2 shadow-lg transition-all cursor-pointer ${
                   parsedBulkQuestions.length > 0 && !bulkImportStatus.loading
-                    ? 'bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-400 hover:to-cyan-400 text-slate-950'
+                    ? 'bg-gradient-to-r from-teal-500 to-[#22C997] hover:from-teal-400 hover:to-[#22C997] text-slate-950'
                     : 'bg-slate-800 text-slate-500 cursor-not-allowed'
                 }`}
               >

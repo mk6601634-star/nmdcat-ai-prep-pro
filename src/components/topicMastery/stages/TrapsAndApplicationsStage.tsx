@@ -85,18 +85,18 @@ export const TrapsAndApplicationsStage: React.FC<TrapsAndApplicationsStageProps>
             <p className="text-xs text-slate-300">{t.description}</p>
 
             <div className="space-y-2 text-xs pt-1">
-              <div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-300 flex items-start gap-2">
-                <X className="w-4 h-4 shrink-0 text-rose-400 mt-0.5" />
+              <div className="p-2.5 rounded-xl bg-rose-500/10 border border-[#FF5A6E]/20 text-[#FF5A6E] flex items-start gap-2">
+                <X className="w-4 h-4 shrink-0 text-[#FF5A6E] mt-0.5" />
                 <div>
-                  <strong className="block text-[11px] text-rose-400">Common Student Error:</strong>
+                  <strong className="block text-[11px] text-[#FF5A6E]">Common Student Error:</strong>
                   <span>{t.incorrectThought}</span>
                 </div>
               </div>
 
-              <div className="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 flex items-start gap-2">
-                <Check className="w-4 h-4 shrink-0 text-emerald-400 mt-0.5" />
+              <div className="p-2.5 rounded-xl bg-emerald-500/10 border border-[#22C997]/20 text-[#141416] dark:text-[#22C997] flex items-start gap-2">
+                <Check className="w-4 h-4 shrink-0 text-[#141416] dark:text-[#22C997] mt-0.5" />
                 <div>
-                  <strong className="block text-[11px] text-emerald-400">Exam-Winning Rule:</strong>
+                  <strong className="block text-[11px] text-[#141416] dark:text-[#22C997]">Exam-Winning Rule:</strong>
                   <span>{t.correctRule}</span>
                 </div>
               </div>
@@ -104,7 +104,7 @@ export const TrapsAndApplicationsStage: React.FC<TrapsAndApplicationsStageProps>
 
             <button
               onClick={() => onAskTutor(`What are the most dangerous trick questions PMDC has asked on ${context.topicName}? Teach me how to spot and eliminate every distractor.`)}
-              className="w-full py-2 px-3 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/30 text-xs font-bold flex items-center justify-center gap-1.5 transition-all mt-2"
+              className="w-full py-2 px-3 rounded-xl bg-[#BCA7FF]/20 hover:bg-[#BCA7FF]/25 text-[#141416] dark:text-[#BCA7FF] border border-[#BCA7FF]/30 text-xs font-bold flex items-center justify-center gap-1.5 transition-all mt-2"
             >
               <MessageSquare className="w-3.5 h-3.5" />
               <span>Ask Tutor to Drill This Trap</span>
@@ -116,7 +116,7 @@ export const TrapsAndApplicationsStage: React.FC<TrapsAndApplicationsStageProps>
       {/* Clinical / Practical Context */}
       <div className="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-3 shadow-xl">
         <h4 className="text-sm font-bold text-white flex items-center gap-2">
-          <Stethoscope className="w-4 h-4 text-cyan-400" />
+          <Stethoscope className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
           <span>Clinical & Practical Relevance</span>
         </h4>
         <p className="text-xs text-slate-300 leading-relaxed">
@@ -124,7 +124,7 @@ export const TrapsAndApplicationsStage: React.FC<TrapsAndApplicationsStageProps>
         </p>
         <button
           onClick={() => onAskTutor(`Explain the real-world medical / clinical application of ${context.topicName} in human physiology and patient care.`)}
-          className="py-2 px-4 rounded-xl bg-cyan-600/20 hover:bg-cyan-600/30 text-cyan-300 border border-cyan-500/30 text-xs font-bold flex items-center gap-1.5 transition-all"
+          className="py-2 px-4 rounded-xl bg-[#22C997]/20 hover:bg-[#22C997]/30 text-[#141416] dark:text-[#22C997] border border-[#22C997]/30 text-xs font-bold flex items-center gap-1.5 transition-all"
         >
           <MessageSquare className="w-3.5 h-3.5" />
           <span>Ask Tutor for Clinical Case Scenario</span>
@@ -137,7 +137,7 @@ export const TrapsAndApplicationsStage: React.FC<TrapsAndApplicationsStageProps>
           onClick={onToggleComplete}
           className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all ${
             isCompleted
-              ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shadow-md'
+              ? 'bg-[#22C997]/25 text-[#141416] dark:text-[#22C997] border border-[#22C997]/40 shadow-md'
               : 'bg-slate-800 text-slate-400 hover:text-white border border-slate-700'
           }`}
         >
@@ -148,7 +148,7 @@ export const TrapsAndApplicationsStage: React.FC<TrapsAndApplicationsStageProps>
         {onNavigateStage && getNextStage(context.subjectName, 'mindmap_traps') && (
           <button
             onClick={() => onNavigateStage(getNextStage(context.subjectName, 'mindmap_traps'))}
-            className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-4 py-2 rounded-xl clay-pill-marigold text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <span>Next: Flashcards &amp; AI Tutor</span>
             <ArrowRight className="w-3.5 h-3.5" />

@@ -233,14 +233,14 @@ export const AdminAiModelShifter: React.FC<AdminAiModelShifterProps> = ({ curren
 
   return (
     <div className="space-y-6">
-      <UiCard className="p-6 rounded-3xl bg-gradient-to-br from-indigo-950/80 via-slate-950 to-slate-900 border-indigo-500/20">
+      <UiCard className="p-6 rounded-3xl bg-gradient-to-br from-[#BCA7FF] via-slate-950 to-slate-900 border-[#BCA7FF]/20">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <span className="p-2 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400">
+              <span className="p-2 rounded-xl bg-[#BCA7FF]/15 border border-[#BCA7FF]/20 text-[#141416] dark:text-[#BCA7FF]">
                 <Cpu className="w-5 h-5" />
               </span>
-              <span className="text-xs font-bold uppercase tracking-wider text-indigo-300">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#141416] dark:text-[#BCA7FF]">
                 Multi-Provider AI Gateway & Model Shifter
               </span>
             </div>
@@ -259,13 +259,13 @@ export const AdminAiModelShifter: React.FC<AdminAiModelShifterProps> = ({ curren
               disabled={isLoading}
               className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs font-semibold border border-slate-800 flex items-center gap-2 transition-all"
             >
-              <RefreshCw className={'w-3.5 h-3.5 ' + (isLoading ? 'animate-spin text-indigo-400' : '')} />
+              <RefreshCw className={'w-3.5 h-3.5 ' + (isLoading ? 'animate-spin text-[#141416] dark:text-[#BCA7FF]' : '')} />
               <span>Refresh Telemetry</span>
             </button>
             <button
               onClick={handleSaveConfig}
               disabled={isSaving || isLoading}
-              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 hover:from-indigo-400 hover:to-cyan-400 text-slate-950 text-xs font-bold shadow-lg shadow-indigo-500/20 flex items-center gap-2 transition-all disabled:opacity-50"
+              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#BCA7FF] to-[#22C997] hover:from-[#BCA7FF] hover:to-[#22C997] text-slate-950 text-xs font-bold shadow-lg shadow-none flex items-center gap-2 transition-all disabled:opacity-50"
             >
               {isSaving ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Sliders className="w-4 h-4" />}
               <span>Save AI Configuration</span>
@@ -274,15 +274,15 @@ export const AdminAiModelShifter: React.FC<AdminAiModelShifterProps> = ({ curren
         </div>
 
         {saveSuccessMsg && (
-          <div className="mt-4 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+          <div className="mt-4 p-3 rounded-xl bg-emerald-500/10 border border-[#22C997]/30 text-[#141416] dark:text-[#22C997] text-xs flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
             <span>{saveSuccessMsg}</span>
           </div>
         )}
 
         {saveErrorMsg && (
-          <div className="mt-4 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2">
-            <AlertTriangle className="w-4 h-4 text-rose-400" />
+          <div className="mt-4 p-3 rounded-xl bg-rose-500/10 border border-[#FF5A6E]/30 text-[#FF5A6E] text-xs flex items-center gap-2">
+            <AlertTriangle className="w-4 h-4 text-[#FF5A6E]" />
             <span>{saveErrorMsg}</span>
           </div>
         )}
@@ -298,7 +298,7 @@ export const AdminAiModelShifter: React.FC<AdminAiModelShifterProps> = ({ curren
               key={p.providerId}
               className={'p-5 rounded-2xl border transition-all ' + (
                 selectedMode === p.providerId
-                  ? 'border-indigo-500/50 bg-indigo-950/20 shadow-lg shadow-indigo-500/10'
+                  ? 'border-[#BCA7FF]/50 bg-[#BCA7FF]/20 shadow-lg shadow-[#BCA7FF]'
                   : 'border-slate-800 bg-slate-900/60'
               )}
             >
@@ -308,7 +308,7 @@ export const AdminAiModelShifter: React.FC<AdminAiModelShifterProps> = ({ curren
                   <h4 className="text-sm font-bold text-slate-100">{p.name}</h4>
                 </div>
                 {p.isConfigured ? (
-                  <span className="text-[10px] px-2 py-0.5 rounded-md font-semibold bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 flex items-center gap-1">
+                  <span className="text-[10px] px-2 py-0.5 rounded-md font-semibold bg-emerald-500/10 text-[#141416] dark:text-[#22C997] border border-[#22C997]/20 flex items-center gap-1">
                     <CheckCircle2 className="w-3 h-3" />
                     <span>Active</span>
                   </span>
@@ -337,7 +337,7 @@ export const AdminAiModelShifter: React.FC<AdminAiModelShifterProps> = ({ curren
                 </div>
                 <div className="flex items-center justify-between text-slate-400">
                   <span>Success Rate:</span>
-                  <span className="font-mono text-emerald-400">
+                  <span className="font-mono text-[#141416] dark:text-[#22C997]">
                     {pMetrics && pMetrics.totalRequests > 0
                       ? Math.round((pMetrics.successfulRequests / pMetrics.totalRequests) * 100) + '%'
                       : '100%'}
@@ -352,7 +352,7 @@ export const AdminAiModelShifter: React.FC<AdminAiModelShifterProps> = ({ curren
       <UiCard className="p-6 rounded-3xl bg-slate-900/60 border border-slate-800 space-y-6">
         <div>
           <h3 className="text-base font-bold text-slate-100 flex items-center gap-2">
-            <Sliders className="w-4 h-4 text-cyan-400" />
+            <Sliders className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
             <span>AI Operating Mode (Model Shifter)</span>
           </h3>
           <p className="text-xs text-slate-400 mt-1">
@@ -362,10 +362,10 @@ export const AdminAiModelShifter: React.FC<AdminAiModelShifterProps> = ({ curren
 
         <div className="grid grid-cols-1 sm:grid-cols-5 gap-3">
           {[
-            { id: 'auto', title: 'Auto Router', desc: 'Dynamic task routing + instant failover', icon: Sparkles, color: 'from-indigo-500/20 to-purple-500/20 border-indigo-500/40 text-indigo-300' },
-            { id: 'gemini', title: 'Google Gemini', desc: 'Deep reasoning & PRISM grounding', icon: Cpu, color: 'from-blue-500/20 to-cyan-500/20 border-blue-500/40 text-blue-300' },
-            { id: 'cerebras', title: 'Cerebras Cloud', desc: 'Ultra-fast sub-100ms LPU throughput', icon: Zap, color: 'from-amber-500/20 to-orange-500/20 border-amber-500/40 text-amber-300' },
-            { id: 'groq', title: 'Groq Cloud', desc: 'High-speed open model cascade', icon: Activity, color: 'from-emerald-500/20 to-teal-500/20 border-emerald-500/40 text-emerald-300' },
+            { id: 'auto', title: 'Auto Router', desc: 'Dynamic task routing + instant failover', icon: Sparkles, color: 'from-[#BCA7FF] to-purple-500/20 border-[#BCA7FF]/40 text-[#141416] dark:text-[#BCA7FF]' },
+            { id: 'gemini', title: 'Google Gemini', desc: 'Deep reasoning & PRISM grounding', icon: Cpu, color: 'from-blue-500/20 to-[#22C997] border-blue-500/40 text-blue-300' },
+            { id: 'cerebras', title: 'Cerebras Cloud', desc: 'Ultra-fast sub-100ms LPU throughput', icon: Zap, color: 'from-amber-500/20 to-orange-500/20 border-[#FFB703]/40 text-[#141416] dark:text-[#FFB703]' },
+            { id: 'groq', title: 'Groq Cloud', desc: 'High-speed open model cascade', icon: Activity, color: 'from-emerald-500/20 to-teal-500/20 border-[#22C997]/40 text-[#141416] dark:text-[#22C997]' },
             { id: 'longcat', title: 'LongCat AI', desc: 'Custom / OpenAI-compatible endpoint', icon: Server, color: 'from-purple-500/20 to-pink-500/20 border-purple-500/40 text-purple-300' }
           ].map(m => {
             const Icon = m.icon;
@@ -378,12 +378,12 @@ export const AdminAiModelShifter: React.FC<AdminAiModelShifterProps> = ({ curren
                 onClick={() => setSelectedMode(m.id as AIMode)}
                 className={'p-4 rounded-2xl border text-left transition-all relative ' + (
                   isSelected
-                    ? 'bg-gradient-to-br ' + m.color + ' border-2 shadow-lg shadow-indigo-500/10'
+                    ? 'bg-gradient-to-br ' + m.color + ' border-2 shadow-lg shadow-[#BCA7FF]'
                     : 'bg-slate-950/80 border-slate-800 hover:border-slate-700 text-slate-400'
                 )}
               >
                 {isSelected && (
-                  <span className="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-cyan-400 shadow-sm shadow-cyan-400" />
+                  <span className="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-[#22C997]/20 shadow-sm shadow-[#22C997]" />
                 )}
                 <Icon className={'w-5 h-5 mb-2 ' + (isSelected ? 'text-white' : 'text-slate-400')} />
                 <h4 className={'text-xs font-bold ' + (isSelected ? 'text-slate-100' : 'text-slate-300')}>
@@ -408,7 +408,7 @@ export const AdminAiModelShifter: React.FC<AdminAiModelShifterProps> = ({ curren
                 <select
                   value={selectedModels[pId] || ''}
                   onChange={e => setSelectedModels(prev => ({ ...prev, [pId]: e.target.value }))}
-                  className="w-full px-3 py-2 text-xs bg-slate-950 border border-slate-800 rounded-xl text-slate-200 focus:outline-none focus:border-indigo-500"
+                  className="w-full px-3 py-2 text-xs bg-slate-950 border border-slate-800 rounded-xl text-slate-200 focus:outline-none focus:border-[#BCA7FF]"
                 >
                   {pModels.map(m => (
                     <option key={m.id} value={m.id}>
@@ -427,7 +427,7 @@ export const AdminAiModelShifter: React.FC<AdminAiModelShifterProps> = ({ curren
               type="checkbox"
               checked={fallbackEnabled}
               onChange={e => setFallbackEnabled(e.target.checked)}
-              className="w-4 h-4 rounded text-indigo-500 focus:ring-0 bg-slate-900 border-slate-700"
+              className="w-4 h-4 rounded text-[#141416] dark:text-[#BCA7FF] focus:ring-0 bg-slate-900 border-slate-700"
             />
             <div>
               <span className="text-xs font-bold text-slate-200 block">Transient 0ms Failover</span>
@@ -440,7 +440,7 @@ export const AdminAiModelShifter: React.FC<AdminAiModelShifterProps> = ({ curren
               type="checkbox"
               checked={autoRoutingEnabled}
               onChange={e => setAutoRoutingEnabled(e.target.checked)}
-              className="w-4 h-4 rounded text-indigo-500 focus:ring-0 bg-slate-900 border-slate-700"
+              className="w-4 h-4 rounded text-[#141416] dark:text-[#BCA7FF] focus:ring-0 bg-slate-900 border-slate-700"
             />
             <div>
               <span className="text-xs font-bold text-slate-200 block">Task-Aware Smart Routing</span>
@@ -453,7 +453,7 @@ export const AdminAiModelShifter: React.FC<AdminAiModelShifterProps> = ({ curren
               type="checkbox"
               checked={cachingEnabled}
               onChange={e => setCachingEnabled(e.target.checked)}
-              className="w-4 h-4 rounded text-indigo-500 focus:ring-0 bg-slate-900 border-slate-700"
+              className="w-4 h-4 rounded text-[#141416] dark:text-[#BCA7FF] focus:ring-0 bg-slate-900 border-slate-700"
             />
             <div>
               <span className="text-xs font-bold text-slate-200 block">Deterministic Cache (15m)</span>
@@ -467,7 +467,7 @@ export const AdminAiModelShifter: React.FC<AdminAiModelShifterProps> = ({ curren
         <div className="flex items-center justify-between">
           <div>
             <h3 className="text-base font-bold text-slate-100 flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-emerald-400" />
+              <TrendingUp className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
               <span>Live Provider Usage & Token Telemetry</span>
             </h3>
             <p className="text-xs text-slate-400 mt-0.5">
@@ -506,9 +506,9 @@ export const AdminAiModelShifter: React.FC<AdminAiModelShifterProps> = ({ curren
                     </td>
                     <td className="px-4 py-3.5 font-mono">{m ? m.totalRequests : 0}</td>
                     <td className="px-4 py-3.5 font-mono">
-                      <span className="text-emerald-400">{m ? m.successfulRequests : 0}</span>
+                      <span className="text-[#141416] dark:text-[#22C997]">{m ? m.successfulRequests : 0}</span>
                       <span className="text-slate-400"> / </span>
-                      <span className="text-rose-400">{m ? m.failedRequests : 0}</span>
+                      <span className="text-[#FF5A6E]">{m ? m.failedRequests : 0}</span>
                     </td>
                     <td className="px-4 py-3.5 font-mono">
                       {m && m.averageLatencyMs ? m.averageLatencyMs + ' ms' : '—'}
@@ -525,7 +525,7 @@ export const AdminAiModelShifter: React.FC<AdminAiModelShifterProps> = ({ curren
                         <span className="text-slate-400 italic">Usage unavailable</span>
                       )}
                     </td>
-                    <td className="px-4 py-3.5 font-mono text-amber-400">{m ? m.fallbackCount : 0}</td>
+                    <td className="px-4 py-3.5 font-mono text-[#141416] dark:text-[#FFB703]">{m ? m.fallbackCount : 0}</td>
                     <td className="px-4 py-3.5 text-slate-400">
                       {m && m.lastUsed ? new Date(m.lastUsed).toLocaleTimeString() : 'Idle'}
                     </td>
@@ -610,17 +610,17 @@ export const AdminAiModelShifter: React.FC<AdminAiModelShifterProps> = ({ curren
         <div className="flex items-center justify-between">
           <span className="text-xs text-slate-400">
             {testResult && (
-              <span className="text-emerald-400">
+              <span className="text-[#141416] dark:text-[#22C997]">
                 ✅ Generated in {testResult.latencyMs}ms via {testResult.provider} ({testResult.model})
               </span>
             )}
-            {testError && <span className="text-rose-400">❌ {testError}</span>}
+            {testError && <span className="text-[#FF5A6E]">❌ {testError}</span>}
           </span>
 
           <button
             onClick={handleRunTest}
             disabled={isTesting || !testPrompt.trim()}
-            className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-400 hover:to-indigo-400 text-white text-xs font-bold shadow-lg shadow-purple-500/20 flex items-center gap-2 transition-all disabled:opacity-50"
+            className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-500 to-[#BCA7FF] hover:from-purple-400 hover:to-[#BCA7FF] text-white text-xs font-bold shadow-lg shadow-purple-500/20 flex items-center gap-2 transition-all disabled:opacity-50"
             >
             {isTesting ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
             <span>Execute Test Request</span>

@@ -43,7 +43,7 @@ export const PrismSourceEvidenceView: React.FC<PrismSourceEvidenceViewProps> = (
       <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-xl bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-xl bg-[#22C997]/20 text-[#141416] dark:text-[#22C997] border border-[#22C997]/30 flex items-center justify-center">
               <ShieldCheck className="w-4 h-4" />
             </div>
             <div>
@@ -55,11 +55,11 @@ export const PrismSourceEvidenceView: React.FC<PrismSourceEvidenceViewProps> = (
             <span className="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 text-slate-300 font-semibold">
               {knowledgeLayer.sources.length} Sources
             </span>
-            <span className="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 text-emerald-400 font-semibold">
+            <span className="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 text-[#141416] dark:text-[#22C997] font-semibold">
               {knowledgeLayer.claims.filter(c => c.status === 'VERIFIED').length} Verified Claims
             </span>
             {knowledgeLayer.textbookConflicts.length > 0 && (
-              <span className="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-300 font-bold">
+              <span className="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-[#FFB703]/40 text-[#141416] dark:text-[#FFB703] font-bold">
                 {knowledgeLayer.textbookConflicts.length} Conflicts
               </span>
             )}
@@ -74,13 +74,13 @@ export const PrismSourceEvidenceView: React.FC<PrismSourceEvidenceViewProps> = (
 
       {/* 2. Textbook vs Science Conflict Resolution Matrix */}
       {knowledgeLayer.textbookConflicts.length > 0 && (
-        <div className="bg-gradient-to-br from-amber-950/40 via-slate-900 to-slate-950 border border-amber-500/40 rounded-2xl p-5 shadow-2xl space-y-4">
+        <div className="bg-gradient-to-br from-amber-950/40 via-slate-900 to-slate-950 border border-[#FFB703]/40 rounded-2xl p-5 shadow-2xl space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Scale className="w-5 h-5 text-amber-400" />
-              <h4 className="text-sm font-bold text-amber-300">Textbook ↔ Science Conflict Matrix (Rule of Non-Silent Correction)</h4>
+              <Scale className="w-5 h-5 text-[#141416] dark:text-[#FFB703]" />
+              <h4 className="text-sm font-bold text-[#141416] dark:text-[#FFB703]">Textbook ↔ Science Conflict Matrix (Rule of Non-Silent Correction)</h4>
             </div>
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 uppercase">
+            <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#FFB703]/25 text-[#141416] dark:text-[#FFB703] uppercase">
               High-Yield Exam Nuance
             </span>
           </div>
@@ -90,7 +90,7 @@ export const PrismSourceEvidenceView: React.FC<PrismSourceEvidenceViewProps> = (
 
           <div className="grid grid-cols-1 gap-4 pt-2">
             {knowledgeLayer.textbookConflicts.map((conflict, idx) => (
-              <div key={idx} className="bg-slate-950/80 border border-amber-500/30 rounded-xl p-4 space-y-3">
+              <div key={idx} className="bg-slate-950/80 border border-[#FFB703]/30 rounded-xl p-4 space-y-3">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                   <div className="bg-slate-900/90 p-3 rounded-lg border border-blue-500/30 space-y-1">
                     <span className="font-bold text-blue-400 flex items-center gap-1.5 text-[11px]">
@@ -99,8 +99,8 @@ export const PrismSourceEvidenceView: React.FC<PrismSourceEvidenceViewProps> = (
                     </span>
                     <FormattedMathContent content={conflict.textbookVersion} className="text-slate-200" />
                   </div>
-                  <div className="bg-slate-900/90 p-3 rounded-lg border border-emerald-500/30 space-y-1">
-                    <span className="font-bold text-emerald-400 flex items-center gap-1.5 text-[11px]">
+                  <div className="bg-slate-900/90 p-3 rounded-lg border border-[#22C997]/30 space-y-1">
+                    <span className="font-bold text-[#141416] dark:text-[#22C997] flex items-center gap-1.5 text-[11px]">
                       <Sparkles className="w-3.5 h-3.5" />
                       Current Scientific Literature:
                     </span>
@@ -108,10 +108,10 @@ export const PrismSourceEvidenceView: React.FC<PrismSourceEvidenceViewProps> = (
                   </div>
                 </div>
 
-                <div className="bg-amber-500/10 border border-amber-500/20 rounded-lg p-3 text-xs flex items-start gap-2.5">
-                  <Info className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                <div className="bg-amber-500/10 border border-[#FFB703]/20 rounded-lg p-3 text-xs flex items-start gap-2.5">
+                  <Info className="w-4 h-4 text-[#141416] dark:text-[#FFB703] shrink-0 mt-0.5" />
                   <div className="space-y-1 flex-1">
-                    <span className="font-bold text-amber-300">Actionable PMDC Exam Guidance:</span>
+                    <span className="font-bold text-[#141416] dark:text-[#FFB703]">Actionable PMDC Exam Guidance:</span>
                     <FormattedMathContent content={conflict.recommendationForStudent} className="text-slate-300" />
                   </div>
                 </div>
@@ -124,16 +124,16 @@ export const PrismSourceEvidenceView: React.FC<PrismSourceEvidenceViewProps> = (
       {/* 3. Source Provenance Hierarchy (Tiers 1-4) */}
       <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
         <h4 className="text-sm font-bold text-white flex items-center gap-2">
-          <Layers className="w-4 h-4 text-cyan-400" />
+          <Layers className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
           Source Provenance Hierarchy
         </h4>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
           {knowledgeLayer.sources.map((src) => {
             const tierColors = {
-              1: 'border-cyan-500/40 bg-cyan-950/20 text-cyan-300',
+              1: 'border-[#22C997]/40 bg-[#22C997]/20 text-[#141416] dark:text-[#22C997]',
               2: 'border-blue-500/40 bg-blue-950/20 text-blue-300',
-              3: 'border-emerald-500/40 bg-emerald-950/20 text-emerald-300',
+              3: 'border-[#22C997]/40 bg-emerald-950/20 text-[#141416] dark:text-[#22C997]',
               4: 'border-slate-700 bg-slate-950 text-slate-300'
             };
 
@@ -161,7 +161,7 @@ export const PrismSourceEvidenceView: React.FC<PrismSourceEvidenceViewProps> = (
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
           <div>
             <h4 className="text-sm font-bold text-white flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+              <CheckCircle2 className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
               Audited Claims & Qualifier Registry
             </h4>
             <p className="text-[11px] text-slate-400 mt-0.5">Every claim preserves strict scientific and contextual qualifiers</p>
@@ -174,7 +174,7 @@ export const PrismSourceEvidenceView: React.FC<PrismSourceEvidenceViewProps> = (
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all shrink-0 ${
                   selectedCategory === cat
-                    ? 'bg-cyan-500 text-slate-950 font-bold'
+                    ? 'bg-[#22C997] text-slate-950 font-bold'
                     : 'bg-slate-950 text-slate-400 hover:text-white border border-slate-800'
                 }`}
               >
@@ -217,7 +217,7 @@ export const PrismSourceEvidenceView: React.FC<PrismSourceEvidenceViewProps> = (
                         </span>
                       )}
                       {claim.qualifier && !claim.detectedScope && (
-                        <span className="text-[10px] font-bold text-amber-300 px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/30">
+                        <span className="text-[10px] font-bold text-[#141416] dark:text-[#FFB703] px-2 py-0.5 rounded bg-amber-500/10 border border-[#FFB703]/30">
                           Qualifier: {claim.qualifier}
                         </span>
                       )}
@@ -242,7 +242,7 @@ export const PrismSourceEvidenceView: React.FC<PrismSourceEvidenceViewProps> = (
                   <div className="pt-3 border-t border-slate-900 space-y-3 text-xs">
                     {claim.notes && (
                       <div className="bg-slate-900/60 p-2.5 rounded-lg border border-slate-800 text-slate-300">
-                        <strong className="text-cyan-400">Audit Notes: </strong>
+                        <strong className="text-[#141416] dark:text-[#22C997]">Audit Notes: </strong>
                         <FormattedMathContent content={claim.notes} className="inline" />
                       </div>
                     )}
@@ -270,25 +270,25 @@ export const PrismSourceEvidenceView: React.FC<PrismSourceEvidenceViewProps> = (
       {knowledgeLayer.rules.length > 0 && (
         <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-3">
           <h4 className="text-sm font-bold text-white flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-amber-400" />
+            <Sparkles className="w-4 h-4 text-[#141416] dark:text-[#FFB703]" />
             Extracted Deductive Rules & Application Boundaries
           </h4>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {knowledgeLayer.rules.map((rule) => (
               <div key={rule.id} className="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2 text-xs">
-                <span className="text-[10px] font-bold text-indigo-400 uppercase px-2 py-0.5 rounded bg-indigo-500/10 border border-indigo-500/30">
+                <span className="text-[10px] font-bold text-[#141416] dark:text-[#BCA7FF] uppercase px-2 py-0.5 rounded bg-[#BCA7FF]/15 border border-[#BCA7FF]/30">
                   {rule.subject} Core Rule
                 </span>
                 <div className="font-bold text-slate-200 text-sm">
                   <FormattedMathContent content={rule.ruleStatement} />
                 </div>
                 <div className="text-[11px] text-slate-300">
-                  <strong className="text-emerald-400">Conditions: </strong>
+                  <strong className="text-[#141416] dark:text-[#22C997]">Conditions: </strong>
                   <FormattedMathContent content={rule.applicationConditions} className="inline" />
                 </div>
                 {rule.exceptions?.length > 0 && (
-                  <div className="text-[11px] text-rose-300">
-                    <strong className="text-rose-400">Exceptions: </strong>
+                  <div className="text-[11px] text-[#FF5A6E]">
+                    <strong className="text-[#FF5A6E]">Exceptions: </strong>
                     <FormattedMathContent content={rule.exceptions.join(', ')} className="inline" />
                   </div>
                 )}

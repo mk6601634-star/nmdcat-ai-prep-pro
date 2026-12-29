@@ -143,7 +143,7 @@ export const AnalyticsReadinessDashboard: React.FC<AnalyticsReadinessDashboardPr
       {/* Top Banner */}
       <div className="bg-slate-900/90 p-6 rounded-2xl border border-slate-800 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-emerald-400 text-xs font-semibold mb-1">
+          <div className="flex items-center gap-2 text-[#141416] dark:text-[#22C997] text-xs font-semibold mb-1">
             <BarChart3 className="w-4 h-4" />
             <span>Comprehensive Learning Analytics</span>
           </div>
@@ -156,27 +156,27 @@ export const AnalyticsReadinessDashboard: React.FC<AnalyticsReadinessDashboardPr
         </div>
 
         {/* Readiness Badge */}
-        <div className="bg-slate-950 p-4 rounded-xl border border-emerald-500/40 text-center shrink-0 relative group">
+        <div className="bg-slate-950 p-4 rounded-xl border border-[#22C997]/40 text-center shrink-0 relative group">
           <div className="flex items-center justify-center gap-1 mb-0.5">
             <span className="text-[10px] text-slate-400 uppercase tracking-wider">Estimated NMDCAT Readiness</span>
             <button 
               onClick={() => setShowFormulaInfo(showFormulaInfo === 'readiness' ? null : 'readiness')} 
-              className="text-slate-400 hover:text-emerald-400"
+              className="text-slate-400 hover:text-[#141416] dark:text-[#22C997]"
               title="Calculation Details"
             >
               <Info className="w-3 h-3" />
             </button>
           </div>
-          <span className="text-2xl font-extrabold text-emerald-400">
+          <span className="text-2xl font-extrabold text-[#141416] dark:text-[#22C997]">
             {hasData ? `${estimatedReadinessScore}%` : 'Not Started'}
           </span>
-          <span className="text-[10px] text-emerald-300 block font-semibold">
+          <span className="text-[10px] text-[#141416] dark:text-[#22C997] block font-semibold">
             {hasData ? 'KEMU / King Edward Target Zone' : 'Take a test to calculate'}
           </span>
 
           {showFormulaInfo === 'readiness' && (
             <div className="absolute top-full right-0 mt-2 w-64 p-3 bg-slate-900 border border-slate-700 rounded-xl text-left text-[11px] text-slate-300 z-50 shadow-2xl space-y-1">
-              <p className="font-bold text-emerald-400">Readiness Calculation Formula:</p>
+              <p className="font-bold text-[#141416] dark:text-[#22C997]">Readiness Calculation Formula:</p>
               <p>• Base = Accuracy × 0.95</p>
               <p>• Practice Bonus = +1% per 50 questions (max +10%)</p>
               <p>• Mistake Penalty = -0.5% per unreviewed mistake</p>
@@ -187,9 +187,9 @@ export const AnalyticsReadinessDashboard: React.FC<AnalyticsReadinessDashboardPr
 
       {/* Zero State Alert Banner if no tests taken */}
       {!hasData && (
-        <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-300 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div className="p-4 rounded-2xl bg-amber-500/10 border border-[#FFB703]/30 text-[#141416] dark:text-[#FFB703] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <AlertCircle className="w-5 h-5 text-amber-400 shrink-0" />
+            <AlertCircle className="w-5 h-5 text-[#141416] dark:text-[#FFB703] shrink-0" />
             <div>
               <p className="text-xs font-bold text-slate-100">No Exam Data Recorded Yet</p>
               <p className="text-[11px] text-slate-400">Complete your first practice session or mock exam to populate real accuracy and mastery curves!</p>
@@ -198,7 +198,7 @@ export const AnalyticsReadinessDashboard: React.FC<AnalyticsReadinessDashboardPr
           {setActiveTab && (
             <button
               onClick={() => setActiveTab('sequential_practice')}
-              className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs shrink-0 flex items-center gap-1.5 shadow-md shadow-emerald-500/20"
+              className="px-4 py-2 rounded-xl clay-mint font-bold text-xs shrink-0 flex items-center gap-1.5 shadow-md shadow-emerald-500/20"
             >
               <PlayCircle className="w-4 h-4" />
               <span>Start Practice Now</span>
@@ -242,12 +242,12 @@ export const AnalyticsReadinessDashboard: React.FC<AnalyticsReadinessDashboardPr
         <div className="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 space-y-1 relative">
           <div className="flex items-center justify-between text-xs text-slate-400">
             <span>Overall Accuracy</span>
-            <Target className="w-4 h-4 text-emerald-400" />
+            <Target className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
           </div>
           <div className="text-2xl font-bold text-white">
             {hasData ? `${overallAccuracy}%` : 'Not Started'}
           </div>
-          <span className="text-[10px] text-emerald-400 font-semibold">
+          <span className="text-[10px] text-[#141416] dark:text-[#22C997] font-semibold">
             {hasData ? `${totalCorrect} / ${totalQuestionsSolved} Correct` : 'No Data Yet'}
           </span>
         </div>
@@ -255,12 +255,12 @@ export const AnalyticsReadinessDashboard: React.FC<AnalyticsReadinessDashboardPr
         <div className="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 space-y-1">
           <div className="flex items-center justify-between text-xs text-slate-400">
             <span>Avg Speed / Question</span>
-            <Clock className="w-4 h-4 text-indigo-400" />
+            <Clock className="w-4 h-4 text-[#141416] dark:text-[#BCA7FF]" />
           </div>
           <div className="text-2xl font-bold text-white">
             {hasData ? `${avgSolvingTimeSec}s` : 'No Data Yet'}
           </div>
-          <span className="text-[10px] text-indigo-300 font-semibold">
+          <span className="text-[10px] text-[#141416] dark:text-[#BCA7FF] font-semibold">
             {hasData ? 'Ideal pace (<54s target)' : 'Start learning to record'}
           </span>
         </div>
@@ -277,12 +277,12 @@ export const AnalyticsReadinessDashboard: React.FC<AnalyticsReadinessDashboardPr
         <div className="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 space-y-1">
           <div className="flex items-center justify-between text-xs text-slate-400">
             <span>Memory Retention</span>
-            <Brain className="w-4 h-4 text-amber-400" />
+            <Brain className="w-4 h-4 text-[#141416] dark:text-[#FFB703]" />
           </div>
           <div className="text-2xl font-bold text-white">
             {hasData ? `${retentionIndex}%` : 'Not Started'}
           </div>
-          <span className="text-[10px] text-amber-400 font-semibold">
+          <span className="text-[10px] text-[#141416] dark:text-[#FFB703] font-semibold">
             {hasData ? 'Spaced repetition active' : 'No Reviews Yet'}
           </span>
         </div>
@@ -294,7 +294,7 @@ export const AnalyticsReadinessDashboard: React.FC<AnalyticsReadinessDashboardPr
           {/* Subject Mastery List (1 Col) */}
           <div className="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 space-y-4">
             <h3 className="font-bold text-white text-base flex items-center gap-2">
-              <Award className="w-4 h-4 text-emerald-400" />
+              <Award className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
               <span>Subject Mastery Breakdown</span>
             </h3>
 
@@ -307,13 +307,13 @@ export const AnalyticsReadinessDashboard: React.FC<AnalyticsReadinessDashboardPr
                     onClick={() => setActiveSubject(sub)}
                     className={`p-3.5 rounded-xl border cursor-pointer transition-all space-y-2 ${
                       activeSubject === sub
-                        ? 'bg-emerald-950/40 border-emerald-500/60'
+                        ? 'bg-emerald-950/40 border-[#22C997]/60'
                         : 'bg-slate-950 border-slate-800/80 hover:border-slate-700'
                     }`}
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-xs text-white">{sub}</span>
-                      <span className="text-xs font-bold text-emerald-400">
+                      <span className="text-xs font-bold text-[#141416] dark:text-[#22C997]">
                         {data.solved > 0 ? `${data.accuracy}%` : 'Not Started'}
                       </span>
                     </div>
@@ -353,7 +353,7 @@ export const AnalyticsReadinessDashboard: React.FC<AnalyticsReadinessDashboardPr
                       <div className="flex items-center gap-2">
                         <h4 className="font-bold text-xs text-slate-100">{ch.chapter}</h4>
                         <span className={`text-[10px] px-2 py-0.5 rounded font-bold ${
-                          ch.status === 'Strong' ? 'bg-emerald-500/20 text-emerald-400' : ch.status === 'Moderate' ? 'bg-amber-500/20 text-amber-400' : ch.status === 'Weak' ? 'bg-rose-500/20 text-rose-400' : 'bg-slate-800 text-slate-400'
+                          ch.status === 'Strong' ? 'bg-emerald-500/20 text-[#141416] dark:text-[#22C997]' : ch.status === 'Moderate' ? 'bg-amber-500/20 text-[#141416] dark:text-[#FFB703]' : ch.status === 'Weak' ? 'bg-rose-500/20 text-[#FF5A6E]' : 'bg-slate-800 text-slate-400'
                         }`}>
                           {ch.status}
                         </span>
@@ -378,7 +378,7 @@ export const AnalyticsReadinessDashboard: React.FC<AnalyticsReadinessDashboardPr
             <div className="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 space-y-3">
               <div className="flex items-center justify-between">
                 <h3 className="font-bold text-white text-sm flex items-center gap-2">
-                  <Calendar className="w-4 h-4 text-emerald-400" />
+                  <Calendar className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
                   <span>Daily Practice Consistency Heatmap</span>
                 </h3>
                 <span className="text-xs text-slate-400">48-Day Log</span>
@@ -414,7 +414,7 @@ export const AnalyticsReadinessDashboard: React.FC<AnalyticsReadinessDashboardPr
         <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
           <div className="flex items-center justify-between border-b border-slate-800 pb-3">
             <h3 className="font-bold text-slate-100 text-sm flex items-center gap-2">
-              <Layers className="w-4 h-4 text-amber-400" /> Flashcard Spaced Repetition (SRS) Metrics
+              <Layers className="w-4 h-4 text-[#141416] dark:text-[#FFB703]" /> Flashcard Spaced Repetition (SRS) Metrics
             </h3>
             <span className="text-xs text-slate-400">Anki-algorithm tracked</span>
           </div>
@@ -423,22 +423,22 @@ export const AnalyticsReadinessDashboard: React.FC<AnalyticsReadinessDashboardPr
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
               <span className="text-[10px] text-slate-400 uppercase font-bold block">Total Deck Cards</span>
               <span className="text-xl font-bold text-slate-100">1,250</span>
-              <span className="text-[10px] text-emerald-400 block font-semibold">100% High-Yield</span>
+              <span className="text-[10px] text-[#141416] dark:text-[#22C997] block font-semibold">100% High-Yield</span>
             </div>
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
               <span className="text-[10px] text-slate-400 uppercase font-bold block">Cards Reviewed</span>
-              <span className="text-xl font-bold text-amber-400">{hasData ? '142' : '0'}</span>
+              <span className="text-xl font-bold text-[#141416] dark:text-[#FFB703]">{hasData ? '142' : '0'}</span>
               <span className="text-[10px] text-slate-400 block">{hasData ? 'Active mastery' : 'No Cards Reviewed Yet'}</span>
             </div>
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
               <span className="text-[10px] text-slate-400 uppercase font-bold block">Average Recall Rate</span>
-              <span className="text-xl font-bold text-emerald-400">{hasData ? '88.4%' : 'Not Started'}</span>
+              <span className="text-xl font-bold text-[#141416] dark:text-[#22C997]">{hasData ? '88.4%' : 'Not Started'}</span>
               <span className="text-[10px] text-slate-400 block">{hasData ? '90% SRS accuracy target' : 'No Data Yet'}</span>
             </div>
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
               <span className="text-[10px] text-slate-400 uppercase font-bold block">Due Today</span>
-              <span className="text-xl font-bold text-indigo-400">56 Cards</span>
-              <span className="text-[10px] text-indigo-400 block font-semibold">Ready for review</span>
+              <span className="text-xl font-bold text-[#141416] dark:text-[#BCA7FF]">56 Cards</span>
+              <span className="text-[10px] text-[#141416] dark:text-[#BCA7FF] block font-semibold">Ready for review</span>
             </div>
           </div>
         </div>
@@ -448,7 +448,7 @@ export const AnalyticsReadinessDashboard: React.FC<AnalyticsReadinessDashboardPr
         <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
           <div className="flex items-center justify-between border-b border-slate-800 pb-3">
             <h3 className="font-bold text-slate-100 text-sm flex items-center gap-2">
-              <BookOpen className="w-4 h-4 text-emerald-400" /> High-Yield Concept Notes Analytics
+              <BookOpen className="w-4 h-4 text-[#141416] dark:text-[#22C997]" /> High-Yield Concept Notes Analytics
             </h3>
             <span className="text-xs text-slate-400">PMDC Syllabus Coverage</span>
           </div>
@@ -457,21 +457,21 @@ export const AnalyticsReadinessDashboard: React.FC<AnalyticsReadinessDashboardPr
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
               <span className="text-[10px] text-slate-400 uppercase font-bold block">Published Documents</span>
               <span className="text-xl font-bold text-slate-100">184</span>
-              <span className="text-[10px] text-emerald-400 block">Full PMDC Coverage</span>
+              <span className="text-[10px] text-[#141416] dark:text-[#22C997] block">Full PMDC Coverage</span>
             </div>
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
               <span className="text-[10px] text-slate-400 uppercase font-bold block">Notes Read</span>
-              <span className="text-xl font-bold text-emerald-400">{hasData ? '38 / 184' : '0 / 184'}</span>
+              <span className="text-xl font-bold text-[#141416] dark:text-[#22C997]">{hasData ? '38 / 184' : '0 / 184'}</span>
               <span className="text-[10px] text-slate-400 block">{hasData ? '20.6% Completion' : 'No Notes Read Yet'}</span>
             </div>
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
               <span className="text-[10px] text-slate-400 uppercase font-bold block">Total Reading Time</span>
-              <span className="text-xl font-bold text-indigo-400">{hasData ? '4.2 Hours' : '0 Mins'}</span>
+              <span className="text-xl font-bold text-[#141416] dark:text-[#BCA7FF]">{hasData ? '4.2 Hours' : '0 Mins'}</span>
               <span className="text-[10px] text-slate-400 block">{hasData ? 'Active engagement' : 'Start Reading'}</span>
             </div>
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
               <span className="text-[10px] text-slate-400 uppercase font-bold block">Bookmarks & Highlights</span>
-              <span className="text-xl font-bold text-amber-400">24 Saved</span>
+              <span className="text-xl font-bold text-[#141416] dark:text-[#FFB703]">24 Saved</span>
               <span className="text-[10px] text-slate-400 block font-semibold">Quick access ready</span>
             </div>
           </div>
@@ -500,12 +500,12 @@ export const AnalyticsReadinessDashboard: React.FC<AnalyticsReadinessDashboardPr
             </div>
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
               <span className="text-[10px] text-slate-400 uppercase font-bold block">Formula Quiz Score</span>
-              <span className="text-xl font-bold text-emerald-400">{hasData ? '85%' : 'Not Started'}</span>
+              <span className="text-xl font-bold text-[#141416] dark:text-[#22C997]">{hasData ? '85%' : 'Not Started'}</span>
               <span className="text-[10px] text-slate-400 block">{hasData ? 'High accuracy' : 'Take a formula quiz'}</span>
             </div>
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
               <span className="text-[10px] text-slate-400 uppercase font-bold block">SI Units & Constants</span>
-              <span className="text-xl font-bold text-amber-400">100% Memorized</span>
+              <span className="text-xl font-bold text-[#141416] dark:text-[#FFB703]">100% Memorized</span>
               <span className="text-[10px] text-slate-400 block">Universal reference</span>
             </div>
           </div>
@@ -516,7 +516,7 @@ export const AnalyticsReadinessDashboard: React.FC<AnalyticsReadinessDashboardPr
         <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
           <div className="flex items-center justify-between border-b border-slate-800 pb-3">
             <h3 className="font-bold text-slate-100 text-sm flex items-center gap-2">
-              <Atom className="w-4 h-4 text-rose-400" /> Organic Chemistry Reaction Analytics
+              <Atom className="w-4 h-4 text-[#FF5A6E]" /> Organic Chemistry Reaction Analytics
             </h3>
             <span className="text-xs text-slate-400">Mechanisms & Syntheses</span>
           </div>
@@ -525,21 +525,21 @@ export const AnalyticsReadinessDashboard: React.FC<AnalyticsReadinessDashboardPr
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
               <span className="text-[10px] text-slate-400 uppercase font-bold block">Total Organic Reactions</span>
               <span className="text-xl font-bold text-slate-100">130 Reactions</span>
-              <span className="text-[10px] text-rose-400 block">SN1, SN2, E1, E2, Addition</span>
+              <span className="text-[10px] text-[#FF5A6E] block">SN1, SN2, E1, E2, Addition</span>
             </div>
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
               <span className="text-[10px] text-slate-400 uppercase font-bold block">Reactions Mastered</span>
-              <span className="text-xl font-bold text-rose-400">{hasData ? chemData.solved : '0'}</span>
+              <span className="text-xl font-bold text-[#FF5A6E]">{hasData ? chemData.solved : '0'}</span>
               <span className="text-[10px] text-slate-400 block">{hasData ? `${chemData.score}% Mastered` : 'No Reactions Learned Yet'}</span>
             </div>
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
               <span className="text-[10px] text-slate-400 uppercase font-bold block">Mechanism Accuracy</span>
-              <span className="text-xl font-bold text-emerald-400">{hasData ? `${chemData.score}%` : 'Not Started'}</span>
+              <span className="text-xl font-bold text-[#141416] dark:text-[#22C997]">{hasData ? `${chemData.score}%` : 'Not Started'}</span>
               <span className="text-[10px] text-slate-400 block">{hasData ? `${chemData.solved} questions evaluated` : 'No Data Yet'}</span>
             </div>
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
               <span className="text-[10px] text-slate-400 uppercase font-bold block">Distinction Tests</span>
-              <span className="text-xl font-bold text-amber-400">{hasData ? `${Math.ceil(chemData.solved / 5)} Tests` : '0 Tests'}</span>
+              <span className="text-xl font-bold text-[#141416] dark:text-[#FFB703]">{hasData ? `${Math.ceil(chemData.solved / 5)} Tests` : '0 Tests'}</span>
               <span className="text-[10px] text-slate-400 block">Lucas, Tollens, Fehling</span>
             </div>
           </div>
@@ -568,12 +568,12 @@ export const AnalyticsReadinessDashboard: React.FC<AnalyticsReadinessDashboardPr
             </div>
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
               <span className="text-[10px] text-slate-400 uppercase font-bold block">Nodes & Branches</span>
-              <span className="text-xl font-bold text-emerald-400">380 Nodes</span>
+              <span className="text-xl font-bold text-[#141416] dark:text-[#22C997]">380 Nodes</span>
               <span className="text-[10px] text-slate-400 block">Interconnected concepts</span>
             </div>
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
               <span className="text-[10px] text-slate-400 uppercase font-bold block">Visual Memory Rating</span>
-              <span className="text-xl font-bold text-amber-400">{hasData ? `${overallAccuracy}%` : 'Not Started'}</span>
+              <span className="text-xl font-bold text-[#141416] dark:text-[#FFB703]">{hasData ? `${overallAccuracy}%` : 'Not Started'}</span>
               <span className="text-[10px] text-slate-400 block">{hasData ? 'Based on practice performance' : 'Start exploring'}</span>
             </div>
           </div>
@@ -584,7 +584,7 @@ export const AnalyticsReadinessDashboard: React.FC<AnalyticsReadinessDashboardPr
         <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
           <div className="flex items-center justify-between border-b border-slate-800 pb-3">
             <h3 className="font-bold text-slate-100 text-sm flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-emerald-400" /> Gemini AI Intelligence & Tutor Insights
+              <Sparkles className="w-4 h-4 text-[#141416] dark:text-[#22C997]" /> Gemini AI Intelligence & Tutor Insights
             </h3>
             <span className="text-xs text-slate-400">AI-powered analytics</span>
           </div>
@@ -592,12 +592,12 @@ export const AnalyticsReadinessDashboard: React.FC<AnalyticsReadinessDashboardPr
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
               <span className="text-[10px] text-slate-400 uppercase font-bold block">AI Tutor Conversations</span>
-              <span className="text-xl font-bold text-emerald-400">{hasData ? `${examAttempts.length} Sessions` : '0 Sessions'}</span>
+              <span className="text-xl font-bold text-[#141416] dark:text-[#22C997]">{hasData ? `${examAttempts.length} Sessions` : '0 Sessions'}</span>
               <span className="text-[10px] text-slate-400 block">{hasData ? 'Active discussions' : 'No AI Tutor Sessions Yet'}</span>
             </div>
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
               <span className="text-[10px] text-slate-400 uppercase font-bold block">Smart Explanations</span>
-              <span className="text-xl font-bold text-indigo-400">{hasData ? `${savedMistakes.length} Questions` : '0 MCQs'}</span>
+              <span className="text-xl font-bold text-[#141416] dark:text-[#BCA7FF]">{hasData ? `${savedMistakes.length} Questions` : '0 MCQs'}</span>
               <span className="text-[10px] text-slate-400 block">Step-by-step breakdown</span>
             </div>
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
@@ -607,7 +607,7 @@ export const AnalyticsReadinessDashboard: React.FC<AnalyticsReadinessDashboardPr
             </div>
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
               <span className="text-[10px] text-slate-400 uppercase font-bold block">AI Recommendation Match</span>
-              <span className="text-xl font-bold text-amber-400">{hasData ? `${overallAccuracy}%` : '0%'}</span>
+              <span className="text-xl font-bold text-[#141416] dark:text-[#FFB703]">{hasData ? `${overallAccuracy}%` : '0%'}</span>
               <span className="text-[10px] text-slate-400 block">Custom study path</span>
             </div>
           </div>

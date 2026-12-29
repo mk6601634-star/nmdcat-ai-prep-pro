@@ -79,7 +79,7 @@ export const VoiceMicButton: React.FC<VoiceMicButtonProps> = ({
       aria-label={isListening ? 'Stop voice input' : 'Start voice input'}
       className={`shrink-0 p-3 rounded-xl border text-xs font-semibold inline-flex items-center justify-center transition-colors cursor-pointer disabled:opacity-50 ${
         isListening
-          ? 'bg-rose-600 text-white border-rose-500 animate-pulse'
+          ? 'clay-coral border-[#FF5A6E] animate-pulse'
           : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700'
       } ${className}`}
     >

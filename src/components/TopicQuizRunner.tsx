@@ -130,7 +130,7 @@ export const TopicQuizRunner: React.FC<TopicQuizRunnerProps> = ({ questions, sou
                       <FormattedMathContent content={q.question} className="font-semibold text-slate-100" />
                       {q.explanation && (
                         <div className="text-sm text-slate-300 mt-1 bg-slate-900/60 p-2 rounded border border-slate-800">
-                          <strong className="text-emerald-400">Explanation: </strong>
+                          <strong className="text-[#141416] dark:text-[#22C997]">Explanation: </strong>
                           <FormattedMathContent content={q.explanation} className="inline" />
                         </div>
                       )}
@@ -168,7 +168,7 @@ export const TopicQuizRunner: React.FC<TopicQuizRunnerProps> = ({ questions, sou
               <button 
                 key={idx} 
                 onClick={() => handleSelect(idx)} 
-                className={`w-full text-left p-3 rounded flex items-center gap-2 ${userAnswers[currentIdx] === idx ? 'bg-cyan-500 text-slate-900 font-bold' : 'bg-slate-800 text-slate-200'}`}
+                className={`w-full text-left p-3 rounded flex items-center gap-2 ${userAnswers[currentIdx] === idx ? 'bg-[#22C997] text-slate-900 font-bold' : 'bg-slate-800 text-slate-200'}`}
               >
                 <span className="shrink-0">{String.fromCharCode(65+idx)}.</span>
                 <div className="flex-1 min-w-0">

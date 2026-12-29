@@ -80,10 +80,10 @@ export const AdaptiveLearningEngine: React.FC<AdaptiveLearningEngineProps> = ({
   return (
     <div className="space-y-6">
       {/* Top Banner */}
-      <div className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-6 rounded-2xl border border-indigo-500/20 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div className="bg-gradient-to-r from-slate-900 via-[#BCA7FF] to-slate-900 p-6 rounded-2xl border border-[#BCA7FF]/20 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#BCA7FF]/25 text-[#141416] dark:text-[#BCA7FF] border border-[#BCA7FF]/30">
               Adaptive AI Learning Engine
             </span>
             <span className="text-xs text-slate-400">&bull; Ebbinghaus Forgetting Curve Model</span>
@@ -99,12 +99,12 @@ export const AdaptiveLearningEngine: React.FC<AdaptiveLearningEngineProps> = ({
         <div className="flex items-center gap-4 bg-slate-900 p-3 rounded-xl border border-slate-800 text-xs">
           <div>
             <span className="text-slate-400 block text-[10px]">Weak Topics</span>
-            <span className="font-extrabold text-rose-400 text-lg">{weakTopics.length}</span>
+            <span className="font-extrabold text-[#FF5A6E] text-lg">{weakTopics.length}</span>
           </div>
           <div className="h-8 w-px bg-slate-800" />
           <div>
             <span className="text-slate-400 block text-[10px]">Mastered</span>
-            <span className="font-extrabold text-emerald-400 text-lg">{strongTopics.length}</span>
+            <span className="font-extrabold text-[#141416] dark:text-[#22C997] text-lg">{strongTopics.length}</span>
           </div>
         </div>
       </div>
@@ -115,7 +115,7 @@ export const AdaptiveLearningEngine: React.FC<AdaptiveLearningEngineProps> = ({
         <div className="lg:col-span-8 bg-slate-900 p-6 rounded-2xl border border-slate-800 space-y-4 shadow-xl">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-bold text-white flex items-center gap-2">
-              <Network className="w-5 h-5 text-indigo-400" />
+              <Network className="w-5 h-5 text-[#141416] dark:text-[#BCA7FF]" />
               Personal Knowledge Graph & Topic Nodes
             </h2>
             <span className="text-xs text-slate-400">Click a node to inspect retention decay</span>
@@ -130,17 +130,17 @@ export const AdaptiveLearningEngine: React.FC<AdaptiveLearningEngineProps> = ({
                   onClick={() => setActiveNode(node)}
                   className={`p-4 rounded-xl cursor-pointer border transition-all text-xs space-y-2 shadow-md ${
                     isSelected
-                      ? 'bg-indigo-500/10 border-indigo-500 text-white ring-2 ring-indigo-500/20'
+                      ? 'bg-[#BCA7FF]/15 border-[#BCA7FF] text-white ring-2 ring-[#BCA7FF]/20'
                       : node.mastery < 60
-                        ? 'bg-slate-950 border-rose-500/30 hover:border-rose-500 text-slate-300'
+                        ? 'bg-slate-950 border-[#FF5A6E]/30 hover:border-[#FF5A6E] text-slate-300'
                         : 'bg-slate-950 border-slate-800 hover:border-slate-700 text-slate-300'
                   }`}
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-bold text-slate-400">{node.subject}</span>
                     <span className={`text-[9px] font-bold px-1.5 py-0.2 rounded ${
-                      node.status === 'Mastered' ? 'bg-emerald-500/20 text-emerald-300' :
-                      node.status === 'Weak' ? 'bg-rose-500/20 text-rose-300' : 'bg-amber-500/20 text-amber-300'
+                      node.status === 'Mastered' ? 'bg-[#22C997]/25 text-[#141416] dark:text-[#22C997]' :
+                      node.status === 'Weak' ? 'bg-[#FF5A6E]/25 text-[#141416] dark:text-[#FF5A6E]' : 'bg-[#FFB703]/25 text-[#141416] dark:text-[#FFB703]'
                     }`}>
                       {node.status}
                     </span>
@@ -152,7 +152,7 @@ export const AdaptiveLearningEngine: React.FC<AdaptiveLearningEngineProps> = ({
                   <div className="space-y-1">
                     <div className="flex justify-between text-[10px]">
                       <span className="text-slate-400">Mastery:</span>
-                      <span className="font-bold text-indigo-300">{node.mastery}%</span>
+                      <span className="font-bold text-[#141416] dark:text-[#BCA7FF]">{node.mastery}%</span>
                     </div>
                     <div className="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
                       <div
@@ -173,7 +173,7 @@ export const AdaptiveLearningEngine: React.FC<AdaptiveLearningEngineProps> = ({
         {/* Selected Node Spaced Repetition Inspector */}
         <div className="lg:col-span-4 bg-slate-900 p-6 rounded-2xl border border-slate-800 space-y-5 shadow-xl">
           <div className="space-y-1">
-            <span className="text-[10px] font-bold uppercase text-indigo-400 tracking-wider">
+            <span className="text-[10px] font-bold uppercase text-[#141416] dark:text-[#BCA7FF] tracking-wider">
               Spaced Repetition & Forgetting Curve
             </span>
             <h3 className="text-lg font-bold text-white">{activeNode.name}</h3>
@@ -184,19 +184,19 @@ export const AdaptiveLearningEngine: React.FC<AdaptiveLearningEngineProps> = ({
           <div className="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-3">
             <div className="flex items-center justify-between text-xs">
               <span className="text-slate-300 font-semibold">Predicted Memory Retention:</span>
-              <span className="font-extrabold text-indigo-400 text-sm">{activeNode.retentionDecayPercent}%</span>
+              <span className="font-extrabold text-[#141416] dark:text-[#BCA7FF] text-sm">{activeNode.retentionDecayPercent}%</span>
             </div>
 
             <div className="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
               <div
-                className="h-full bg-gradient-to-r from-indigo-500 to-emerald-400 rounded-full transition-all"
+                className="h-full bg-gradient-to-r from-[#BCA7FF] to-emerald-400 rounded-full transition-all"
                 style={{ width: `${activeNode.retentionDecayPercent}%` }}
               />
             </div>
 
             <div className="flex items-center justify-between text-[11px] text-slate-400 pt-1">
               <span className="flex items-center gap-1">
-                <Calendar className="w-3.5 h-3.5 text-amber-400" />
+                <Calendar className="w-3.5 h-3.5 text-[#141416] dark:text-[#FFB703]" />
                 Due for review in:
               </span>
               <span className="font-bold text-white">{(activeNode?.nextReviewDays ?? activeNode?.daysTillForgetting ?? 0)} Days</span>
@@ -218,7 +218,7 @@ export const AdaptiveLearningEngine: React.FC<AdaptiveLearningEngineProps> = ({
           {/* Action button */}
           <button
             onClick={() => onStartRevisionQuiz && onStartRevisionQuiz(activeNode.name)}
-            className="w-full py-3 bg-gradient-to-r from-indigo-500 to-emerald-400 text-slate-950 font-bold rounded-xl text-xs shadow-lg hover:scale-[1.02] transition-transform flex items-center justify-center gap-2"
+            className="w-full py-3 bg-gradient-to-r from-[#BCA7FF] to-emerald-400 text-slate-950 font-bold rounded-xl text-xs shadow-lg hover:scale-[1.02] transition-transform flex items-center justify-center gap-2"
           >
             <Zap className="w-4 h-4" />
             <span>Launch Targeted Spaced Revision</span>
@@ -231,7 +231,7 @@ export const AdaptiveLearningEngine: React.FC<AdaptiveLearningEngineProps> = ({
         {/* Error Pattern Matrix */}
         <div className="bg-slate-900 p-6 rounded-2xl border border-slate-800 space-y-4 shadow-xl">
           <h3 className="text-base font-bold text-white flex items-center gap-2">
-            <AlertTriangle className="w-5 h-5 text-rose-400" />
+            <AlertTriangle className="w-5 h-5 text-[#FF5A6E]" />
             Error Pattern Analysis Matrix
           </h3>
           <p className="text-xs text-slate-300">
@@ -242,7 +242,7 @@ export const AdaptiveLearningEngine: React.FC<AdaptiveLearningEngineProps> = ({
             {Object.entries(errorPatternCounts).map(([pattern, count]) => (
               <div key={pattern} className="bg-slate-950 p-3.5 rounded-xl border border-slate-800 flex items-center justify-between text-xs">
                 <span className="font-semibold text-slate-200">{pattern}</span>
-                <span className="px-2.5 py-1 rounded-full bg-rose-500/10 text-rose-400 font-bold border border-rose-500/20">
+                <span className="px-2.5 py-1 rounded-full bg-rose-500/10 text-[#FF5A6E] font-bold border border-[#FF5A6E]/20">
                   {count} Occurrences
                 </span>
               </div>
@@ -253,7 +253,7 @@ export const AdaptiveLearningEngine: React.FC<AdaptiveLearningEngineProps> = ({
         {/* Confidence vs Actual Performance Tracker */}
         <div className="bg-slate-900 p-6 rounded-2xl border border-slate-800 space-y-4 shadow-xl">
           <h3 className="text-base font-bold text-white flex items-center gap-2">
-            <Target className="w-5 h-5 text-emerald-400" />
+            <Target className="w-5 h-5 text-[#141416] dark:text-[#22C997]" />
             Confidence vs Actual Precision Calibration
           </h3>
           <p className="text-xs text-slate-300">
@@ -263,7 +263,7 @@ export const AdaptiveLearningEngine: React.FC<AdaptiveLearningEngineProps> = ({
           <div className="space-y-3 text-xs">
             <div className="bg-slate-950 p-3.5 rounded-xl border border-slate-800 flex items-center justify-between">
               <div>
-                <span className="font-bold text-emerald-400 block">High Confidence Accuracy</span>
+                <span className="font-bold text-[#141416] dark:text-[#22C997] block">High Confidence Accuracy</span>
                 <span className="text-[11px] text-slate-400">Questions answered with high certainty</span>
               </div>
               <span className="text-sm font-extrabold text-white">92.4%</span>
@@ -271,7 +271,7 @@ export const AdaptiveLearningEngine: React.FC<AdaptiveLearningEngineProps> = ({
 
             <div className="bg-slate-950 p-3.5 rounded-xl border border-slate-800 flex items-center justify-between">
               <div>
-                <span className="font-bold text-amber-400 block">Guessing / Low Certainty</span>
+                <span className="font-bold text-[#141416] dark:text-[#FFB703] block">Guessing / Low Certainty</span>
                 <span className="text-[11px] text-slate-400">Questions marked low confidence</span>
               </div>
               <span className="text-sm font-extrabold text-white">48.1%</span>

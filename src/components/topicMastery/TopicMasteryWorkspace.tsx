@@ -495,7 +495,7 @@ export const TopicMasteryWorkspace: React.FC<TopicMasteryWorkspaceProps> = ({
       <div className="space-y-5">
         <button
           onClick={() => setViewState('launcher')}
-          className="px-3.5 py-2 rounded-lg glass-pill text-slate-900 dark:text-white hover:border-black/[0.14] dark:hover:border-white/[0.14] text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+          className="px-3.5 py-2 rounded-lg studio-btn-secondary text-slate-900 dark:text-white hover:border-black/[0.14] dark:hover:border-white/[0.14] text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           Back to Study Browser
@@ -636,7 +636,7 @@ export const TopicMasteryWorkspace: React.FC<TopicMasteryWorkspaceProps> = ({
     <div className="space-y-5 relative">
       {/* Review Mode Banner */}
       {isReviewMode && (
-        <div className="p-3.5 rounded-xl bg-[#059669]/10 dark:bg-[#10B981]/12 border border-[#059669]/25 dark:border-[#10B981]/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+        <div className="p-3.5 rounded-xl bg-[#22C997]/10 dark:bg-[#22C997]/12 border border-[#22C997]/25 dark:border-[#22C997]/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
           <span className="text-slate-900 dark:text-white">
             <strong>Review Mode (Read-Only):</strong> Viewing a completed session. Changes will not overwrite past results.
           </span>
@@ -658,19 +658,19 @@ export const TopicMasteryWorkspace: React.FC<TopicMasteryWorkspaceProps> = ({
           <div className="flex items-center gap-2 flex-wrap text-xs text-slate-500 dark:text-slate-400">
             <button
               onClick={() => setViewState('launcher')}
-              className="hover:text-[#059669] dark:hover:text-[#10B981] inline-flex items-center gap-1 font-medium cursor-pointer"
+              className="hover:text-[#22C997] dark:hover:text-[#22C997] inline-flex items-center gap-1 font-medium cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" /> Topics
             </button>
             <span>/</span>
-            <span className="font-semibold text-[#059669] dark:text-[#10B981]">{currentSession.subjectName}</span>
+            <span className="font-semibold text-[#22C997] dark:text-[#22C997]">{currentSession.subjectName}</span>
             <span>/</span>
             <span className="truncate max-w-xs">{currentSession.chapterName}</span>
           </div>
           <h1 className="tracking-[-0.025em] text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white tracking-tight flex items-center gap-2.5 flex-wrap">
             <span>{currentSession.topicName}</span>
             {currentSession.status === 'completed' && (
-              <span className="px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-[#059669] dark:bg-[#10B981]/15 text-[#059669] dark:text-[#10B981] text-xs font-semibold inline-flex items-center gap-1">
+              <span className="px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-[#22C997] dark:bg-[#22C997]/15 text-[#22C997] dark:text-[#22C997] text-xs font-semibold inline-flex items-center gap-1">
                 <CheckCircle2 className="w-3.5 h-3.5" /> {currentSession.masteryStatus}
               </span>
             )}
@@ -679,10 +679,10 @@ export const TopicMasteryWorkspace: React.FC<TopicMasteryWorkspaceProps> = ({
 
         <div className="flex items-center gap-2.5 flex-wrap">
           <div className="px-3.5 py-2 rounded-lg studio-well border border-slate-200/70 dark:border-white/10 flex items-center gap-2.5">
-            <Award className="w-4 h-4 text-[#059669] dark:text-[#10B981]" />
+            <Award className="w-4 h-4 text-[#22C997] dark:text-[#22C997]" />
             <div className="text-xs">
               <span className="text-slate-500 dark:text-slate-400 mr-1.5">Mastery:</span>
-              <strong className={activeMasteryScore >= 80 ? 'text-[#059669] dark:text-[#10B981]' : 'text-slate-900 dark:text-white'}>
+              <strong className={activeMasteryScore >= 80 ? 'text-[#22C997] dark:text-[#22C997]' : 'text-slate-900 dark:text-white'}>
                 {activeMasteryScore}%
               </strong>
             </div>
@@ -698,7 +698,7 @@ export const TopicMasteryWorkspace: React.FC<TopicMasteryWorkspaceProps> = ({
 
           <button
             onClick={() => setViewState('history')}
-            className="px-3 py-2 rounded-lg glass-pill text-slate-900 dark:text-white hover:border-black/[0.14] dark:hover:border-white/[0.14] text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
+            className="px-3 py-2 rounded-lg studio-btn-secondary text-slate-900 dark:text-white hover:border-black/[0.14] dark:hover:border-white/[0.14] text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
           >
             <History className="w-3.5 h-3.5" />
             <span>History</span>
@@ -708,7 +708,7 @@ export const TopicMasteryWorkspace: React.FC<TopicMasteryWorkspaceProps> = ({
 
           <button
             onClick={() => handlePracticeAgain(currentSession)}
-            className="px-3 py-2 rounded-lg glass-pill text-slate-900 dark:text-white hover:border-black/[0.14] dark:hover:border-white/[0.14] text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
+            className="px-3 py-2 rounded-lg studio-btn-secondary text-slate-900 dark:text-white hover:border-black/[0.14] dark:hover:border-white/[0.14] text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Restart</span>
@@ -718,12 +718,12 @@ export const TopicMasteryWorkspace: React.FC<TopicMasteryWorkspaceProps> = ({
 
       {/* View Mode Switcher + Skip Shortcut */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="inline-flex items-center p-1 rounded-xl glass-pill">
+        <div className="inline-flex items-center p-1 rounded-xl studio-btn-secondary">
           <button
             onClick={() => setViewMode('focus')}
             className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
               viewMode === 'focus'
-                ? 'bg-white/90 dark:bg-slate-800/90 text-[#059669] dark:text-[#10B981] shadow-xs'
+                ? 'bg-white/90 dark:bg-slate-800/90 text-[#22C997] dark:text-[#22C997] shadow-xs'
                 : 'text-slate-500 dark:text-slate-400'
             }`}
           >
@@ -734,7 +734,7 @@ export const TopicMasteryWorkspace: React.FC<TopicMasteryWorkspaceProps> = ({
             onClick={() => setViewMode('fast_track')}
             className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
               viewMode === 'fast_track'
-                ? 'bg-white/90 dark:bg-slate-800/90 text-[#059669] dark:text-[#10B981] shadow-xs'
+                ? 'bg-white/90 dark:bg-slate-800/90 text-[#22C997] dark:text-[#22C997] shadow-xs'
                 : 'text-slate-500 dark:text-slate-400'
             }`}
           >
@@ -764,7 +764,7 @@ export const TopicMasteryWorkspace: React.FC<TopicMasteryWorkspaceProps> = ({
             </button>
             <button
               onClick={handleMarkAllPreReadingsComplete}
-              className="px-3.5 py-2 rounded-lg bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-[#059669] dark:text-[#10B981] border border-slate-200/70 dark:border-white/10 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="px-3.5 py-2 rounded-lg bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-[#22C997] dark:text-[#22C997] border border-slate-200/70 dark:border-white/10 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <Sparkles className="w-3.5 h-3.5" />
               <span>Skip to Practice MCQs</span>
@@ -800,7 +800,7 @@ export const TopicMasteryWorkspace: React.FC<TopicMasteryWorkspaceProps> = ({
                   isActive
                     ? 'studio-btn-primary font-semibold shadow-sm'
                     : isCompleted
-                    ? 'bg-emerald-50 dark:bg-[#059669] dark:bg-[#10B981]/15 text-[#059669] dark:text-[#10B981] border border-emerald-200 dark:border-emerald-500/30'
+                    ? 'bg-emerald-50 dark:bg-[#22C997] dark:bg-[#22C997]/15 text-[#22C997] dark:text-[#22C997] border border-emerald-200 dark:border-[#22C997]/30'
                     : 'studio-well text-slate-500 dark:text-slate-400 border border-slate-200/70 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-slate-700'
                 }`}
               >
@@ -809,7 +809,7 @@ export const TopicMasteryWorkspace: React.FC<TopicMasteryWorkspaceProps> = ({
                     isActive
                       ? 'bg-white/20 text-white'
                       : isCompleted
-                      ? 'bg-emerald-600 text-white'
+                      ? 'clay-mint'
                       : 'bg-slate-200/80 dark:bg-white/10 text-slate-500 dark:text-slate-400'
                   }`}
                 >
@@ -827,7 +827,7 @@ export const TopicMasteryWorkspace: React.FC<TopicMasteryWorkspaceProps> = ({
         <div className="space-y-8">
           <section className="space-y-3">
             <h3 className="text-sm font-semibold text-slate-900 dark:text-white flex items-center gap-2">
-              <FileText className="w-4 h-4 text-[#059669] dark:text-[#10B981]" />
+              <FileText className="w-4 h-4 text-[#22C997] dark:text-[#22C997]" />
               <span>1. Notes &amp; Concepts</span>
             </h3>
             <SmartNotesStage
@@ -843,7 +843,7 @@ export const TopicMasteryWorkspace: React.FC<TopicMasteryWorkspaceProps> = ({
 
           <section className="space-y-3">
             <h3 className="text-sm font-semibold text-slate-900 dark:text-white flex items-center gap-2">
-              <Calculator className="w-4 h-4 text-[#059669] dark:text-[#10B981]" />
+              <Calculator className="w-4 h-4 text-[#22C997] dark:text-[#22C997]" />
               <span>2. Core Aids ({currentSession.subjectName})</span>
             </h3>
             {renderCoreAids()}
@@ -851,7 +851,7 @@ export const TopicMasteryWorkspace: React.FC<TopicMasteryWorkspaceProps> = ({
 
           <section className="space-y-4">
             <h3 className="text-sm font-semibold text-slate-900 dark:text-white flex items-center gap-2">
-              <Network className="w-4 h-4 text-[#059669] dark:text-[#10B981]" />
+              <Network className="w-4 h-4 text-[#22C997] dark:text-[#22C997]" />
               <span>3. Mind Map &amp; Exam Traps</span>
             </h3>
             <MindMapStage
@@ -878,7 +878,7 @@ export const TopicMasteryWorkspace: React.FC<TopicMasteryWorkspaceProps> = ({
               onClick={() => handleStageSelect('flashcards_tutor')}
               className="p-5 rounded-xl studio-card hover:border-black/[0.14] dark:hover:border-white/[0.14] shadow-sm text-left space-y-2 cursor-pointer"
             >
-              <Layers className="w-5 h-5 text-[#059669] dark:text-[#10B981]" />
+              <Layers className="w-5 h-5 text-[#22C997] dark:text-[#22C997]" />
               <h4 className="text-sm font-semibold text-slate-900 dark:text-white">4. Flashcards &amp; AI Tutor</h4>
               <p className="text-xs text-slate-500 dark:text-slate-400">
                 {(currentSession.flashcardResults || []).length} cards reviewed &bull; {(currentSession.tutorConversation || []).length} tutor msgs
@@ -889,7 +889,7 @@ export const TopicMasteryWorkspace: React.FC<TopicMasteryWorkspaceProps> = ({
               onClick={() => handleStageSelect('mcqs_weak_areas')}
               className="p-5 rounded-xl studio-card hover:border-black/[0.14] dark:hover:border-white/[0.14] shadow-sm text-left space-y-2 cursor-pointer"
             >
-              <CheckCircle2 className="w-5 h-5 text-[#059669] dark:text-[#10B981]" />
+              <CheckCircle2 className="w-5 h-5 text-[#22C997] dark:text-[#22C997]" />
               <h4 className="text-sm font-semibold text-slate-900 dark:text-white">5. MCQs &amp; Weak Areas</h4>
               <p className="text-xs text-slate-500 dark:text-slate-400">
                 {(currentSession.mcqResults || []).length} MCQs attempted &bull; {(currentSession.weakAreas || []).length} weak areas
@@ -1071,7 +1071,7 @@ export const TopicMasteryWorkspace: React.FC<TopicMasteryWorkspaceProps> = ({
             ) : (
               <button
                 onClick={() => setViewState('history')}
-                className="w-full sm:w-auto px-5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                className="w-full sm:w-auto px-5 py-2 rounded-lg clay-mint font-semibold text-xs inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
               >
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 <span>View Session History</span>
@@ -1096,7 +1096,7 @@ export const TopicMasteryWorkspace: React.FC<TopicMasteryWorkspaceProps> = ({
           <div className="w-full max-w-2xl max-h-[90vh] studio-card rounded-xl shadow-xl flex flex-col overflow-hidden">
             <div className="px-5 py-3.5 border-b border-slate-200/70 dark:border-white/10 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <BookOpen className="w-4 h-4 text-[#059669] dark:text-[#10B981]" />
+                <BookOpen className="w-4 h-4 text-[#22C997] dark:text-[#22C997]" />
                 <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                   Test Me on What I Just Read ({currentSession.subjectName})
                 </h3>
@@ -1195,7 +1195,7 @@ export const TopicMasteryWorkspace: React.FC<TopicMasteryWorkspaceProps> = ({
                     </button>
                   </div>
                   {readingQuizError && (
-                    <div className="p-3 rounded-lg bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-500/30">
+                    <div className="p-3 rounded-lg bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-[#FF5A6E] border border-rose-200 dark:border-[#FF5A6E]/30">
                       {readingQuizError}
                     </div>
                   )}
@@ -1207,7 +1207,7 @@ export const TopicMasteryWorkspace: React.FC<TopicMasteryWorkspaceProps> = ({
                       {readingSubheading} {readingPageRange ? `(${readingPageRange})` : ''}
                     </span>
                     {readingQuizSubmitted ? (
-                      <span className="px-2.5 py-1 rounded-md bg-emerald-50 dark:bg-[#059669] dark:bg-[#10B981]/15 text-[#059669] dark:text-[#10B981] font-bold">
+                      <span className="px-2.5 py-1 rounded-md bg-emerald-50 dark:bg-[#22C997] dark:bg-[#22C997]/15 text-[#22C997] dark:text-[#22C997] font-bold">
                         Score:{' '}
                         {readingQuizItems.reduce((sum, q, i) => {
                           const cIdx = ['A', 'B', 'C', 'D'].indexOf(q.correctAnswer);
@@ -1219,7 +1219,7 @@ export const TopicMasteryWorkspace: React.FC<TopicMasteryWorkspaceProps> = ({
                       <button
                         type="button"
                         onClick={() => setReadingQuizSubmitted(true)}
-                        className="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold cursor-pointer"
+                        className="px-3.5 py-1.5 rounded-lg clay-mint font-semibold cursor-pointer"
                       >
                         Check Answers
                       </button>
@@ -1238,11 +1238,11 @@ export const TopicMasteryWorkspace: React.FC<TopicMasteryWorkspaceProps> = ({
                           {(q.options || []).map((opt, oIdx) => {
                             let cls =
                               picked === oIdx
-                                ? 'bg-[#059669]/10 dark:bg-[#10B981]/14 border-[#2D5A4C] dark:border-[#6BA38E] text-[#059669] dark:text-[#10B981] font-semibold'
+                                ? 'bg-[#22C997]/10 dark:bg-[#22C997]/14 border-[#22C997] dark:border-[#22C997] text-[#22C997] dark:text-[#22C997] font-semibold'
                                 : 'bg-white dark:bg-slate-800 border-slate-200/70 dark:border-white/10 text-slate-700 dark:text-slate-300';
                             if (readingQuizSubmitted) {
-                              if (oIdx === correctIdx) cls = 'bg-emerald-50 dark:bg-[#059669] dark:bg-[#10B981]/20 border-emerald-500 text-emerald-800 dark:text-emerald-200 font-semibold';
-                              else if (picked === oIdx) cls = 'bg-rose-50 dark:bg-rose-500/20 border-rose-500 text-rose-800 dark:text-rose-200 font-semibold';
+                              if (oIdx === correctIdx) cls = 'bg-emerald-50 dark:bg-[#22C997] dark:bg-[#22C997]/20 border-[#22C997] text-emerald-800 dark:text-emerald-200 font-semibold';
+                              else if (picked === oIdx) cls = 'bg-rose-50 dark:bg-rose-500/20 border-[#FF5A6E] text-rose-800 dark:text-rose-200 font-semibold';
                             }
                             return (
                               <button
@@ -1259,7 +1259,7 @@ export const TopicMasteryWorkspace: React.FC<TopicMasteryWorkspaceProps> = ({
                         </div>
                         {readingQuizSubmitted && q.explanation && (
                           <p className="text-[11px] text-slate-600 dark:text-slate-400 pt-1 border-t border-slate-200/70 dark:border-white/10">
-                            <strong className="text-[#059669] dark:text-[#10B981]">Reason:</strong> {q.explanation}
+                            <strong className="text-[#22C997] dark:text-[#22C997]">Reason:</strong> {q.explanation}
                           </p>
                         )}
                       </div>
@@ -1306,7 +1306,7 @@ export const TopicMasteryWorkspace: React.FC<TopicMasteryWorkspaceProps> = ({
                   onChange={e => setAssistantQuestion(e.target.value)}
                   placeholder={`Ask a question about ${currentSession.topicName}...`}
                   rows={3}
-                  className="w-full p-3 rounded-lg studio-well border border-slate-200/70 dark:border-white/10 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-[#059669] dark:focus:border-[#10B981] resize-none"
+                  className="w-full p-3 rounded-lg studio-well border border-slate-200/70 dark:border-white/10 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-[#22C997] dark:focus:border-[#22C997] resize-none"
                 />
 
                 <div className="flex justify-end gap-2">

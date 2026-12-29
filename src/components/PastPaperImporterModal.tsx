@@ -311,7 +311,7 @@ export const PastPaperImporterModal: React.FC<PastPaperImporterModalProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-800 pb-4 shrink-0">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+            <div className="p-2.5 rounded-xl bg-emerald-500/10 text-[#141416] dark:text-[#22C997] border border-[#22C997]/20">
               <UploadCloud className="w-6 h-6" />
             </div>
             <div>
@@ -332,7 +332,7 @@ export const PastPaperImporterModal: React.FC<PastPaperImporterModalProps> = ({
 
         {/* Error notification */}
         {extractionError && (
-          <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs flex items-start gap-2.5 shrink-0">
+          <div className="p-4 rounded-xl bg-rose-500/10 border border-[#FF5A6E]/30 text-[#FF5A6E] text-xs flex items-start gap-2.5 shrink-0">
             <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{extractionError}</span>
           </div>
@@ -349,7 +349,7 @@ export const PastPaperImporterModal: React.FC<PastPaperImporterModalProps> = ({
                   value={paperTitle}
                   onChange={(e) => setPaperTitle(e.target.value)}
                   placeholder="e.g. 2024 MDCAT Official National Paper"
-                  className="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-xs focus:border-emerald-500 outline-none"
+                  className="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-xs focus:border-[#22C997] outline-none"
                 />
               </div>
 
@@ -360,7 +360,7 @@ export const PastPaperImporterModal: React.FC<PastPaperImporterModalProps> = ({
                   value={examYear}
                   onChange={(e) => setExamYear(e.target.value)}
                   placeholder="e.g. 2024"
-                  className="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-xs focus:border-emerald-500 outline-none"
+                  className="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-xs focus:border-[#22C997] outline-none"
                 />
               </div>
 
@@ -371,7 +371,7 @@ export const PastPaperImporterModal: React.FC<PastPaperImporterModalProps> = ({
                   value={conductingBody}
                   onChange={(e) => setConductingBody(e.target.value)}
                   placeholder="e.g. PMDC, UHS, SZABMU, DUHS, KMU"
-                  className="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-xs focus:border-emerald-500 outline-none"
+                  className="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-xs focus:border-[#22C997] outline-none"
                 />
               </div>
 
@@ -382,7 +382,7 @@ export const PastPaperImporterModal: React.FC<PastPaperImporterModalProps> = ({
                   value={paperVariant}
                   onChange={(e) => setPaperVariant(e.target.value)}
                   placeholder="e.g. Code A, Morning Session"
-                  className="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-xs focus:border-emerald-500 outline-none"
+                  className="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-xs focus:border-[#22C997] outline-none"
                 />
               </div>
             </div>
@@ -407,7 +407,7 @@ export const PastPaperImporterModal: React.FC<PastPaperImporterModalProps> = ({
               </div>
 
               {importMode === 'file' && (
-                <div className="border-2 border-dashed border-slate-800 hover:border-emerald-500/50 rounded-2xl p-8 text-center bg-slate-950/50 cursor-pointer relative">
+                <div className="border-2 border-dashed border-slate-800 hover:border-[#22C997]/50 rounded-2xl p-8 text-center bg-slate-950/50 cursor-pointer relative">
                   <input
                     type="file"
                     accept=".json,.txt,.csv,.doc,.docx,.pdf"
@@ -432,7 +432,7 @@ export const PastPaperImporterModal: React.FC<PastPaperImporterModalProps> = ({
                       : '1. What is the standard enthalpy of formation of an element in its standard state?\nA) Zero\nB) Positive\nC) Negative\nD) Variable\nAnswer: A\n\n2. Which component regulates membrane fluidity at cold temperatures?\nA) Phospholipids\nB) Cholesterol\nC) Glycoproteins\nD) Integral proteins\nAnswer: B'
                   }
                   rows={8}
-                  className="w-full p-3 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 font-mono text-xs focus:border-emerald-500 outline-none"
+                  className="w-full p-3 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 font-mono text-xs focus:border-[#22C997] outline-none"
                 />
               )}
             </div>
@@ -449,7 +449,7 @@ export const PastPaperImporterModal: React.FC<PastPaperImporterModalProps> = ({
                 type="button"
                 onClick={handleProcessImport}
                 disabled={isProcessing || !rawText.trim()}
-                className="px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center gap-2 disabled:opacity-50"
+                className="px-6 py-2.5 rounded-xl clay-mint font-bold text-xs flex items-center gap-2 disabled:opacity-50"
               >
                 {isProcessing ? (
                   <>
@@ -471,10 +471,10 @@ export const PastPaperImporterModal: React.FC<PastPaperImporterModalProps> = ({
         {isPreviewMode && extractedPaper && (
           <div className="space-y-4 overflow-y-auto flex-1 pr-1">
             {/* Metadata Summary Banner */}
-            <div className="p-4 rounded-2xl bg-slate-950 border border-emerald-500/30 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+            <div className="p-4 rounded-2xl bg-slate-950 border border-[#22C997]/30 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               <div>
                 <span className="text-[10px] text-slate-500 uppercase font-semibold block">Extracted Questions</span>
-                <span className="text-lg font-bold text-emerald-400">{extractedPaper.questionCount} MCQs</span>
+                <span className="text-lg font-bold text-[#141416] dark:text-[#22C997]">{extractedPaper.questionCount} MCQs</span>
               </div>
               <div>
                 <span className="text-[10px] text-slate-500 uppercase font-semibold block">Exam Year</span>
@@ -482,13 +482,13 @@ export const PastPaperImporterModal: React.FC<PastPaperImporterModalProps> = ({
               </div>
               <div>
                 <span className="text-[10px] text-slate-500 uppercase font-semibold block">Answer Key</span>
-                <span className={`text-xs font-bold px-2 py-1 rounded inline-block mt-1 ${extractedPaper.hasAnswerKey ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}`}>
+                <span className={`text-xs font-bold px-2 py-1 rounded inline-block mt-1 ${extractedPaper.hasAnswerKey ? 'bg-[#22C997]/25 text-[#141416] dark:text-[#22C997]' : 'bg-[#FFB703]/25 text-[#141416] dark:text-[#FFB703]'}`}>
                   {extractedPaper.hasAnswerKey ? 'Available in Source' : 'Unavailable in Source'}
                 </span>
               </div>
               <div>
                 <span className="text-[10px] text-slate-500 uppercase font-semibold block">Provenance</span>
-                <span className="text-xs font-bold text-cyan-300 bg-cyan-950/50 px-2 py-1 rounded border border-cyan-500/20 inline-block mt-1">
+                <span className="text-xs font-bold text-[#141416] dark:text-[#22C997] bg-[#22C997]/20 px-2 py-1 rounded border border-[#22C997]/20 inline-block mt-1">
                   {extractedPaper.verificationStatus}
                 </span>
               </div>
@@ -503,15 +503,15 @@ export const PastPaperImporterModal: React.FC<PastPaperImporterModalProps> = ({
                 {extractedPaper.questions.slice(0, 10).map((q, idx) => (
                   <div key={idx} className="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1.5 text-xs">
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-emerald-400">
+                      <span className="font-bold text-[#141416] dark:text-[#22C997]">
                         Q{q.originalQuestionNumber} ({q.subject})
                       </span>
                       {q.hasOfficialAnswer && q.correctAnswer !== null ? (
-                        <span className="text-[10px] text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded font-semibold">
+                        <span className="text-[10px] text-[#141416] dark:text-[#22C997] bg-emerald-500/10 px-2 py-0.5 rounded font-semibold">
                           Official Key: Option {String.fromCharCode(65 + q.correctAnswer)}
                         </span>
                       ) : (
-                        <span className="text-[10px] text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded font-semibold">
+                        <span className="text-[10px] text-[#141416] dark:text-[#FFB703] bg-amber-500/10 px-2 py-0.5 rounded font-semibold">
                           Key: Unavailable
                         </span>
                       )}
@@ -547,7 +547,7 @@ export const PastPaperImporterModal: React.FC<PastPaperImporterModalProps> = ({
                 type="button"
                 onClick={handleConfirmAndSave}
                 disabled={isSaving}
-                className="px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center gap-2 shadow-lg shadow-emerald-500/20"
+                className="px-6 py-2.5 rounded-xl clay-mint font-bold text-xs flex items-center gap-2 shadow-lg shadow-emerald-500/20"
               >
                 {isSaving ? (
                   <>

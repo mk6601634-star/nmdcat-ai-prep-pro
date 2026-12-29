@@ -349,7 +349,7 @@ export const UniversalSearchModal: React.FC<UniversalSearchModalProps> = ({
                   onClick={() => executeItem(item)}
                   className={`w-full text-left px-3 py-2.5 rounded-lg flex items-center justify-between gap-3 transition-colors cursor-pointer ${
                     isSelected
-                      ? 'bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300'
+                      ? 'bg-[#BCA7FF]/20 dark:bg-[#BCA7FF]/20 text-[#141416] dark:text-[#BCA7FF] dark:text-[#141416] dark:text-[#BCA7FF]'
                       : 'text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700/60'
                   }`}
                 >

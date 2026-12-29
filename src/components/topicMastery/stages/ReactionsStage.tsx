@@ -110,13 +110,13 @@ export const ReactionsStage: React.FC<ReactionsStageProps> = ({
     <div className="space-y-6">
       <div className="p-5 rounded-2xl bg-gradient-to-r from-rose-950/70 via-slate-900/90 to-purple-950/70 border border-rose-800/40 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-2xl bg-rose-600/30 border border-rose-500/40 flex items-center justify-center text-rose-400 shadow-inner">
+          <div className="w-12 h-12 rounded-2xl bg-rose-600/30 border border-[#FF5A6E]/40 flex items-center justify-center text-[#FF5A6E] shadow-inner">
             <FlaskConical className="w-6 h-6" />
           </div>
           <div>
             <h2 className="text-base sm:text-lg font-black text-white tracking-tight">Reactions, Mechanisms & Conditions</h2>
             <p className="text-xs text-slate-400 mt-0.5">
-              Chemical Equations for <strong className="text-rose-300">{context.topicName}</strong>
+              Chemical Equations for <strong className="text-[#FF5A6E]">{context.topicName}</strong>
             </p>
           </div>
         </div>
@@ -138,11 +138,11 @@ export const ReactionsStage: React.FC<ReactionsStageProps> = ({
           {reactions.map((item, idx) => (
             <div
               key={item.id || idx}
-              className="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-rose-500/40 transition-all space-y-3 shadow-xl"
+              className="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-[#FF5A6E]/40 transition-all space-y-3 shadow-xl"
             >
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-rose-400">{item.reactionName}</span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-500/20 text-rose-300">
+                <span className="text-xs font-bold text-[#FF5A6E]">{item.reactionName}</span>
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#FF5A6E]/25 text-[#141416] dark:text-[#FF5A6E]">
                   {item.category}
                 </span>
               </div>
@@ -154,7 +154,7 @@ export const ReactionsStage: React.FC<ReactionsStageProps> = ({
 
               {/* Mechanism */}
               <div className="text-xs text-slate-300 bg-slate-800/60 p-2.5 rounded-xl border border-slate-700/50 space-y-1">
-                <strong className="text-rose-300 block text-[11px]">Mechanism:</strong>
+                <strong className="text-[#FF5A6E] block text-[11px]">Mechanism:</strong>
                 <FormattedMathContent content={item.mechanism} />
               </div>
 
@@ -172,8 +172,8 @@ export const ReactionsStage: React.FC<ReactionsStageProps> = ({
 
               {/* Exceptions */}
               {item.importantExceptions && (
-                <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs flex items-start gap-2">
-                  <AlertCircle className="w-4 h-4 shrink-0 text-amber-400 mt-0.5" />
+                <div className="p-2.5 rounded-xl bg-amber-500/10 border border-[#FFB703]/20 text-[#141416] dark:text-[#FFB703] text-xs flex items-start gap-2">
+                  <AlertCircle className="w-4 h-4 shrink-0 text-[#141416] dark:text-[#FFB703] mt-0.5" />
                   <div>
                     <strong className="block text-[11px]">Exception / NMDCAT Trap:</strong>
                     <span>{item.importantExceptions}</span>
@@ -184,7 +184,7 @@ export const ReactionsStage: React.FC<ReactionsStageProps> = ({
               {/* Ask Tutor Action */}
               <button
                 onClick={() => onAskTutor(`Explain the reaction "${item.reactionName}: ${item.chemicalEquation}" in detail. Show electron pushing mechanism, intermediate stability, and PMDC question patterns.`)}
-                className="w-full py-2 px-3 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/30 text-xs font-bold flex items-center justify-center gap-1.5 transition-all"
+                className="w-full py-2 px-3 rounded-xl bg-[#BCA7FF]/20 hover:bg-[#BCA7FF]/25 text-[#141416] dark:text-[#BCA7FF] border border-[#BCA7FF]/30 text-xs font-bold flex items-center justify-center gap-1.5 transition-all"
               >
                 <MessageSquare className="w-3.5 h-3.5" />
                 <span>Ask Tutor About This Mechanism</span>
@@ -204,7 +204,7 @@ export const ReactionsStage: React.FC<ReactionsStageProps> = ({
           onClick={onToggleComplete}
           className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all ${
             isCompleted
-              ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shadow-md'
+              ? 'bg-[#22C997]/25 text-[#141416] dark:text-[#22C997] border border-[#22C997]/40 shadow-md'
               : 'bg-slate-800 text-slate-400 hover:text-white border border-slate-700'
           }`}
         >
@@ -215,7 +215,7 @@ export const ReactionsStage: React.FC<ReactionsStageProps> = ({
         {onNavigateStage && getNextStage(context.subjectName, 'core_aids') && (
           <button
             onClick={() => onNavigateStage(getNextStage(context.subjectName, 'core_aids'))}
-            className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-4 py-2 rounded-xl clay-pill-marigold text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <span>Next: Mind Map &amp; Traps</span>
             <ArrowRight className="w-3.5 h-3.5" />

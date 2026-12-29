@@ -128,7 +128,7 @@ export const MindMapStage: React.FC<MindMapStageProps> = ({
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="p-5 rounded-2xl bg-gradient-to-r from-teal-950/70 via-slate-900/90 to-cyan-950/70 border border-teal-800/40 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="p-5 rounded-2xl bg-gradient-to-r from-teal-950/70 via-slate-900/90 to-[#22C997] border border-teal-800/40 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
           <div className="w-12 h-12 rounded-2xl bg-teal-600/30 border border-teal-500/40 flex items-center justify-center text-teal-400 shadow-inner">
             <Network className="w-6 h-6" />
@@ -207,7 +207,7 @@ export const MindMapStage: React.FC<MindMapStageProps> = ({
             <div className="sticky top-6 p-5 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-xl space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-slate-800">
                 <span className="text-xs font-bold text-slate-400">Branch Inspector</span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#BCA7FF]/25 text-[#141416] dark:text-[#BCA7FF]">
                   Concept Detail
                 </span>
               </div>
@@ -236,7 +236,7 @@ export const MindMapStage: React.FC<MindMapStageProps> = ({
                   {/* Ask Tutor About This Specific Branch */}
                   <button
                     onClick={() => onAskTutor(`Explain the "${selectedNode.label}" branch of ${context.topicName} in detail with NMDCAT past paper examples.`)}
-                    className="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-md shadow-indigo-600/30"
+                    className="w-full py-2.5 px-4 rounded-xl clay-pill-marigold font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-md shadow-none"
                   >
                     <MessageSquare className="w-3.5 h-3.5" />
                     <span>Ask Tutor About This Branch</span>
@@ -256,7 +256,7 @@ export const MindMapStage: React.FC<MindMapStageProps> = ({
           onClick={onToggleComplete}
           className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all ${
             isCompleted
-              ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shadow-md'
+              ? 'bg-[#22C997]/25 text-[#141416] dark:text-[#22C997] border border-[#22C997]/40 shadow-md'
               : 'bg-slate-800 text-slate-400 hover:text-white border border-slate-700'
           }`}
         >
@@ -267,7 +267,7 @@ export const MindMapStage: React.FC<MindMapStageProps> = ({
         {onNavigateStage && getNextStage(context.subjectName, 'mindmap_traps') && (
           <button
             onClick={() => onNavigateStage(getNextStage(context.subjectName, 'mindmap_traps'))}
-            className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-4 py-2 rounded-xl clay-pill-marigold text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <span>Next: Flashcards &amp; AI Tutor</span>
             <ArrowRight className="w-3.5 h-3.5" />

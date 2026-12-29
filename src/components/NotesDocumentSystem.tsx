@@ -249,7 +249,7 @@ export const NotesDocumentSystem: React.FC = () => {
           <button
             onClick={() => setActiveTab('auto_revision')}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-              activeTab === 'auto_revision' ? 'bg-amber-500 text-slate-950 shadow-md' : 'text-slate-400 hover:text-slate-200'
+              activeTab === 'auto_revision' ? 'clay-marigold shadow-md' : 'text-slate-400 hover:text-slate-200'
             }`}
           >
             Auto Revision Sheet ⚡
@@ -468,7 +468,7 @@ export const NotesDocumentSystem: React.FC = () => {
                   <h4 className="font-bold text-teal-400 mb-1">Key Takeaways</h4>
                   {aiSummaryOutput.keyPoints.map((kp, i) => (
                     <div key={i} className="flex items-start gap-2">
-                      <CheckCircle className="w-3.5 h-3.5 text-emerald-400 mt-0.5 shrink-0" />
+                      <CheckCircle className="w-3.5 h-3.5 text-[#141416] dark:text-[#22C997] mt-0.5 shrink-0" />
                       <span>{kp}</span>
                     </div>
                   ))}
@@ -532,7 +532,7 @@ export const NotesDocumentSystem: React.FC = () => {
             </button>
 
             {isRecordingVoice && (
-              <div className="text-rose-400 font-mono text-sm font-bold">
+              <div className="text-[#FF5A6E] font-mono text-sm font-bold">
                 Recording... {voiceTimerSeconds}s
               </div>
             )}
@@ -560,10 +560,10 @@ export const NotesDocumentSystem: React.FC = () => {
 
       {/* TAB 5: Auto Revision Sheet */}
       {activeTab === 'auto_revision' && (
-        <div className="bg-slate-900/90 p-6 rounded-2xl border border-amber-500/30 space-y-4">
+        <div className="bg-slate-900/90 p-6 rounded-2xl border border-[#FFB703]/30 space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <span className="text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/40 px-2.5 py-1 rounded-full font-bold">
+              <span className="text-[10px] bg-[#FFB703]/25 text-[#141416] dark:text-[#FFB703] border border-[#FFB703]/40 px-2.5 py-1 rounded-full font-bold">
                 AUTO-SYNTHESIZED REVISION SHEET
               </span>
               <h3 className="text-lg font-bold text-white mt-1">Personalized High-Yield Cheat Sheet</h3>
@@ -571,7 +571,7 @@ export const NotesDocumentSystem: React.FC = () => {
             </div>
             <button
               onClick={handleExportPdf}
-              className="px-4 py-2 bg-amber-500 text-slate-950 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-md"
+              className="px-4 py-2 clay-marigold rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-md"
             >
               <FileDown className="w-4 h-4" />
               <span>Print / Save PDF</span>
@@ -580,7 +580,7 @@ export const NotesDocumentSystem: React.FC = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs pt-2">
             <div className="p-4 bg-slate-950 rounded-xl border border-slate-800 space-y-2">
-              <h4 className="font-bold text-amber-400">Biology Key Traps</h4>
+              <h4 className="font-bold text-[#141416] dark:text-[#FFB703]">Biology Key Traps</h4>
               <ul className="space-y-1.5 text-slate-300 list-disc list-inside">
                 <li>Ribosomes in prokaryotes are 70S (50S + 30S subunits), whereas in eukaryotes they are 80S.</li>
                 <li>Mitochondrial DNA is circular and double-stranded, inherited strictly maternally.</li>

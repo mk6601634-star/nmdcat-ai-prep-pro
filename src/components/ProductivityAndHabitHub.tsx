@@ -58,7 +58,7 @@ export const ProductivityAndHabitHub: React.FC = () => {
       {/* Header Banner */}
       <div className="bg-slate-900/90 p-6 rounded-2xl border border-slate-800 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-emerald-400 text-xs font-semibold mb-1">
+          <div className="flex items-center gap-2 text-[#141416] dark:text-[#22C997] text-xs font-semibold mb-1">
             <Target className="w-4 h-4" />
             <span>Productivity & Discipline Hub</span>
           </div>
@@ -113,7 +113,7 @@ export const ProductivityAndHabitHub: React.FC = () => {
           <div className="flex items-center justify-between border-b border-slate-800 pb-3">
             <div>
               <h3 className="font-bold text-white text-base flex items-center gap-2">
-                <Flame className="w-4 h-4 text-amber-400 fill-amber-400" />
+                <Flame className="w-4 h-4 text-[#141416] dark:text-[#FFB703] fill-amber-400" />
                 <span>Daily NMDCAT Habit Matrix</span>
               </h3>
               <p className="text-xs text-slate-400">Track 7-day continuous study consistency.</p>
@@ -126,7 +126,7 @@ export const ProductivityAndHabitHub: React.FC = () => {
               value={newHabitTitle}
               onChange={(e) => setNewHabitTitle(e.target.value)}
               placeholder="Add habit (e.g. Read Physics Formula Sheet)..."
-              className="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+              className="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#22C997]"
             />
             <button
               type="submit"
@@ -141,7 +141,7 @@ export const ProductivityAndHabitHub: React.FC = () => {
               <div key={h.id} className="p-4 bg-slate-950 rounded-xl border border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div>
                   <h4 className="font-bold text-xs text-white">{h.title}</h4>
-                  <span className="text-[10px] text-amber-400 font-bold flex items-center gap-1 mt-0.5">
+                  <span className="text-[10px] text-[#141416] dark:text-[#FFB703] font-bold flex items-center gap-1 mt-0.5">
                     <Flame className="w-3 h-3 fill-amber-400" />
                     <span>{h.streak} Day Continuous Streak</span>
                   </span>
@@ -171,7 +171,7 @@ export const ProductivityAndHabitHub: React.FC = () => {
         <div className="bg-slate-900/80 p-8 rounded-2xl border border-slate-800 text-center space-y-6 max-w-xl mx-auto">
           <div className="space-y-2">
             <h3 className="font-bold text-white text-lg flex items-center justify-center gap-2">
-              <Zap className="w-5 h-5 text-amber-400" />
+              <Zap className="w-5 h-5 text-[#141416] dark:text-[#FFB703]" />
               <span>Distraction-Free Focus Mode</span>
             </h3>
             <p className="text-xs text-slate-400">
@@ -183,14 +183,14 @@ export const ProductivityAndHabitHub: React.FC = () => {
             <button
               onClick={() => setIsFocusModeActive(!isFocusModeActive)}
               className={`w-full py-3.5 rounded-xl text-sm font-bold shadow-lg transition-all ${
-                isFocusModeActive ? 'bg-rose-600 text-white' : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950'
+                isFocusModeActive ? 'clay-coral' : 'clay-mint'
               }`}
             >
               {isFocusModeActive ? 'Exit Distraction-Free Mode' : 'Enter Distraction-Free Focus Mode'}
             </button>
 
             {isFocusModeActive && (
-              <p className="text-xs text-emerald-400 font-bold animate-pulse">
+              <p className="text-xs text-[#141416] dark:text-[#22C997] font-bold animate-pulse">
                 &bull; Focus Mode Active: Notifications & sidebars suppressed.
               </p>
             )}
@@ -202,7 +202,7 @@ export const ProductivityAndHabitHub: React.FC = () => {
       {activeTab === 'calendar' && (
         <div className="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 space-y-4">
           <h3 className="font-bold text-white text-base flex items-center gap-2">
-            <Calendar className="w-4 h-4 text-indigo-400" />
+            <Calendar className="w-4 h-4 text-[#141416] dark:text-[#BCA7FF]" />
             <span>PMDC Exam & Revision Calendar</span>
           </h3>
 
@@ -211,9 +211,9 @@ export const ProductivityAndHabitHub: React.FC = () => {
               <div key={i} className="p-4 bg-slate-950 rounded-xl border border-slate-800 flex items-center justify-between text-xs">
                 <div>
                   <span className="font-bold text-white block">{ev.title}</span>
-                  <span className="text-[10px] text-indigo-400">{ev.date}</span>
+                  <span className="text-[10px] text-[#141416] dark:text-[#BCA7FF]">{ev.date}</span>
                 </div>
-                <span className="text-[10px] font-bold px-2.5 py-1 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">
+                <span className="text-[10px] font-bold px-2.5 py-1 rounded bg-[#BCA7FF]/15 text-[#141416] dark:text-[#BCA7FF] border border-[#BCA7FF]/20">
                   {ev.type}
                 </span>
               </div>
@@ -226,7 +226,7 @@ export const ProductivityAndHabitHub: React.FC = () => {
       {activeTab === 'reports' && (
         <div className="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 space-y-4">
           <h3 className="font-bold text-white text-base flex items-center gap-2">
-            <BarChart2 className="w-4 h-4 text-emerald-400" />
+            <BarChart2 className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
             <span>Time Utilization & Daily Study Analysis</span>
           </h3>
 
@@ -237,11 +237,11 @@ export const ProductivityAndHabitHub: React.FC = () => {
             </div>
             <div className="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-1">
               <span className="text-slate-400 block">MCQs Solved Today</span>
-              <p className="text-2xl font-black text-emerald-400">140 Questions</p>
+              <p className="text-2xl font-black text-[#141416] dark:text-[#22C997]">140 Questions</p>
             </div>
             <div className="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-1">
               <span className="text-slate-400 block">Focus Efficiency Score</span>
-              <p className="text-2xl font-black text-amber-400">92%</p>
+              <p className="text-2xl font-black text-[#141416] dark:text-[#FFB703]">92%</p>
             </div>
           </div>
         </div>

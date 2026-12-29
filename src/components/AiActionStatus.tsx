@@ -42,15 +42,15 @@ export const AiActionStatus: React.FC<AiActionStatusProps> = ({
   const icon = isError ? (
     <AlertCircle className="w-4 h-4 text-rose-500" />
   ) : resolvedLoading ? (
-    <Loader2 className="w-4 h-4 animate-spin text-indigo-600" />
+    <Loader2 className="w-4 h-4 animate-spin text-[#141416] dark:text-[#BCA7FF]" />
   ) : (
     <CheckCircle2 className="w-4 h-4 text-emerald-600" />
   );
   const bannerClass = isError
-    ? 'bg-rose-50 dark:bg-rose-500/10 border-rose-200 dark:border-rose-500/20 text-rose-800 dark:text-rose-100'
+    ? 'bg-rose-50 dark:bg-rose-500/10 border-rose-200 dark:border-[#FF5A6E]/20 text-rose-800 dark:text-rose-100'
     : resolvedLoading
-    ? 'bg-slate-50 dark:bg-slate-900 border-indigo-200 dark:border-indigo-500/30 text-slate-700 dark:text-slate-200'
-    : 'bg-emerald-50 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/20 text-emerald-800 dark:text-emerald-100';
+    ? 'bg-slate-50 dark:bg-slate-900 border-[#BCA7FF] dark:border-[#BCA7FF]/30 text-slate-700 dark:text-slate-200'
+    : 'bg-emerald-50 dark:bg-emerald-500/10 border-emerald-200 dark:border-[#22C997]/20 text-emerald-800 dark:text-emerald-100';
 
   return (
     <div className={`rounded-xl border p-3.5 text-xs font-medium flex items-center gap-3 ${bannerClass}`}>

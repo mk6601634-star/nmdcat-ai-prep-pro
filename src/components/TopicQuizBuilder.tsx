@@ -256,17 +256,17 @@ export const TopicQuizBuilder: React.FC<TopicQuizBuilderProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm overflow-y-auto">
-      <div className="relative w-full max-w-4xl my-8 bg-slate-950 border border-slate-800 rounded-3xl shadow-2xl shadow-cyan-950/40 flex flex-col overflow-hidden">
+      <div className="relative w-full max-w-4xl my-8 bg-slate-950 border border-slate-800 rounded-3xl shadow-2xl shadow-[#22C997] flex flex-col overflow-hidden">
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-5 border-b border-slate-800/80 bg-slate-900/50">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
+            <div className="w-10 h-10 rounded-2xl bg-[#22C997]/15 border border-[#22C997]/20 flex items-center justify-center text-[#141416] dark:text-[#22C997]">
               <BookOpen className="w-5 h-5" />
             </div>
             <div>
               <h3 className="text-lg font-bold text-slate-100 flex items-center gap-2">
                 NMDCAT Topic Quiz Studio
-                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">
+                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#22C997]/15 text-[#141416] dark:text-[#22C997] border border-[#22C997]/20">
                   PMDC 2026
                 </span>
               </h3>
@@ -288,7 +288,7 @@ export const TopicQuizBuilder: React.FC<TopicQuizBuilderProps> = ({
           {/* Step 1: Subject Selection Tabs */}
           <div>
             <label className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5 mb-2">
-              <Layers className="w-3.5 h-3.5 text-cyan-400" />
+              <Layers className="w-3.5 h-3.5 text-[#141416] dark:text-[#22C997]" />
               <span>Step 1: Select Subject</span>
             </label>
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
@@ -308,7 +308,7 @@ export const TopicQuizBuilder: React.FC<TopicQuizBuilderProps> = ({
                     }}
                     className={`flex flex-col items-center justify-center p-3 rounded-2xl border transition-all text-center ${
                       isSelected
-                        ? 'bg-cyan-500/15 border-cyan-500/60 text-cyan-200 shadow-md shadow-cyan-500/10'
+                        ? 'bg-[#22C997]/15 border-[#22C997]/60 text-[#141416] dark:text-[#22C997] shadow-md shadow-[#22C997]'
                         : 'bg-slate-900/60 border-slate-800 hover:border-slate-700 text-slate-400 hover:text-slate-200'
                     }`}
                   >
@@ -328,7 +328,7 @@ export const TopicQuizBuilder: React.FC<TopicQuizBuilderProps> = ({
             <div className="flex flex-col space-y-2">
               <div className="flex items-center justify-between">
                 <label className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                  <Filter className="w-3.5 h-3.5 text-cyan-400" />
+                  <Filter className="w-3.5 h-3.5 text-[#141416] dark:text-[#22C997]" />
                   <span>Step 2: Chapter / Unit ({chaptersForSubject.length})</span>
                 </label>
               </div>
@@ -341,7 +341,7 @@ export const TopicQuizBuilder: React.FC<TopicQuizBuilderProps> = ({
                   value={chapterSearch}
                   onChange={e => setChapterSearch(e.target.value)}
                   placeholder="Search chapters (e.g. Cell, Genetics, Force)..."
-                  className="w-full pl-9 pr-8 py-2 text-xs bg-slate-900 border border-slate-800 rounded-xl text-slate-100 placeholder-slate-400 focus:outline-none focus:border-cyan-500 transition-colors"
+                  className="w-full pl-9 pr-8 py-2 text-xs bg-slate-900 border border-slate-800 rounded-xl text-slate-100 placeholder-slate-400 focus:outline-none focus:border-[#22C997] transition-colors"
                 />
                 {chapterSearch && (
                   <button
@@ -373,7 +373,7 @@ export const TopicQuizBuilder: React.FC<TopicQuizBuilderProps> = ({
                         }}
                         className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left text-xs transition-all ${
                           isSelected
-                            ? 'bg-cyan-500 text-slate-950 font-bold shadow-md shadow-cyan-500/20'
+                            ? 'bg-[#22C997] text-slate-950 font-bold shadow-md shadow-[#22C997]'
                             : 'bg-slate-900/80 hover:bg-slate-800/80 text-slate-300'
                         }`}
                       >
@@ -383,7 +383,7 @@ export const TopicQuizBuilder: React.FC<TopicQuizBuilderProps> = ({
                             className={`text-[10px] px-1.5 py-0.5 rounded-md font-semibold shrink-0 ${
                               isSelected
                                 ? 'bg-slate-950/20 text-slate-950'
-                                : 'bg-cyan-500/10 text-cyan-300 border border-cyan-500/20'
+                                : 'bg-[#22C997]/15 text-[#141416] dark:text-[#22C997] border border-[#22C997]/20'
                             }`}
                           >
                             {count} MCQs
@@ -408,7 +408,7 @@ export const TopicQuizBuilder: React.FC<TopicQuizBuilderProps> = ({
             <div className="flex flex-col space-y-2">
               <div className="flex items-center justify-between">
                 <label className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#141416] dark:text-[#22C997]" />
                   <span>Step 3: Topic / Sub-Concept ({topicsForChapter.length})</span>
                 </label>
               </div>
@@ -421,7 +421,7 @@ export const TopicQuizBuilder: React.FC<TopicQuizBuilderProps> = ({
                   value={topicSearch}
                   onChange={e => setTopicSearch(e.target.value)}
                   placeholder="Search sub-topics (e.g. Enzymes, Membrane, Light)..."
-                  className="w-full pl-9 pr-8 py-2 text-xs bg-slate-900 border border-slate-800 rounded-xl text-slate-100 placeholder-slate-400 focus:outline-none focus:border-cyan-500 transition-colors"
+                  className="w-full pl-9 pr-8 py-2 text-xs bg-slate-900 border border-slate-800 rounded-xl text-slate-100 placeholder-slate-400 focus:outline-none focus:border-[#22C997] transition-colors"
                 />
                 {topicSearch && (
                   <button
@@ -449,7 +449,7 @@ export const TopicQuizBuilder: React.FC<TopicQuizBuilderProps> = ({
                     className={`text-[10px] px-1.5 py-0.5 rounded-md font-semibold shrink-0 ${
                       selectedTopic === ''
                         ? 'bg-slate-950/20 text-slate-950'
-                        : 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/20'
+                        : 'bg-emerald-500/10 text-[#141416] dark:text-[#22C997] border border-[#22C997]/20'
                     }`}
                   >
                     {getChapterQuestionCount(selectedChapter)} MCQs
@@ -481,7 +481,7 @@ export const TopicQuizBuilder: React.FC<TopicQuizBuilderProps> = ({
                             className={`text-[10px] px-1.5 py-0.5 rounded-md font-semibold shrink-0 ${
                               isSelected
                                 ? 'bg-slate-950/20 text-slate-950'
-                                : 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/20'
+                                : 'bg-emerald-500/10 text-[#141416] dark:text-[#22C997] border border-[#22C997]/20'
                             }`}
                           >
                             {count} MCQs
@@ -508,7 +508,7 @@ export const TopicQuizBuilder: React.FC<TopicQuizBuilderProps> = ({
             {/* Question Source */}
             <div>
               <label className="text-xs font-semibold text-slate-300 flex items-center gap-1.5 mb-1.5">
-                <Database className="w-3.5 h-3.5 text-cyan-400" />
+                <Database className="w-3.5 h-3.5 text-[#141416] dark:text-[#22C997]" />
                 <span>Question Source</span>
               </label>
               <div className="grid grid-cols-2 gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800">
@@ -517,7 +517,7 @@ export const TopicQuizBuilder: React.FC<TopicQuizBuilderProps> = ({
                   onClick={() => setSource('DATABASE')}
                   className={`py-1.5 text-xs font-semibold rounded-lg transition-all ${
                     source === 'DATABASE'
-                      ? 'bg-cyan-500 text-slate-950 shadow'
+                      ? 'bg-[#22C997] text-slate-950 shadow'
                       : 'text-slate-400 hover:text-slate-200'
                   }`}
                 >
@@ -546,7 +546,7 @@ export const TopicQuizBuilder: React.FC<TopicQuizBuilderProps> = ({
               <select
                 value={numQuestions}
                 onChange={e => setNumQuestions(parseInt(e.target.value, 10))}
-                className="w-full rounded-xl bg-slate-950 px-3 py-2 text-xs text-slate-100 border border-slate-800 focus:outline-none focus:border-cyan-500"
+                className="w-full rounded-xl bg-slate-950 px-3 py-2 text-xs text-slate-100 border border-slate-800 focus:outline-none focus:border-[#22C997]"
               >
                 {[5, 10, 15, 20, 30].map(n => (
                   <option key={n} value={n}>
@@ -569,7 +569,7 @@ export const TopicQuizBuilder: React.FC<TopicQuizBuilderProps> = ({
               <select
                 value={difficulty}
                 onChange={e => setDifficulty(e.target.value)}
-                className="w-full rounded-xl bg-slate-950 px-3 py-2 text-xs text-slate-100 border border-slate-800 focus:outline-none focus:border-cyan-500"
+                className="w-full rounded-xl bg-slate-950 px-3 py-2 text-xs text-slate-100 border border-slate-800 focus:outline-none focus:border-[#22C997]"
               >
                 {['Any', 'Easy', 'Medium', 'Hard'].map(d => (
                   <option key={d} value={d}>
@@ -586,15 +586,15 @@ export const TopicQuizBuilder: React.FC<TopicQuizBuilderProps> = ({
               {source === 'DATABASE' ? (
                 matchingDbQuestions.length > 0 ? (
                   <>
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-[#141416] dark:text-[#22C997] shrink-0" />
                     <span className="text-slate-300">
-                      <strong className="text-emerald-400">{matchingDbQuestions.length} verified questions</strong> available in database for{' '}
+                      <strong className="text-[#141416] dark:text-[#22C997]">{matchingDbQuestions.length} verified questions</strong> available in database for{' '}
                       <span className="text-slate-100 font-semibold">{selectedTopic || selectedChapter}</span>.
                     </span>
                   </>
                 ) : (
                   <>
-                    <AlertCircle className="w-4 h-4 text-amber-400 shrink-0" />
+                    <AlertCircle className="w-4 h-4 text-[#141416] dark:text-[#FFB703] shrink-0" />
                     <span className="text-slate-300">
                       0 verified questions in database. Click <button onClick={() => setSource('AI')} className="text-purple-400 underline font-semibold">AI Generated</button> to generate 100% syllabus-aligned questions instantly.
                     </span>
@@ -613,8 +613,8 @@ export const TopicQuizBuilder: React.FC<TopicQuizBuilderProps> = ({
 
           {/* Error Banner if any */}
           {error && (
-            <div className="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/30 flex items-center gap-2 text-xs text-rose-300">
-              <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
+            <div className="p-3.5 rounded-2xl bg-rose-500/10 border border-[#FF5A6E]/30 flex items-center gap-2 text-xs text-[#FF5A6E]">
+              <AlertCircle className="w-4 h-4 shrink-0 text-[#FF5A6E]" />
               <span>{error}</span>
             </div>
           )}
@@ -634,7 +634,7 @@ export const TopicQuizBuilder: React.FC<TopicQuizBuilderProps> = ({
             type="button"
             onClick={handleStart}
             disabled={isLoading || (!selectedChapter && !selectedTopic)}
-            className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 text-xs font-bold shadow-lg shadow-emerald-500/20 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 transition-all"
+            className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-[#22C997] hover:from-emerald-400 hover:to-[#22C997] text-slate-950 text-xs font-bold shadow-lg shadow-emerald-500/20 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 transition-all"
           >
             {isLoading ? (
               <>

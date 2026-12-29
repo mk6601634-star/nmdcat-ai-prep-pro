@@ -42,8 +42,8 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({ onNavigateToTab, exa
         </div>
 
         <div className="space-y-2.5">
-          <div className="p-3 rounded-2xl bg-slate-950/70 border border-emerald-500/20 text-xs space-y-1">
-            <div className="flex items-center gap-1.5 text-emerald-400 font-semibold">
+          <div className="p-3 rounded-2xl bg-slate-950/70 border border-[#22C997]/20 text-xs space-y-1">
+            <div className="flex items-center gap-1.5 text-[#141416] dark:text-[#22C997] font-semibold">
               <Target className="w-3.5 h-3.5" />
               <span>Current focus</span>
             </div>
@@ -63,7 +63,7 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({ onNavigateToTab, exa
           </div>
 
           <div className="p-3 rounded-2xl bg-slate-950/70 border border-slate-800 text-xs space-y-1">
-            <div className="flex items-center gap-1.5 text-indigo-400 font-semibold">
+            <div className="flex items-center gap-1.5 text-[#141416] dark:text-[#BCA7FF] font-semibold">
               <Award className="w-3.5 h-3.5" />
               <span>Study momentum</span>
             </div>
@@ -77,12 +77,12 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({ onNavigateToTab, exa
       <div className="p-4 rounded-3xl border border-slate-800/80 bg-slate-900/80 shadow-xl space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="p-1.5 rounded-xl bg-emerald-500/10 text-emerald-400">
+            <div className="p-1.5 rounded-xl bg-emerald-500/10 text-[#141416] dark:text-[#22C997]">
               <Flame className="w-4 h-4" />
             </div>
             <h3 className="text-xs font-bold uppercase tracking-[0.24em] text-slate-200">Study streak</h3>
           </div>
-          <span className="text-xs font-bold text-emerald-400">{streakDays} days</span>
+          <span className="text-xs font-bold text-[#141416] dark:text-[#22C997]">{streakDays} days</span>
         </div>
 
         <div className="flex items-center justify-between px-2 pt-1">
@@ -107,8 +107,8 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({ onNavigateToTab, exa
         </div>
       </div>
 
-      <div className="p-4 rounded-3xl border border-emerald-500/20 bg-gradient-to-br from-emerald-950/30 via-slate-900 to-slate-900 shadow-xl space-y-2">
-        <div className="flex items-center gap-2 text-emerald-400">
+      <div className="p-4 rounded-3xl border border-[#22C997]/20 bg-gradient-to-br from-emerald-950/30 via-slate-900 to-slate-900 shadow-xl space-y-2">
+        <div className="flex items-center gap-2 text-[#141416] dark:text-[#22C997]">
           <Lightbulb className="w-4 h-4" />
           <h4 className="text-xs font-bold uppercase tracking-[0.24em]">Daily guidance</h4>
         </div>

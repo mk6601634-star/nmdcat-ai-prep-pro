@@ -111,7 +111,7 @@ export const SmartSearchEngine: React.FC = () => {
       {/* Search Header Banner */}
       <div className="bg-slate-900/90 p-6 rounded-2xl border border-slate-800 shadow-xl space-y-4">
         <div>
-          <div className="flex items-center gap-2 text-indigo-400 text-xs font-semibold mb-1">
+          <div className="flex items-center gap-2 text-[#141416] dark:text-[#BCA7FF] text-xs font-semibold mb-1">
             <Search className="w-4 h-4" />
             <span>AI Knowledge & Semantic Search Engine</span>
           </div>
@@ -131,7 +131,7 @@ export const SmartSearchEngine: React.FC = () => {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search concepts, e.g. 'Faraday Law', 'Enzyme Optimum Temp', 'Aldehyde NaBH4', 'Speed of Sound'..."
-            className="w-full bg-slate-950 border border-slate-700/80 rounded-2xl pl-12 pr-12 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all shadow-inner"
+            className="w-full bg-slate-950 border border-slate-700/80 rounded-2xl pl-12 pr-12 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#BCA7FF] focus:ring-1 focus:ring-[#BCA7FF] transition-all shadow-inner"
           />
           {searchQuery && (
             <button
@@ -152,7 +152,7 @@ export const SmartSearchEngine: React.FC = () => {
                 key={type}
                 onClick={() => setActiveTypeFilter(type)}
                 className={`px-3 py-1.5 rounded-lg font-bold capitalize transition-all ${
-                  activeTypeFilter === type ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200'
+                  activeTypeFilter === type ? 'clay-lavender shadow-md' : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
                 {type === 'all' ? 'All Content' : type === 'discrepancy' ? 'Textbook Conflicts' : type}
@@ -182,7 +182,7 @@ export const SmartSearchEngine: React.FC = () => {
         <div className="lg:col-span-2 space-y-3">
           <div className="flex justify-between items-center text-xs text-slate-400 px-1">
             <span>Found {filteredResults.length} relevant entries</span>
-            <span className="text-emerald-400 font-semibold flex items-center gap-1">
+            <span className="text-[#141416] dark:text-[#22C997] font-semibold flex items-center gap-1">
               <Sparkles className="w-3.5 h-3.5" />
               <span>AI Context Ranked</span>
             </span>
@@ -200,16 +200,16 @@ export const SmartSearchEngine: React.FC = () => {
                 onClick={() => setSelectedResult(item)}
                 className={`p-4 rounded-2xl border cursor-pointer transition-all space-y-2 ${
                   selectedResult?.id === item.id
-                    ? 'bg-indigo-950/40 border-indigo-500/60 shadow-lg'
+                    ? 'bg-[#BCA7FF]/12 border-[#BCA7FF]/60 shadow-lg'
                     : 'bg-slate-900/80 border-slate-800 hover:border-slate-700'
                 }`}
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <span className={`text-[10px] font-extrabold uppercase px-2 py-0.5 rounded border ${
-                      item.type === 'formula' ? 'bg-indigo-500/10 text-indigo-400 border-indigo-500/30' :
-                      item.type === 'discrepancy' ? 'bg-amber-500/10 text-amber-400 border-amber-500/30' :
-                      item.type === 'mcq' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30' :
+                      item.type === 'formula' ? 'bg-[#BCA7FF]/15 text-[#141416] dark:text-[#BCA7FF] border-[#BCA7FF]/30' :
+                      item.type === 'discrepancy' ? 'bg-amber-500/10 text-[#141416] dark:text-[#FFB703] border-[#FFB703]/30' :
+                      item.type === 'mcq' ? 'bg-emerald-500/10 text-[#141416] dark:text-[#22C997] border-[#22C997]/30' :
                       'bg-slate-800 text-slate-300 border-slate-700'
                     }`}>
                       {item.type}
@@ -217,12 +217,12 @@ export const SmartSearchEngine: React.FC = () => {
                     <span className="text-xs text-slate-400 font-medium">{item.subject} &bull; {item.topic}</span>
                   </div>
 
-                  <span className="text-[10px] text-indigo-300 font-bold bg-indigo-500/10 px-2 py-0.5 rounded">
+                  <span className="text-[10px] text-[#141416] dark:text-[#BCA7FF] font-bold bg-[#BCA7FF]/15 px-2 py-0.5 rounded">
                     {item.matchScore}% Match
                   </span>
                 </div>
 
-                <h3 className="text-sm font-bold text-white group-hover:text-indigo-400 transition-colors">
+                <h3 className="text-sm font-bold text-white group-hover:text-[#141416] dark:text-[#BCA7FF] transition-colors">
                   {item.title}
                 </h3>
 
@@ -249,19 +249,19 @@ export const SmartSearchEngine: React.FC = () => {
         {/* Concept Linker & Prerequisite Tree Panel */}
         <div className="space-y-4">
           {selectedResult ? (
-            <div className="bg-slate-900/90 p-5 rounded-2xl border border-indigo-500/30 shadow-xl space-y-4 sticky top-6">
+            <div className="bg-slate-900/90 p-5 rounded-2xl border border-[#BCA7FF]/30 shadow-xl space-y-4 sticky top-6">
               <div className="flex items-center justify-between border-b border-slate-800 pb-3">
                 <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                  <Network className="w-4 h-4 text-indigo-400" />
+                  <Network className="w-4 h-4 text-[#141416] dark:text-[#BCA7FF]" />
                   <span>Concept Link Map</span>
                 </h3>
-                <span className="text-[10px] bg-indigo-500/20 text-indigo-300 font-bold px-2 py-0.5 rounded">
+                <span className="text-[10px] bg-[#BCA7FF]/25 text-[#141416] dark:text-[#BCA7FF] font-bold px-2 py-0.5 rounded">
                   {selectedResult.subject}
                 </span>
               </div>
 
               <div>
-                <h4 className="text-sm font-bold text-indigo-200">{selectedResult.title}</h4>
+                <h4 className="text-sm font-bold text-[#141416] dark:text-[#BCA7FF]">{selectedResult.title}</h4>
                 <p className="text-xs text-slate-300 mt-2 leading-relaxed bg-slate-950 p-3 rounded-xl border border-slate-800">
                   {selectedResult.snippet}
                 </p>
@@ -274,7 +274,7 @@ export const SmartSearchEngine: React.FC = () => {
                   <div className="space-y-1.5">
                     {selectedResult.prerequisites.map((p, i) => (
                       <div key={i} className="flex items-center gap-2 text-xs text-slate-300 bg-slate-800/60 p-2 rounded-lg border border-slate-700/50">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#141416] dark:text-[#22C997] shrink-0" />
                         <span>{p}</span>
                       </div>
                     ))}
@@ -288,8 +288,8 @@ export const SmartSearchEngine: React.FC = () => {
                   <span className="text-xs font-bold text-slate-400 block">Downstream Exam Applications:</span>
                   <div className="space-y-1.5">
                     {selectedResult.relatedTopics.map((r, i) => (
-                      <div key={i} className="flex items-center gap-2 text-xs text-indigo-300 bg-indigo-950/30 p-2 rounded-lg border border-indigo-500/20">
-                        <ArrowRight className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
+                      <div key={i} className="flex items-center gap-2 text-xs text-[#141416] dark:text-[#BCA7FF] bg-[#BCA7FF]/12 p-2 rounded-lg border border-[#BCA7FF]/20">
+                        <ArrowRight className="w-3.5 h-3.5 text-[#141416] dark:text-[#BCA7FF] shrink-0" />
                         <span>{r}</span>
                       </div>
                     ))}
@@ -299,7 +299,7 @@ export const SmartSearchEngine: React.FC = () => {
             </div>
           ) : (
             <div className="bg-slate-900/60 p-6 rounded-2xl border border-slate-800 text-center space-y-3 text-slate-400">
-              <Network className="w-8 h-8 text-indigo-400 mx-auto" />
+              <Network className="w-8 h-8 text-[#141416] dark:text-[#BCA7FF] mx-auto" />
               <h3 className="text-sm font-bold text-white">Concept Linker</h3>
               <p className="text-xs text-slate-500">
                 Click on any search item to view its foundational prerequisites, prerequisite graph, and PMDC question links.

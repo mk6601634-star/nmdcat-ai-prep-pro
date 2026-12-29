@@ -436,15 +436,15 @@ export const SequentialPracticeMode: React.FC<SequentialPracticeModeProps> = ({
   return (
     <div className="space-y-6">
       {/* Top Header & Roadmap Navigator */}
-      <div className="overflow-hidden rounded-[28px] border border-emerald-500/20 bg-gradient-to-br from-emerald-950/80 via-slate-900 to-slate-950 p-6 shadow-[0_24px_80px_-32px_rgba(16,185,129,0.45)] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+      <div className="overflow-hidden rounded-[28px] border border-[#22C997]/20 bg-gradient-to-br from-emerald-950/80 via-slate-900 to-slate-950 p-6 shadow-[0_24px_80px_-32px_rgba(16,185,129,0.45)] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
         <div>
-          <div className="mb-2 flex items-center gap-2 text-emerald-300 text-[11px] font-semibold uppercase tracking-[0.25em]">
+          <div className="mb-2 flex items-center gap-2 text-[#141416] dark:text-[#22C997] text-[11px] font-semibold uppercase tracking-[0.25em]">
             <GitCommit className="w-4 h-4" />
             <span>PMDC Structured Sequential Learning Path Engine</span>
           </div>
           <h1 className="flex items-center gap-2 text-xl lg:text-2xl font-bold text-white tracking-tight">
             <span>Sequential Practice & Mastery Path</span>
-            <span className="rounded-full border border-emerald-500/30 bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-300">
+            <span className="rounded-full border border-[#22C997]/30 bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-semibold text-[#141416] dark:text-[#22C997]">
               Step-by-Step
             </span>
           </h1>
@@ -460,7 +460,7 @@ export const SequentialPracticeMode: React.FC<SequentialPracticeModeProps> = ({
             <button
               onClick={() => setAllowFreeNavigation(!allowFreeNavigation)}
               className={`px-2.5 py-1 rounded-lg font-bold transition-all ${
-                allowFreeNavigation ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-400'
+                allowFreeNavigation ? 'clay-marigold' : 'bg-slate-800 text-slate-400'
               }`}
             >
               {allowFreeNavigation ? 'Unlocked' : 'Sequential'}
@@ -474,7 +474,7 @@ export const SequentialPracticeMode: React.FC<SequentialPracticeModeProps> = ({
             <select
               value={minAccuracyThreshold}
               onChange={(e) => setMinAccuracyThreshold(Number(e.target.value))}
-              className="bg-slate-900 border border-slate-700 text-emerald-400 font-bold px-2 py-1 rounded"
+              className="bg-slate-900 border border-slate-700 text-[#141416] dark:text-[#22C997] font-bold px-2 py-1 rounded"
             >
               <option value={70}>70% Pass</option>
               <option value={80}>80% Standard</option>
@@ -515,12 +515,12 @@ export const SequentialPracticeMode: React.FC<SequentialPracticeModeProps> = ({
                 style={{ width: `${subjectStats.percentComplete}%` }}
               />
             </div>
-            <span className="font-mono text-emerald-400 font-bold">{subjectStats.percentComplete}%</span>
+            <span className="font-mono text-[#141416] dark:text-[#22C997] font-bold">{subjectStats.percentComplete}%</span>
           </div>
 
           <div className="flex items-center gap-4 text-slate-400 text-[11px]">
             <span>Avg Accuracy: <strong className="text-white">{subjectStats.avgAccuracy}%</strong></span>
-            <span>Mastery Status: <strong className={subjectStats.completedObjs === 0 ? "text-slate-400" : "text-amber-400"}>{subjectStats.masteryStatusLabel}</strong></span>
+            <span>Mastery Status: <strong className={subjectStats.completedObjs === 0 ? "text-slate-400" : "text-[#141416] dark:text-[#FFB703]"}>{subjectStats.masteryStatusLabel}</strong></span>
           </div>
         </div>
       </div>
@@ -532,7 +532,7 @@ export const SequentialPracticeMode: React.FC<SequentialPracticeModeProps> = ({
           {/* Step Breadcrumb Header */}
           <div className="flex items-center justify-between border-b border-slate-800 pb-4">
             <div>
-              <span className="text-xs text-emerald-400 font-semibold">{activeObjective.chapter} &bull; {activeObjective.topic}</span>
+              <span className="text-xs text-[#141416] dark:text-[#22C997] font-semibold">{activeObjective.chapter} &bull; {activeObjective.topic}</span>
               <h2 className="text-base font-bold text-white mt-0.5">{activeObjective.objectiveTitle}</h2>
             </div>
             <button
@@ -565,7 +565,7 @@ export const SequentialPracticeMode: React.FC<SequentialPracticeModeProps> = ({
                     isActive
                       ? 'bg-emerald-500 text-slate-950 font-extrabold border-emerald-400 shadow-lg scale-[1.02]'
                       : isDone
-                      ? 'bg-emerald-950/40 text-emerald-400 border-emerald-500/40'
+                      ? 'bg-emerald-950/40 text-[#141416] dark:text-[#22C997] border-[#22C997]/40'
                       : 'bg-slate-950 text-slate-500 border-slate-800'
                   }`}
                 >
@@ -585,10 +585,10 @@ export const SequentialPracticeMode: React.FC<SequentialPracticeModeProps> = ({
               <div className="bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-3">
                 <div className="flex items-center justify-between">
                   <h3 className="font-bold text-white text-sm flex items-center gap-2">
-                    <BookOpen className="w-4 h-4 text-emerald-400" />
+                    <BookOpen className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
                     <span>Essential Concept High-Yield Notes</span>
                   </h3>
-                  <span className="text-[10px] bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded font-mono">
+                  <span className="text-[10px] bg-emerald-500/20 text-[#141416] dark:text-[#22C997] px-2 py-0.5 rounded font-mono">
                     {activeObjective.highYieldTag}
                   </span>
                 </div>
@@ -597,7 +597,7 @@ export const SequentialPracticeMode: React.FC<SequentialPracticeModeProps> = ({
                   {activeObjective.notesSummary}
                 </p>
 
-                <div className="p-3 bg-amber-950/20 border border-amber-500/30 rounded-xl space-y-1 text-xs text-amber-300">
+                <div className="p-3 bg-amber-950/20 border border-[#FFB703]/30 rounded-xl space-y-1 text-xs text-[#141416] dark:text-[#FFB703]">
                   <strong className="block font-bold">PMDC Exam Trap Alert:</strong>
                   <p className="text-[11px]">
                     Pay special attention to regulatory feedback loops and rate-limiting catalytic steps. Past papers frequently confuse substrates with competitive inhibitors!
@@ -607,7 +607,7 @@ export const SequentialPracticeMode: React.FC<SequentialPracticeModeProps> = ({
 
               <button
                 onClick={() => setCurrentStep(2)}
-                className="w-full py-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold rounded-xl shadow-lg flex items-center justify-center gap-2 text-xs"
+                className="w-full py-3 clay-mint font-bold rounded-xl shadow-lg flex items-center justify-center gap-2 text-xs"
               >
                 <span>Read & Understood &rarr; Continue to Step 2: Flashcards</span>
                 <ChevronRight className="w-4 h-4" />
@@ -620,9 +620,9 @@ export const SequentialPracticeMode: React.FC<SequentialPracticeModeProps> = ({
             <div className="space-y-4 max-w-xl mx-auto">
               <div
                 onClick={() => setFlashcardFlipped(!flashcardFlipped)}
-                className="bg-slate-950 p-8 rounded-2xl border border-slate-800 min-h-[200px] flex flex-col items-center justify-center text-center cursor-pointer hover:border-indigo-500 transition-all shadow-xl space-y-4"
+                className="bg-slate-950 p-8 rounded-2xl border border-slate-800 min-h-[200px] flex flex-col items-center justify-center text-center cursor-pointer hover:border-[#BCA7FF] transition-all shadow-xl space-y-4"
               >
-                <span className="text-[10px] bg-indigo-500/20 text-indigo-400 px-2.5 py-0.5 rounded-full font-bold">
+                <span className="text-[10px] bg-[#BCA7FF]/20 text-[#141416] dark:text-[#BCA7FF] px-2.5 py-0.5 rounded-full font-bold">
                   {flashcardFlipped ? 'Answer Side' : 'Question Side (Click to Flip)'}
                 </span>
 
@@ -631,13 +631,13 @@ export const SequentialPracticeMode: React.FC<SequentialPracticeModeProps> = ({
                     What is the primary rate-limiting step and key formula governing {activeObjective.subtopic}?
                   </p>
                 ) : (
-                  <FormattedMathContent content={activeObjective.keyFormula} className="font-semibold text-emerald-300 text-sm leading-relaxed" />
+                  <FormattedMathContent content={activeObjective.keyFormula} className="font-semibold text-[#141416] dark:text-[#22C997] text-sm leading-relaxed" />
                 )}
               </div>
 
               <button
                 onClick={() => setCurrentStep(3)}
-                className="w-full py-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold rounded-xl shadow-lg flex items-center justify-center gap-2 text-xs"
+                className="w-full py-3 clay-mint font-bold rounded-xl shadow-lg flex items-center justify-center gap-2 text-xs"
               >
                 <span>Flashcards Completed &rarr; Continue to Step 3: Formulas</span>
                 <ChevronRight className="w-4 h-4" />
@@ -650,19 +650,19 @@ export const SequentialPracticeMode: React.FC<SequentialPracticeModeProps> = ({
             <div className="space-y-4 max-w-2xl mx-auto">
               <div className="bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-3">
                 <h3 className="font-bold text-white text-sm flex items-center gap-2">
-                  <Atom className="w-4 h-4 text-emerald-400" />
+                  <Atom className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
                   <span>Key Formula & Definition Sheet</span>
                 </h3>
 
                 <div className="p-4 bg-slate-900 rounded-xl border border-slate-800 space-y-2">
                   <span className="text-[10px] text-slate-400 uppercase font-bold block">Verified Formula / Law</span>
-                  <FormattedMathContent content={activeObjective.keyFormula} className="text-emerald-400 text-sm font-bold text-center" />
+                  <FormattedMathContent content={activeObjective.keyFormula} className="text-[#141416] dark:text-[#22C997] text-sm font-bold text-center" />
                 </div>
               </div>
 
               <button
                 onClick={() => setCurrentStep(4)}
-                className="w-full py-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold rounded-xl shadow-lg flex items-center justify-center gap-2 text-xs"
+                className="w-full py-3 clay-mint font-bold rounded-xl shadow-lg flex items-center justify-center gap-2 text-xs"
               >
                 <span>Ready for Practice &rarr; Continue to Step 4: MCQ Session</span>
                 <ChevronRight className="w-4 h-4" />
@@ -675,7 +675,7 @@ export const SequentialPracticeMode: React.FC<SequentialPracticeModeProps> = ({
             <div className="space-y-4 max-w-2xl mx-auto">
               {sessionQuestions.length === 0 ? (
                 <div className="bg-slate-950 p-6 rounded-2xl border border-slate-800 text-center space-y-3">
-                  <AlertCircle className="w-8 h-8 text-amber-400 mx-auto" />
+                  <AlertCircle className="w-8 h-8 text-[#141416] dark:text-[#FFB703] mx-auto" />
                   <p className="text-white font-bold">No published MCQs found for this specific objective.</p>
                   <p className="text-slate-400 text-xs">Questions for this specific objective are currently undergoing editorial indexing. Zero fallback applied to protect syllabus integrity.</p>
                   <button
@@ -689,7 +689,7 @@ export const SequentialPracticeMode: React.FC<SequentialPracticeModeProps> = ({
                 <>
                   <div className="flex items-center justify-between text-xs text-slate-400 font-semibold">
                     <span>Question {activeMcqIndex + 1} of {sessionQuestions.length}</span>
-                    <span>Score: <strong className="text-emerald-400">{sessionScore.correct} / {sessionScore.total}</strong></span>
+                    <span>Score: <strong className="text-[#141416] dark:text-[#22C997]">{sessionScore.correct} / {sessionScore.total}</strong></span>
                   </div>
 
                   {sessionQuestions[activeMcqIndex] && (
@@ -703,8 +703,8 @@ export const SequentialPracticeMode: React.FC<SequentialPracticeModeProps> = ({
 
                       let btnStyle = 'bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700';
                       if (userSelectedOption !== null) {
-                        if (isCorrect) btnStyle = 'bg-emerald-950/60 border-emerald-500 text-emerald-300 font-bold';
-                        else if (isSelected) btnStyle = 'bg-rose-950/60 border-rose-500 text-rose-300 font-bold';
+                        if (isCorrect) btnStyle = 'bg-emerald-950/60 border-[#22C997] text-[#141416] dark:text-[#22C997] font-bold';
+                        else if (isSelected) btnStyle = 'bg-rose-950/60 border-[#FF5A6E] text-[#FF5A6E] font-bold';
                       }
 
                       return (
@@ -728,13 +728,13 @@ export const SequentialPracticeMode: React.FC<SequentialPracticeModeProps> = ({
                   {userSelectedOption !== null && (
                     <div className="p-3 bg-slate-900 rounded-xl border border-slate-800 space-y-2 pt-3">
                       <div className="text-slate-300 text-[11px] flex items-start gap-1">
-                        <strong className="text-emerald-400 shrink-0">Explanation:</strong>
+                        <strong className="text-[#141416] dark:text-[#22C997] shrink-0">Explanation:</strong>
                         <FormattedMathContent content={sessionQuestions[activeMcqIndex].explanation} className="inline" />
                       </div>
 
                       <button
                         onClick={handleNextMcq}
-                        className="w-full py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold rounded-lg text-xs flex items-center justify-center gap-1.5"
+                        className="w-full py-2 clay-mint font-bold rounded-lg text-xs flex items-center justify-center gap-1.5"
                       >
                         <span>{activeMcqIndex + 1 < sessionQuestions.length ? 'Next Question' : 'Complete Practice & View AI Review'}</span>
                         <ChevronRight className="w-3.5 h-3.5" />
@@ -752,7 +752,7 @@ export const SequentialPracticeMode: React.FC<SequentialPracticeModeProps> = ({
           {currentStep === 5 && (
             <div className="space-y-4 max-w-2xl mx-auto">
               <div className="bg-slate-950 p-6 rounded-2xl border border-slate-800 space-y-4 text-xs">
-                <div className="flex items-center gap-2 text-indigo-400 font-bold">
+                <div className="flex items-center gap-2 text-[#141416] dark:text-[#BCA7FF] font-bold">
                   <Sparkles className="w-4 h-4" />
                   <span>AI Learning Coach Performance Briefing</span>
                 </div>
@@ -771,7 +771,7 @@ export const SequentialPracticeMode: React.FC<SequentialPracticeModeProps> = ({
 
                 <button
                   onClick={() => setCurrentStep(6)}
-                  className="w-full py-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold rounded-xl shadow-lg flex items-center justify-center gap-2 text-xs"
+                  className="w-full py-3 clay-mint font-bold rounded-xl shadow-lg flex items-center justify-center gap-2 text-xs"
                 >
                   <span>Proceed to Final Mastery Check</span>
                   <ChevronRight className="w-4 h-4" />
@@ -784,7 +784,7 @@ export const SequentialPracticeMode: React.FC<SequentialPracticeModeProps> = ({
           {currentStep === 6 && (
             <div className="space-y-4 max-w-xl mx-auto text-center">
               <div className="bg-slate-950 p-8 rounded-2xl border border-slate-800 space-y-4">
-                <div className="w-16 h-16 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded-full flex items-center justify-center mx-auto">
+                <div className="w-16 h-16 bg-emerald-500/20 text-[#141416] dark:text-[#22C997] border border-[#22C997]/30 rounded-full flex items-center justify-center mx-auto">
                   <Award className="w-8 h-8" />
                 </div>
 
@@ -793,13 +793,13 @@ export const SequentialPracticeMode: React.FC<SequentialPracticeModeProps> = ({
                   You have successfully demonstrated mastery over objective: <strong>{activeObjective.objectiveTitle}</strong>.
                 </p>
 
-                <div className="p-3 bg-slate-900 rounded-xl border border-slate-800 font-mono text-emerald-400 text-sm font-bold">
+                <div className="p-3 bg-slate-900 rounded-xl border border-slate-800 font-mono text-[#141416] dark:text-[#22C997] text-sm font-bold">
                   Mastery Level: Mastered (90%+)
                 </div>
 
                 <button
                   onClick={handleCompleteMasteryCheck}
-                  className="w-full py-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold rounded-xl shadow-lg flex items-center justify-center gap-2 text-xs"
+                  className="w-full py-3 clay-mint font-bold rounded-xl shadow-lg flex items-center justify-center gap-2 text-xs"
                 >
                   <CheckCircle2 className="w-4 h-4" />
                   <span>Save Objective & Unlock Next Syllabus Step</span>
@@ -815,7 +815,7 @@ export const SequentialPracticeMode: React.FC<SequentialPracticeModeProps> = ({
             <div key={unit.unitName} className="bg-slate-900/80 p-5 rounded-2xl border border-slate-800 space-y-4">
               <div className="flex items-center justify-between border-b border-slate-800 pb-3">
                 <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                  <Compass className="w-4 h-4 text-emerald-400" />
+                  <Compass className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
                   <span>{unit.unitName}</span>
                 </h3>
                 <span className="text-[10px] text-slate-500 font-mono">PMDC Syllabus Unit</span>
@@ -837,18 +837,18 @@ export const SequentialPracticeMode: React.FC<SequentialPracticeModeProps> = ({
                             onClick={() => handleStartObjectiveSession(obj)}
                             className={`p-3.5 rounded-xl border transition-all cursor-pointer flex flex-col md:flex-row items-start md:items-center justify-between gap-3 ${
                               prog.status === 'Completed'
-                                ? 'bg-emerald-950/20 border-emerald-500/40 text-emerald-200 hover:border-emerald-500'
+                                ? 'bg-emerald-950/20 border-[#22C997]/40 text-emerald-200 hover:border-[#22C997]'
                                 : prog.status === 'Current'
-                                ? 'bg-slate-900 border-emerald-500 text-white shadow-md'
+                                ? 'bg-slate-900 border-[#22C997] text-white shadow-md'
                                 : 'bg-slate-950/40 border-slate-800/80 text-slate-500 hover:border-slate-700'
                             }`}
                           >
                             <div className="flex items-start gap-3 flex-1">
                               <div className="mt-0.5">
                                 {prog.status === 'Completed' ? (
-                                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                                  <CheckCircle2 className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
                                 ) : prog.status === 'Current' ? (
-                                  <PlayCircle className="w-4 h-4 text-emerald-400 animate-pulse" />
+                                  <PlayCircle className="w-4 h-4 text-[#141416] dark:text-[#22C997] animate-pulse" />
                                 ) : (
                                   <Lock className="w-4 h-4 text-slate-600" />
                                 )}
@@ -867,16 +867,16 @@ export const SequentialPracticeMode: React.FC<SequentialPracticeModeProps> = ({
 
                             <div className="flex items-center gap-3 self-end md:self-auto text-xs">
                               {prog.accuracy > 0 && (
-                                <span className="font-mono font-bold text-emerald-400 text-[11px]">
+                                <span className="font-mono font-bold text-[#141416] dark:text-[#22C997] text-[11px]">
                                   {prog.accuracy}% Acc
                                 </span>
                               )}
 
                               <span className={`px-2.5 py-0.5 rounded text-[10px] font-bold ${
                                 prog.mastery === 'Mastered' || prog.mastery === 'Expert'
-                                  ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
+                                  ? 'bg-emerald-500/20 text-[#141416] dark:text-[#22C997] border border-[#22C997]/30'
                                   : prog.mastery === 'Proficient' || prog.mastery === 'Practicing'
-                                  ? 'bg-indigo-500/20 text-indigo-400 border border-indigo-500/30'
+                                  ? 'bg-[#BCA7FF]/20 text-[#141416] dark:text-[#BCA7FF] border border-[#BCA7FF]/30'
                                   : 'bg-slate-800 text-slate-500'
                               }`}>
                                 {prog.mastery}

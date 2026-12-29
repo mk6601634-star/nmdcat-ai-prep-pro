@@ -200,7 +200,7 @@ export const StudySheetExportModal: React.FC<StudySheetExportModalProps> = ({
         {/* Modal Controls Header */}
         <div className="px-5 py-3.5 border-b border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-2">
-            <FileText className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+            <FileText className="w-4 h-4 text-[#141416] dark:text-[#BCA7FF] dark:text-[#141416] dark:text-[#BCA7FF]" />
             <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
               Export Printable Study Sheet
             </h3>
@@ -213,7 +213,7 @@ export const StudySheetExportModal: React.FC<StudySheetExportModalProps> = ({
                 onClick={() => setSheetMode('full')}
                 className={`px-2.5 py-1.5 rounded-md font-medium transition-colors cursor-pointer ${
                   sheetMode === 'full'
-                    ? 'bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm'
+                    ? 'bg-white dark:bg-slate-800 text-[#141416] dark:text-[#BCA7FF] dark:text-[#141416] dark:text-[#BCA7FF] shadow-sm'
                     : 'text-slate-600 dark:text-slate-400'
                 }`}
               >
@@ -223,7 +223,7 @@ export const StudySheetExportModal: React.FC<StudySheetExportModalProps> = ({
                 onClick={() => setSheetMode('pocket_formulas_traps')}
                 className={`px-2.5 py-1.5 rounded-md font-medium transition-colors cursor-pointer ${
                   sheetMode === 'pocket_formulas_traps'
-                    ? 'bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm'
+                    ? 'bg-white dark:bg-slate-800 text-[#141416] dark:text-[#BCA7FF] dark:text-[#141416] dark:text-[#BCA7FF] shadow-sm'
                     : 'text-slate-600 dark:text-slate-400'
                 }`}
               >
@@ -237,7 +237,7 @@ export const StudySheetExportModal: React.FC<StudySheetExportModalProps> = ({
                 onClick={() => setPaperSize('A5')}
                 className={`px-3 py-1.5 rounded-md font-medium transition-colors cursor-pointer ${
                   paperSize === 'A5'
-                    ? 'bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm'
+                    ? 'bg-white dark:bg-slate-800 text-[#141416] dark:text-[#BCA7FF] dark:text-[#141416] dark:text-[#BCA7FF] shadow-sm'
                     : 'text-slate-600 dark:text-slate-400'
                 }`}
               >
@@ -247,7 +247,7 @@ export const StudySheetExportModal: React.FC<StudySheetExportModalProps> = ({
                 onClick={() => setPaperSize('A4')}
                 className={`px-3 py-1.5 rounded-md font-medium transition-colors cursor-pointer ${
                   paperSize === 'A4'
-                    ? 'bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm'
+                    ? 'bg-white dark:bg-slate-800 text-[#141416] dark:text-[#BCA7FF] dark:text-[#141416] dark:text-[#BCA7FF] shadow-sm'
                     : 'text-slate-600 dark:text-slate-400'
                 }`}
               >
@@ -268,7 +268,7 @@ export const StudySheetExportModal: React.FC<StudySheetExportModalProps> = ({
 
             <button
               onClick={() => window.print()}
-              className="px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="px-4 py-1.5 rounded-lg clay-pill-marigold text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>Print / Save PDF</span>
@@ -300,8 +300,8 @@ export const StudySheetExportModal: React.FC<StudySheetExportModalProps> = ({
                     onClick={() => toggleChapterKey(chItem.key)}
                     className={`px-2.5 py-1 rounded-md text-[11px] font-medium border transition-colors cursor-pointer ${
                       active
-                        ? 'bg-indigo-600 text-white border-indigo-600'
-                        : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400'
+                        ? 'clay-lavender border-[#BCA7FF]'
+                        : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-[#BCA7FF]'
                     }`}
                   >
                     {chItem.chapter}
@@ -323,7 +323,7 @@ export const StudySheetExportModal: React.FC<StudySheetExportModalProps> = ({
             {/* Sheet Header */}
             <header className="pb-3 mb-4 border-b-2 border-slate-900 flex items-end justify-between gap-4">
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-widest text-indigo-700">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-[#141416] dark:text-[#BCA7FF]">
                   {sheetMode === 'pocket_formulas_traps'
                     ? `Multi-Chapter Pocket Cheat Sheet (${selectedChapterKeys.length} ${selectedChapterKeys.length === 1 ? 'Chapter' : 'Chapters'})`
                     : `${subject} • ${chapter}`}
@@ -344,7 +344,7 @@ export const StudySheetExportModal: React.FC<StudySheetExportModalProps> = ({
               <div className={useTwoColumns ? 'columns-1 md:columns-2 gap-6 space-y-4' : 'space-y-4'}>
                 {multiChapterBlocks.map((blk) => (
                   <section key={blk.key} className="print-avoid-break mb-4 pb-3 border-b border-slate-200">
-                    <h2 className="text-xs font-bold uppercase tracking-wider text-indigo-700 mb-2">
+                    <h2 className="text-xs font-bold uppercase tracking-wider text-[#141416] dark:text-[#BCA7FF] mb-2">
                       {blk.subject} &bull; {blk.chapter}
                     </h2>
 
@@ -353,7 +353,7 @@ export const StudySheetExportModal: React.FC<StudySheetExportModalProps> = ({
                         {blk.formulas.map((f: any, idx: number) => (
                           <div key={f.id || idx} className="print-avoid-break p-2 rounded border border-slate-200 bg-slate-50">
                             <p className="font-bold text-slate-900 text-[11px]">{f.title}</p>
-                            <div className="my-0.5 font-mono text-indigo-900">
+                            <div className="my-0.5 font-mono text-[#141416] dark:text-[#BCA7FF]">
                               <FormattedMathContent content={`$${f.formula}$`} />
                             </div>
                             {f.unitsAndDimensions && (
@@ -391,7 +391,7 @@ export const StudySheetExportModal: React.FC<StudySheetExportModalProps> = ({
             <div className={useTwoColumns ? 'columns-1 md:columns-2 gap-6 space-y-4' : 'space-y-4'}>
               {/* 1. High-Yield Notes */}
               <section className="print-avoid-break mb-4">
-                <h2 className="text-xs font-bold uppercase tracking-wider text-indigo-700 border-b border-slate-200 pb-1 mb-2">
+                <h2 className="text-xs font-bold uppercase tracking-wider text-[#141416] dark:text-[#BCA7FF] border-b border-slate-200 pb-1 mb-2">
                   1. High-Yield Notes &amp; Concepts
                 </h2>
                 <ul className="space-y-1.5 list-disc pl-4 text-slate-800 leading-relaxed">
@@ -406,14 +406,14 @@ export const StudySheetExportModal: React.FC<StudySheetExportModalProps> = ({
               {/* 2. Formulas */}
               {formulas.length > 0 && (
                 <section className="print-avoid-break mb-4">
-                  <h2 className="text-xs font-bold uppercase tracking-wider text-indigo-700 border-b border-slate-200 pb-1 mb-2">
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-[#141416] dark:text-[#BCA7FF] border-b border-slate-200 pb-1 mb-2">
                     2. Key Formulas &amp; Units
                   </h2>
                   <div className="space-y-2">
                     {formulas.map((f, idx) => (
                       <div key={f.id || idx} className="print-avoid-break p-2.5 rounded border border-slate-200 bg-slate-50">
                         <p className="font-bold text-slate-900">{f.title}</p>
-                        <div className="my-1 font-mono text-indigo-900">
+                        <div className="my-1 font-mono text-[#141416] dark:text-[#BCA7FF]">
                           <FormattedMathContent content={`$${f.formula}$`} />
                         </div>
                         {f.unitsAndDimensions && (
@@ -428,7 +428,7 @@ export const StudySheetExportModal: React.FC<StudySheetExportModalProps> = ({
               {/* 3. Reactions */}
               {reactions.length > 0 && (
                 <section className="print-avoid-break mb-4">
-                  <h2 className="text-xs font-bold uppercase tracking-wider text-indigo-700 border-b border-slate-200 pb-1 mb-2">
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-[#141416] dark:text-[#BCA7FF] border-b border-slate-200 pb-1 mb-2">
                     Reactions &amp; Conditions
                   </h2>
                   <div className="space-y-2">
@@ -448,7 +448,7 @@ export const StudySheetExportModal: React.FC<StudySheetExportModalProps> = ({
               {/* 4. Definitions */}
               {definitions.length > 0 && (
                 <section className="print-avoid-break mb-4">
-                  <h2 className="text-xs font-bold uppercase tracking-wider text-indigo-700 border-b border-slate-200 pb-1 mb-2">
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-[#141416] dark:text-[#BCA7FF] border-b border-slate-200 pb-1 mb-2">
                     Core Definitions
                   </h2>
                   <div className="space-y-1.5">
@@ -465,7 +465,7 @@ export const StudySheetExportModal: React.FC<StudySheetExportModalProps> = ({
               {/* 5. Mnemonics */}
               {mnemonics.length > 0 && (
                 <section className="print-avoid-break mb-4">
-                  <h2 className="text-xs font-bold uppercase tracking-wider text-indigo-700 border-b border-slate-200 pb-1 mb-2">
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-[#141416] dark:text-[#BCA7FF] border-b border-slate-200 pb-1 mb-2">
                     Memory Hooks &amp; Mnemonics
                   </h2>
                   <div className="space-y-2">

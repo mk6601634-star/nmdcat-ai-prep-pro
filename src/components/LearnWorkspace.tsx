@@ -122,7 +122,7 @@ export const LearnWorkspace: React.FC<LearnWorkspaceProps> = ({
               className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium transition-colors shrink-0 cursor-pointer ${
                 isActive
                   ? 'studio-btn-primary shadow-sm'
-                  : 'glass-pill text-slate-500 dark:text-slate-400 hover:text-[#231F1A] dark:hover:text-[#F4EDE4]'
+                  : 'studio-btn-secondary text-slate-500 dark:text-slate-400 hover:text-[#141416] dark:hover:text-[#F5F2EB]'
               }`}
             >
               <Icon className="w-3.5 h-3.5" />
@@ -172,7 +172,7 @@ export const LearnWorkspace: React.FC<LearnWorkspaceProps> = ({
       {effectiveSubTab === 'learning_paths' && (
         <div className="space-y-6">
           <div className="p-6 rounded-xl studio-card space-y-3">
-            <div className="flex items-center gap-2 text-[#059669] dark:text-[#10B981] font-bold text-xs uppercase tracking-wider">
+            <div className="flex items-center gap-2 text-[#22C997] dark:text-[#22C997] font-bold text-xs uppercase tracking-wider">
               <Compass className="w-4 h-4" />
               <span>PMDC Official Learning Paths &amp; Syllabus Tree</span>
             </div>
@@ -190,8 +190,8 @@ export const LearnWorkspace: React.FC<LearnWorkspaceProps> = ({
                 onClick={() => setSelectedSubjectFilter(sub)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
                   selectedSubjectFilter === sub
-                    ? 'bg-[#059669] dark:bg-[#10B981]/20 text-emerald-300 border-emerald-500/40'
-                    : 'glass-pill text-slate-500 dark:text-slate-400 hover:text-[#231F1A] dark:hover:text-[#F4EDE4]'
+                    ? 'bg-[#22C997] dark:bg-[#22C997]/20 text-[#141416] dark:text-[#22C997] border-[#22C997]/40'
+                    : 'studio-btn-secondary text-slate-500 dark:text-slate-400 hover:text-[#141416] dark:hover:text-[#F5F2EB]'
                 }`}
               >
                 {sub}
@@ -256,17 +256,17 @@ export const LearnWorkspace: React.FC<LearnWorkspaceProps> = ({
                   key={t.id}
                   className={`p-4 rounded-xl bg-white dark:bg-slate-800 border transition-all flex flex-col justify-between space-y-3 shadow-sm ${
                     isMastered
-                      ? 'border-emerald-300 dark:border-emerald-500/50'
+                      ? 'border-emerald-300 dark:border-[#22C997]/50'
                       : 'border-slate-200/70 dark:border-white/10 hover:border-black/[0.14] dark:hover:border-white/[0.14]/40'
                   }`}
                 >
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#059669] dark:text-[#10B981] bg-[#059669]/10 dark:bg-[#10B981]/12 px-2 py-0.5 rounded">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#22C997] dark:text-[#22C997] bg-[#22C997]/10 dark:bg-[#22C997]/12 px-2 py-0.5 rounded">
                         {t.subject} &bull; Unit {idx + 1}
                       </span>
                       {isMastered ? (
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 dark:bg-[#059669] dark:bg-[#10B981]/20 text-[#059669] dark:text-[#10B981] inline-flex items-center gap-1">
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 dark:bg-[#22C997] dark:bg-[#22C997]/20 text-[#22C997] dark:text-[#22C997] inline-flex items-center gap-1">
                           <CheckCircle2 className="w-3 h-3" />
                           Mastered
                         </span>
@@ -292,7 +292,7 @@ export const LearnWorkspace: React.FC<LearnWorkspaceProps> = ({
                           }}
                           className={`px-2 py-1 rounded-md text-[10px] font-semibold flex items-center gap-1 border text-left transition-colors ${
                             gate.ok
-                              ? 'bg-emerald-50 dark:bg-[#059669] dark:bg-[#10B981]/15 text-[#059669] dark:text-[#10B981] border-emerald-200 dark:border-emerald-500/30'
+                              ? 'bg-emerald-50 dark:bg-[#22C997] dark:bg-[#22C997]/15 text-[#22C997] dark:text-[#22C997] border-emerald-200 dark:border-[#22C997]/30'
                               : 'bg-slate-50 dark:bg-slate-950/65 text-slate-500 dark:text-slate-400 border-slate-200/70 dark:border-white/10'
                           } ${gate.toggleable || gate.label === 'Pages Read' ? 'cursor-pointer hover:border-black/[0.14] dark:hover:border-white/[0.14]' : 'cursor-default'}`}
                           title={gate.toggleable ? 'Click to mark doubts cleared' : gate.label}
@@ -310,7 +310,7 @@ export const LearnWorkspace: React.FC<LearnWorkspaceProps> = ({
                     </span>
                     <button
                       onClick={() => onNavigateToTab('topic_mastery')}
-                      className="flex items-center gap-1 text-xs font-semibold text-[#059669] dark:text-[#10B981] hover:underline cursor-pointer"
+                      className="flex items-center gap-1 text-xs font-semibold text-[#22C997] dark:text-[#22C997] hover:underline cursor-pointer"
                     >
                       <span>Study</span>
                       <ArrowRight className="w-3.5 h-3.5" />

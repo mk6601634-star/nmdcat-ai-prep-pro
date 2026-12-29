@@ -62,25 +62,25 @@ export const TopicMasteryHistory: React.FC<TopicMasteryHistoryProps> = ({
     switch (status) {
       case 'Mastered':
         return (
-          <span className="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+          <span className="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-[#141416] dark:text-[#22C997]">
             Mastered
           </span>
         );
       case 'Strong':
         return (
-          <span className="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+          <span className="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-[#141416] dark:text-[#22C997]">
             Strong
           </span>
         );
       case 'Needs Review':
         return (
-          <span className="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300">
+          <span className="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-[#FF5A6E]">
             Needs Review
           </span>
         );
       default:
         return (
-          <span className="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300">
+          <span className="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-[#141416] dark:text-[#FFB703]">
             In Progress
           </span>
         );
@@ -94,7 +94,7 @@ export const TopicMasteryHistory: React.FC<TopicMasteryHistoryProps> = ({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-              <History className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+              <History className="w-5 h-5 text-[#141416] dark:text-[#BCA7FF] dark:text-[#141416] dark:text-[#BCA7FF]" />
               <span>Session History</span>
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -104,7 +104,7 @@ export const TopicMasteryHistory: React.FC<TopicMasteryHistoryProps> = ({
 
           <button
             onClick={onStartNewTopic}
-            className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-xs inline-flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"
+            className="px-4 py-2 rounded-lg clay-pill-marigold font-medium text-xs inline-flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"
           >
             <BookOpen className="w-3.5 h-3.5" />
             <span>Master a New Topic</span>
@@ -119,14 +119,14 @@ export const TopicMasteryHistory: React.FC<TopicMasteryHistoryProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search topic or chapter..."
-              className="w-full pl-8 pr-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-indigo-500"
+              className="w-full pl-8 pr-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-[#BCA7FF]"
             />
           </div>
 
           <select
             value={subjectFilter}
             onChange={(e) => setSubjectFilter(e.target.value)}
-            className="px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:border-indigo-500"
+            className="px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:border-[#BCA7FF]"
           >
             <option value="ALL">All Subjects</option>
             <option value="Biology">Biology</option>
@@ -139,7 +139,7 @@ export const TopicMasteryHistory: React.FC<TopicMasteryHistoryProps> = ({
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:border-indigo-500"
+            className="px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:border-[#BCA7FF]"
           >
             <option value="ALL">All Statuses</option>
             <option value="IN_PROGRESS">In Progress</option>
@@ -203,7 +203,7 @@ export const TopicMasteryHistory: React.FC<TopicMasteryHistoryProps> = ({
                       </span>
                     )}
                     {s.weakAreas && s.weakAreas.length > 0 && (
-                      <span className="inline-flex items-center gap-1 text-rose-600 dark:text-rose-400 font-medium">
+                      <span className="inline-flex items-center gap-1 text-rose-600 dark:text-[#FF5A6E] font-medium">
                         <Zap className="w-3.5 h-3.5" />
                         {s.weakAreas.length} weak area(s)
                       </span>
@@ -216,7 +216,7 @@ export const TopicMasteryHistory: React.FC<TopicMasteryHistoryProps> = ({
                     {!isCompleted ? (
                       <button
                         onClick={() => onResumeSession(s)}
-                        className="px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-xs inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                        className="px-3.5 py-2 rounded-lg clay-pill-marigold font-medium text-xs inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                       >
                         <Play className="w-3.5 h-3.5" />
                         <span>Resume</span>
@@ -242,7 +242,7 @@ export const TopicMasteryHistory: React.FC<TopicMasteryHistoryProps> = ({
 
                   <button
                     onClick={() => onDeleteSession(sessionId)}
-                    className="p-2 rounded-lg text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition-colors cursor-pointer"
+                    className="p-2 rounded-lg text-slate-400 hover:text-rose-600 dark:hover:text-[#FF5A6E] hover:bg-rose-50 dark:hover:bg-rose-500/10 transition-colors cursor-pointer"
                     title="Delete Session"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -263,7 +263,7 @@ export const TopicMasteryHistory: React.FC<TopicMasteryHistoryProps> = ({
           </p>
           <button
             onClick={onStartNewTopic}
-            className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-xs inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-4 py-2 rounded-lg clay-pill-marigold font-medium text-xs inline-flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <BookOpen className="w-3.5 h-3.5" />
             <span>Start Your First Topic</span>

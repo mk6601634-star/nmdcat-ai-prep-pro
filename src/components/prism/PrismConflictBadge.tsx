@@ -30,13 +30,13 @@ export const PrismConflictBadge: React.FC<PrismConflictBadgeProps> = ({
         return {
           label: 'Verified Knowledge',
           icon: CheckCircle2,
-          classes: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+          classes: 'bg-[#22C997]/25 text-[#141416] dark:text-[#22C997] border-[#22C997]/40'
         };
       case 'TEXTBOOK_SCIENCE_CONFLICT':
         return {
           label: 'Textbook ↔ Science Conflict',
           icon: AlertTriangle,
-          classes: 'bg-amber-500/20 text-amber-300 border-amber-500/50 animate-pulse'
+          classes: 'bg-[#FFB703]/25 text-[#141416] dark:text-[#FFB703] border-[#FFB703]/50 animate-pulse'
         };
       case 'DISPUTED':
         return {
@@ -60,7 +60,7 @@ export const PrismConflictBadge: React.FC<PrismConflictBadgeProps> = ({
         return {
           label: 'Rejected Claim',
           icon: XCircle,
-          classes: 'bg-rose-500/20 text-rose-300 border-rose-500/40'
+          classes: 'bg-[#FF5A6E]/25 text-[#141416] dark:text-[#FF5A6E] border-[#FF5A6E]/40'
         };
       case 'INSUFFICIENT_EVIDENCE':
       default:
@@ -77,13 +77,13 @@ export const PrismConflictBadge: React.FC<PrismConflictBadgeProps> = ({
       case 'CROSS_SOURCE_CONSISTENT':
         return { label: 'Cross-Source Verified', classes: 'bg-teal-500/20 text-teal-300 border-teal-500/40' };
       case 'MULTI_SOURCE_SUPPORTED':
-        return { label: 'Multi-Source Supported', classes: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40' };
+        return { label: 'Multi-Source Supported', classes: 'bg-[#22C997]/20 text-[#141416] dark:text-[#22C997] border-[#22C997]/40' };
       case 'SOURCE_SUPPORTED':
         return { label: 'Source Supported', classes: 'bg-sky-500/20 text-sky-300 border-sky-500/40' };
       case 'CONTEXT_AMBIGUOUS':
         return { label: 'Context / Scope Ambiguous', classes: 'bg-yellow-500/20 text-yellow-300 border-yellow-500/40' };
       case 'CONFLICTING_EVIDENCE':
-        return { label: 'Conflicting Evidence', classes: 'bg-rose-500/20 text-rose-300 border-rose-500/40' };
+        return { label: 'Conflicting Evidence', classes: 'bg-[#FF5A6E]/25 text-[#141416] dark:text-[#FF5A6E] border-[#FF5A6E]/40' };
       case 'UNVERIFIED_SUPERLATIVE':
         return { label: 'Unverified Superlative', classes: 'bg-red-500/20 text-red-300 border-red-500/40' };
       case 'INSUFFICIENT_EVIDENCE':
@@ -121,8 +121,8 @@ export const PrismConflictBadge: React.FC<PrismConflictBadgeProps> = ({
           examRelevance === 'TEXTBOOK_CONVENTION' 
             ? 'bg-blue-500/20 text-blue-300 border-blue-500/40' 
             : examRelevance === 'SCIENTIFIC_FACT' 
-              ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-              : 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+              ? 'bg-[#22C997]/25 text-[#141416] dark:text-[#22C997] border-[#22C997]/40'
+              : 'bg-[#FFB703]/25 text-[#141416] dark:text-[#FFB703] border-[#FFB703]/40'
         }`}>
           <span>Exam: {examRelevance.replace('_', ' ')}</span>
         </span>

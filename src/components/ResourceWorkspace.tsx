@@ -87,7 +87,7 @@ export const ResourceWorkspace: React.FC<ResourceWorkspaceProps> = ({
               onClick={() => onNavigateToTab(sub.id)}
               className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium transition-colors shrink-0 cursor-pointer ${
                 isActive
-                  ? 'bg-indigo-600 text-white shadow-sm'
+                  ? 'clay-lavender shadow-sm'
                   : 'bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
               }`}
             >

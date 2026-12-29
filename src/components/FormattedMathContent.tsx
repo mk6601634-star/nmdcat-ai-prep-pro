@@ -43,7 +43,7 @@ function renderKatexSafe(tex: string, displayMode: boolean): string {
     KATEX_CACHE.set(cacheKey, rendered);
     return rendered;
   } catch {
-    return `<span class="font-mono text-emerald-300">${escapeHtml(tex)}</span>`;
+    return `<span class="font-mono text-[#141416] dark:text-[#22C997]">${escapeHtml(tex)}</span>`;
   }
 }
 
@@ -490,7 +490,7 @@ export const FormattedMathContent: React.FC<FormattedMathContentProps> = React.m
     const codeBlocks: string[] = [];
     text = text.replace(/```([\s\S]*?)```/g, (_, code) => {
       const idx = codeBlocks.length;
-      codeBlocks.push(`<pre class="bg-slate-950 p-3 rounded-xl border border-slate-800 font-mono text-xs overflow-x-auto text-emerald-300 my-2"><code>${escapeHtml(code.trim())}</code></pre>`);
+      codeBlocks.push(`<pre class="bg-slate-950 p-3 rounded-xl border border-slate-800 font-mono text-xs overflow-x-auto text-[#141416] dark:text-[#22C997] my-2"><code>${escapeHtml(code.trim())}</code></pre>`);
       return `@@CODE_BLOCK_${idx}@@`;
     });
 
@@ -589,7 +589,7 @@ export const FormattedMathContent: React.FC<FormattedMathContentProps> = React.m
         flushList();
         const headingText = line.replace(/^#{1,6}\s*/, '').trim();
         if (headingText) {
-          processedLines.push(`<h3 class="text-sm md:text-base font-bold text-emerald-400 mt-4 mb-1.5 tracking-tight flex items-center gap-1.5">${formatInline(headingText)}</h3>`);
+          processedLines.push(`<h3 class="text-sm md:text-base font-bold text-[#141416] dark:text-[#22C997] mt-4 mb-1.5 tracking-tight flex items-center gap-1.5">${formatInline(headingText)}</h3>`);
         }
         continue;
       }
@@ -598,7 +598,7 @@ export const FormattedMathContent: React.FC<FormattedMathContentProps> = React.m
       if (line.startsWith('>')) {
         flushList();
         const quoteText = line.replace(/^>\s*/, '').trim();
-        processedLines.push(`<div class="border-l-2 border-indigo-500 bg-indigo-500/10 px-3 py-2 rounded-r-xl my-2 text-slate-300 text-xs sm:text-sm italic">${formatInline(quoteText)}</div>`);
+        processedLines.push(`<div class="border-l-2 border-[#BCA7FF] bg-[#BCA7FF]/15 px-3 py-2 rounded-r-xl my-2 text-slate-300 text-xs sm:text-sm italic">${formatInline(quoteText)}</div>`);
         continue;
       }
 
@@ -681,7 +681,7 @@ function formatInline(str: string): string {
   let formatted = escapeHtml(str);
 
   // Triple asterisks: ***bold italic***
-  formatted = formatted.replace(/\*\*\*(.*?)\*\*\*/g, '<strong class="font-bold text-white"><em class="italic text-emerald-300">$1</em></strong>');
+  formatted = formatted.replace(/\*\*\*(.*?)\*\*\*/g, '<strong class="font-bold text-white"><em class="italic text-[#141416] dark:text-[#22C997]">$1</em></strong>');
 
   // Bold **text** and word-bounded __text__
   formatted = formatted.replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold text-white">$1</strong>');
@@ -695,7 +695,7 @@ function formatInline(str: string): string {
   formatted = formatted.replace(/~~(.*?)~~/g, '<del class="line-through text-slate-500">$1</del>');
 
   // Inline code `code`
-  formatted = formatted.replace(/`([^`]+)`/g, '<code class="bg-slate-950 text-emerald-300 px-1.5 py-0.5 rounded text-[11px] font-mono border border-slate-800">$1</code>');
+  formatted = formatted.replace(/`([^`]+)`/g, '<code class="bg-slate-950 text-[#141416] dark:text-[#22C997] px-1.5 py-0.5 rounded text-[11px] font-mono border border-slate-800">$1</code>');
 
   // Clean any remaining unclosed or stray markdown tokens (excluding @)
   formatted = formatted.replace(/(?<!\\)[#*`~]{2,}/g, '');

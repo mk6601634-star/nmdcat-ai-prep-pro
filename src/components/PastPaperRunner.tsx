@@ -188,7 +188,7 @@ export const PastPaperRunner: React.FC<PastPaperRunnerProps> = ({
       {/* Header Bar */}
       <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-emerald-400 font-bold text-xs uppercase tracking-wider mb-1">
+          <div className="flex items-center gap-2 text-[#141416] dark:text-[#22C997] font-bold text-xs uppercase tracking-wider mb-1">
             <ShieldCheck className="w-4 h-4" />
             <span>{paper.verificationStatus} &bull; {paper.year}</span>
           </div>
@@ -199,7 +199,7 @@ export const PastPaperRunner: React.FC<PastPaperRunnerProps> = ({
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="px-3.5 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono text-emerald-400 flex items-center gap-1.5">
+          <div className="px-3.5 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono text-[#141416] dark:text-[#22C997] flex items-center gap-1.5">
             <Clock className="w-3.5 h-3.5" />
             <span>{formatTimer(timeSpentSeconds)}</span>
           </div>
@@ -215,27 +215,27 @@ export const PastPaperRunner: React.FC<PastPaperRunnerProps> = ({
 
       {/* Results View */}
       {isSubmitted && results && (
-        <UiCard className="p-6 rounded-2xl bg-gradient-to-r from-emerald-950/60 via-slate-950 to-slate-950 border border-emerald-500/30 space-y-4">
-          <div className="flex items-center gap-2 text-emerald-400 font-bold text-xs uppercase">
+        <UiCard className="p-6 rounded-2xl bg-gradient-to-r from-emerald-950/60 via-slate-950 to-slate-950 border border-[#22C997]/30 space-y-4">
+          <div className="flex items-center gap-2 text-[#141416] dark:text-[#22C997] font-bold text-xs uppercase">
             <Award className="w-5 h-5" />
             <span>Paper Completion Summary</span>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
             <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
               <span className="text-xs text-slate-400 block">Score</span>
-              <span className="text-2xl font-black text-emerald-400">
+              <span className="text-2xl font-black text-[#141416] dark:text-[#22C997]">
                 {paper.hasAnswerKey ? `${results.correct} / ${questions.length}` : `${Object.keys(userAnswers).length} Attempted`}
               </span>
             </div>
             <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
               <span className="text-xs text-slate-400 block">Accuracy</span>
-              <span className="text-2xl font-black text-cyan-300">
+              <span className="text-2xl font-black text-[#141416] dark:text-[#22C997]">
                 {paper.hasAnswerKey ? `${results.percentage}%` : 'N/A (No Key)'}
               </span>
             </div>
             <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
               <span className="text-xs text-slate-400 block">Time Spent</span>
-              <span className="text-2xl font-black text-amber-300">{formatTimer(timeSpentSeconds)}</span>
+              <span className="text-2xl font-black text-[#141416] dark:text-[#FFB703]">{formatTimer(timeSpentSeconds)}</span>
             </div>
             <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
               <span className="text-xs text-slate-400 block">Answer Key</span>
@@ -256,7 +256,7 @@ export const PastPaperRunner: React.FC<PastPaperRunnerProps> = ({
               {/* Question Header */}
               <div className="flex items-center justify-between pb-3 border-b border-slate-800">
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-400 font-bold text-xs border border-emerald-500/20">
+                  <span className="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-[#141416] dark:text-[#22C997] font-bold text-xs border border-[#22C997]/20">
                     Question {currentQ.originalQuestionNumber} of {questions.length}
                   </span>
                   {currentQ.subject && (
@@ -268,7 +268,7 @@ export const PastPaperRunner: React.FC<PastPaperRunnerProps> = ({
                   onClick={() => toggleFlag(currentIndex)}
                   className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold transition-all ${
                     flaggedQuestions[currentIndex]
-                      ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30'
+                      ? 'bg-amber-500/20 text-[#141416] dark:text-[#FFB703] border border-[#FFB703]/30'
                       : 'bg-slate-950 text-slate-400 hover:text-slate-200 border border-slate-800'
                   }`}
                 >
@@ -290,14 +290,14 @@ export const PastPaperRunner: React.FC<PastPaperRunnerProps> = ({
 
                   if (isSubmitted) {
                     if (currentQ.hasOfficialAnswer && currentQ.correctAnswer === oIdx) {
-                      optStyle = 'bg-emerald-500/20 border-emerald-500 text-emerald-300 font-semibold';
+                      optStyle = 'bg-emerald-500/20 border-[#22C997] text-[#141416] dark:text-[#22C997] font-semibold';
                     } else if (isSelected && currentQ.hasOfficialAnswer && currentQ.correctAnswer !== oIdx) {
-                      optStyle = 'bg-rose-500/20 border-rose-500 text-rose-300';
+                      optStyle = 'bg-rose-500/20 border-[#FF5A6E] text-[#FF5A6E]';
                     } else if (isSelected) {
-                      optStyle = 'bg-indigo-500/20 border-indigo-500 text-indigo-300';
+                      optStyle = 'bg-[#BCA7FF]/20 border-[#BCA7FF] text-[#141416] dark:text-[#BCA7FF]';
                     }
                   } else if (isSelected) {
-                    optStyle = 'bg-emerald-500/20 border-emerald-500 text-emerald-300 font-semibold shadow-md shadow-emerald-500/10';
+                    optStyle = 'bg-emerald-500/20 border-[#22C997] text-[#141416] dark:text-[#22C997] font-semibold shadow-md shadow-emerald-500/10';
                   }
 
                   return (
@@ -321,7 +321,7 @@ export const PastPaperRunner: React.FC<PastPaperRunnerProps> = ({
               {/* Explanation (if submitted & available) */}
               {isSubmitted && currentQ.explanation && (
                 <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300 space-y-1">
-                  <span className="font-bold text-emerald-400 block">Examiner / Source Note:</span>
+                  <span className="font-bold text-[#141416] dark:text-[#22C997] block">Examiner / Source Note:</span>
                   <p>{currentQ.explanation}</p>
                 </div>
               )}
@@ -340,7 +340,7 @@ export const PastPaperRunner: React.FC<PastPaperRunnerProps> = ({
                 {currentIndex < questions.length - 1 ? (
                   <button
                     onClick={() => setCurrentIndex(prev => prev + 1)}
-                    className="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 shadow-md shadow-emerald-500/10"
+                    className="px-5 py-2 rounded-xl clay-mint font-bold text-xs flex items-center gap-1.5 shadow-md shadow-emerald-500/10"
                   >
                     <span>Next</span>
                     <ArrowRight className="w-4 h-4" />
@@ -349,7 +349,7 @@ export const PastPaperRunner: React.FC<PastPaperRunnerProps> = ({
                   !isSubmitted && (
                     <button
                       onClick={handleSubmitPaper}
-                      className="px-6 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-emerald-500/20"
+                      className="px-6 py-2 rounded-xl clay-mint font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-emerald-500/20"
                     >
                       <CheckCircle2 className="w-4 h-4" />
                       <span>Submit Authentic Paper</span>
@@ -383,12 +383,12 @@ export const PastPaperRunner: React.FC<PastPaperRunnerProps> = ({
                 cellStyle = 'bg-emerald-500 text-slate-950 font-bold border-emerald-400 shadow-md shadow-emerald-500/20';
               } else if (isSubmitted && q.hasOfficialAnswer && q.correctAnswer !== null) {
                 if (userAnswers[idx] === q.correctAnswer) {
-                  cellStyle = 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40 font-semibold';
+                  cellStyle = 'bg-emerald-500/20 text-[#141416] dark:text-[#22C997] border-[#22C997]/40 font-semibold';
                 } else if (userAnswers[idx] !== undefined) {
-                  cellStyle = 'bg-rose-500/20 text-rose-400 border-rose-500/40';
+                  cellStyle = 'bg-rose-500/20 text-[#FF5A6E] border-[#FF5A6E]/40';
                 }
               } else if (isAnswered) {
-                cellStyle = 'bg-slate-800 text-emerald-300 border-slate-700 font-semibold';
+                cellStyle = 'bg-slate-800 text-[#141416] dark:text-[#22C997] border-slate-700 font-semibold';
               }
 
               return (
@@ -409,7 +409,7 @@ export const PastPaperRunner: React.FC<PastPaperRunnerProps> = ({
           {!isSubmitted && (
             <button
               onClick={handleSubmitPaper}
-              className="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-400 border border-emerald-500/30 font-bold text-xs flex items-center justify-center gap-2 mt-4"
+              className="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-[#141416] dark:text-[#22C997] border border-[#22C997]/30 font-bold text-xs flex items-center justify-center gap-2 mt-4"
             >
               <CheckCircle2 className="w-4 h-4" />
               <span>Finish & Submit</span>

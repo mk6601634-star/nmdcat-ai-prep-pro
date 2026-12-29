@@ -104,7 +104,7 @@ export const PracticeWorkspace: React.FC<PracticeWorkspaceProps> = ({
               onClick={() => onNavigateToTab(sub.id)}
               className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium transition-colors shrink-0 cursor-pointer ${
                 isActive
-                  ? 'bg-indigo-600 text-white shadow-sm'
+                  ? 'clay-lavender shadow-sm'
                   : 'bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
               }`}
             >
@@ -127,7 +127,7 @@ export const PracticeWorkspace: React.FC<PracticeWorkspaceProps> = ({
             initialTopic={drillTopic}
           />
           <div className="pt-2">
-            <button onClick={() => setShowTopicBuilder(true)} className="px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs shadow-md shadow-cyan-500/10">
+            <button onClick={() => setShowTopicBuilder(true)} className="px-4 py-2.5 rounded-xl bg-[#22C997] hover:bg-[#22C997]/20 text-slate-950 font-bold text-xs shadow-md shadow-[#22C997]">
               Start Topic Quiz
             </button>
           </div>
@@ -194,9 +194,9 @@ export const PracticeWorkspace: React.FC<PracticeWorkspaceProps> = ({
           ) : (
             <div className="space-y-6">
               {/* Header Banner */}
-              <div className="p-6 rounded-2xl bg-gradient-to-r from-emerald-950/40 via-slate-900 to-slate-950 border border-emerald-500/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+              <div className="p-6 rounded-2xl bg-gradient-to-r from-emerald-950/40 via-slate-900 to-slate-950 border border-[#22C997]/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                 <div className="space-y-2">
-                  <div className="flex items-center gap-2 text-emerald-400 font-bold text-xs uppercase tracking-wider">
+                  <div className="flex items-center gap-2 text-[#141416] dark:text-[#22C997] font-bold text-xs uppercase tracking-wider">
                     <FileCheck className="w-4 h-4" />
                     <span>Official Past Papers Vault</span>
                   </div>
@@ -210,7 +210,7 @@ export const PracticeWorkspace: React.FC<PracticeWorkspaceProps> = ({
               {/* State A: Zero Published Papers */}
               {pastPapers.length === 0 ? (
                 <div className="p-12 rounded-3xl bg-slate-900/60 border border-slate-800 text-center max-w-xl mx-auto space-y-4">
-                  <div className="w-16 h-16 rounded-2xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mx-auto border border-emerald-500/20">
+                  <div className="w-16 h-16 rounded-2xl bg-emerald-500/10 text-[#141416] dark:text-[#22C997] flex items-center justify-center mx-auto border border-[#22C997]/20">
                     <FileText className="w-8 h-8" />
                   </div>
                   <div className="space-y-1.5">
@@ -226,11 +226,11 @@ export const PracticeWorkspace: React.FC<PracticeWorkspaceProps> = ({
                   {pastPapers.map((paper) => (
                     <div
                       key={paper.id}
-                      className="p-5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-emerald-500/40 transition-all space-y-3 flex flex-col justify-between"
+                      className="p-5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-[#22C997]/40 transition-all space-y-3 flex flex-col justify-between"
                     >
                       <div className="space-y-2">
                         <div className="flex items-center justify-between">
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-500/30">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#141416] dark:text-[#22C997] bg-emerald-950/60 px-2 py-0.5 rounded border border-[#22C997]/30">
                             {paper.examName || 'NMDCAT'} Official
                           </span>
                           <span className="text-xs text-white font-mono font-bold">
@@ -242,7 +242,7 @@ export const PracticeWorkspace: React.FC<PracticeWorkspaceProps> = ({
                         
                         <div className="space-y-1 text-xs text-slate-400">
                           <p className="flex items-center gap-1.5">
-                            <span className="text-emerald-400 font-bold">{paper.questionCount}</span> Questions (Original Sequence)
+                            <span className="text-[#141416] dark:text-[#22C997] font-bold">{paper.questionCount}</span> Questions (Original Sequence)
                           </p>
                           {paper.conductingBody && (
                             <p className="text-[11px] text-slate-500 truncate">
@@ -251,7 +251,7 @@ export const PracticeWorkspace: React.FC<PracticeWorkspaceProps> = ({
                             </p>
                           )}
                           <p className="text-[11px]">
-                            Answer Key: <strong className={paper.hasAnswerKey ? 'text-emerald-400' : 'text-amber-400'}>{paper.hasAnswerKey ? 'Verified Official Key' : 'Under Review'}</strong>
+                            Answer Key: <strong className={paper.hasAnswerKey ? 'text-[#141416] dark:text-[#22C997]' : 'text-[#141416] dark:text-[#FFB703]'}>{paper.hasAnswerKey ? 'Verified Official Key' : 'Under Review'}</strong>
                           </p>
                         </div>
                       </div>
@@ -259,7 +259,7 @@ export const PracticeWorkspace: React.FC<PracticeWorkspaceProps> = ({
                       <div className="pt-3 border-t border-slate-800/80 flex items-center gap-2">
                         <button
                           onClick={() => setActiveRunningPaper(paper)}
-                          className="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 transition-colors shadow-md shadow-emerald-500/10 cursor-pointer"
+                          className="flex-1 py-2.5 rounded-xl clay-mint font-bold text-xs flex items-center justify-center gap-2 transition-colors shadow-md shadow-emerald-500/10 cursor-pointer"
                         >
                           <span>Solve Official Paper</span>
                           <ArrowRight className="w-4 h-4" />
@@ -276,8 +276,8 @@ export const PracticeWorkspace: React.FC<PracticeWorkspaceProps> = ({
 
       {activeSubTab === 'challenge_mode' && (
         <div className="space-y-6">
-          <div className="p-6 rounded-2xl bg-gradient-to-r from-rose-950/40 via-slate-900 to-slate-900 border border-rose-500/30 space-y-3">
-            <div className="flex items-center gap-2 text-rose-400 font-bold text-xs uppercase tracking-wider">
+          <div className="p-6 rounded-2xl bg-gradient-to-r from-rose-950/40 via-slate-900 to-slate-900 border border-[#FF5A6E]/30 space-y-3">
+            <div className="flex items-center gap-2 text-[#FF5A6E] font-bold text-xs uppercase tracking-wider">
               <Flame className="w-4 h-4 animate-pulse" />
               <span>Speed Sprint Challenge Mode</span>
             </div>
@@ -288,7 +288,7 @@ export const PracticeWorkspace: React.FC<PracticeWorkspaceProps> = ({
           </div>
 
           <div className="p-8 rounded-2xl bg-slate-900 border border-slate-800 text-center max-w-xl mx-auto space-y-4">
-            <div className="w-16 h-16 rounded-2xl bg-rose-500/10 text-rose-400 flex items-center justify-center mx-auto border border-rose-500/20">
+            <div className="w-16 h-16 rounded-2xl bg-rose-500/10 text-[#FF5A6E] flex items-center justify-center mx-auto border border-[#FF5A6E]/20">
               <Flame className="w-8 h-8 animate-bounce" />
             </div>
             <h3 className="text-lg font-bold text-slate-100">Daily Speed Challenge</h3>

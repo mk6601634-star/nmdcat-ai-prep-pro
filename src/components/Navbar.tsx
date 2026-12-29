@@ -73,7 +73,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, daysRem
             <div>
               <div className="flex flex-col gap-0 leading-tight">
                 <span className="text-[10px] uppercase tracking-[0.32em] text-slate-400">Mehran's</span>
-                <span className="font-bold text-lg tracking-tight text-white group-hover:text-emerald-400 transition-colors">
+                <span className="font-bold text-lg tracking-tight text-white group-hover:text-[#141416] dark:text-[#22C997] transition-colors">
                   NMDCAT Pro
                 </span>
               </div>
@@ -83,9 +83,9 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, daysRem
 
           {/* Exam Countdown Badge */}
           <div className="flex items-center gap-2 bg-slate-800/80 px-3.5 py-1.5 rounded-full border border-slate-700/60 shadow-inner">
-            <Timer className="w-4 h-4 text-emerald-400 animate-pulse" />
+            <Timer className="w-4 h-4 text-[#141416] dark:text-[#22C997] animate-pulse" />
             <span className="text-xs font-medium text-slate-300">
-              NMDCAT in <span className="font-bold text-emerald-400">{daysRemaining}</span> Days
+              NMDCAT in <span className="font-bold text-[#141416] dark:text-[#22C997]">{daysRemaining}</span> Days
             </span>
           </div>
         </div>
@@ -112,8 +112,8 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, daysRem
                     isActive 
                       ? 'bg-slate-950/20 text-slate-950' 
                       : item.badge === 'AI' 
-                        ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/30' 
-                        : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
+                        ? 'bg-[#BCA7FF]/25 text-[#141416] dark:text-[#BCA7FF] border border-[#BCA7FF]/30' 
+                        : 'bg-[#FFB703]/25 text-[#141416] dark:text-[#FFB703] border border-[#FFB703]/30'
                   }`}>
                     {item.badge}
                   </span>

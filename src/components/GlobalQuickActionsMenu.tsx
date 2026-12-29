@@ -23,7 +23,7 @@ export const GlobalQuickActionsMenu: React.FC<GlobalQuickActionsMenuProps> = ({
             }}
             className="w-full min-h-[40px] px-3 py-2 rounded-lg hover:bg-black/[0.04] dark:hover:bg-white/[0.05] text-left text-xs font-medium text-[#111113] dark:text-[#F5F5F7] flex items-center gap-2.5 transition-colors duration-150 cursor-pointer"
           >
-            <BookMarked className="w-4 h-4 text-[#059669] dark:text-[#10B981] shrink-0" strokeWidth={1.5} />
+            <BookMarked className="w-4 h-4 text-[#22C997] dark:text-[#22C997] shrink-0" strokeWidth={1.5} />
             <span>Update Book Page</span>
           </button>
 
@@ -42,7 +42,7 @@ export const GlobalQuickActionsMenu: React.FC<GlobalQuickActionsMenuProps> = ({
             }}
             className="w-full min-h-[40px] px-3 py-2 rounded-lg hover:bg-black/[0.04] dark:hover:bg-white/[0.05] text-left text-xs font-medium text-[#111113] dark:text-[#F5F5F7] flex items-center gap-2.5 transition-colors duration-150 cursor-pointer"
           >
-            <FileQuestion className="w-4 h-4 text-[#059669] dark:text-[#10B981] shrink-0" strokeWidth={1.5} />
+            <FileQuestion className="w-4 h-4 text-[#22C997] dark:text-[#22C997] shrink-0" strokeWidth={1.5} />
             <span>5-MCQ Quick Check</span>
           </button>
         </div>

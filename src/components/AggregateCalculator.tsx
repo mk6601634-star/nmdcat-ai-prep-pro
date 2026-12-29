@@ -28,7 +28,7 @@ export const AggregateCalculator: React.FC = () => {
     <div className="space-y-6">
       {/* Header Banner */}
       <div className="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 shadow-md">
-        <div className="flex items-center gap-2 text-indigo-400 text-xs font-semibold mb-1">
+        <div className="flex items-center gap-2 text-[#141416] dark:text-[#BCA7FF] text-xs font-semibold mb-1">
           <Calculator className="w-4 h-4" />
           <span>PMDC Official 10-40-50 Merit Formula</span>
         </div>
@@ -51,7 +51,7 @@ export const AggregateCalculator: React.FC = () => {
           <div className="space-y-2">
             <label className="text-xs font-semibold text-slate-300 flex justify-between">
               <span>SSC / Matriculation (10% Weightage)</span>
-              <span className="text-indigo-400 font-bold">{matricPct.toFixed(2)}%</span>
+              <span className="text-[#141416] dark:text-[#BCA7FF] font-bold">{matricPct.toFixed(2)}%</span>
             </label>
             <div className="grid grid-cols-2 gap-2">
               <div>
@@ -60,7 +60,7 @@ export const AggregateCalculator: React.FC = () => {
                   type="number"
                   value={matricObtained}
                   onChange={(e) => setMatricObtained(Number(e.target.value))}
-                  className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-xs text-slate-100 focus:outline-none focus:border-indigo-500"
+                  className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-xs text-slate-100 focus:outline-none focus:border-[#BCA7FF]"
                 />
               </div>
               <div>
@@ -69,7 +69,7 @@ export const AggregateCalculator: React.FC = () => {
                   type="number"
                   value={matricTotal}
                   onChange={(e) => setMatricTotal(Number(e.target.value))}
-                  className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-xs text-slate-100 focus:outline-none focus:border-indigo-500"
+                  className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-xs text-slate-100 focus:outline-none focus:border-[#BCA7FF]"
                 />
               </div>
             </div>
@@ -79,7 +79,7 @@ export const AggregateCalculator: React.FC = () => {
           <div className="space-y-2">
             <label className="text-xs font-semibold text-slate-300 flex justify-between">
               <span>HSSC / FSc Pre-Medical (40% Weightage)</span>
-              <span className="text-indigo-400 font-bold">{fscPct.toFixed(2)}%</span>
+              <span className="text-[#141416] dark:text-[#BCA7FF] font-bold">{fscPct.toFixed(2)}%</span>
             </label>
             <div className="grid grid-cols-2 gap-2">
               <div>
@@ -88,7 +88,7 @@ export const AggregateCalculator: React.FC = () => {
                   type="number"
                   value={fscObtained}
                   onChange={(e) => setFscObtained(Number(e.target.value))}
-                  className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-xs text-slate-100 focus:outline-none focus:border-indigo-500"
+                  className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-xs text-slate-100 focus:outline-none focus:border-[#BCA7FF]"
                 />
               </div>
               <div>
@@ -97,7 +97,7 @@ export const AggregateCalculator: React.FC = () => {
                   type="number"
                   value={fscTotal}
                   onChange={(e) => setFscTotal(Number(e.target.value))}
-                  className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-xs text-slate-100 focus:outline-none focus:border-indigo-500"
+                  className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-xs text-slate-100 focus:outline-none focus:border-[#BCA7FF]"
                 />
               </div>
             </div>
@@ -107,7 +107,7 @@ export const AggregateCalculator: React.FC = () => {
           <div className="space-y-2">
             <label className="text-xs font-semibold text-slate-300 flex justify-between">
               <span>Expected / Actual NMDCAT (50% Weightage)</span>
-              <span className="text-indigo-400 font-bold">{nmdcatPct.toFixed(2)}%</span>
+              <span className="text-[#141416] dark:text-[#BCA7FF] font-bold">{nmdcatPct.toFixed(2)}%</span>
             </label>
             <div className="grid grid-cols-2 gap-2">
               <div>
@@ -116,7 +116,7 @@ export const AggregateCalculator: React.FC = () => {
                   type="number"
                   value={nmdcatScore}
                   onChange={(e) => setNmdcatScore(Number(e.target.value))}
-                  className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-xs text-slate-100 focus:outline-none focus:border-indigo-500"
+                  className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-xs text-slate-100 focus:outline-none focus:border-[#BCA7FF]"
                 />
               </div>
               <div>
@@ -125,16 +125,16 @@ export const AggregateCalculator: React.FC = () => {
                   type="number"
                   value={nmdcatTotal}
                   onChange={(e) => setNmdcatTotal(Number(e.target.value))}
-                  className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-xs text-slate-100 focus:outline-none focus:border-indigo-500"
+                  className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-xs text-slate-100 focus:outline-none focus:border-[#BCA7FF]"
                 />
               </div>
             </div>
           </div>
 
           {/* Final Result Card */}
-          <div className="bg-gradient-to-tr from-indigo-950 via-slate-900 to-slate-900 p-5 rounded-xl border border-indigo-500/30 text-center space-y-1">
-            <span className="text-xs font-bold text-indigo-300 uppercase tracking-wider">Total Merit Aggregate</span>
-            <div className="text-4xl font-black text-emerald-400">{totalAggregate.toFixed(3)}%</div>
+          <div className="bg-gradient-to-tr from-[#BCA7FF] via-slate-900 to-slate-900 p-5 rounded-xl border border-[#BCA7FF]/30 text-center space-y-1">
+            <span className="text-xs font-bold text-[#141416] dark:text-[#BCA7FF] uppercase tracking-wider">Total Merit Aggregate</span>
+            <div className="text-4xl font-black text-[#141416] dark:text-[#22C997]">{totalAggregate.toFixed(3)}%</div>
             <p className="text-[11px] text-slate-400">Formula: (Matric*10%) + (FSc*40%) + (NMDCAT*50%)</p>
           </div>
         </div>
@@ -144,7 +144,7 @@ export const AggregateCalculator: React.FC = () => {
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
             <div>
               <h2 className="text-base font-bold text-white flex items-center gap-2">
-                <Building2 className="w-5 h-5 text-emerald-400" />
+                <Building2 className="w-5 h-5 text-[#141416] dark:text-[#22C997]" />
                 Medical College Eligibility Matcher
               </h2>
               <p className="text-xs text-slate-400">Comparing your aggregate ({totalAggregate.toFixed(2)}%) with last year cutoffs</p>
@@ -170,14 +170,14 @@ export const AggregateCalculator: React.FC = () => {
             {filteredColleges.map((college, idx) => {
               const diff = totalAggregate - college.lastYearAggregate;
               let chanceTag = 'Safe Admission Chance';
-              let badgeStyle = 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
+              let badgeStyle = 'bg-[#22C997]/25 text-[#141416] dark:text-[#22C997] border-[#22C997]/40';
 
               if (diff < -2) {
                 chanceTag = 'High Target / Reach';
-                badgeStyle = 'bg-rose-500/20 text-rose-300 border-rose-500/40';
+                badgeStyle = 'bg-[#FF5A6E]/25 text-[#141416] dark:text-[#FF5A6E] border-[#FF5A6E]/40';
               } else if (diff < 0) {
                 chanceTag = 'Competitive Borderline';
-                badgeStyle = 'bg-amber-500/20 text-amber-300 border-amber-500/40';
+                badgeStyle = 'bg-[#FFB703]/25 text-[#141416] dark:text-[#FFB703] border-[#FFB703]/40';
               }
 
               return (

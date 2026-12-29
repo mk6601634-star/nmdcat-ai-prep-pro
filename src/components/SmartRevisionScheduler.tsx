@@ -264,7 +264,7 @@ export const SmartRevisionScheduler: React.FC<SmartRevisionSchedulerProps> = ({
       {/* Navigation Banner */}
       <div className="bg-slate-900/90 p-6 rounded-2xl border border-slate-800 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-indigo-400 text-xs font-semibold mb-1">
+          <div className="flex items-center gap-2 text-[#141416] dark:text-[#BCA7FF] text-xs font-semibold mb-1">
             <Brain className="w-4 h-4" />
             <span>Spaced Repetition & Ebbinghaus Memory Engine</span>
           </div>
@@ -281,7 +281,7 @@ export const SmartRevisionScheduler: React.FC<SmartRevisionSchedulerProps> = ({
           <button
             onClick={() => setActiveSubTab('scheduler')}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-              activeSubTab === 'scheduler' ? 'bg-indigo-500 text-slate-950 shadow-md' : 'text-slate-400 hover:text-slate-200'
+              activeSubTab === 'scheduler' ? 'clay-lavender shadow-md' : 'text-slate-400 hover:text-slate-200'
             }`}
           >
             Smart Timetable
@@ -289,7 +289,7 @@ export const SmartRevisionScheduler: React.FC<SmartRevisionSchedulerProps> = ({
           <button
             onClick={() => setActiveSubTab('srs_deck')}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-              activeSubTab === 'srs_deck' ? 'bg-indigo-500 text-slate-950 shadow-md' : 'text-slate-400 hover:text-slate-200'
+              activeSubTab === 'srs_deck' ? 'clay-lavender shadow-md' : 'text-slate-400 hover:text-slate-200'
             }`}
           >
             SRS Flashcards ({filteredCards.length})
@@ -305,7 +305,7 @@ export const SmartRevisionScheduler: React.FC<SmartRevisionSchedulerProps> = ({
           <button
             onClick={() => setActiveSubTab('custom_creator')}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-              activeSubTab === 'custom_creator' ? 'bg-indigo-500 text-slate-950 shadow-md' : 'text-slate-400 hover:text-slate-200'
+              activeSubTab === 'custom_creator' ? 'clay-lavender shadow-md' : 'text-slate-400 hover:text-slate-200'
             }`}
           >
             Card Creator & AI
@@ -321,12 +321,12 @@ export const SmartRevisionScheduler: React.FC<SmartRevisionSchedulerProps> = ({
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-base font-bold text-white flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-amber-400" />
+                  <Clock className="w-4 h-4 text-[#141416] dark:text-[#FFB703]" />
                   <span>Revision Priority Queue (Ebbinghaus Decay)</span>
                 </h3>
                 <p className="text-xs text-slate-400">Ranked automatically by retention decay risk & PMDC weightage.</p>
               </div>
-              <span className="text-[11px] bg-amber-500/10 text-amber-400 border border-amber-500/30 px-2.5 py-1 rounded-full font-bold">
+              <span className="text-[11px] bg-amber-500/10 text-[#141416] dark:text-[#FFB703] border border-[#FFB703]/30 px-2.5 py-1 rounded-full font-bold">
                 5 Topics Overdue
               </span>
             </div>
@@ -344,7 +344,7 @@ export const SmartRevisionScheduler: React.FC<SmartRevisionSchedulerProps> = ({
                     <div className="flex items-center gap-3 text-[11px] text-slate-400">
                       <span>Studied {item.daysAgo} days ago</span>
                       <span>&bull;</span>
-                      <span className="text-amber-400 font-semibold">{item.yield} Yield</span>
+                      <span className="text-[#141416] dark:text-[#FFB703] font-semibold">{item.yield} Yield</span>
                     </div>
                   </div>
 
@@ -352,7 +352,7 @@ export const SmartRevisionScheduler: React.FC<SmartRevisionSchedulerProps> = ({
                   <div className="w-full sm:w-48 space-y-1">
                     <div className="flex justify-between text-[10px]">
                       <span className="text-slate-400">Retention</span>
-                      <span className={item.decayScore < 50 ? 'text-rose-400 font-bold' : 'text-emerald-400 font-bold'}>
+                      <span className={item.decayScore < 50 ? 'text-[#FF5A6E] font-bold' : 'text-[#141416] dark:text-[#22C997] font-bold'}>
                         {item.decayScore}%
                       </span>
                     </div>
@@ -362,12 +362,12 @@ export const SmartRevisionScheduler: React.FC<SmartRevisionSchedulerProps> = ({
                         style={{ width: `${item.decayScore}%` }}
                       />
                     </div>
-                    <span className="text-[10px] text-rose-300 italic">{item.status}</span>
+                    <span className="text-[10px] text-[#FF5A6E] italic">{item.status}</span>
                   </div>
 
                   <button
                     onClick={() => onStartDrill?.(item.subject)}
-                    className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-semibold flex items-center gap-1 shrink-0"
+                    className="px-3 py-1.5 clay-pill-marigold rounded-lg text-xs font-semibold flex items-center gap-1 shrink-0"
                   >
                     <span>Revise Now</span>
                     <ArrowRight className="w-3 h-3" />
@@ -380,11 +380,11 @@ export const SmartRevisionScheduler: React.FC<SmartRevisionSchedulerProps> = ({
           {/* Right Col: Forgetting Curve Predictor */}
           <div className="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 space-y-4">
             <h3 className="text-base font-bold text-white flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-indigo-400" />
+              <Sparkles className="w-4 h-4 text-[#141416] dark:text-[#BCA7FF]" />
               <span>Scientific Memory Predictor</span>
             </h3>
 
-            <div className="p-4 bg-indigo-950/30 rounded-xl border border-indigo-500/20 text-xs text-indigo-200 leading-relaxed">
+            <div className="p-4 bg-[#BCA7FF]/12 rounded-xl border border-[#BCA7FF]/20 text-xs text-[#141416] dark:text-[#BCA7FF] leading-relaxed">
               <strong>Ebbinghaus Forgetting Model:</strong> Without active revision, 60% of new medical terminology and formulas are forgotten within 48 hours.
             </div>
 
@@ -392,7 +392,7 @@ export const SmartRevisionScheduler: React.FC<SmartRevisionSchedulerProps> = ({
               <div className="bg-slate-950 p-3 rounded-xl border border-slate-800 space-y-1">
                 <div className="flex justify-between text-xs">
                   <span className="text-slate-300 font-medium">Day 1 Recall</span>
-                  <span className="text-emerald-400 font-bold">100%</span>
+                  <span className="text-[#141416] dark:text-[#22C997] font-bold">100%</span>
                 </div>
                 <p className="text-[11px] text-slate-500">Immediate after first reading.</p>
               </div>
@@ -400,7 +400,7 @@ export const SmartRevisionScheduler: React.FC<SmartRevisionSchedulerProps> = ({
               <div className="bg-slate-950 p-3 rounded-xl border border-slate-800 space-y-1">
                 <div className="flex justify-between text-xs">
                   <span className="text-slate-300 font-medium">Day 3 Drop</span>
-                  <span className="text-amber-400 font-bold">55%</span>
+                  <span className="text-[#141416] dark:text-[#FFB703] font-bold">55%</span>
                 </div>
                 <p className="text-[11px] text-slate-500">First Spaced Repetition Trigger.</p>
               </div>
@@ -408,7 +408,7 @@ export const SmartRevisionScheduler: React.FC<SmartRevisionSchedulerProps> = ({
               <div className="bg-slate-950 p-3 rounded-xl border border-slate-800 space-y-1">
                 <div className="flex justify-between text-xs">
                   <span className="text-slate-300 font-medium">Day 7 Consolidated</span>
-                  <span className="text-indigo-400 font-bold">88%</span>
+                  <span className="text-[#141416] dark:text-[#BCA7FF] font-bold">88%</span>
                 </div>
                 <p className="text-[11px] text-slate-500">Long-term memory transfer achieved.</p>
               </div>
@@ -434,7 +434,7 @@ export const SmartRevisionScheduler: React.FC<SmartRevisionSchedulerProps> = ({
                 }}
                 className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
                   selectedSubject === sub
-                    ? 'bg-indigo-500 text-slate-950 shadow-md'
+                    ? 'clay-lavender shadow-md'
                     : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
                 }`}
               >
@@ -447,16 +447,16 @@ export const SmartRevisionScheduler: React.FC<SmartRevisionSchedulerProps> = ({
             <div className="space-y-4">
               {/* Card Badge */}
               <div className="flex items-center justify-between text-xs text-slate-400">
-                <span className="font-bold text-amber-400 uppercase tracking-wider">{currentCard.cardType || 'standard'} CARD</span>
+                <span className="font-bold text-[#141416] dark:text-[#FFB703] uppercase tracking-wider">{currentCard.cardType || 'standard'} CARD</span>
                 <span>Card {currentCardIndex + 1} of {filteredCards.length}</span>
               </div>
 
               {/* Card Container */}
               <div 
-                className="min-h-[300px] bg-slate-900/90 p-8 rounded-3xl border border-slate-800 shadow-2xl flex flex-col justify-between relative text-center border-indigo-500/20"
+                className="min-h-[300px] bg-slate-900/90 p-8 rounded-3xl border border-slate-800 shadow-2xl flex flex-col justify-between relative text-center border-[#BCA7FF]/20"
               >
                 {/* Topic Header */}
-                <div className="text-xs text-indigo-300 font-semibold">{currentCard.topic}</div>
+                <div className="text-xs text-[#141416] dark:text-[#BCA7FF] font-semibold">{currentCard.topic}</div>
 
                 {/* Card Main Body */}
                 <div className="my-auto py-6 space-y-4">
@@ -468,11 +468,11 @@ export const SmartRevisionScheduler: React.FC<SmartRevisionSchedulerProps> = ({
                       </h3>
                     ) : (
                       <div className="space-y-3">
-                        <div className="text-base text-emerald-300 font-semibold leading-relaxed">
+                        <div className="text-base text-[#141416] dark:text-[#22C997] font-semibold leading-relaxed">
                           <FormattedMathContent content={currentCard.back} />
                         </div>
                         {currentCard.mnemonic && (
-                          <div className="text-xs text-amber-400 bg-amber-500/10 p-2.5 rounded-xl border border-amber-500/20">
+                          <div className="text-xs text-[#141416] dark:text-[#FFB703] bg-amber-500/10 p-2.5 rounded-xl border border-[#FFB703]/20">
                             💡 Mnemonic: <FormattedMathContent content={currentCard.mnemonic} className="inline" />
                           </div>
                         )}
@@ -486,9 +486,9 @@ export const SmartRevisionScheduler: React.FC<SmartRevisionSchedulerProps> = ({
                       <div className="text-base text-white font-medium">
                         {currentCard.clozeSentence ? (
                           isFlipped ? (
-                            <span dangerouslySetInnerHTML={{ __html: currentCard.clozeSentence.replace(/\[(.*?)\]/g, '<strong class="text-emerald-400 bg-emerald-950/80 px-2 py-0.5 rounded border border-emerald-500/40">$1</strong>') }} />
+                            <span dangerouslySetInnerHTML={{ __html: currentCard.clozeSentence.replace(/\[(.*?)\]/g, '<strong class="text-[#141416] dark:text-[#22C997] bg-emerald-950/80 px-2 py-0.5 rounded border border-[#22C997]/40">$1</strong>') }} />
                           ) : (
-                            <span dangerouslySetInnerHTML={{ __html: currentCard.clozeSentence.replace(/\[(.*?)\]/g, '<span class="bg-indigo-950 text-indigo-300 border border-indigo-500 px-3 py-1 rounded font-mono">______</span>') }} />
+                            <span dangerouslySetInnerHTML={{ __html: currentCard.clozeSentence.replace(/\[(.*?)\]/g, '<span class="bg-[#BCA7FF]/20 text-[#141416] dark:text-[#BCA7FF] border border-[#BCA7FF] px-3 py-1 rounded font-mono">______</span>') }} />
                           )
                         ) : <FormattedMathContent content={currentCard.front} />}
                       </div>
@@ -500,11 +500,11 @@ export const SmartRevisionScheduler: React.FC<SmartRevisionSchedulerProps> = ({
                             placeholder="Type hidden term..."
                             value={userClozeInput}
                             onChange={(e) => setUserClozeInput(e.target.value)}
-                            className="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500"
+                            className="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#BCA7FF]"
                           />
                           <button
                             onClick={() => setIsFlipped(true)}
-                            className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold"
+                            className="px-4 py-2 clay-pill-marigold rounded-xl text-xs font-bold"
                           >
                             Check
                           </button>
@@ -517,7 +517,7 @@ export const SmartRevisionScheduler: React.FC<SmartRevisionSchedulerProps> = ({
                   {currentCard.cardType === 'reverse' && (
                     !isFlipped ? (
                       <div className="space-y-2">
-                        <span className="text-[10px] bg-emerald-500/10 text-emerald-400 px-2.5 py-1 rounded-full border border-emerald-500/30">
+                        <span className="text-[10px] bg-emerald-500/10 text-[#141416] dark:text-[#22C997] px-2.5 py-1 rounded-full border border-[#22C997]/30">
                           Definition Recall &bull; What term is described?
                         </span>
                         <div className="text-base text-slate-200 leading-relaxed font-serif italic">
@@ -526,7 +526,7 @@ export const SmartRevisionScheduler: React.FC<SmartRevisionSchedulerProps> = ({
                       </div>
                     ) : (
                       <div className="space-y-2">
-                        <h3 className="text-xl font-extrabold text-amber-400">
+                        <h3 className="text-xl font-extrabold text-[#141416] dark:text-[#FFB703]">
                           <FormattedMathContent content={currentCard.front} />
                         </h3>
                         <p className="text-xs text-slate-300">{currentCard.topic}</p>
@@ -548,7 +548,7 @@ export const SmartRevisionScheduler: React.FC<SmartRevisionSchedulerProps> = ({
                         <FormattedMathContent content={currentCard.front} />
                       </div>
                       {isFlipped && (
-                        <div className="text-xs text-emerald-300 font-semibold">
+                        <div className="text-xs text-[#141416] dark:text-[#22C997] font-semibold">
                           <FormattedMathContent content={currentCard.back} />
                         </div>
                       )}
@@ -560,7 +560,7 @@ export const SmartRevisionScheduler: React.FC<SmartRevisionSchedulerProps> = ({
                 {!isFlipped ? (
                   <button
                     onClick={() => setIsFlipped(true)}
-                    className="w-full py-3 bg-slate-800 hover:bg-slate-700 text-indigo-300 rounded-xl text-xs font-bold flex items-center justify-center gap-2 border border-slate-700"
+                    className="w-full py-3 bg-slate-800 hover:bg-slate-700 text-[#141416] dark:text-[#BCA7FF] rounded-xl text-xs font-bold flex items-center justify-center gap-2 border border-slate-700"
                   >
                     <RotateCw className="w-4 h-4" />
                     <span>Show Answer & SRS Options</span>
@@ -572,7 +572,7 @@ export const SmartRevisionScheduler: React.FC<SmartRevisionSchedulerProps> = ({
                     <div className="grid grid-cols-4 gap-2">
                       <button
                         onClick={() => handleSrsRating('Again')}
-                        className="p-2.5 bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 rounded-xl text-xs font-bold"
+                        className="p-2.5 bg-rose-500/20 hover:bg-rose-500/30 text-[#FF5A6E] border border-[#FF5A6E]/40 rounded-xl text-xs font-bold"
                       >
                         <div>Again</div>
                         <div className="text-[9px] opacity-70">1 Day</div>
@@ -580,7 +580,7 @@ export const SmartRevisionScheduler: React.FC<SmartRevisionSchedulerProps> = ({
 
                       <button
                         onClick={() => handleSrsRating('Hard')}
-                        className="p-2.5 bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 rounded-xl text-xs font-bold"
+                        className="p-2.5 bg-amber-500/20 hover:bg-amber-500/30 text-[#141416] dark:text-[#FFB703] border border-[#FFB703]/40 rounded-xl text-xs font-bold"
                       >
                         <div>Hard</div>
                         <div className="text-[9px] opacity-70">3 Days</div>
@@ -588,7 +588,7 @@ export const SmartRevisionScheduler: React.FC<SmartRevisionSchedulerProps> = ({
 
                       <button
                         onClick={() => handleSrsRating('Good')}
-                        className="p-2.5 bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/40 rounded-xl text-xs font-bold"
+                        className="p-2.5 bg-[#BCA7FF]/20 hover:bg-[#BCA7FF]/20 text-[#141416] dark:text-[#BCA7FF] border border-[#BCA7FF]/40 rounded-xl text-xs font-bold"
                       >
                         <div>Good</div>
                         <div className="text-[9px] opacity-70">7 Days</div>
@@ -596,7 +596,7 @@ export const SmartRevisionScheduler: React.FC<SmartRevisionSchedulerProps> = ({
 
                       <button
                         onClick={() => handleSrsRating('Easy')}
-                        className="p-2.5 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 rounded-xl text-xs font-bold"
+                        className="p-2.5 bg-emerald-500/20 hover:bg-emerald-500/30 text-[#141416] dark:text-[#22C997] border border-[#22C997]/40 rounded-xl text-xs font-bold"
                       >
                         <div>Easy</div>
                         <div className="text-[9px] opacity-70">14 Days</div>
@@ -616,23 +616,23 @@ export const SmartRevisionScheduler: React.FC<SmartRevisionSchedulerProps> = ({
 
       {/* SUB TAB 3: Emergency Rapid Recall Mode */}
       {activeSubTab === 'emergency' && (
-        <div className="bg-slate-900/90 p-6 rounded-2xl border border-rose-500/30 space-y-6">
+        <div className="bg-slate-900/90 p-6 rounded-2xl border border-[#FF5A6E]/30 space-y-6">
           <div className="flex items-center justify-between">
             <div>
-              <span className="text-[11px] bg-rose-500/20 text-rose-300 border border-rose-500/40 px-2.5 py-1 rounded-full font-bold">
+              <span className="text-[11px] bg-[#FF5A6E]/25 text-[#141416] dark:text-[#FF5A6E] border border-[#FF5A6E]/40 px-2.5 py-1 rounded-full font-bold">
                 HIGH YIELD RAPID RECALL
               </span>
               <h2 className="text-lg font-bold text-white mt-2">Emergency Exam Preparation Mode</h2>
               <p className="text-xs text-slate-400">Designed for final 7 days and final 24 hours before NMDCAT.</p>
             </div>
-            <Zap className="w-8 h-8 text-rose-400 animate-pulse" />
+            <Zap className="w-8 h-8 text-[#FF5A6E] animate-pulse" />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {emergencyTop50.map((item, i) => (
               <div key={i} className="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
                 <div className="flex items-center justify-between">
-                  <h4 className="font-bold text-sm text-amber-400">{item.title}</h4>
+                  <h4 className="font-bold text-sm text-[#141416] dark:text-[#FFB703]">{item.title}</h4>
                   <span className="text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded">
                     {item.subject}
                   </span>
@@ -652,7 +652,7 @@ export const SmartRevisionScheduler: React.FC<SmartRevisionSchedulerProps> = ({
           {/* Manual Creator */}
           <form onSubmit={handleCreateCard} className="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 space-y-4">
             <h3 className="font-bold text-white text-base flex items-center gap-2">
-              <Plus className="w-4 h-4 text-indigo-400" />
+              <Plus className="w-4 h-4 text-[#141416] dark:text-[#BCA7FF]" />
               <span>Create Custom Flashcard</span>
             </h3>
 
@@ -731,7 +731,7 @@ export const SmartRevisionScheduler: React.FC<SmartRevisionSchedulerProps> = ({
 
               <button
                 type="submit"
-                className="w-full py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-bold transition-all shadow-md"
+                className="w-full py-3 clay-pill-marigold rounded-xl font-bold transition-all shadow-md"
               >
                 Save Flashcard to Deck
               </button>
@@ -741,7 +741,7 @@ export const SmartRevisionScheduler: React.FC<SmartRevisionSchedulerProps> = ({
           {/* AI Flashcard Generator */}
           <div className="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 space-y-4">
             <h3 className="font-bold text-white text-base flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-amber-400" />
+              <Sparkles className="w-4 h-4 text-[#141416] dark:text-[#FFB703]" />
               <span>AI Automatic Flashcard Generator</span>
             </h3>
 

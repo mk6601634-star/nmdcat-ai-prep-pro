@@ -545,13 +545,13 @@ export const AdminPastPaperUploadModal: React.FC<AdminPastPaperUploadModalProps>
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-800 pb-4 shrink-0">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-2xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+            <div className="p-2.5 rounded-2xl bg-emerald-500/10 text-[#141416] dark:text-[#22C997] border border-[#22C997]/20">
               <FileCode className="w-6 h-6" />
             </div>
             <div>
               <h2 className="text-xl font-bold text-white flex items-center gap-2">
                 <span>{isPreviewMode ? 'Review & Publish Past Paper' : 'Upload Structured Past Paper (JSON)'}</span>
-                <span className="text-[10px] bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded-full font-mono font-bold">
+                <span className="text-[10px] bg-emerald-500/20 text-[#141416] dark:text-[#22C997] px-2 py-0.5 rounded-full font-mono font-bold">
                   Global CMS
                 </span>
               </h2>
@@ -569,13 +569,13 @@ export const AdminPastPaperUploadModal: React.FC<AdminPastPaperUploadModalProps>
 
         {/* Notifications */}
         {errorMessage && (
-          <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs flex items-start gap-2.5 shrink-0">
+          <div className="p-3.5 rounded-xl bg-rose-500/10 border border-[#FF5A6E]/30 text-[#FF5A6E] text-xs flex items-start gap-2.5 shrink-0">
             <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{errorMessage}</span>
           </div>
         )}
         {successMessage && (
-          <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs flex items-start gap-2.5 shrink-0">
+          <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-[#22C997]/30 text-[#141416] dark:text-[#22C997] text-xs flex items-start gap-2.5 shrink-0">
             <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{successMessage}</span>
           </div>
@@ -591,7 +591,7 @@ export const AdminPastPaperUploadModal: React.FC<AdminPastPaperUploadModalProps>
                 <button
                   type="button"
                   onClick={handleLoadSamplePaper}
-                  className="px-2.5 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-semibold flex items-center gap-1.5 transition-all"
+                  className="px-2.5 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-[#141416] dark:text-[#22C997] border border-[#22C997]/30 text-xs font-semibold flex items-center gap-1.5 transition-all"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>Load 2024 Sample Paper</span>
@@ -641,14 +641,14 @@ export const AdminPastPaperUploadModal: React.FC<AdminPastPaperUploadModalProps>
               </div>
 
               {inputTab === 'file' && (
-                <div className="border-2 border-dashed border-slate-800 hover:border-emerald-500/50 rounded-2xl p-6 text-center bg-slate-950/60 cursor-pointer relative transition-all">
+                <div className="border-2 border-dashed border-slate-800 hover:border-[#22C997]/50 rounded-2xl p-6 text-center bg-slate-950/60 cursor-pointer relative transition-all">
                   <input
                     type="file"
                     accept=".json,.txt,application/json"
                     onChange={handleFileChange}
                     className="absolute inset-0 opacity-0 cursor-pointer"
                   />
-                  <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mx-auto mb-2.5 border border-emerald-500/20">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-[#141416] dark:text-[#22C997] flex items-center justify-center mx-auto mb-2.5 border border-[#22C997]/20">
                     <UploadCloud className="w-5 h-5" />
                   </div>
                   <p className="text-sm font-bold text-white">
@@ -667,7 +667,7 @@ export const AdminPastPaperUploadModal: React.FC<AdminPastPaperUploadModalProps>
                     onChange={(e) => setRawJsonText(e.target.value)}
                     placeholder='[\n  {\n    "question": "Which organelle synthesizes ATP?",\n    "options": ["Mitochondria", "Ribosome", "Nucleus", "Lysosome"],\n    "correctAnswer": 0,\n    "subject": "Biology",\n    "explanation": "Mitochondria carry out oxidative phosphorylation."\n  }\n]'
                     rows={7}
-                    className="w-full p-3 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 font-mono text-xs focus:border-emerald-500 outline-none"
+                    className="w-full p-3 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 font-mono text-xs focus:border-[#22C997] outline-none"
                   />
                   <span className="text-[11px] text-slate-500 block">
                     Tip: Accepts both a raw JSON array of questions, or a full paper object with title, year, and questions array.
@@ -689,7 +689,7 @@ export const AdminPastPaperUploadModal: React.FC<AdminPastPaperUploadModalProps>
                     value={paperTitle}
                     onChange={(e) => setPaperTitle(e.target.value)}
                     placeholder="e.g. 2024 PMDC Official National NMDCAT"
-                    className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-xs focus:border-emerald-500 outline-none font-medium"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-xs focus:border-[#22C997] outline-none font-medium"
                   />
                 </div>
 
@@ -700,7 +700,7 @@ export const AdminPastPaperUploadModal: React.FC<AdminPastPaperUploadModalProps>
                     value={examYear}
                     onChange={(e) => setExamYear(e.target.value)}
                     placeholder="e.g. 2024"
-                    className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-xs focus:border-emerald-500 outline-none font-medium"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-xs focus:border-[#22C997] outline-none font-medium"
                   />
                 </div>
 
@@ -709,7 +709,7 @@ export const AdminPastPaperUploadModal: React.FC<AdminPastPaperUploadModalProps>
                   <select
                     value={examName}
                     onChange={(e) => setExamName(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-xs focus:border-emerald-500 outline-none font-medium"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-xs focus:border-[#22C997] outline-none font-medium"
                   >
                     <option value="NMDCAT">NMDCAT (National)</option>
                     <option value="MDCAT">MDCAT (Provincial)</option>
@@ -728,7 +728,7 @@ export const AdminPastPaperUploadModal: React.FC<AdminPastPaperUploadModalProps>
                     value={conductingBody}
                     onChange={(e) => setConductingBody(e.target.value)}
                     placeholder="e.g. PMDC"
-                    className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-xs focus:border-emerald-500 outline-none font-medium"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-xs focus:border-[#22C997] outline-none font-medium"
                   />
                 </div>
 
@@ -739,7 +739,7 @@ export const AdminPastPaperUploadModal: React.FC<AdminPastPaperUploadModalProps>
                     value={conductingUniversity}
                     onChange={(e) => setConductingUniversity(e.target.value)}
                     placeholder="e.g. UHS Lahore / SZABMU"
-                    className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-xs focus:border-emerald-500 outline-none font-medium"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-xs focus:border-[#22C997] outline-none font-medium"
                   />
                 </div>
 
@@ -750,7 +750,7 @@ export const AdminPastPaperUploadModal: React.FC<AdminPastPaperUploadModalProps>
                     value={paperVariant}
                     onChange={(e) => setPaperVariant(e.target.value)}
                     placeholder="e.g. Code A / Morning Shift"
-                    className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-xs focus:border-emerald-500 outline-none font-medium"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-xs focus:border-[#22C997] outline-none font-medium"
                   />
                 </div>
 
@@ -761,7 +761,7 @@ export const AdminPastPaperUploadModal: React.FC<AdminPastPaperUploadModalProps>
                     value={timeAllowedMinutes}
                     onChange={(e) => setTimeAllowedMinutes(Number(e.target.value))}
                     placeholder="210"
-                    className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-xs focus:border-emerald-500 outline-none font-medium"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-xs focus:border-[#22C997] outline-none font-medium"
                   />
                 </div>
 
@@ -770,7 +770,7 @@ export const AdminPastPaperUploadModal: React.FC<AdminPastPaperUploadModalProps>
                   <select
                     value={verificationStatus}
                     onChange={(e) => setVerificationStatus(e.target.value as PastPaperVerificationStatus)}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-xs focus:border-emerald-500 outline-none font-medium"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-xs focus:border-[#22C997] outline-none font-medium"
                   >
                     <option value="VERIFIED_OFFICIAL">Verified Official National Paper</option>
                     <option value="COMMUNITY_RECONSTRUCTED">Community Reconstructed</option>
@@ -794,7 +794,7 @@ export const AdminPastPaperUploadModal: React.FC<AdminPastPaperUploadModalProps>
                 type="button"
                 onClick={handleValidateAndStage}
                 disabled={isValidating || (!selectedFile && !rawJsonText.trim())}
-                className="px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center gap-2 shadow-lg shadow-emerald-500/20 disabled:opacity-50 transition-all cursor-pointer"
+                className="px-6 py-2.5 rounded-xl clay-mint font-bold text-xs flex items-center gap-2 shadow-lg shadow-emerald-500/20 disabled:opacity-50 transition-all cursor-pointer"
               >
                 {isValidating ? (
                   <>
@@ -817,10 +817,10 @@ export const AdminPastPaperUploadModal: React.FC<AdminPastPaperUploadModalProps>
         {isPreviewMode && stagedPaper && (
           <div className="space-y-4 overflow-y-auto flex-1 pr-1 custom-scrollbar">
             {/* Metadata Summary Banner */}
-            <div className="p-4 rounded-2xl bg-slate-950 border border-emerald-500/30 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+            <div className="p-4 rounded-2xl bg-slate-950 border border-[#22C997]/30 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               <div>
                 <span className="text-[10px] text-slate-500 uppercase font-semibold block">Total Questions</span>
-                <span className="text-xl font-black text-emerald-400">{stagedPaper.questionCount} MCQs</span>
+                <span className="text-xl font-black text-[#141416] dark:text-[#22C997]">{stagedPaper.questionCount} MCQs</span>
               </div>
               <div>
                 <span className="text-[10px] text-slate-500 uppercase font-semibold block">Exam & Year</span>
@@ -828,13 +828,13 @@ export const AdminPastPaperUploadModal: React.FC<AdminPastPaperUploadModalProps>
               </div>
               <div>
                 <span className="text-[10px] text-slate-500 uppercase font-semibold block">Official Answer Key</span>
-                <span className={`text-xs font-bold px-2 py-0.5 rounded inline-block mt-1 ${stagedPaper.hasAnswerKey ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}`}>
+                <span className={`text-xs font-bold px-2 py-0.5 rounded inline-block mt-1 ${stagedPaper.hasAnswerKey ? 'bg-[#22C997]/25 text-[#141416] dark:text-[#22C997]' : 'bg-[#FFB703]/25 text-[#141416] dark:text-[#FFB703]'}`}>
                   {stagedPaper.hasAnswerKey ? '100% Verified' : 'Pending in Source'}
                 </span>
               </div>
               <div>
                 <span className="text-[10px] text-slate-500 uppercase font-semibold block">Source Type</span>
-                <span className="text-xs font-bold text-cyan-300 truncate block mt-1">
+                <span className="text-xs font-bold text-[#141416] dark:text-[#22C997] truncate block mt-1">
                   Structured JSON Bank
                 </span>
               </div>
@@ -851,7 +851,7 @@ export const AdminPastPaperUploadModal: React.FC<AdminPastPaperUploadModalProps>
                     onClick={() => setFilterSubject(filterSubject === subject ? 'ALL' : subject)}
                     className={`px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 border transition-all ${
                       filterSubject === subject
-                        ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50'
+                        ? 'bg-[#22C997]/25 text-[#141416] dark:text-[#22C997] border-[#22C997]/50'
                         : 'bg-slate-900 text-slate-300 border-slate-800 hover:border-slate-700'
                     }`}
                   >
@@ -882,7 +882,7 @@ export const AdminPastPaperUploadModal: React.FC<AdminPastPaperUploadModalProps>
                   value={searchQuestionTerm}
                   onChange={(e) => setSearchQuestionTerm(e.target.value)}
                   placeholder="Filter questions..."
-                  className="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 text-slate-200 text-xs focus:border-emerald-500 outline-none w-48 font-normal"
+                  className="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 text-slate-200 text-xs focus:border-[#22C997] outline-none w-48 font-normal"
                 />
               </div>
 
@@ -890,15 +890,15 @@ export const AdminPastPaperUploadModal: React.FC<AdminPastPaperUploadModalProps>
                 {filteredQuestions.map((q, idx) => (
                   <div key={idx} className="p-3 rounded-xl bg-slate-950 border border-slate-800/80 space-y-1.5 text-xs">
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-emerald-400">
+                      <span className="font-bold text-[#141416] dark:text-[#22C997]">
                         Q{q.originalQuestionNumber || idx + 1}. [{q.subject || 'General'}]
                       </span>
                       {q.hasOfficialAnswer && q.correctAnswer !== null ? (
-                        <span className="text-[10px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded font-semibold">
+                        <span className="text-[10px] text-[#141416] dark:text-[#22C997] bg-emerald-500/10 border border-[#22C997]/20 px-2 py-0.5 rounded font-semibold">
                           Answer: Option {String.fromCharCode(65 + q.correctAnswer)} ({q.options[q.correctAnswer] || ''})
                         </span>
                       ) : (
-                        <span className="text-[10px] text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded font-semibold">
+                        <span className="text-[10px] text-[#141416] dark:text-[#FFB703] bg-amber-500/10 px-2 py-0.5 rounded font-semibold">
                           Key: Not specified
                         </span>
                       )}
@@ -906,7 +906,7 @@ export const AdminPastPaperUploadModal: React.FC<AdminPastPaperUploadModalProps>
                     <p className="text-slate-200">{q.questionText}</p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] text-slate-400 pt-1">
                       {q.options.map((opt, oIdx) => (
-                        <div key={oIdx} className={`p-1.5 rounded-lg border truncate ${q.correctAnswer === oIdx ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300 font-semibold' : 'bg-slate-900/60 border-slate-800'}`}>
+                        <div key={oIdx} className={`p-1.5 rounded-lg border truncate ${q.correctAnswer === oIdx ? 'bg-emerald-500/10 border-[#22C997]/30 text-[#141416] dark:text-[#22C997] font-semibold' : 'bg-slate-900/60 border-slate-800'}`}>
                           <strong className="text-slate-500 mr-1">{String.fromCharCode(65 + oIdx)}.</strong>
                           {opt}
                         </div>
@@ -946,7 +946,7 @@ export const AdminPastPaperUploadModal: React.FC<AdminPastPaperUploadModalProps>
                   type="button"
                   onClick={() => handleConfirmAndSave(true)}
                   disabled={isSaving}
-                  className="px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 disabled:opacity-50 transition-all cursor-pointer"
+                  className="px-6 py-2.5 rounded-xl clay-mint font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 disabled:opacity-50 transition-all cursor-pointer"
                 >
                   {isSaving ? (
                     <>

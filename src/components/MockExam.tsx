@@ -272,7 +272,7 @@ export const MockExam: React.FC<MockExamProps> = ({
     <div className="space-y-6">
       {/* Header Banner */}
       <div className="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 shadow-md">
-        <div className="flex items-center gap-2 text-emerald-400 text-xs font-semibold mb-1">
+        <div className="flex items-center gap-2 text-[#141416] dark:text-[#22C997] text-xs font-semibold mb-1">
           <Flame className="w-4 h-4" />
           <span>Real Exam Simulation Engine</span>
         </div>
@@ -318,7 +318,7 @@ export const MockExam: React.FC<MockExamProps> = ({
                   onClick={() => setExamLength(pattern.count)}
                   className={`w-full p-4 rounded-xl border text-left transition-all flex items-center justify-between ${
                     examLength === pattern.count
-                      ? 'bg-slate-800 border-emerald-500 text-white shadow-md'
+                      ? 'bg-slate-800 border-[#22C997] text-white shadow-md'
                       : 'bg-slate-800/40 border-slate-700/60 text-slate-400 hover:bg-slate-800'
                   }`}
                 >
@@ -326,7 +326,7 @@ export const MockExam: React.FC<MockExamProps> = ({
                     <div className="font-bold text-sm text-slate-100">{pattern.title}</div>
                     <div className="text-xs text-slate-400 mt-0.5">{descText}</div>
                   </div>
-                  <span className="text-xs font-semibold text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded border border-emerald-500/20">
+                  <span className="text-xs font-semibold text-[#141416] dark:text-[#22C997] bg-emerald-500/10 px-2.5 py-1 rounded border border-[#22C997]/20">
                     {pattern.time}
                   </span>
                 </button>
@@ -349,8 +349,8 @@ export const MockExam: React.FC<MockExamProps> = ({
           </div>
 
           {examError && (
-            <div className="p-3 bg-rose-500/10 border border-rose-500/30 rounded-xl text-rose-300 text-xs flex items-center gap-2">
-              <AlertTriangle className="w-4 h-4 shrink-0 text-rose-400" />
+            <div className="p-3 bg-rose-500/10 border border-[#FF5A6E]/30 rounded-xl text-[#FF5A6E] text-xs flex items-center gap-2">
+              <AlertTriangle className="w-4 h-4 shrink-0 text-[#FF5A6E]" />
               <span>{examError}</span>
             </div>
           )}
@@ -384,12 +384,12 @@ export const MockExam: React.FC<MockExamProps> = ({
             <div className="bg-slate-900/90 p-4 rounded-xl border border-slate-800 flex items-center justify-between shadow-md">
               <div className="flex items-center gap-2">
                 <span className="text-xs font-bold text-slate-300">Question {currentIdx + 1} of {examQuestions.length}</span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-emerald-400 border border-slate-700">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-[#141416] dark:text-[#22C997] border border-slate-700">
                   {currentQ.subject}
                 </span>
               </div>
 
-              <div className="flex items-center gap-2 text-rose-400 bg-rose-500/10 px-3 py-1 rounded-full border border-rose-500/20 font-mono font-bold text-sm">
+              <div className="flex items-center gap-2 text-[#FF5A6E] bg-rose-500/10 px-3 py-1 rounded-full border border-[#FF5A6E]/20 font-mono font-bold text-sm">
                 <Timer className="w-4 h-4 animate-pulse" />
                 <span>{formatTime(timeRemainingSeconds)}</span>
               </div>
@@ -409,7 +409,7 @@ export const MockExam: React.FC<MockExamProps> = ({
                   onClick={() => toggleFlag(currentIdx)}
                   className={`p-2 rounded-lg border transition-colors ${
                     flaggedQuestions[currentIdx]
-                      ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+                      ? 'bg-[#FFB703]/25 text-[#141416] dark:text-[#FFB703] border-[#FFB703]/40'
                       : 'bg-slate-800 text-slate-400 border-slate-700 hover:text-white'
                   }`}
                   title="Mark for review"
@@ -428,7 +428,7 @@ export const MockExam: React.FC<MockExamProps> = ({
                       onClick={() => handleSelectOption(currentIdx, optIdx)}
                       className={`w-full flex items-center justify-between p-4 rounded-xl border text-xs sm:text-sm text-left transition-all ${
                         isSelected
-                          ? 'bg-emerald-500/20 border-emerald-500 text-emerald-100 font-semibold shadow-inner'
+                          ? 'bg-emerald-500/20 border-[#22C997] text-emerald-100 font-semibold shadow-inner'
                           : 'bg-slate-800/80 border-slate-700/80 text-slate-300 hover:border-slate-600'
                       }`}
                     >
@@ -461,7 +461,7 @@ export const MockExam: React.FC<MockExamProps> = ({
                 {currentIdx < examQuestions.length - 1 ? (
                   <button
                     onClick={() => setCurrentIdx(prev => Math.min(examQuestions.length - 1, prev + 1))}
-                    className="flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition-colors"
+                    className="flex items-center gap-1.5 px-5 py-2.5 rounded-lg clay-mint text-xs font-bold transition-colors"
                   >
                     <span>Next Question</span>
                     <ArrowRight className="w-4 h-4" />
@@ -469,7 +469,7 @@ export const MockExam: React.FC<MockExamProps> = ({
                 ) : (
                   <button
                     onClick={handleSubmitExam}
-                    className="flex items-center gap-1.5 px-6 py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition-colors shadow-lg shadow-emerald-500/20"
+                    className="flex items-center gap-1.5 px-6 py-2.5 rounded-lg clay-mint text-xs font-bold transition-colors shadow-lg shadow-emerald-500/20"
                   >
                     <span>Submit Exam</span>
                     <CheckCircle2 className="w-4 h-4" />
@@ -527,7 +527,7 @@ export const MockExam: React.FC<MockExamProps> = ({
 
                 let btnStyle = 'bg-slate-800 text-slate-400 border-slate-700';
                 if (isAnswered) btnStyle = 'bg-emerald-500 text-slate-950 font-bold border-emerald-400';
-                if (isFlagged) btnStyle = 'bg-amber-500 text-slate-950 font-bold border-amber-400';
+                if (isFlagged) btnStyle = 'clay-marigold font-bold border-amber-400';
                 if (isCurrent) btnStyle += ' ring-2 ring-white';
 
                 return (
@@ -557,7 +557,7 @@ export const MockExam: React.FC<MockExamProps> = ({
         <div className="space-y-6 max-w-4xl mx-auto">
           {/* Result Card */}
           <div className="bg-slate-900/90 p-8 rounded-2xl border border-slate-800 shadow-xl text-center space-y-6">
-            <div className="w-16 h-16 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center mx-auto border border-emerald-500/30">
+            <div className="w-16 h-16 bg-emerald-500/20 text-[#141416] dark:text-[#22C997] rounded-full flex items-center justify-center mx-auto border border-[#22C997]/30">
               <Award className="w-8 h-8" />
             </div>
 
@@ -569,7 +569,7 @@ export const MockExam: React.FC<MockExamProps> = ({
             {/* Score Grid */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 bg-slate-800/60 p-6 rounded-xl border border-slate-700/60">
               <div>
-                <div className="text-2xl font-black text-emerald-400">
+                <div className="text-2xl font-black text-[#141416] dark:text-[#22C997]">
                   {examHistory[0]?.score} / {examQuestions.length}
                 </div>
                 <div className="text-[11px] text-slate-400 mt-0.5">Total Marks</div>
@@ -590,7 +590,7 @@ export const MockExam: React.FC<MockExamProps> = ({
               </div>
 
               <div>
-                <div className="text-2xl font-black text-amber-400">
+                <div className="text-2xl font-black text-[#141416] dark:text-[#FFB703]">
                   {formatTime(examHistory[0]?.timeSpentSeconds || 0)}
                 </div>
                 <div className="text-[11px] text-slate-400 mt-0.5">Time Spent</div>
@@ -608,7 +608,7 @@ export const MockExam: React.FC<MockExamProps> = ({
                     <div key={sub} className="bg-slate-800/40 p-3 rounded-lg border border-slate-700/50 space-y-1">
                       <div className="flex justify-between text-xs font-bold text-slate-200">
                         <span>{sub}</span>
-                        <span className="text-emerald-400">{pct}%</span>
+                        <span className="text-[#141416] dark:text-[#22C997]">{pct}%</span>
                       </div>
                       <div className="text-[11px] text-slate-400">
                         {stats.correct} Correct, {stats.incorrect} Incorrect
@@ -624,7 +624,7 @@ export const MockExam: React.FC<MockExamProps> = ({
                 onClick={() => setIsReviewing(!isReviewing)}
                 className="flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 font-bold text-xs border border-slate-700 transition-colors"
               >
-                <FileSpreadsheet className="w-4 h-4 text-emerald-400" />
+                <FileSpreadsheet className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
                 <span>{isReviewing ? 'Hide Review' : 'Review All Questions & Solutions'}</span>
               </button>
 
@@ -633,7 +633,7 @@ export const MockExam: React.FC<MockExamProps> = ({
                   setIsExamStarted(false);
                   setIsExamSubmitted(false);
                 }}
-                className="flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition-colors"
+                className="flex items-center gap-2 px-5 py-3 rounded-xl clay-mint font-bold text-xs transition-colors"
               >
                 <RotateCcw className="w-4 h-4" />
                 <span>Take Another Mock</span>
@@ -656,14 +656,14 @@ export const MockExam: React.FC<MockExamProps> = ({
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <span className="text-xs font-bold text-slate-400">Q{idx + 1}.</span>
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-emerald-400 border border-slate-700">
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-[#141416] dark:text-[#22C997] border border-slate-700">
                           {q.subject}
                         </span>
                       </div>
 
-                      {isCorrect && <span className="text-xs font-bold text-emerald-400 flex items-center gap-1"><CheckCircle2 className="w-4 h-4" /> Correct</span>}
-                      {!isCorrect && !isUnattempted && <span className="text-xs font-bold text-rose-400 flex items-center gap-1"><XCircle className="w-4 h-4" /> Incorrect</span>}
-                      {isUnattempted && <span className="text-xs font-bold text-amber-400">Unattempted</span>}
+                      {isCorrect && <span className="text-xs font-bold text-[#141416] dark:text-[#22C997] flex items-center gap-1"><CheckCircle2 className="w-4 h-4" /> Correct</span>}
+                      {!isCorrect && !isUnattempted && <span className="text-xs font-bold text-[#FF5A6E] flex items-center gap-1"><XCircle className="w-4 h-4" /> Incorrect</span>}
+                      {isUnattempted && <span className="text-xs font-bold text-[#141416] dark:text-[#FFB703]">Unattempted</span>}
                     </div>
 
                     <div className="font-semibold text-slate-100 text-sm">
@@ -673,8 +673,8 @@ export const MockExam: React.FC<MockExamProps> = ({
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                       {q.options.map((opt, oIdx) => {
                         let optStyle = 'bg-slate-800/40 text-slate-400 border-slate-800';
-                        if (oIdx === q.correctIndex) optStyle = 'bg-emerald-500/20 text-emerald-200 border-emerald-500/50 font-semibold';
-                        if (userChoice === oIdx && !isCorrect) optStyle = 'bg-rose-500/20 text-rose-200 border-rose-500/50 font-semibold';
+                        if (oIdx === q.correctIndex) optStyle = 'bg-[#22C997]/25 text-[#141416] dark:text-[#22C997] border-[#22C997]/50 font-semibold';
+                        if (userChoice === oIdx && !isCorrect) optStyle = 'bg-[#FF5A6E]/25 text-[#141416] dark:text-[#FF5A6E] border-[#FF5A6E]/50 font-semibold';
 
                         return (
                           <div key={oIdx} className={`p-2.5 rounded-lg border flex items-center gap-2 ${optStyle}`}>
@@ -688,14 +688,14 @@ export const MockExam: React.FC<MockExamProps> = ({
                     </div>
 
                     <div className="bg-slate-800/60 p-3 rounded-lg border border-slate-700/50 text-xs text-slate-300 space-y-1">
-                      <div className="font-bold text-emerald-400">Explanation:</div>
+                      <div className="font-bold text-[#141416] dark:text-[#22C997]">Explanation:</div>
                       <FormattedMathContent content={q.explanation} />
                     </div>
 
                     {!isCorrect && !isUnattempted && (
                       <button
                         onClick={() => handleSaveToMistakeVault(q, userChoice)}
-                        className="flex items-center gap-1.5 text-xs text-amber-400 bg-amber-500/10 px-3 py-1.5 rounded-lg border border-amber-500/20 hover:bg-amber-500/20 transition-colors"
+                        className="flex items-center gap-1.5 text-xs text-[#141416] dark:text-[#FFB703] bg-amber-500/10 px-3 py-1.5 rounded-lg border border-[#FFB703]/20 hover:bg-amber-500/20 transition-colors"
                       >
                         <Bookmark className="w-3.5 h-3.5" />
                         <span>Save to Mistake Vault</span>

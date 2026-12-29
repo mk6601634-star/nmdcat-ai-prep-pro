@@ -83,12 +83,79 @@ body {
 }
 
 /* Matte Ceramic Desk Card (Neutral Widgets) */
-.studio-card {
+.studio-card,
+.clay-surface {
   background-color: var(--surface);
   border: 1px solid var(--hairline);
-  border-radius: 1rem; /* rounded-2xl */
-  box-shadow: var(--card-shadow);
+  border-radius: 1.25rem;
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.55),
+    inset 0 -4px 8px rgba(20, 20, 22, 0.06),
+    0 12px 24px -10px rgba(20, 20, 22, 0.14),
+    0 3px 8px rgba(20, 20, 22, 0.05);
   transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+html.dark .studio-card,
+html.dark .clay-surface {
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.08),
+    inset 0 -5px 10px rgba(0, 0, 0, 0.35),
+    0 14px 28px -10px rgba(0, 0, 0, 0.55);
+}
+
+/* Exact 5-Color Matte-Satin 3D Clay Blocks & Pills (#141416 sharp ink) */
+.clay-mint {
+  background-color: #22C997 !important;
+  color: #141416 !important;
+  border: 1px solid rgba(20, 20, 22, 0.10) !important;
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.45),
+    inset 0 -5px 10px rgba(0, 0, 0, 0.14),
+    0 12px 24px -8px rgba(20, 20, 22, 0.18);
+}
+.clay-marigold {
+  background-color: #FFB703 !important;
+  color: #141416 !important;
+  border: 1px solid rgba(20, 20, 22, 0.10) !important;
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.50),
+    inset 0 -5px 10px rgba(0, 0, 0, 0.14),
+    0 12px 24px -8px rgba(20, 20, 22, 0.18);
+}
+.clay-coral {
+  background-color: #FF5A6E !important;
+  color: #141416 !important;
+  border: 1px solid rgba(20, 20, 22, 0.10) !important;
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.42),
+    inset 0 -5px 10px rgba(0, 0, 0, 0.16),
+    0 12px 24px -8px rgba(20, 20, 22, 0.18);
+}
+.clay-buttercream {
+  background-color: #FFF8E7 !important;
+  color: #141416 !important;
+  border: 1px solid rgba(20, 20, 22, 0.10) !important;
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.75),
+    inset 0 -5px 10px rgba(20, 20, 22, 0.08),
+    0 12px 24px -8px rgba(20, 20, 22, 0.14);
+}
+.clay-lavender {
+  background-color: #BCA7FF !important;
+  color: #141416 !important;
+  border: 1px solid rgba(20, 20, 22, 0.10) !important;
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.48),
+    inset 0 -5px 10px rgba(0, 0, 0, 0.14),
+    0 12px 24px -8px rgba(20, 20, 22, 0.18);
+}
+.clay-mint *,
+.clay-marigold *,
+.clay-coral *,
+.clay-buttercream *,
+.clay-lavender * {
+  color: #141416 !important;
 }
 
 .studio-card-interactive {

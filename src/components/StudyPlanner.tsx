@@ -138,7 +138,7 @@ export const StudyPlanner: React.FC<StudyPlannerProps> = ({
       {/* Header Banner */}
       <div className="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-indigo-400 text-xs font-semibold mb-1">
+          <div className="flex items-center gap-2 text-[#141416] dark:text-[#BCA7FF] text-xs font-semibold mb-1">
             <Timer className="w-4 h-4" />
             <span>AI Personalized Study & Focus Suite</span>
           </div>
@@ -154,31 +154,31 @@ export const StudyPlanner: React.FC<StudyPlannerProps> = ({
         <div className="flex flex-wrap bg-slate-800 p-1 rounded-xl border border-slate-700 gap-1">
           <button
             onClick={() => setPlannerTab('daily')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold ${plannerTab === 'daily' ? 'bg-indigo-500 text-white' : 'text-slate-400'}`}
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold ${plannerTab === 'daily' ? 'clay-lavender' : 'text-slate-400'}`}
           >
             Daily & Pomodoro
           </button>
           <button
             onClick={() => setPlannerTab('weekly')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold ${plannerTab === 'weekly' ? 'bg-indigo-500 text-white' : 'text-slate-400'}`}
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold ${plannerTab === 'weekly' ? 'clay-lavender' : 'text-slate-400'}`}
           >
             Weekly Goals
           </button>
           <button
             onClick={() => setPlannerTab('monthly')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold ${plannerTab === 'monthly' ? 'bg-indigo-500 text-white' : 'text-slate-400'}`}
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold ${plannerTab === 'monthly' ? 'clay-lavender' : 'text-slate-400'}`}
           >
             Monthly Timeline
           </button>
           <button
             onClick={() => setPlannerTab('ai_plan')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold ${plannerTab === 'ai_plan' ? 'bg-indigo-500 text-white' : 'text-slate-400'}`}
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold ${plannerTab === 'ai_plan' ? 'clay-lavender' : 'text-slate-400'}`}
           >
             AI Generator
           </button>
           <button
             onClick={() => setPlannerTab('high_yield')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold ${plannerTab === 'high_yield' ? 'bg-amber-500 text-slate-950' : 'text-slate-400'}`}
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold ${plannerTab === 'high_yield' ? 'clay-marigold' : 'text-slate-400'}`}
           >
             High-Yield Priority
           </button>
@@ -190,7 +190,7 @@ export const StudyPlanner: React.FC<StudyPlannerProps> = ({
           {/* Pomodoro Focus Timer */}
           <div className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6 text-center">
             <h2 className="text-base font-bold text-white border-b border-slate-800 pb-3 flex items-center justify-center gap-2">
-              <Sparkles className="w-4 h-4 text-indigo-400" />
+              <Sparkles className="w-4 h-4 text-[#141416] dark:text-[#BCA7FF]" />
               <span>Pomodoro Focus Timer</span>
             </h2>
 
@@ -199,7 +199,7 @@ export const StudyPlanner: React.FC<StudyPlannerProps> = ({
               <button
                 onClick={() => switchPomodoroMode('work')}
                 className={`flex-1 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                  pomodoroMode === 'work' ? 'bg-indigo-500 text-white shadow-md' : 'text-slate-400 hover:text-slate-200'
+                  pomodoroMode === 'work' ? 'clay-lavender shadow-md' : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
                 Focus (25m)
@@ -207,7 +207,7 @@ export const StudyPlanner: React.FC<StudyPlannerProps> = ({
               <button
                 onClick={() => switchPomodoroMode('shortBreak')}
                 className={`flex-1 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                  pomodoroMode === 'shortBreak' ? 'bg-indigo-500 text-white shadow-md' : 'text-slate-400 hover:text-slate-200'
+                  pomodoroMode === 'shortBreak' ? 'clay-lavender shadow-md' : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
                 Break (5m)
@@ -215,7 +215,7 @@ export const StudyPlanner: React.FC<StudyPlannerProps> = ({
               <button
                 onClick={() => switchPomodoroMode('longBreak')}
                 className={`flex-1 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                  pomodoroMode === 'longBreak' ? 'bg-indigo-500 text-white shadow-md' : 'text-slate-400 hover:text-slate-200'
+                  pomodoroMode === 'longBreak' ? 'clay-lavender shadow-md' : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
                 Long (15m)
@@ -236,7 +236,7 @@ export const StudyPlanner: React.FC<StudyPlannerProps> = ({
             <div className="flex items-center justify-center gap-4">
               <button
                 onClick={() => setIsRunning(!isRunning)}
-                className="flex items-center gap-2 px-8 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-lg shadow-indigo-600/30 transition-all"
+                className="flex items-center gap-2 px-8 py-3.5 rounded-2xl clay-pill-marigold font-bold text-sm shadow-lg shadow-none transition-all"
               >
                 {isRunning ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5" />}
                 <span>{isRunning ? 'Pause' : 'Start Focus Session'}</span>
@@ -254,8 +254,8 @@ export const StudyPlanner: React.FC<StudyPlannerProps> = ({
               </button>
             </div>
 
-            <div className="pt-4 border-t border-slate-800 flex items-center justify-center gap-2 text-xs text-indigo-300">
-              <Award className="w-4 h-4 text-amber-400" />
+            <div className="pt-4 border-t border-slate-800 flex items-center justify-center gap-2 text-xs text-[#141416] dark:text-[#BCA7FF]">
+              <Award className="w-4 h-4 text-[#141416] dark:text-[#FFB703]" />
               <span>Completed Today: <strong>{completedSessions}</strong> Sessions</span>
             </div>
           </div>
@@ -264,10 +264,10 @@ export const StudyPlanner: React.FC<StudyPlannerProps> = ({
           <div className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <h2 className="text-base font-bold text-white flex items-center gap-2">
-                <CheckSquare className="w-4 h-4 text-emerald-400" />
+                <CheckSquare className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
                 <span>Daily Target Checklist</span>
               </h2>
-              <span className="text-xs font-semibold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+              <span className="text-xs font-semibold text-[#141416] dark:text-[#22C997] bg-emerald-500/10 px-2 py-0.5 rounded border border-[#22C997]/20">
                 {dailyTargets.filter(t => t.completed).length} / {dailyTargets.length} Completed
               </span>
             </div>
@@ -278,7 +278,7 @@ export const StudyPlanner: React.FC<StudyPlannerProps> = ({
                 placeholder="Add study goal (e.g. Solve 50 Bio MCQs)..."
                 value={targetTitle}
                 onChange={(e) => setTargetTitle(e.target.value)}
-                className="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+                className="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-[#BCA7FF]"
               />
               <select
                 value={targetSubject}
@@ -328,7 +328,7 @@ export const StudyPlanner: React.FC<StudyPlannerProps> = ({
                       </span>
                       <button
                         onClick={() => deleteTarget(t.id)}
-                        className="text-slate-500 hover:text-rose-400 p-1"
+                        className="text-slate-500 hover:text-[#FF5A6E] p-1"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -348,7 +348,7 @@ export const StudyPlanner: React.FC<StudyPlannerProps> = ({
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs pt-2">
             <div className="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
-              <span className="font-bold text-indigo-400">Biology Target</span>
+              <span className="font-bold text-[#141416] dark:text-[#BCA7FF]">Biology Target</span>
               <p className="text-slate-300">Finish Cell Biology, Enzymes, and Bioenergetics (120 MCQs)</p>
             </div>
             <div className="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
@@ -356,7 +356,7 @@ export const StudyPlanner: React.FC<StudyPlannerProps> = ({
               <p className="text-slate-300">Complete Organic Aldehydes & Reaction Kinetics (90 MCQs)</p>
             </div>
             <div className="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
-              <span className="font-bold text-amber-400">Physics Target</span>
+              <span className="font-bold text-[#141416] dark:text-[#FFB703]">Physics Target</span>
               <p className="text-slate-300">Master Electromagnetic Induction & Wave Motion (80 MCQs)</p>
             </div>
           </div>
@@ -367,7 +367,7 @@ export const StudyPlanner: React.FC<StudyPlannerProps> = ({
         <div className="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 space-y-4">
           <h3 className="font-bold text-white text-base">Long-Term Syllabus Completion Timeline</h3>
           <div className="p-4 bg-slate-950 rounded-xl border border-slate-800 text-xs text-slate-300 space-y-2">
-            <div className="flex justify-between font-bold text-indigo-400">
+            <div className="flex justify-between font-bold text-[#141416] dark:text-[#BCA7FF]">
               <span>Month 1: Core Foundation</span>
               <span>100% Completed</span>
             </div>
@@ -379,7 +379,7 @@ export const StudyPlanner: React.FC<StudyPlannerProps> = ({
       {plannerTab === 'ai_plan' && (
         <div className="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 space-y-4 max-w-xl mx-auto">
           <h3 className="font-bold text-white text-base flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-amber-400" />
+            <Sparkles className="w-4 h-4 text-[#141416] dark:text-[#FFB703]" />
             <span>AI Dynamic Study Planner</span>
           </h3>
 
@@ -411,7 +411,7 @@ export const StudyPlanner: React.FC<StudyPlannerProps> = ({
             </button>
 
             {aiCustomPlanGenerated && (
-              <div className="p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-xl text-emerald-400 text-xs text-center flex items-center justify-center gap-2">
+              <div className="p-3 bg-emerald-500/10 border border-[#22C997]/20 rounded-xl text-[#141416] dark:text-[#22C997] text-xs text-center flex items-center justify-center gap-2">
                 <CheckCircle2 className="w-4 h-4" />
                 <span>AI Plan generated & synced with your Daily Target Checklist!</span>
               </div>
@@ -429,12 +429,12 @@ export const StudyPlanner: React.FC<StudyPlannerProps> = ({
             {highYieldRanked.map(item => (
               <div key={item.rank} className="p-3.5 bg-slate-950 rounded-xl border border-slate-800 flex items-center justify-between text-xs">
                 <div>
-                  <span className="font-bold text-amber-400 mr-2">#{item.rank}</span>
+                  <span className="font-bold text-[#141416] dark:text-[#FFB703] mr-2">#{item.rank}</span>
                   <span className="font-bold text-white">{item.topic}</span>
                   <span className="text-[10px] text-slate-500 ml-2">({item.subject})</span>
                 </div>
                 <div className="text-right">
-                  <span className="text-emerald-400 font-bold">{item.expectedProb} Prob</span>
+                  <span className="text-[#141416] dark:text-[#22C997] font-bold">{item.expectedProb} Prob</span>
                   <span className="text-[10px] text-slate-500 block">{item.weightage}</span>
                 </div>
               </div>

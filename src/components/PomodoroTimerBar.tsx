@@ -129,7 +129,7 @@ export const PomodoroTimerBar: React.FC<PomodoroTimerBarProps> = ({
       <div className="studio-card p-5 flex flex-col justify-between gap-4 h-full">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5">
-            <Timer className="w-3.5 h-3.5 text-[#059669] dark:text-[#10B981]" strokeWidth={1.5} />
+            <Timer className="w-3.5 h-3.5 text-[#22C997] dark:text-[#22C997]" strokeWidth={1.5} />
             <span className="studio-eyebrow">Focus Timer</span>
           </div>
           <span className="text-[11px] font-medium tabular-nums text-[#5C5C66] dark:text-[#9A9AA5]">
@@ -184,7 +184,7 @@ export const PomodoroTimerBar: React.FC<PomodoroTimerBarProps> = ({
         </div>
 
         {justLoggedMsg && (
-          <p className="text-[11px] font-medium text-[#059669] dark:text-[#10B981] inline-flex items-center gap-1 tabular-nums">
+          <p className="text-[11px] font-medium text-[#22C997] dark:text-[#22C997] inline-flex items-center gap-1 tabular-nums">
             <CheckCircle2 className="w-3.5 h-3.5" strokeWidth={1.5} />
             {justLoggedMsg}
           </p>
@@ -201,7 +201,7 @@ export const PomodoroTimerBar: React.FC<PomodoroTimerBarProps> = ({
           onClick={() => setExpanded((prev) => !prev)}
           className="flex items-center gap-2 text-xs font-semibold text-slate-900 dark:text-white cursor-pointer"
         >
-          <Timer className={`w-4 h-4 ${isRunning ? 'text-[#059669] dark:text-[#10B981]' : 'text-[#059669] dark:text-[#10B981]'}`} />
+          <Timer className={`w-4 h-4 ${isRunning ? 'text-[#22C997] dark:text-[#22C997]' : 'text-[#22C997] dark:text-[#22C997]'}`} />
           <span>Study Timer</span>
           <span className="font-mono text-sm font-bold text-slate-900 dark:text-white px-2 py-0.5 rounded studio-well border border-slate-200/70 dark:border-white/10">
             {formatted}
@@ -214,12 +214,12 @@ export const PomodoroTimerBar: React.FC<PomodoroTimerBarProps> = ({
 
         <div className="flex items-center gap-2">
           {justLoggedMsg && (
-            <span className="text-[11px] font-semibold text-[#059669] dark:text-[#10B981] inline-flex items-center gap-1">
+            <span className="text-[11px] font-semibold text-[#22C997] dark:text-[#22C997] inline-flex items-center gap-1">
               <CheckCircle2 className="w-3.5 h-3.5" />
               {justLoggedMsg}
             </span>
           )}
-          <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-[#059669]/10 dark:bg-[#10B981]/12 text-[#059669] dark:text-[#10B981]">
+          <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-[#22C997]/10 dark:bg-[#22C997]/12 text-[#22C997] dark:text-[#22C997]">
             Today: {todayMinutes}m
           </span>
           <button
@@ -267,7 +267,7 @@ export const PomodoroTimerBar: React.FC<PomodoroTimerBarProps> = ({
               <button
                 type="button"
                 onClick={handleLogPartial}
-                className="px-2.5 py-1 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white font-semibold cursor-pointer"
+                className="px-2.5 py-1 rounded-md clay-mint font-semibold cursor-pointer"
               >
                 Log {Math.floor(elapsedFocusSecRef.current / 60)}m Now
               </button>

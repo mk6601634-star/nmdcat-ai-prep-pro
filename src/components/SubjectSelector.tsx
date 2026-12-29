@@ -33,27 +33,27 @@ export const SUBJECT_METADATA: Record<string, {
     icon: Dna,
     color: 'emerald',
     activeBg: 'bg-emerald-500 text-slate-950 shadow-emerald-500/20 shadow-md',
-    badgeBorder: 'border-emerald-500/40 text-emerald-300 bg-emerald-950/40',
-    textClass: 'text-emerald-400',
+    badgeBorder: 'border-[#22C997]/40 text-[#141416] dark:text-[#22C997] bg-emerald-950/40',
+    textClass: 'text-[#141416] dark:text-[#22C997]',
     dotClass: 'bg-emerald-400'
   },
   'Chemistry': {
     label: 'Chemistry',
     icon: FlaskConical,
     color: 'amber',
-    activeBg: 'bg-amber-500 text-slate-950 shadow-amber-500/20 shadow-md',
-    badgeBorder: 'border-amber-500/40 text-amber-300 bg-amber-950/40',
-    textClass: 'text-amber-400',
+    activeBg: 'clay-marigold shadow-amber-500/20 shadow-md',
+    badgeBorder: 'border-[#FFB703]/40 text-[#141416] dark:text-[#FFB703] bg-amber-950/40',
+    textClass: 'text-[#141416] dark:text-[#FFB703]',
     dotClass: 'bg-amber-400'
   },
   'Physics': {
     label: 'Physics',
     icon: Atom,
     color: 'cyan',
-    activeBg: 'bg-cyan-500 text-slate-950 shadow-cyan-500/20 shadow-md',
-    badgeBorder: 'border-cyan-500/40 text-cyan-300 bg-cyan-950/40',
-    textClass: 'text-cyan-400',
-    dotClass: 'bg-cyan-400'
+    activeBg: 'bg-[#22C997] text-slate-950 shadow-[#22C997] shadow-md',
+    badgeBorder: 'border-[#22C997]/40 text-[#141416] dark:text-[#22C997] bg-[#22C997]/20',
+    textClass: 'text-[#141416] dark:text-[#22C997]',
+    dotClass: 'bg-[#22C997]/20'
   },
   'English': {
     label: 'English',
@@ -69,8 +69,8 @@ export const SUBJECT_METADATA: Record<string, {
     icon: Brain,
     color: 'rose',
     activeBg: 'bg-rose-500 text-white shadow-rose-500/20 shadow-md',
-    badgeBorder: 'border-rose-500/40 text-rose-300 bg-rose-950/40',
-    textClass: 'text-rose-400',
+    badgeBorder: 'border-[#FF5A6E]/40 text-[#FF5A6E] bg-rose-950/40',
+    textClass: 'text-[#FF5A6E]',
     dotClass: 'bg-rose-400'
   }
 };
@@ -101,7 +101,7 @@ export const SubjectSelector: React.FC<SubjectSelectorProps> = ({
               <span>{currentSubject}</span>
             </span>
           ) : (
-            <span className="text-xs font-semibold text-rose-400 italic">No subject selected</span>
+            <span className="text-xs font-semibold text-[#FF5A6E] italic">No subject selected</span>
           )}
         </div>
 
@@ -154,7 +154,7 @@ export const SubjectSelector: React.FC<SubjectSelectorProps> = ({
         {label && (
           <label className="block text-xs font-bold text-slate-300 flex items-center justify-between">
             <span>{label}</span>
-            {required && <span className="text-[10px] text-amber-400 font-semibold">*Required</span>}
+            {required && <span className="text-[10px] text-[#141416] dark:text-[#FFB703] font-semibold">*Required</span>}
           </label>
         )}
         <div className="relative">
@@ -168,7 +168,7 @@ export const SubjectSelector: React.FC<SubjectSelectorProps> = ({
             className={`w-full bg-slate-900 border rounded-xl px-3.5 py-2.5 text-xs font-bold appearance-none transition-all pr-8 ${
               currentSubject && SUBJECT_METADATA[currentSubject]
                 ? `${SUBJECT_METADATA[currentSubject].textClass} border-slate-700 focus:border-slate-500`
-                : 'text-slate-400 border-rose-500/50 focus:border-rose-400'
+                : 'text-slate-400 border-[#FF5A6E]/50 focus:border-rose-400'
             } ${disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
           >
             <option value="" disabled>-- Select Subject Context --</option>
@@ -191,7 +191,7 @@ export const SubjectSelector: React.FC<SubjectSelectorProps> = ({
         <div className="flex items-center justify-between">
           <span className="text-xs font-bold text-slate-300">{label}:</span>
           {required && !value && (
-            <span className="text-[10px] text-rose-400 font-bold bg-rose-950/40 px-2 py-0.5 rounded border border-rose-500/30 animate-pulse">
+            <span className="text-[10px] text-[#FF5A6E] font-bold bg-rose-950/40 px-2 py-0.5 rounded border border-[#FF5A6E]/30 animate-pulse">
               Subject required
             </span>
           )}

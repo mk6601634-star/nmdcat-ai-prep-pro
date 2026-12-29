@@ -191,13 +191,13 @@ export const AdminPastPaperManager: React.FC<AdminPastPaperManagerProps> = ({ cu
       {/* Top Banner & Header */}
       <UiCard className="p-4 sm:p-6 rounded-3xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-emerald-400 text-xs font-bold mb-1">
+          <div className="flex items-center gap-2 text-[#141416] dark:text-[#22C997] text-xs font-bold mb-1">
             <ShieldCheck className="w-4 h-4" />
             <span>PMDC Official Past Papers Vault & CMS</span>
           </div>
           <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight flex flex-wrap items-center gap-2 sm:gap-3">
             <span>Authentic Past Papers Management</span>
-            <span className="text-xs bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2.5 py-0.5 rounded-full font-mono font-bold">
+            <span className="text-xs bg-emerald-500/20 text-[#141416] dark:text-[#22C997] border border-[#22C997]/30 px-2.5 py-0.5 rounded-full font-mono font-bold">
               Global Cloud Vault
             </span>
           </h1>
@@ -208,7 +208,7 @@ export const AdminPastPaperManager: React.FC<AdminPastPaperManagerProps> = ({ cu
 
         <button
           onClick={() => setShowUploadModal(true)}
-          className="px-5 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center gap-2 shadow-lg shadow-emerald-500/20 shrink-0 transition-all cursor-pointer"
+          className="px-5 py-3 rounded-2xl clay-mint font-bold text-xs flex items-center gap-2 shadow-lg shadow-emerald-500/20 shrink-0 transition-all cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>+ Upload Official Past Paper</span>
@@ -223,22 +223,22 @@ export const AdminPastPaperManager: React.FC<AdminPastPaperManagerProps> = ({ cu
           <span className="text-[10px] text-slate-500 block font-semibold">In Global Repository</span>
         </div>
 
-        <div className="p-4 bg-emerald-950/20 rounded-2xl border border-emerald-500/30 space-y-1">
-          <span className="text-emerald-400 text-[10px] uppercase font-bold block">Published Globally</span>
-          <span className="text-2xl font-black text-emerald-300">{publishedCount}</span>
-          <span className="text-[10px] text-emerald-400/80 block font-semibold">Active in Student App</span>
+        <div className="p-4 bg-emerald-950/20 rounded-2xl border border-[#22C997]/30 space-y-1">
+          <span className="text-[#141416] dark:text-[#22C997] text-[10px] uppercase font-bold block">Published Globally</span>
+          <span className="text-2xl font-black text-[#141416] dark:text-[#22C997]">{publishedCount}</span>
+          <span className="text-[10px] text-[#141416] dark:text-[#22C997]/80 block font-semibold">Active in Student App</span>
         </div>
 
-        <div className="p-4 bg-amber-950/20 rounded-2xl border border-amber-500/30 space-y-1">
-          <span className="text-amber-400 text-[10px] uppercase font-bold block">Drafts / Staging</span>
-          <span className="text-2xl font-black text-amber-300">{draftCount}</span>
-          <span className="text-[10px] text-amber-400/80 block font-semibold">Awaiting Verification</span>
+        <div className="p-4 bg-amber-950/20 rounded-2xl border border-[#FFB703]/30 space-y-1">
+          <span className="text-[#141416] dark:text-[#FFB703] text-[10px] uppercase font-bold block">Drafts / Staging</span>
+          <span className="text-2xl font-black text-[#141416] dark:text-[#FFB703]">{draftCount}</span>
+          <span className="text-[10px] text-[#141416] dark:text-[#FFB703]/80 block font-semibold">Awaiting Verification</span>
         </div>
 
         <div className="p-4 bg-slate-900 rounded-2xl border border-slate-800 space-y-1">
           <span className="text-slate-400 text-[10px] uppercase font-bold block">Total MCQs in Vault</span>
-          <span className="text-2xl font-black text-cyan-300">{totalQuestionsInVault}</span>
-          <span className="text-[10px] text-cyan-400/80 block font-semibold">Exact Source Questions</span>
+          <span className="text-2xl font-black text-[#141416] dark:text-[#22C997]">{totalQuestionsInVault}</span>
+          <span className="text-[10px] text-[#141416] dark:text-[#22C997]/80 block font-semibold">Exact Source Questions</span>
         </div>
       </div>
 
@@ -251,7 +251,7 @@ export const AdminPastPaperManager: React.FC<AdminPastPaperManagerProps> = ({ cu
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search papers by title, university, conducting body, or year..."
-            className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-xs focus:border-emerald-500 outline-none"
+            className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-xs focus:border-[#22C997] outline-none"
           />
         </div>
 
@@ -278,7 +278,7 @@ export const AdminPastPaperManager: React.FC<AdminPastPaperManagerProps> = ({ cu
             <select
               value={yearFilter}
               onChange={(e) => setYearFilter(e.target.value)}
-              className="px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-xs focus:border-emerald-500 outline-none font-medium"
+              className="px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-xs focus:border-[#22C997] outline-none font-medium"
             >
               <option value="all">All Years</option>
               {availableYears.map(year => (
@@ -293,7 +293,7 @@ export const AdminPastPaperManager: React.FC<AdminPastPaperManagerProps> = ({ cu
       <div className="bg-slate-900 rounded-3xl border border-slate-800 overflow-hidden">
         {isLoading ? (
           <div className="p-12 text-center text-slate-400 space-y-3">
-            <Loader2 className="w-6 h-6 animate-spin mx-auto text-emerald-400" />
+            <Loader2 className="w-6 h-6 animate-spin mx-auto text-[#141416] dark:text-[#22C997]" />
             <p className="text-xs">Synchronizing Global Past Papers from Cloud Vault...</p>
           </div>
         ) : filteredPapers.length === 0 ? (
@@ -346,7 +346,7 @@ export const AdminPastPaperManager: React.FC<AdminPastPaperManagerProps> = ({ cu
                                 href={paper.pdfUrl}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="p-1 rounded bg-slate-800 hover:bg-slate-700 text-emerald-400 text-[10px] inline-flex items-center gap-1 font-mono"
+                                className="p-1 rounded bg-slate-800 hover:bg-slate-700 text-[#141416] dark:text-[#22C997] text-[10px] inline-flex items-center gap-1 font-mono"
                                 title="Open Stored PDF from Firebase Storage"
                               >
                                 <ExternalLink className="w-3 h-3" />
@@ -355,7 +355,7 @@ export const AdminPastPaperManager: React.FC<AdminPastPaperManagerProps> = ({ cu
                             )}
                           </div>
                           <div className="text-[11px] text-slate-400 flex items-center gap-2">
-                            <span className="font-mono text-emerald-400/80">{paper.paperVariant || 'National Paper'}</span>
+                            <span className="font-mono text-[#141416] dark:text-[#22C997]/80">{paper.paperVariant || 'National Paper'}</span>
                             <span>&bull;</span>
                             <span>{paper.timeAllowedMinutes || 210} Mins</span>
                           </div>
@@ -366,7 +366,7 @@ export const AdminPastPaperManager: React.FC<AdminPastPaperManagerProps> = ({ cu
                       <td className="py-4 px-4 whitespace-nowrap">
                         <div className="space-y-0.5">
                           <span className="font-black text-white text-sm">{paper.year}</span>
-                          <span className="text-[10px] text-cyan-300 block font-bold">{paper.examName || 'NMDCAT'}</span>
+                          <span className="text-[10px] text-[#141416] dark:text-[#22C997] block font-bold">{paper.examName || 'NMDCAT'}</span>
                         </div>
                       </td>
 
@@ -387,7 +387,7 @@ export const AdminPastPaperManager: React.FC<AdminPastPaperManagerProps> = ({ cu
                       {/* Question Count */}
                       <td className="py-4 px-4 text-center whitespace-nowrap">
                         <div className="inline-block space-y-0.5">
-                          <span className="text-xs font-mono font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+                          <span className="text-xs font-mono font-bold text-[#141416] dark:text-[#22C997] bg-emerald-500/10 px-2 py-0.5 rounded-full border border-[#22C997]/20">
                             {paper.questionCount || paper.questions?.length || 0} MCQs
                           </span>
                           <span className="block text-[9px] text-slate-500">
@@ -399,7 +399,7 @@ export const AdminPastPaperManager: React.FC<AdminPastPaperManagerProps> = ({ cu
                       {/* Status */}
                       <td className="py-4 px-4 text-center whitespace-nowrap">
                         {isPublished ? (
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/15 text-[#141416] dark:text-[#22C997] border border-[#22C997]/30">
                             <Globe className="w-3 h-3" />
                             <span>Published</span>
                           </span>
@@ -409,7 +409,7 @@ export const AdminPastPaperManager: React.FC<AdminPastPaperManagerProps> = ({ cu
                             <span>Archived</span>
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-500/15 text-[#141416] dark:text-[#FFB703] border border-[#FFB703]/30">
                             <Clock className="w-3 h-3" />
                             <span>Draft</span>
                           </span>
@@ -457,8 +457,8 @@ export const AdminPastPaperManager: React.FC<AdminPastPaperManagerProps> = ({ cu
                             disabled={actionInProgressId === paper.id}
                             className={`px-2.5 py-1 rounded-lg text-[10px] font-bold transition-all flex items-center gap-1 ${
                               isPublished
-                                ? 'bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30'
-                                : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950'
+                                ? 'bg-amber-500/20 hover:bg-amber-500/30 text-[#141416] dark:text-[#FFB703] border border-[#FFB703]/30'
+                                : 'clay-mint'
                             }`}
                             title={isPublished ? 'Unpublish Paper (Revert to Draft)' : 'Publish Globally to Students'}
                           >
@@ -476,7 +476,7 @@ export const AdminPastPaperManager: React.FC<AdminPastPaperManagerProps> = ({ cu
                             <button
                               onClick={() => handleArchive(paper.id)}
                               disabled={actionInProgressId === paper.id}
-                              className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-amber-400"
+                              className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-[#141416] dark:text-[#FFB703]"
                               title="Archive Paper"
                             >
                               <Archive className="w-4 h-4" />
@@ -487,7 +487,7 @@ export const AdminPastPaperManager: React.FC<AdminPastPaperManagerProps> = ({ cu
                           <button
                             onClick={() => handleDelete(paper.id, paper.title)}
                             disabled={actionInProgressId === paper.id}
-                            className="p-1.5 rounded-lg bg-slate-800 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400"
+                            className="p-1.5 rounded-lg bg-slate-800 hover:bg-rose-500/20 text-slate-400 hover:text-[#FF5A6E]"
                             title="Delete Paper"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -519,13 +519,13 @@ export const AdminPastPaperManager: React.FC<AdminPastPaperManagerProps> = ({ cu
             {/* Modal Header */}
             <div className="flex items-center justify-between border-b border-slate-800 pb-4 shrink-0">
               <div className="flex items-center gap-3">
-                <div className="p-2.5 rounded-2xl bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">
+                <div className="p-2.5 rounded-2xl bg-[#22C997]/15 text-[#141416] dark:text-[#22C997] border border-[#22C997]/20">
                   <FileText className="w-6 h-6" />
                 </div>
                 <div>
                   <h2 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
                     <span>{inspectingPaper.title}</span>
-                    <span className="text-xs bg-emerald-500/20 text-emerald-400 px-2.5 py-0.5 rounded-full font-mono">
+                    <span className="text-xs bg-emerald-500/20 text-[#141416] dark:text-[#22C997] px-2.5 py-0.5 rounded-full font-mono">
                       {inspectingPaper.questionCount || inspectingPaper.questions?.length} MCQs
                     </span>
                   </h2>
@@ -546,7 +546,7 @@ export const AdminPastPaperManager: React.FC<AdminPastPaperManagerProps> = ({ cu
                   <div key={q.id || idx} className="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2 text-xs">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <span className="font-bold text-emerald-400 font-mono text-sm">
+                        <span className="font-bold text-[#141416] dark:text-[#22C997] font-mono text-sm">
                           Q{q.originalQuestionNumber || idx + 1}.
                         </span>
                         <span className="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-semibold">
@@ -561,11 +561,11 @@ export const AdminPastPaperManager: React.FC<AdminPastPaperManagerProps> = ({ cu
 
                       <div className="flex items-center gap-2">
                         {q.hasOfficialAnswer && q.correctAnswer !== null ? (
-                          <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded">
+                          <span className="text-[10px] font-bold text-[#141416] dark:text-[#22C997] bg-emerald-500/10 border border-[#22C997]/20 px-2 py-0.5 rounded">
                             Key: Option {String.fromCharCode(65 + q.correctAnswer)}
                           </span>
                         ) : (
-                          <span className="text-[10px] font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded">
+                          <span className="text-[10px] font-bold text-[#141416] dark:text-[#FFB703] bg-amber-500/10 px-2 py-0.5 rounded">
                             Key: Missing
                           </span>
                         )}
@@ -587,7 +587,7 @@ export const AdminPastPaperManager: React.FC<AdminPastPaperManagerProps> = ({ cu
                           key={oIdx}
                           className={`p-2 rounded-xl border text-[11px] flex items-center gap-2 ${
                             q.correctAnswer === oIdx
-                              ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300 font-bold'
+                              ? 'bg-emerald-500/15 border-[#22C997]/40 text-[#141416] dark:text-[#22C997] font-bold'
                               : 'bg-slate-900/60 border-slate-800 text-slate-300'
                           }`}
                         >
@@ -652,7 +652,7 @@ export const AdminPastPaperManager: React.FC<AdminPastPaperManagerProps> = ({ cu
                     question: { ...editingQuestion.question, questionText: e.target.value }
                   })}
                   rows={3}
-                  className="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 outline-none focus:border-emerald-500"
+                  className="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 outline-none focus:border-[#22C997]"
                 />
               </div>
 
@@ -665,7 +665,7 @@ export const AdminPastPaperManager: React.FC<AdminPastPaperManagerProps> = ({ cu
                       ...editingQuestion,
                       question: { ...editingQuestion.question, subject: e.target.value as SubjectType }
                     })}
-                    className="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 outline-none focus:border-emerald-500"
+                    className="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 outline-none focus:border-[#22C997]"
                   >
                     <option value="Biology">Biology</option>
                     <option value="Chemistry">Chemistry</option>
@@ -687,7 +687,7 @@ export const AdminPastPaperManager: React.FC<AdminPastPaperManagerProps> = ({ cu
                         hasOfficialAnswer: e.target.value !== ''
                       }
                     })}
-                    className="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 outline-none focus:border-emerald-500"
+                    className="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 outline-none focus:border-[#22C997]"
                   >
                     <option value="">No Answer Key</option>
                     <option value="0">Option A</option>
@@ -715,7 +715,7 @@ export const AdminPastPaperManager: React.FC<AdminPastPaperManagerProps> = ({ cu
                           question: { ...editingQuestion.question, options: newOpts }
                         });
                       }}
-                      className="flex-1 p-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 outline-none focus:border-emerald-500 text-xs"
+                      className="flex-1 p-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 outline-none focus:border-[#22C997] text-xs"
                     />
                   </div>
                 ))}
@@ -761,7 +761,7 @@ export const AdminPastPaperManager: React.FC<AdminPastPaperManagerProps> = ({ cu
                   type="text"
                   value={editingMetadataPaper.title}
                   onChange={(e) => setEditingMetadataPaper({ ...editingMetadataPaper, title: e.target.value })}
-                  className="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 outline-none focus:border-emerald-500"
+                  className="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 outline-none focus:border-[#22C997]"
                 />
               </div>
 
@@ -772,7 +772,7 @@ export const AdminPastPaperManager: React.FC<AdminPastPaperManagerProps> = ({ cu
                     type="text"
                     value={editingMetadataPaper.year}
                     onChange={(e) => setEditingMetadataPaper({ ...editingMetadataPaper, year: e.target.value })}
-                    className="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 outline-none focus:border-emerald-500"
+                    className="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 outline-none focus:border-[#22C997]"
                   />
                 </div>
 
@@ -782,7 +782,7 @@ export const AdminPastPaperManager: React.FC<AdminPastPaperManagerProps> = ({ cu
                     type="text"
                     value={editingMetadataPaper.examName}
                     onChange={(e) => setEditingMetadataPaper({ ...editingMetadataPaper, examName: e.target.value })}
-                    className="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 outline-none focus:border-emerald-500"
+                    className="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 outline-none focus:border-[#22C997]"
                   />
                 </div>
 
@@ -792,7 +792,7 @@ export const AdminPastPaperManager: React.FC<AdminPastPaperManagerProps> = ({ cu
                     type="text"
                     value={editingMetadataPaper.conductingBody || ''}
                     onChange={(e) => setEditingMetadataPaper({ ...editingMetadataPaper, conductingBody: e.target.value })}
-                    className="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 outline-none focus:border-emerald-500"
+                    className="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 outline-none focus:border-[#22C997]"
                   />
                 </div>
 
@@ -802,7 +802,7 @@ export const AdminPastPaperManager: React.FC<AdminPastPaperManagerProps> = ({ cu
                     type="text"
                     value={editingMetadataPaper.conductingUniversity || ''}
                     onChange={(e) => setEditingMetadataPaper({ ...editingMetadataPaper, conductingUniversity: e.target.value })}
-                    className="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 outline-none focus:border-emerald-500"
+                    className="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 outline-none focus:border-[#22C997]"
                   />
                 </div>
               </div>
@@ -813,7 +813,7 @@ export const AdminPastPaperManager: React.FC<AdminPastPaperManagerProps> = ({ cu
                   type="number"
                   value={editingMetadataPaper.timeAllowedMinutes || 210}
                   onChange={(e) => setEditingMetadataPaper({ ...editingMetadataPaper, timeAllowedMinutes: Number(e.target.value) })}
-                  className="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 outline-none focus:border-emerald-500"
+                  className="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 outline-none focus:border-[#22C997]"
                 />
               </div>
             </div>

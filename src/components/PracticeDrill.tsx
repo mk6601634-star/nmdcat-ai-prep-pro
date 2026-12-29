@@ -61,10 +61,10 @@ export const PracticeDrill: React.FC<PracticeDrillProps> = ({
 
   const getSubjectIcon = (sub: SubjectType) => {
     switch (sub) {
-      case 'Biology': return <Dna className="w-5 h-5 text-emerald-400" />;
+      case 'Biology': return <Dna className="w-5 h-5 text-[#141416] dark:text-[#22C997]" />;
       case 'Chemistry': return <FlaskConical className="w-5 h-5 text-teal-400" />;
-      case 'Physics': return <Zap className="w-5 h-5 text-amber-400" />;
-      case 'English': return <Languages className="w-5 h-5 text-indigo-400" />;
+      case 'Physics': return <Zap className="w-5 h-5 text-[#141416] dark:text-[#FFB703]" />;
+      case 'English': return <Languages className="w-5 h-5 text-[#141416] dark:text-[#BCA7FF]" />;
       case 'Logical Reasoning': return <Brain className="w-5 h-5 text-purple-400" />;
     }
   };
@@ -312,8 +312,8 @@ export const PracticeDrill: React.FC<PracticeDrillProps> = ({
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <div className="overflow-hidden rounded-[28px] border border-emerald-500/20 bg-gradient-to-br from-emerald-950/80 via-slate-900 to-slate-950 p-6 shadow-[0_24px_80px_-32px_rgba(16,185,129,0.4)]">
-        <div className="mb-2 flex items-center gap-2 text-emerald-300 text-[11px] font-semibold uppercase tracking-[0.25em]">
+      <div className="overflow-hidden rounded-[28px] border border-[#22C997]/20 bg-gradient-to-br from-emerald-950/80 via-slate-900 to-slate-950 p-6 shadow-[0_24px_80px_-32px_rgba(16,185,129,0.4)]">
+        <div className="mb-2 flex items-center gap-2 text-[#141416] dark:text-[#22C997] text-[11px] font-semibold uppercase tracking-[0.25em]">
           <BookOpen className="w-4 h-4" />
           <span>Interactive Practice Module</span>
         </div>
@@ -363,11 +363,11 @@ export const PracticeDrill: React.FC<PracticeDrillProps> = ({
                 onClick={() => setDrillMode('bank')}
                 className={`p-3.5 rounded-xl border text-left transition-all ${
                   drillMode === 'bank'
-                    ? 'bg-slate-800 border-emerald-500 text-white'
+                    ? 'bg-slate-800 border-[#22C997] text-white'
                     : 'bg-slate-800/40 border-slate-700/60 text-slate-400 hover:bg-slate-800'
                 }`}
               >
-                <div className="font-bold text-xs text-emerald-400 mb-0.5">PMDC Question Bank</div>
+                <div className="font-bold text-xs text-[#141416] dark:text-[#22C997] mb-0.5">PMDC Question Bank</div>
                 <div className="text-[11px] text-slate-400">Past papers & official textbook questions</div>
               </button>
 
@@ -376,11 +376,11 @@ export const PracticeDrill: React.FC<PracticeDrillProps> = ({
                 onClick={() => setDrillMode('ai')}
                 className={`p-3.5 rounded-xl border text-left transition-all ${
                   drillMode === 'ai'
-                    ? 'bg-slate-800 border-indigo-500 text-white'
+                    ? 'bg-slate-800 border-[#BCA7FF] text-white'
                     : 'bg-slate-800/40 border-slate-700/60 text-slate-400 hover:bg-slate-800'
                 }`}
               >
-                <div className="font-bold text-xs text-indigo-400 mb-0.5 flex items-center gap-1">
+                <div className="font-bold text-xs text-[#141416] dark:text-[#BCA7FF] mb-0.5 flex items-center gap-1">
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>AI Generated MCQs</span>
                 </div>
@@ -400,7 +400,7 @@ export const PracticeDrill: React.FC<PracticeDrillProps> = ({
                   onClick={() => setMcqCount(count)}
                   className={`flex-1 py-2 rounded-lg text-xs font-bold border transition-all ${
                     mcqCount === count
-                      ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50'
+                      ? 'bg-[#22C997]/25 text-[#141416] dark:text-[#22C997] border-[#22C997]/50'
                       : 'bg-slate-800/60 text-slate-400 border-slate-700'
                   }`}
                 >
@@ -414,7 +414,7 @@ export const PracticeDrill: React.FC<PracticeDrillProps> = ({
             type="button"
             onClick={handleStartDrill}
             disabled={aiMcqAction.isLoading}
-            className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/20 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl clay-mint font-bold text-sm shadow-lg shadow-emerald-500/20 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {aiMcqAction.isLoading ? (
               <>
@@ -445,7 +445,7 @@ export const PracticeDrill: React.FC<PracticeDrillProps> = ({
                 style={{ width: `${((currentIndex + 1) / activeQuestions.length) * 100}%` }}
               />
             </div>
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-emerald-400 border border-slate-700">
+            <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-[#141416] dark:text-[#22C997] border border-slate-700">
               {currentQ.subject}
             </span>
           </div>
@@ -467,14 +467,14 @@ export const PracticeDrill: React.FC<PracticeDrillProps> = ({
                 
                 if (isAnswered) {
                   if (isCorrect) {
-                    optionStyle = 'bg-emerald-500/20 border-emerald-500/60 text-emerald-200 font-semibold';
+                    optionStyle = 'bg-emerald-500/20 border-[#22C997]/60 text-emerald-200 font-semibold';
                   } else if (isSelected && !isCorrect) {
-                    optionStyle = 'bg-rose-500/20 border-rose-500/60 text-rose-200 font-semibold';
+                    optionStyle = 'bg-rose-500/20 border-[#FF5A6E]/60 text-rose-200 font-semibold';
                   } else {
                     optionStyle = 'bg-slate-800/40 border-slate-800 text-slate-500';
                   }
                 } else if (isSelected) {
-                  optionStyle = 'bg-indigo-500/20 border-indigo-500/60 text-indigo-200 font-semibold';
+                  optionStyle = 'bg-[#BCA7FF]/20 border-[#BCA7FF]/60 text-[#141416] dark:text-[#BCA7FF] font-semibold';
                 }
 
                 return (
@@ -495,8 +495,8 @@ export const PracticeDrill: React.FC<PracticeDrillProps> = ({
                       </div>
                     </div>
 
-                    {isAnswered && isCorrect && <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 ml-2" />}
-                    {isAnswered && isSelected && !isCorrect && <XCircle className="w-5 h-5 text-rose-400 shrink-0 ml-2" />}
+                    {isAnswered && isCorrect && <CheckCircle2 className="w-5 h-5 text-[#141416] dark:text-[#22C997] shrink-0 ml-2" />}
+                    {isAnswered && isSelected && !isCorrect && <XCircle className="w-5 h-5 text-[#FF5A6E] shrink-0 ml-2" />}
                   </button>
                 );
               })}
@@ -507,7 +507,7 @@ export const PracticeDrill: React.FC<PracticeDrillProps> = ({
               <div className="space-y-4 pt-4 border-t border-slate-800">
                 <div className="bg-slate-800/80 p-4 rounded-xl border border-slate-700/60 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-emerald-400">Standard Explanation:</span>
+                    <span className="text-xs font-bold text-[#141416] dark:text-[#22C997]">Standard Explanation:</span>
                     {currentQ.pastPaperTag && (
                       <span className="text-[10px] text-slate-400 bg-slate-700/60 px-2 py-0.5 rounded">
                         {currentQ.pastPaperTag}
@@ -522,15 +522,15 @@ export const PracticeDrill: React.FC<PracticeDrillProps> = ({
                   <button
                     onClick={() => fetchAiExplanation(currentQ, userChoice)}
                     disabled={loadingAiExp}
-                    className="flex items-center gap-2 text-xs font-semibold text-indigo-400 hover:text-indigo-300 bg-indigo-500/10 px-3.5 py-2 rounded-lg border border-indigo-500/20 transition-colors"
+                    className="flex items-center gap-2 text-xs font-semibold text-[#141416] dark:text-[#BCA7FF] hover:text-[#141416] dark:text-[#BCA7FF] bg-[#BCA7FF]/15 px-3.5 py-2 rounded-lg border border-[#BCA7FF]/20 transition-colors"
                   >
                     {loadingAiExp ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
                     <span>Get Deep AI Scientific Explanation</span>
                   </button>
                 ) : (
-                  <div className="bg-indigo-950/40 p-4 rounded-xl border border-indigo-500/30 text-xs text-indigo-200 leading-relaxed space-y-1">
-                    <div className="font-bold text-indigo-300 flex items-center gap-1.5">
-                      <Sparkles className="w-4 h-4 text-indigo-400" />
+                  <div className="bg-[#BCA7FF]/12 p-4 rounded-xl border border-[#BCA7FF]/30 text-xs text-[#141416] dark:text-[#BCA7FF] leading-relaxed space-y-1">
+                    <div className="font-bold text-[#141416] dark:text-[#BCA7FF] flex items-center gap-1.5">
+                      <Sparkles className="w-4 h-4 text-[#141416] dark:text-[#BCA7FF]" />
                       <span>AI Tutor Breakdown:</span>
                     </div>
                     <FormattedMathContent content={aiExplanation} className="mt-1" />
@@ -541,7 +541,7 @@ export const PracticeDrill: React.FC<PracticeDrillProps> = ({
                 {userChoice !== currentQ.correctIndex && (
                   <button
                     onClick={() => handleSaveToMistakes(currentQ, userChoice)}
-                    className="flex items-center gap-1.5 text-xs text-amber-400 hover:text-amber-300 bg-amber-500/10 px-3 py-1.5 rounded-lg border border-amber-500/20 transition-colors"
+                    className="flex items-center gap-1.5 text-xs text-[#141416] dark:text-[#FFB703] hover:text-[#141416] dark:text-[#FFB703] bg-amber-500/10 px-3 py-1.5 rounded-lg border border-[#FFB703]/20 transition-colors"
                   >
                     <Bookmark className="w-3.5 h-3.5" />
                     <span>Save to Mistake Vault</span>
@@ -569,7 +569,7 @@ export const PracticeDrill: React.FC<PracticeDrillProps> = ({
       {/* Mode 3: Completed Drill Summary */}
       {isDrillCompleted && (
         <div className="bg-slate-900/90 p-8 rounded-2xl border border-slate-800 shadow-xl max-w-xl mx-auto text-center space-y-6">
-          <div className="w-16 h-16 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center mx-auto border border-emerald-500/30">
+          <div className="w-16 h-16 bg-emerald-500/20 text-[#141416] dark:text-[#22C997] rounded-full flex items-center justify-center mx-auto border border-[#22C997]/30">
             <CheckCircle2 className="w-8 h-8" />
           </div>
 
@@ -580,7 +580,7 @@ export const PracticeDrill: React.FC<PracticeDrillProps> = ({
 
           <div className="bg-slate-800/80 p-6 rounded-xl border border-slate-700/60 flex items-center justify-around">
             <div>
-              <div className="text-3xl font-black text-emerald-400">
+              <div className="text-3xl font-black text-[#141416] dark:text-[#22C997]">
                 {correctCount} / {activeQuestions.length}
               </div>
               <div className="text-xs text-slate-400 mt-1">Correct Answers</div>

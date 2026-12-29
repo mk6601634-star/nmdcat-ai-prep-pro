@@ -25,7 +25,7 @@ export const QuickActionFAB: React.FC<QuickActionFABProps> = ({
       id: 'quick_practice',
       label: 'Quick Practice (10 Qs)',
       icon: Zap,
-      color: 'bg-emerald-500 hover:bg-emerald-400 text-slate-950',
+      color: 'clay-mint',
       action: () => onNavigateToTab('quick_practice')
     },
     {
@@ -46,7 +46,7 @@ export const QuickActionFAB: React.FC<QuickActionFABProps> = ({
       id: 'search',
       label: 'Universal Search',
       icon: Search,
-      color: 'bg-indigo-500 hover:bg-indigo-400 text-slate-950',
+      color: 'clay-pill-marigold',
       action: () => onOpenSearch()
     }
   ];

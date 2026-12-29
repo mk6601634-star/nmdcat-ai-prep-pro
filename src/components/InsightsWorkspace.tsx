@@ -74,7 +74,7 @@ export const InsightsWorkspace: React.FC<InsightsWorkspaceProps> = ({
               onClick={() => onNavigateToTab(sub.id)}
               className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition-all shrink-0 ${
                 isActive
-                  ? 'bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/20'
+                  ? 'bg-[#22C997] text-slate-950 shadow-lg shadow-[#22C997]'
                   : 'bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-800'
               }`}
             >
@@ -88,8 +88,8 @@ export const InsightsWorkspace: React.FC<InsightsWorkspaceProps> = ({
       {/* Sub-view Content */}
       {(activeSubTab === 'performance_dash' || activeSubTab === 'subject_analytics' || activeSubTab === 'progress') && (
         <div className="space-y-6">
-          <UiCard className="p-6 rounded-2xl bg-gradient-to-r from-cyan-950/80 via-slate-950 to-slate-950 border border-cyan-500/20 space-y-2">
-            <div className="flex items-center gap-2 text-cyan-300 font-bold text-xs uppercase tracking-wider">
+          <UiCard className="p-6 rounded-2xl bg-gradient-to-r from-[#22C997] via-slate-950 to-slate-950 border border-[#22C997]/20 space-y-2">
+            <div className="flex items-center gap-2 text-[#141416] dark:text-[#22C997] font-bold text-xs uppercase tracking-wider">
               <BarChart3 className="w-4 h-4" />
               <span>NMDCAT Performance & Accuracy Analytics</span>
             </div>
@@ -102,11 +102,11 @@ export const InsightsWorkspace: React.FC<InsightsWorkspaceProps> = ({
             <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 text-center space-y-2 relative group">
               <div className="flex items-center justify-center gap-1.5">
                 <p className="text-xs text-slate-400 uppercase font-semibold">Estimated Score (Scaled)</p>
-                <span className="text-[10px] text-cyan-400/80 bg-cyan-950/50 px-1.5 py-0.5 rounded border border-cyan-500/20">
+                <span className="text-[10px] text-[#141416] dark:text-[#22C997]/80 bg-[#22C997]/20 px-1.5 py-0.5 rounded border border-[#22C997]/20">
                   {estimatedScoreResult.confidenceLevel.toUpperCase()}
                 </span>
               </div>
-              <h3 className="text-3xl font-black text-cyan-300">
+              <h3 className="text-3xl font-black text-[#141416] dark:text-[#22C997]">
                 {estimatedScoreResult.hasSufficientData ? estimatedScoreResult.estimatedScore : '—'}{' '}
                 <span className="text-sm font-normal text-slate-400">/ {estimatedScoreResult.totalMarks}</span>
               </h3>
@@ -129,7 +129,7 @@ export const InsightsWorkspace: React.FC<InsightsWorkspaceProps> = ({
             {/* 3. Truthful Syllabus Revised */}
             <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 text-center space-y-2">
               <p className="text-xs text-slate-400 uppercase font-semibold">Syllabus Revised</p>
-              <h3 className="text-3xl font-black text-amber-400">
+              <h3 className="text-3xl font-black text-[#141416] dark:text-[#FFB703]">
                 {syllabusResult.totalTopics > 0 ? `${syllabusResult.revisedPercentage}%` : '0%'}
               </h3>
               <p className="text-[11px] text-slate-400">
@@ -146,7 +146,7 @@ export const InsightsWorkspace: React.FC<InsightsWorkspaceProps> = ({
                 <h3 className="text-sm font-bold text-slate-100">Subject Accuracy Breakdown (%)</h3>
                 <p className="text-xs text-slate-400">Aggregated performance across individual drills and full multi-subject mock exams</p>
               </div>
-              <span className="text-xs font-semibold text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-lg border border-emerald-500/20">
+              <span className="text-xs font-semibold text-[#141416] dark:text-[#22C997] bg-emerald-500/10 px-2.5 py-1 rounded-lg border border-[#22C997]/20">
                 Target: 85%+
               </span>
             </div>

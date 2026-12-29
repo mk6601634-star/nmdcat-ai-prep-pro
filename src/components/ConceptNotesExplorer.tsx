@@ -507,7 +507,7 @@ export const ConceptNotesExplorer: React.FC<ConceptNotesExplorerProps> = ({
       <div className="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 shadow-xl backdrop-blur-sm">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-[#22C997]/20 text-[#141416] dark:text-[#22C997] text-xs font-semibold uppercase tracking-wider">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Smart Concept & Notes Studio</span>
             </div>
@@ -515,7 +515,7 @@ export const ConceptNotesExplorer: React.FC<ConceptNotesExplorerProps> = ({
               NMDCAT Custom Notes Builder & Knowledge Library
             </h1>
             <p className="text-xs md:text-sm text-slate-400 max-w-2xl">
-              Generate, customize, and master comprehensive study notes for <span className="text-emerald-300 font-semibold">any educational topic</span> with KaTeX mathematical formatting, PMDC exam traps, and automatic cloud synchronization.
+              Generate, customize, and master comprehensive study notes for <span className="text-[#141416] dark:text-[#22C997] font-semibold">any educational topic</span> with KaTeX mathematical formatting, PMDC exam traps, and automatic cloud synchronization.
             </p>
           </div>
 
@@ -574,7 +574,7 @@ export const ConceptNotesExplorer: React.FC<ConceptNotesExplorerProps> = ({
           <div className="bg-slate-900 border border-slate-800 rounded-3xl p-5 space-y-4 shadow-lg">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-800/80 pb-3">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold">
+                <div className="w-8 h-8 rounded-xl bg-emerald-500/10 border border-[#22C997]/20 flex items-center justify-center text-[#141416] dark:text-[#22C997] font-bold">
                   ✨
                 </div>
                 <div>
@@ -593,7 +593,7 @@ export const ConceptNotesExplorer: React.FC<ConceptNotesExplorerProps> = ({
                 </button>
                 <button
                   onClick={() => setShowAdvancedOptions(!showAdvancedOptions)}
-                  className="text-xs text-emerald-400 hover:text-emerald-300 font-semibold px-2 py-1"
+                  className="text-xs text-[#141416] dark:text-[#22C997] hover:text-[#141416] dark:text-[#22C997] font-semibold px-2 py-1"
                 >
                   {showAdvancedOptions ? 'Hide Advanced Options' : '+ Advanced Customization'}
                 </button>
@@ -603,7 +603,7 @@ export const ConceptNotesExplorer: React.FC<ConceptNotesExplorerProps> = ({
             {/* Quick Topic Chips */}
             <div>
               <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                <Zap className="w-3 h-3 text-amber-400" />
+                <Zap className="w-3 h-3 text-[#141416] dark:text-[#FFB703]" />
                 <span>Popular High-Yield Topics:</span>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -615,9 +615,9 @@ export const ConceptNotesExplorer: React.FC<ConceptNotesExplorerProps> = ({
                       setCustomSubject(item.subject as SubjectType);
                       setNoteType(item.noteType as NoteType);
                     }}
-                    className="px-2.5 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/40 text-[11px] text-slate-300 transition-colors"
+                    className="px-2.5 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 hover:border-[#22C997]/40 text-[11px] text-slate-300 transition-colors"
                   >
-                    <span className="text-emerald-400 font-medium mr-1">[{item.subject}]</span>
+                    <span className="text-[#141416] dark:text-[#22C997] font-medium mr-1">[{item.subject}]</span>
                     {item.topic}
                   </button>
                 ))}
@@ -634,7 +634,7 @@ export const ConceptNotesExplorer: React.FC<ConceptNotesExplorerProps> = ({
                   value={customTopic}
                   onChange={(e) => setCustomTopic(e.target.value)}
                   placeholder="e.g., Explain chromosome structure, Newton's laws, Aldol reaction..."
-                  className="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none transition-colors"
+                  className="w-full bg-slate-950 border border-slate-800 focus:border-[#22C997] rounded-xl px-3.5 py-2.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none transition-colors"
                 />
               </div>
 
@@ -644,7 +644,7 @@ export const ConceptNotesExplorer: React.FC<ConceptNotesExplorerProps> = ({
                 <select
                   value={customSubject}
                   onChange={(e) => setCustomSubject(e.target.value as SubjectType)}
-                  className="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl px-3 py-2.5 text-xs text-slate-100 focus:outline-none"
+                  className="w-full bg-slate-950 border border-slate-800 focus:border-[#22C997] rounded-xl px-3 py-2.5 text-xs text-slate-100 focus:outline-none"
                 >
                   <option value="Biology">Biology</option>
                   <option value="Chemistry">Chemistry</option>
@@ -660,7 +660,7 @@ export const ConceptNotesExplorer: React.FC<ConceptNotesExplorerProps> = ({
                 <select
                   value={noteType}
                   onChange={(e) => setNoteType(e.target.value as NoteType)}
-                  className="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl px-3 py-2.5 text-xs text-slate-100 focus:outline-none"
+                  className="w-full bg-slate-950 border border-slate-800 focus:border-[#22C997] rounded-xl px-3 py-2.5 text-xs text-slate-100 focus:outline-none"
                 >
                   <option value="STUDY NOTES">Study Notes (Standard Guide)</option>
                   <option value="REVISION NOTES">Revision Notes (High Density)</option>
@@ -680,7 +680,7 @@ export const ConceptNotesExplorer: React.FC<ConceptNotesExplorerProps> = ({
                 <select
                   value={detailLevel}
                   onChange={(e) => setDetailLevel(e.target.value as NoteDetailLevel)}
-                  className="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl px-3 py-2.5 text-xs text-slate-100 focus:outline-none"
+                  className="w-full bg-slate-950 border border-slate-800 focus:border-[#22C997] rounded-xl px-3 py-2.5 text-xs text-slate-100 focus:outline-none"
                 >
                   <option value="QUICK">Quick (Summary)</option>
                   <option value="STANDARD">Standard (Balanced)</option>
@@ -700,7 +700,7 @@ export const ConceptNotesExplorer: React.FC<ConceptNotesExplorerProps> = ({
                     value={customChapter}
                     onChange={(e) => setCustomChapter(e.target.value)}
                     placeholder="e.g., Cell Biology, Thermodynamics, Aldehydes..."
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-[#22C997]"
                   />
                 </div>
                 <div className="space-y-1">
@@ -710,7 +710,7 @@ export const ConceptNotesExplorer: React.FC<ConceptNotesExplorerProps> = ({
                     value={customInstructions}
                     onChange={(e) => setCustomInstructions(e.target.value)}
                     placeholder="e.g., Focus on numerical shortcuts, give 3 mnemonics, highlight PMDC past traps..."
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-[#22C997]"
                   />
                 </div>
                 <div className="md:col-span-2 space-y-1">
@@ -720,7 +720,7 @@ export const ConceptNotesExplorer: React.FC<ConceptNotesExplorerProps> = ({
                     value={pastedContent}
                     onChange={(e) => setPastedContent(e.target.value)}
                     placeholder="Paste rough lecture notes, paragraph excerpts, or questions to integrate into the note..."
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-[#22C997]"
                   />
                 </div>
               </div>
@@ -735,7 +735,7 @@ export const ConceptNotesExplorer: React.FC<ConceptNotesExplorerProps> = ({
               <button
                 onClick={() => handleGenerateCustomNote()}
                 disabled={!customTopic.trim() || notesAction.isLoading}
-                className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 text-slate-950 font-bold text-xs shadow-lg shadow-emerald-500/20 hover:opacity-95 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 via-teal-500 to-[#22C997] text-slate-950 font-bold text-xs shadow-lg shadow-emerald-500/20 hover:opacity-95 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
               >
                 {notesAction.isLoading ? (
                   <>
@@ -766,18 +766,18 @@ export const ConceptNotesExplorer: React.FC<ConceptNotesExplorerProps> = ({
                     isDirtyRef.current = true;
                   }}
                   placeholder="Note Title..."
-                  className="bg-transparent text-sm font-bold text-white focus:outline-none border-b border-transparent focus:border-emerald-500 px-1 py-0.5 flex-1 max-w-md"
+                  className="bg-transparent text-sm font-bold text-white focus:outline-none border-b border-transparent focus:border-[#22C997] px-1 py-0.5 flex-1 max-w-md"
                 />
 
                 {/* Save status badge */}
                 <div className="flex items-center gap-1.5 text-[11px] shrink-0">
                   {saveStatus === 'saving' && (
-                    <span className="text-amber-400 flex items-center gap-1">
+                    <span className="text-[#141416] dark:text-[#FFB703] flex items-center gap-1">
                       <Loader2 className="w-3 h-3 animate-spin" /> Saving...
                     </span>
                   )}
                   {saveStatus === 'saved' && (
-                    <span className="text-emerald-400 flex items-center gap-1">
+                    <span className="text-[#141416] dark:text-[#22C997] flex items-center gap-1">
                       <Check className="w-3 h-3" /> Saved
                     </span>
                   )}
@@ -787,7 +787,7 @@ export const ConceptNotesExplorer: React.FC<ConceptNotesExplorerProps> = ({
                     </span>
                   )}
                   {saveStatus === 'error' && (
-                    <span className="text-rose-400 flex items-center gap-1">
+                    <span className="text-[#FF5A6E] flex items-center gap-1">
                       ⚠ Saved locally
                     </span>
                   )}
@@ -833,7 +833,7 @@ export const ConceptNotesExplorer: React.FC<ConceptNotesExplorerProps> = ({
                 {/* Manual Save */}
                 <button
                   onClick={handleManualSave}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-xs font-bold transition-colors"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-[#22C997]/30 text-[#141416] dark:text-[#22C997] text-xs font-bold transition-colors"
                   title="Save Note to Cloud & Library"
                 >
                   <Save className="w-3.5 h-3.5" />
@@ -846,7 +846,7 @@ export const ConceptNotesExplorer: React.FC<ConceptNotesExplorerProps> = ({
                   className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 text-xs font-semibold transition-colors"
                   title="Copy to Clipboard"
                 >
-                  {copiedSuccess ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copiedSuccess ? <Check className="w-3.5 h-3.5 text-[#141416] dark:text-[#22C997]" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copiedSuccess ? 'Copied' : 'Copy'}</span>
                 </button>
 
@@ -866,7 +866,7 @@ export const ConceptNotesExplorer: React.FC<ConceptNotesExplorerProps> = ({
             <div className="bg-slate-950/50 px-5 py-2 border-b border-slate-800/80 flex flex-wrap items-center justify-between text-[11px] text-slate-400 gap-2">
               <div className="flex items-center gap-3">
                 <span className="flex items-center gap-1">
-                  <Tag className="w-3 h-3 text-emerald-400" />
+                  <Tag className="w-3 h-3 text-[#141416] dark:text-[#22C997]" />
                   <span className="font-semibold text-slate-300">{customSubject}</span>
                 </span>
                 <span>•</span>
@@ -876,7 +876,7 @@ export const ConceptNotesExplorer: React.FC<ConceptNotesExplorerProps> = ({
                 {mathEquationCount > 0 && (
                   <>
                     <span>•</span>
-                    <span className="text-emerald-400 font-semibold">{mathEquationCount} Math/Chem Formulas Rendered</span>
+                    <span className="text-[#141416] dark:text-[#22C997] font-semibold">{mathEquationCount} Math/Chem Formulas Rendered</span>
                   </>
                 )}
               </div>
@@ -913,7 +913,7 @@ export const ConceptNotesExplorer: React.FC<ConceptNotesExplorerProps> = ({
 
                   {/* Right: Live Formatted KaTeX Preview */}
                   <div className="p-6 bg-slate-900/40 overflow-y-auto max-h-[640px] scrollbar-thin">
-                    <div className="text-[11px] font-bold text-emerald-400 uppercase tracking-wider mb-3 flex items-center gap-1.5">
+                    <div className="text-[11px] font-bold text-[#141416] dark:text-[#22C997] uppercase tracking-wider mb-3 flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5" />
                       <span>Live KaTeX Math & Clean Markdown Preview</span>
                     </div>
@@ -921,7 +921,7 @@ export const ConceptNotesExplorer: React.FC<ConceptNotesExplorerProps> = ({
                       <FormattedMathContent content={editorContent} />
                     ) : (
                       <div className="flex flex-col items-center justify-center py-20 text-slate-500 text-center">
-                        <Sparkles className="w-8 h-8 mb-2 opacity-40 text-emerald-400" />
+                        <Sparkles className="w-8 h-8 mb-2 opacity-40 text-[#141416] dark:text-[#22C997]" />
                         <p className="text-xs">No content yet. Click "Generate Note with AI" above or write markdown here.</p>
                       </div>
                     )}
@@ -949,7 +949,7 @@ export const ConceptNotesExplorer: React.FC<ConceptNotesExplorerProps> = ({
                     <FormattedMathContent content={editorContent} />
                   ) : (
                     <div className="flex flex-col items-center justify-center py-24 text-slate-500 text-center">
-                      <Sparkles className="w-10 h-10 mb-2 opacity-40 text-emerald-400" />
+                      <Sparkles className="w-10 h-10 mb-2 opacity-40 text-[#141416] dark:text-[#22C997]" />
                       <p className="text-sm">Empty note preview.</p>
                     </div>
                   )}
@@ -970,7 +970,7 @@ export const ConceptNotesExplorer: React.FC<ConceptNotesExplorerProps> = ({
             <div className="bg-slate-900 p-4 rounded-3xl border border-slate-800 space-y-3 shadow-lg">
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                  <BookOpen className="w-4 h-4 text-emerald-400" />
+                  <BookOpen className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
                   <span>Syllabus Topics</span>
                 </h3>
                 <span className="text-[10px] text-slate-400 font-semibold">{filteredSyllabusTopics.length} available</span>
@@ -984,7 +984,7 @@ export const ConceptNotesExplorer: React.FC<ConceptNotesExplorerProps> = ({
                   value={syllabusSearchQuery}
                   onChange={(e) => setSyllabusSearchQuery(e.target.value)}
                   placeholder="Search topic or unit..."
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-3 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-3 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-[#22C997]"
                 />
               </div>
 
@@ -1020,13 +1020,13 @@ export const ConceptNotesExplorer: React.FC<ConceptNotesExplorerProps> = ({
                       }}
                       className={`w-full text-left p-2.5 rounded-xl border transition-all ${
                         isSelected
-                          ? 'bg-emerald-500/10 border-emerald-500/40 text-emerald-300'
+                          ? 'bg-emerald-500/10 border-[#22C997]/40 text-[#141416] dark:text-[#22C997]'
                           : 'bg-slate-950/60 border-slate-800/80 text-slate-400 hover:border-slate-700 hover:text-slate-200'
                       }`}
                     >
                       <div className="flex items-center justify-between text-[11px] mb-1">
                         <span className="font-semibold text-slate-500 uppercase">{item.subject}</span>
-                        <span className="text-[10px] text-emerald-400 font-bold">PMDC</span>
+                        <span className="text-[10px] text-[#141416] dark:text-[#22C997] font-bold">PMDC</span>
                       </div>
                       <h4 className="text-xs font-bold text-slate-200 line-clamp-1">{item.title}</h4>
                       <p className="text-[11px] text-slate-400 line-clamp-1 mt-0.5">{item.chapter}</p>
@@ -1043,7 +1043,7 @@ export const ConceptNotesExplorer: React.FC<ConceptNotesExplorerProps> = ({
               {/* Header */}
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-800 pb-4">
                 <div>
-                  <div className="flex items-center gap-2 text-xs text-emerald-400 font-semibold mb-1">
+                  <div className="flex items-center gap-2 text-xs text-[#141416] dark:text-[#22C997] font-semibold mb-1">
                     <span>{selectedTopic.subject}</span>
                     <span>•</span>
                     <span>{selectedTopic.unit}</span>
@@ -1106,7 +1106,7 @@ export const ConceptNotesExplorer: React.FC<ConceptNotesExplorerProps> = ({
               <div className="bg-slate-950/60 p-6 rounded-2xl border border-slate-800/80 min-h-[300px]">
                 {aiExplanations ? (
                   <div className="space-y-4">
-                    <div className="text-[11px] font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-2">
+                    <div className="text-[11px] font-bold text-[#141416] dark:text-[#22C997] uppercase tracking-wider flex items-center gap-2">
                       <Sparkles className="w-3.5 h-3.5" />
                       <span>{explanationLevel.toUpperCase()} LEVEL PMDC CONCEPT EXPLANATION</span>
                     </div>
@@ -1121,7 +1121,7 @@ export const ConceptNotesExplorer: React.FC<ConceptNotesExplorerProps> = ({
                       {selectedTopic.keyPoints && selectedTopic.keyPoints.length > 0 ? (
                         selectedTopic.keyPoints.map((point, i) => (
                           <li key={i} className="flex items-start gap-2">
-                            <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                            <CheckCircle className="w-4 h-4 text-[#141416] dark:text-[#22C997] shrink-0 mt-0.5" />
                             <span>{point}</span>
                           </li>
                         ))
@@ -1133,7 +1133,7 @@ export const ConceptNotesExplorer: React.FC<ConceptNotesExplorerProps> = ({
                     <div className="pt-4 border-t border-slate-800 flex justify-end">
                       <button
                         onClick={handleFetchSyllabusAiNotes}
-                        className="text-xs text-emerald-400 hover:text-emerald-300 font-bold flex items-center gap-1"
+                        className="text-xs text-[#141416] dark:text-[#22C997] hover:text-[#141416] dark:text-[#22C997] font-bold flex items-center gap-1"
                       >
                         <Sparkles className="w-3.5 h-3.5" />
                         <span>Unlock 5-Tier AI Explanations & Medical Links →</span>
@@ -1156,7 +1156,7 @@ export const ConceptNotesExplorer: React.FC<ConceptNotesExplorerProps> = ({
           <div className="bg-slate-900 border border-slate-800 rounded-3xl p-5 shadow-lg space-y-3">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold">
+                <div className="w-8 h-8 rounded-xl bg-emerald-500/10 border border-[#22C997]/20 flex items-center justify-center text-[#141416] dark:text-[#22C997] font-bold">
                   <FolderOpen className="w-4 h-4" />
                 </div>
                 <div>
@@ -1186,7 +1186,7 @@ export const ConceptNotesExplorer: React.FC<ConceptNotesExplorerProps> = ({
                   value={myNotesSearch}
                   onChange={(e) => setMyNotesSearch(e.target.value)}
                   placeholder="Search saved notes by title, tag, or content..."
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-[#22C997]"
                 />
               </div>
 
@@ -1195,7 +1195,7 @@ export const ConceptNotesExplorer: React.FC<ConceptNotesExplorerProps> = ({
                 <select
                   value={myNotesSubjectFilter}
                   onChange={(e) => setMyNotesSubjectFilter(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-[#22C997]"
                 >
                   <option value="All">All Subjects</option>
                   <option value="Biology">Biology</option>
@@ -1211,7 +1211,7 @@ export const ConceptNotesExplorer: React.FC<ConceptNotesExplorerProps> = ({
                 <select
                   value={myNotesTypeFilter}
                   onChange={(e) => setMyNotesTypeFilter(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-[#22C997]"
                 >
                   <option value="All">All Note Types</option>
                   <option value="STUDY NOTES">Study Notes</option>
@@ -1234,11 +1234,11 @@ export const ConceptNotesExplorer: React.FC<ConceptNotesExplorerProps> = ({
                 <div
                   key={note.id}
                   onClick={() => handleOpenNoteInEditor(note)}
-                  className="bg-slate-900/90 border border-slate-800 hover:border-emerald-500/50 rounded-3xl p-5 shadow-lg hover:shadow-emerald-950/20 transition-all cursor-pointer flex flex-col justify-between group"
+                  className="bg-slate-900/90 border border-slate-800 hover:border-[#22C997]/50 rounded-3xl p-5 shadow-lg hover:shadow-emerald-950/20 transition-all cursor-pointer flex flex-col justify-between group"
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between text-[10px]">
-                      <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-bold border border-emerald-500/20">
+                      <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-[#141416] dark:text-[#22C997] font-bold border border-[#22C997]/20">
                         {note.subject}
                       </span>
                       <span className="text-slate-500 font-mono">
@@ -1246,7 +1246,7 @@ export const ConceptNotesExplorer: React.FC<ConceptNotesExplorerProps> = ({
                       </span>
                     </div>
 
-                    <h3 className="text-sm font-bold text-white group-hover:text-emerald-300 transition-colors line-clamp-1">
+                    <h3 className="text-sm font-bold text-white group-hover:text-[#141416] dark:text-[#22C997] transition-colors line-clamp-1">
                       {note.title}
                     </h3>
 
@@ -1265,12 +1265,12 @@ export const ConceptNotesExplorer: React.FC<ConceptNotesExplorerProps> = ({
                     <div className="flex items-center gap-2">
                       <button
                         onClick={(e) => handleDeleteUserNote(note.id, e)}
-                        className="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-slate-800 transition-colors"
+                        className="p-1.5 rounded-lg text-slate-500 hover:text-[#FF5A6E] hover:bg-slate-800 transition-colors"
                         title="Delete Note"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
-                      <span className="text-xs font-bold text-emerald-400 flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                      <span className="text-xs font-bold text-[#141416] dark:text-[#22C997] flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
                         Open <ArrowRight className="w-3.5 h-3.5" />
                       </span>
                     </div>

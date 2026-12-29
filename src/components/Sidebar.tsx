@@ -159,6 +159,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
             const Icon = item.icon;
             const isActive = isItemActive(item.id);
             const mistakeCount = item.id === 'review' ? savedMistakes.filter(m => !m.isResolved).length : 0;
+            const activePillClass =
+              item.id === 'topic_mastery'
+                ? 'clay-mint'
+                : item.id === 'review'
+                ? 'clay-coral'
+                : item.id === 'ai'
+                ? 'clay-lavender'
+                : 'clay-marigold';
 
             return (
               <button
@@ -166,23 +174,23 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 id={`nav-item-${item.id}`}
                 onClick={() => handleItemClick(item.id)}
                 title={isCollapsed ? item.label : undefined}
-                className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-full text-[13px] transition-all duration-150 active:scale-[0.985] cursor-pointer ${
+                className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-full text-[13px] transition-all duration-150 active:scale-[0.985] cursor-pointer ${
                   isActive
-                    ? 'bg-[#141416] dark:bg-[#F5F2EB] text-[#F6F3EC] dark:text-[#141416] font-semibold shadow-xs'
-                    : 'text-[#5A5854] dark:text-[#9A968E] hover:text-[#141416] dark:hover:text-[#F5F2EB] hover:bg-black/[0.04] dark:hover:bg-white/[0.05] font-medium'
+                    ? `${activePillClass} font-bold`
+                    : 'text-[#5A5854] dark:text-[#9A968E] hover:text-[#141416] dark:hover:text-[#F5F2EB] hover:bg-black/[0.04] dark:hover:bg-white/[0.05] font-semibold'
                 } ${isCollapsed ? 'justify-center px-0' : ''}`}
               >
                 <Icon
                   className={`w-4 h-4 shrink-0 ${
-                    isActive ? 'text-[#FFB703] dark:text-[#141416]' : 'text-[#5A5854] dark:text-[#9A968E]'
+                    isActive ? 'text-[#141416]' : 'text-[#5A5854] dark:text-[#9A968E]'
                   }`}
-                  strokeWidth={1.75}
+                  strokeWidth={1.85}
                 />
                 {!isCollapsed && (
                   <div className="flex-1 flex items-center justify-between truncate">
                     <span className="truncate">{item.label}</span>
                     {mistakeCount > 0 && (
-                      <span className="text-[11px] font-bold tabular-nums px-2 py-0.5 rounded-full bg-[#FF5A6E] text-[#141416]">
+                      <span className={`text-[11px] font-extrabold tabular-nums px-2 py-0.5 rounded-full ${isActive ? 'bg-black/15 text-[#141416]' : 'bg-[#FF5A6E] text-[#141416]'}`}>
                         {mistakeCount}
                       </span>
                     )}

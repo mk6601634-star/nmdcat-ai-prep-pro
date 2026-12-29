@@ -147,10 +147,10 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
 
   const getSubjectIcon = (sub: SubjectType) => {
     switch (sub) {
-      case 'Biology': return <Dna className="w-4 h-4 text-emerald-400" />;
+      case 'Biology': return <Dna className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />;
       case 'Chemistry': return <FlaskConical className="w-4 h-4 text-teal-400" />;
-      case 'Physics': return <Zap className="w-4 h-4 text-amber-400" />;
-      case 'English': return <Languages className="w-4 h-4 text-indigo-400" />;
+      case 'Physics': return <Zap className="w-4 h-4 text-[#141416] dark:text-[#FFB703]" />;
+      case 'English': return <Languages className="w-4 h-4 text-[#141416] dark:text-[#BCA7FF]" />;
       default: return <BookOpen className="w-4 h-4 text-slate-400" />;
     }
   };
@@ -243,7 +243,7 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
       {/* Header Banner */}
       <div className="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-amber-400 text-xs font-semibold mb-1">
+          <div className="flex items-center gap-2 text-[#141416] dark:text-[#FFB703] text-xs font-semibold mb-1">
             <Library className="w-4 h-4" />
             <span>High-Yield Revision Deck</span>
           </div>
@@ -258,7 +258,7 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
         {/* AI Generate Button */}
         <button
           onClick={() => setShowAiPanel(!showAiPanel)}
-          className="flex items-center gap-2 px-4 py-2 bg-indigo-500 hover:bg-indigo-400 text-slate-950 font-bold text-xs rounded-xl shadow-lg shadow-indigo-500/20 transition-all"
+          className="flex items-center gap-2 px-4 py-2 clay-pill-marigold font-bold text-xs rounded-xl shadow-lg shadow-none transition-all"
         >
           <Sparkles className="w-4 h-4" />
           <span>Generate with AI</span>
@@ -270,7 +270,7 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
             onClick={() => setActiveTab('cards')}
             className={`flex-1 sm:flex-initial px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${
               activeTab === 'cards'
-                ? 'bg-amber-500 text-slate-950 shadow-md'
+                ? 'clay-marigold shadow-md'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -280,7 +280,7 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
             onClick={() => setActiveTab('vocab')}
             className={`flex-1 sm:flex-initial px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${
               activeTab === 'vocab'
-                ? 'bg-amber-500 text-slate-950 shadow-md'
+                ? 'clay-marigold shadow-md'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -304,7 +304,7 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
                 }}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                   selectedSubject === sub
-                    ? 'bg-amber-500 text-slate-950 shadow-md'
+                    ? 'clay-marigold shadow-md'
                     : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
                 }`}
               >
@@ -316,9 +316,9 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
 
           {/* AI Generation Panel */}
           {showAiPanel && (
-            <div className="bg-slate-900/90 p-6 rounded-2xl border border-indigo-500/30 shadow-xl space-y-4">
+            <div className="bg-slate-900/90 p-6 rounded-2xl border border-[#BCA7FF]/30 shadow-xl space-y-4">
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2 text-indigo-300 font-bold">
+                <div className="flex items-center gap-2 text-[#141416] dark:text-[#BCA7FF] font-bold">
                   <Sparkles className="w-4 h-4" />
                   <span>Generate Flashcards with AI</span>
                 </div>
@@ -351,7 +351,7 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
                     value={aiTopic}
                     onChange={(e) => setAiTopic(e.target.value)}
                     placeholder="e.g., Cell membrane transport, CRISPR gene editing"
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 text-sm"
+                    className="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-white placeholder-slate-500 focus:outline-none focus:border-[#BCA7FF] text-sm"
                   />
                 </div>
 
@@ -364,7 +364,7 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
                         onClick={() => setAiDifficulty(mode)}
                         className={`p-2 rounded-lg text-xs font-bold transition-all ${
                           aiDifficulty === mode
-                            ? 'bg-indigo-500 text-slate-950'
+                            ? 'clay-lavender'
                             : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
                         }`}
                       >
@@ -383,7 +383,7 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
                         onClick={() => setAiQuantity(count)}
                         className={`flex-1 py-2 rounded-lg text-xs font-bold transition-all ${
                           aiQuantity === count
-                            ? 'bg-indigo-500 text-slate-950'
+                            ? 'clay-lavender'
                             : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
                         }`}
                       >
@@ -396,7 +396,7 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
                 <button
                   onClick={handleGenerateFlashcards}
                   disabled={isGenerating || !aiTopic.trim()}
-                  className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-slate-950 font-bold text-sm shadow-lg shadow-indigo-500/20 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full flex items-center justify-center gap-2 py-3 rounded-xl clay-pill-marigold font-bold text-sm shadow-lg shadow-none transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isGenerating ? (
                     <>
@@ -412,7 +412,7 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
                 </button>
 
                 {aiError && (
-                  <div className="bg-rose-500/10 border border-rose-500/30 rounded-xl p-3 text-rose-400 text-xs flex items-center gap-2">
+                  <div className="bg-rose-500/10 border border-[#FF5A6E]/30 rounded-xl p-3 text-[#FF5A6E] text-xs flex items-center gap-2">
                     <AlertTriangle className="w-4 h-4" />
                     <span>{aiError}</span>
                   </div>
@@ -420,14 +420,14 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
 
                 {generatedFlashcards.length > 0 && (
                   <div className="space-y-3">
-                    <div className="text-xs font-semibold text-emerald-400 flex items-center gap-2">
+                    <div className="text-xs font-semibold text-[#141416] dark:text-[#22C997] flex items-center gap-2">
                       <CheckCircle2 className="w-4 h-4" />
                       <span>{generatedFlashcards.length} flashcards generated</span>
                     </div>
                     <button
                       onClick={handleSaveFlashcards}
                       disabled={isSaving}
-                      className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/20 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="w-full flex items-center justify-center gap-2 py-3 rounded-xl clay-mint font-bold text-sm shadow-lg shadow-emerald-500/20 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {isSaving ? (
                         <>
@@ -444,13 +444,13 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
                     {!firebaseUser && (
                       <div className="bg-slate-950/70 border border-slate-800 rounded-xl p-3 text-slate-300 text-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                         <div>
-                          <p className="font-semibold text-emerald-400">Local Deck Saving Active</p>
+                          <p className="font-semibold text-[#141416] dark:text-[#22C997]">Local Deck Saving Active</p>
                           <p className="text-slate-400 mt-0.5">Cards save to your local browser storage. Sign in with Google to sync across all devices.</p>
                         </div>
                         {onSignIn && (
                           <button
                             onClick={onSignIn}
-                            className="px-3.5 py-1.5 bg-indigo-500 hover:bg-indigo-400 text-slate-950 font-bold rounded-lg text-xs transition-all shrink-0 flex items-center gap-1.5 shadow-md shadow-indigo-500/20"
+                            className="px-3.5 py-1.5 clay-pill-marigold font-bold rounded-lg text-xs transition-all shrink-0 flex items-center gap-1.5 shadow-md shadow-none"
                           >
                             <LogIn className="w-3.5 h-3.5" />
                             <span>Sign In</span>
@@ -467,10 +467,10 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
           {/* Interactive Flip Card Container */}
           <div
             onClick={() => setIsFlipped(!isFlipped)}
-            className="cursor-pointer min-h-[280px] bg-slate-900/90 p-8 rounded-3xl border border-slate-800 shadow-2xl flex flex-col justify-between relative hover:border-amber-500/40 transition-all text-center"
+            className="cursor-pointer min-h-[280px] bg-slate-900/90 p-8 rounded-3xl border border-slate-800 shadow-2xl flex flex-col justify-between relative hover:border-[#FFB703]/40 transition-all text-center"
           >
             <div className="flex items-center justify-between text-xs text-slate-400">
-              <span className="font-bold text-amber-400">{currentCard.topic}</span>
+              <span className="font-bold text-[#141416] dark:text-[#FFB703]">{currentCard.topic}</span>
               <div className="flex items-center gap-2">
                 {userFlashcards.some(uf => uf.id === currentCard.id) && (
                   <button
@@ -478,14 +478,14 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
                       e.stopPropagation();
                       handleDeleteFlashcard(currentCard.id);
                     }}
-                    className="flex items-center gap-1 text-[10px] text-rose-400 hover:text-rose-300 bg-rose-500/10 px-2 py-1 rounded border border-rose-500/20"
+                    className="flex items-center gap-1 text-[10px] text-[#FF5A6E] hover:text-[#FF5A6E] bg-rose-500/10 px-2 py-1 rounded border border-[#FF5A6E]/20"
                   >
                     <Trash2 className="w-3 h-3" />
                     <span>Delete</span>
                   </button>
                 )}
                 <span className="flex items-center gap-1 text-[11px] bg-slate-800 px-2.5 py-1 rounded-full border border-slate-700">
-                  <RotateCw className="w-3 h-3 text-amber-400" />
+                  <RotateCw className="w-3 h-3 text-[#141416] dark:text-[#FFB703]" />
                   <span>Click to Flip</span>
                 </span>
               </div>
@@ -499,14 +499,14 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
                 </div>
               ) : (
                 <div className="space-y-3">
-                  <FormattedMathContent content={currentCard.back} className="text-base text-emerald-300 font-semibold leading-relaxed" />
+                  <FormattedMathContent content={currentCard.back} className="text-base text-[#141416] dark:text-[#22C997] font-semibold leading-relaxed" />
                   {currentCard.keyFormulaOrConcept && (
                     <div className="p-3 bg-slate-800/80 rounded-xl text-xs text-slate-300 border border-slate-700/60">
                       <FormattedMathContent content={currentCard.keyFormulaOrConcept} />
                     </div>
                   )}
                   {currentCard.mnemonic && (
-                    <div className="text-xs text-amber-400 font-medium">
+                    <div className="text-xs text-[#141416] dark:text-[#FFB703] font-medium">
                       Mnemonic: {currentCard.mnemonic}
                     </div>
                   )}
@@ -537,7 +537,7 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
               onClick={() => {
                 setIsFlipped(!isFlipped);
               }}
-              className="px-5 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold hover:bg-amber-400"
+              className="px-5 py-2 rounded-xl clay-marigold text-xs font-bold hover:bg-amber-400"
             >
               Flip Card
             </button>
@@ -567,7 +567,7 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
               placeholder="Search vocabulary word or meaning..."
               value={vocabSearch}
               onChange={(e) => setVocabSearch(e.target.value)}
-              className="w-full bg-slate-800 border border-slate-700 rounded-xl pl-9 pr-3 py-2.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-500"
+              className="w-full bg-slate-800 border border-slate-700 rounded-xl pl-9 pr-3 py-2.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-[#FFB703]"
             />
           </div>
 
@@ -584,7 +584,7 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
 
                   <button
                     onClick={() => speakWord(v.word)}
-                    className="p-2 text-amber-400 hover:text-amber-300 rounded-full bg-amber-500/10 hover:bg-amber-500/20 transition-colors"
+                    className="p-2 text-[#141416] dark:text-[#FFB703] hover:text-[#141416] dark:text-[#FFB703] rounded-full bg-amber-500/10 hover:bg-amber-500/20 transition-colors"
                     title="Listen to pronunciation"
                   >
                     <Volume2 className="w-4 h-4" />
@@ -595,16 +595,16 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
 
                 <div className="grid grid-cols-2 gap-2 text-[11px] pt-1">
                   <div className="bg-slate-800/60 p-2 rounded-lg border border-slate-700/50">
-                    <span className="font-bold text-emerald-400">Synonyms: </span>
+                    <span className="font-bold text-[#141416] dark:text-[#22C997]">Synonyms: </span>
                     <span className="text-slate-300">{v.synonyms.join(', ')}</span>
                   </div>
                   <div className="bg-slate-800/60 p-2 rounded-lg border border-slate-700/50">
-                    <span className="font-bold text-rose-400">Antonyms: </span>
+                    <span className="font-bold text-[#FF5A6E]">Antonyms: </span>
                     <span className="text-slate-300">{v.antonyms.join(', ')}</span>
                   </div>
                 </div>
 
-                <div className="text-xs italic text-indigo-300 bg-indigo-950/30 p-2.5 rounded-lg border border-indigo-500/20">
+                <div className="text-xs italic text-[#141416] dark:text-[#BCA7FF] bg-[#BCA7FF]/12 p-2.5 rounded-lg border border-[#BCA7FF]/20">
                   "{v.medicalSentence}"
                 </div>
               </div>

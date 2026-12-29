@@ -178,7 +178,7 @@ export const PracticeMCQStage: React.FC<PracticeMCQStageProps> = ({
       {/* Header */}
       <div className="p-5 rounded-2xl bg-gradient-to-r from-emerald-950/70 via-slate-900/90 to-teal-950/70 border border-emerald-800/40 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-2xl bg-emerald-600/30 border border-emerald-500/40 flex items-center justify-center text-emerald-400 shadow-inner">
+          <div className="w-12 h-12 rounded-2xl bg-emerald-600/30 border border-[#22C997]/40 flex items-center justify-center text-[#141416] dark:text-[#22C997] shadow-inner">
             <Database className="w-6 h-6" />
           </div>
           <div>
@@ -188,14 +188,14 @@ export const PracticeMCQStage: React.FC<PracticeMCQStageProps> = ({
               </h2>
               <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
                 isAiGenerated 
-                  ? 'bg-amber-500/20 text-amber-300 border-amber-500/30' 
-                  : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
+                  ? 'bg-[#FFB703]/25 text-[#141416] dark:text-[#FFB703] border-[#FFB703]/30' 
+                  : 'bg-[#22C997]/25 text-[#141416] dark:text-[#22C997] border-[#22C997]/30'
               }`}>
                 {isAiGenerated ? 'NMDCAT AI Generated' : 'Verified PMDC Database'}
               </span>
             </div>
             <p className="text-xs text-slate-400 mt-0.5">
-              Topic: <strong className="text-emerald-300">{context.topicName}</strong> ({topicQuestions.length} Questions in Pool)
+              Topic: <strong className="text-[#141416] dark:text-[#22C997]">{context.topicName}</strong> ({topicQuestions.length} Questions in Pool)
             </p>
           </div>
         </div>
@@ -203,7 +203,7 @@ export const PracticeMCQStage: React.FC<PracticeMCQStageProps> = ({
         {/* Stats */}
         <div className="flex items-center gap-3 text-xs">
           <div className="p-2.5 px-3.5 rounded-xl bg-slate-800/90 border border-slate-700/80 text-slate-300">
-            Score: <strong className="text-emerald-400 font-bold">{correctCount}/{totalAttempted}</strong> ({accuracyPercent}%)
+            Score: <strong className="text-[#141416] dark:text-[#22C997] font-bold">{correctCount}/{totalAttempted}</strong> ({accuracyPercent}%)
           </div>
         </div>
       </div>
@@ -227,7 +227,7 @@ export const PracticeMCQStage: React.FC<PracticeMCQStageProps> = ({
                       currentIndex === idx
                         ? 'ring-2 ring-emerald-400 bg-slate-800 text-white'
                         : isAns
-                        ? isCor ? 'bg-emerald-500/30 text-emerald-300' : 'bg-rose-500/30 text-rose-300'
+                        ? isCor ? 'bg-emerald-500/30 text-[#141416] dark:text-[#22C997]' : 'bg-rose-500/30 text-[#FF5A6E]'
                         : 'bg-slate-800/60 text-slate-400 hover:bg-slate-700'
                     }`}
                   >
@@ -245,7 +245,7 @@ export const PracticeMCQStage: React.FC<PracticeMCQStageProps> = ({
                 {currentQ.difficulty || 'Medium'} • {currentQ.cognitiveLevel || 'Application'}
               </span>
               {currentQ.pastPaperTag && (
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#BCA7FF]/25 text-[#141416] dark:text-[#BCA7FF] border border-[#BCA7FF]/30">
                   {currentQ.pastPaperTag}
                 </span>
               )}
@@ -265,9 +265,9 @@ export const PracticeMCQStage: React.FC<PracticeMCQStageProps> = ({
 
                 if (isCurrentAnswered) {
                   if (isCorrect) {
-                    optionStyle = 'bg-emerald-500/20 border-emerald-500 text-emerald-100 ring-2 ring-emerald-500/30';
+                    optionStyle = 'bg-emerald-500/20 border-[#22C997] text-emerald-100 ring-2 ring-emerald-500/30';
                   } else if (isSelected) {
-                    optionStyle = 'bg-rose-500/20 border-rose-500 text-rose-100 ring-2 ring-rose-500/30';
+                    optionStyle = 'bg-rose-500/20 border-[#FF5A6E] text-rose-100 ring-2 ring-rose-500/30';
                   } else {
                     optionStyle = 'bg-slate-800/40 border-slate-800 text-slate-400 opacity-60';
                   }
@@ -288,10 +288,10 @@ export const PracticeMCQStage: React.FC<PracticeMCQStageProps> = ({
                     </div>
 
                     {isCurrentAnswered && isCorrect && (
-                      <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                      <Check className="w-4 h-4 text-[#141416] dark:text-[#22C997] shrink-0" />
                     )}
                     {isCurrentAnswered && isSelected && !isCorrect && (
-                      <XCircle className="w-4 h-4 text-rose-400 shrink-0" />
+                      <XCircle className="w-4 h-4 text-[#FF5A6E] shrink-0" />
                     )}
                   </button>
                 );
@@ -302,12 +302,12 @@ export const PracticeMCQStage: React.FC<PracticeMCQStageProps> = ({
             {isCurrentAnswered && (
               <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-3 pt-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-emerald-400 flex items-center gap-1.5">
+                  <span className="text-xs font-bold text-[#141416] dark:text-[#22C997] flex items-center gap-1.5">
                     <CheckCircle2 className="w-4 h-4" />
                     Detailed Explanation:
                   </span>
                   {savedMistakeIds.has(currentQ.id) && (
-                    <span className="text-[10px] font-bold text-rose-400">
+                    <span className="text-[10px] font-bold text-[#FF5A6E]">
                       Saved to Mistake Vault ✓
                     </span>
                   )}
@@ -325,7 +325,7 @@ export const PracticeMCQStage: React.FC<PracticeMCQStageProps> = ({
                 {/* Ask Tutor About This Question */}
                 <button
                   onClick={() => onAskTutor(`Explain this ${context.topicName} MCQ in depth: "${currentQ.question}". Correct Option: "${currentQ.options[currentQ.correctIndex]}". Why is this the correct answer and what are the key distractors?`)}
-                  className="py-2 px-3.5 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/30 text-xs font-bold flex items-center gap-1.5 transition-all"
+                  className="py-2 px-3.5 rounded-xl bg-[#BCA7FF]/20 hover:bg-[#BCA7FF]/25 text-[#141416] dark:text-[#BCA7FF] border border-[#BCA7FF]/30 text-xs font-bold flex items-center gap-1.5 transition-all"
                 >
                   <MessageSquare className="w-3.5 h-3.5" />
                   <span>Explain This Question with AI Tutor</span>
@@ -355,7 +355,7 @@ export const PracticeMCQStage: React.FC<PracticeMCQStageProps> = ({
         </div>
       ) : (
         <div className="p-8 rounded-3xl bg-slate-900/60 border border-slate-800 text-center space-y-4 max-w-lg mx-auto">
-          <AlertCircle className="w-8 h-8 text-amber-400 mx-auto" />
+          <AlertCircle className="w-8 h-8 text-[#141416] dark:text-[#FFB703] mx-auto" />
           <h3 className="text-sm font-bold text-white">No Database Questions Found for Exact Topic</h3>
           <p className="text-xs text-slate-400">
             You can generate high-yield, PMDC-syllabus aligned practice questions instantly using our medical AI generator, or discuss them with the AI Medical Tutor.
@@ -371,7 +371,7 @@ export const PracticeMCQStage: React.FC<PracticeMCQStageProps> = ({
             </button>
             <button
               onClick={() => onAskTutor(`Please give me 5 realistic NMDCAT-style practice questions with detailed solutions for ${context.topicName}.`)}
-              className="w-full sm:w-auto py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer"
+              className="w-full sm:w-auto py-2.5 px-4 rounded-xl clay-pill-marigold text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer"
             >
               <MessageSquare className="w-3.5 h-3.5" />
               <span>Ask AI Tutor</span>
@@ -386,7 +386,7 @@ export const PracticeMCQStage: React.FC<PracticeMCQStageProps> = ({
           onClick={onToggleComplete}
           className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all ${
             isCompleted
-              ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shadow-md'
+              ? 'bg-[#22C997]/25 text-[#141416] dark:text-[#22C997] border border-[#22C997]/40 shadow-md'
               : 'bg-slate-800 text-slate-400 hover:text-white border border-slate-700'
           }`}
         >
@@ -397,7 +397,7 @@ export const PracticeMCQStage: React.FC<PracticeMCQStageProps> = ({
         {onNavigateStage && getNextStage(context.subjectName, 'mcqs_weak_areas') && (
           <button
             onClick={() => onNavigateStage(getNextStage(context.subjectName, 'mcqs_weak_areas'))}
-            className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-4 py-2 rounded-xl clay-pill-marigold text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <span>Next: Final Test</span>
             <ArrowRight className="w-3.5 h-3.5" />

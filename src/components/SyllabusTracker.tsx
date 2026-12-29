@@ -38,10 +38,10 @@ export const SyllabusTracker: React.FC<SyllabusTrackerProps> = ({
 
   const getSubjectIcon = (sub: SubjectType) => {
     switch (sub) {
-      case 'Biology': return <Dna className="w-5 h-5 text-emerald-400" />;
+      case 'Biology': return <Dna className="w-5 h-5 text-[#141416] dark:text-[#22C997]" />;
       case 'Chemistry': return <FlaskConical className="w-5 h-5 text-teal-400" />;
-      case 'Physics': return <Zap className="w-5 h-5 text-amber-400" />;
-      case 'English': return <Languages className="w-5 h-5 text-indigo-400" />;
+      case 'Physics': return <Zap className="w-5 h-5 text-[#141416] dark:text-[#FFB703]" />;
+      case 'English': return <Languages className="w-5 h-5 text-[#141416] dark:text-[#BCA7FF]" />;
       case 'Logical Reasoning': return <Brain className="w-5 h-5 text-purple-400" />;
     }
   };
@@ -66,11 +66,11 @@ export const SyllabusTracker: React.FC<SyllabusTrackerProps> = ({
   const statusBadge = (status: SyllabusStatus) => {
     switch (status) {
       case 'revised':
-        return <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-semibold">Fully Revised</span>;
+        return <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#22C997]/25 text-[#141416] dark:text-[#22C997] border border-[#22C997]/30 font-semibold">Fully Revised</span>;
       case 'mcqs-done':
         return <span className="text-[10px] px-2 py-0.5 rounded-full bg-teal-500/20 text-teal-300 border border-teal-500/30 font-semibold">MCQs Solved</span>;
       case 'reading':
-        return <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 font-semibold">In Reading</span>;
+        return <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#FFB703]/25 text-[#141416] dark:text-[#FFB703] border border-[#FFB703]/30 font-semibold">In Reading</span>;
       default:
         return <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700 font-semibold">Not Started</span>;
     }
@@ -81,7 +81,7 @@ export const SyllabusTracker: React.FC<SyllabusTrackerProps> = ({
       {/* Header Banner */}
       <UiCard className="p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-emerald-400 text-xs font-semibold mb-1">
+          <div className="flex items-center gap-2 text-[#141416] dark:text-[#22C997] text-xs font-semibold mb-1">
             <CheckSquare className="w-4 h-4" />
             <span>PMDC Official Syllabus Checklist</span>
           </div>
@@ -98,7 +98,7 @@ export const SyllabusTracker: React.FC<SyllabusTrackerProps> = ({
           {getSubjectIcon(selectedSubject)}
           <div>
             <div className="text-xs font-semibold text-slate-300">{selectedSubject} Progress</div>
-            <div className="text-lg font-black text-emerald-400">{progressPercent}% Completed</div>
+            <div className="text-lg font-black text-[#141416] dark:text-[#22C997]">{progressPercent}% Completed</div>
           </div>
         </div>
       </UiCard>
@@ -134,7 +134,7 @@ export const SyllabusTracker: React.FC<SyllabusTrackerProps> = ({
             placeholder={`Search ${selectedSubject} topics or units...`}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-slate-800 border border-slate-700 rounded-lg pl-9 pr-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+            className="w-full bg-slate-800 border border-slate-700 rounded-lg pl-9 pr-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-[#22C997]"
           />
         </div>
 
@@ -172,7 +172,7 @@ export const SyllabusTracker: React.FC<SyllabusTrackerProps> = ({
                 <div className="p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                   <div className="space-y-1 flex-1">
                     <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-emerald-400 border border-slate-700">
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-[#141416] dark:text-[#22C997] border border-slate-700">
                         {topic.unit}
                       </span>
                       <span className="text-[10px] font-semibold text-slate-400">
@@ -224,7 +224,7 @@ export const SyllabusTracker: React.FC<SyllabusTrackerProps> = ({
                           }
                           setActiveTab('practice');
                         }}
-                        className="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 rounded-lg text-xs font-semibold transition-colors"
+                        className="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-500/20 hover:bg-emerald-500/30 text-[#141416] dark:text-[#22C997] border border-[#22C997]/30 rounded-lg text-xs font-semibold transition-colors"
                       >
                         <BookOpen className="w-3.5 h-3.5" />
                         <span>Practice Topic MCQs</span>
@@ -232,7 +232,7 @@ export const SyllabusTracker: React.FC<SyllabusTrackerProps> = ({
 
                       <button
                         onClick={() => setActiveTab('aitutor')}
-                        className="flex items-center gap-1.5 px-3 py-1.5 bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/30 rounded-lg text-xs font-semibold transition-colors"
+                        className="flex items-center gap-1.5 px-3 py-1.5 bg-[#BCA7FF]/20 hover:bg-[#BCA7FF]/20 text-[#141416] dark:text-[#BCA7FF] border border-[#BCA7FF]/30 rounded-lg text-xs font-semibold transition-colors"
                       >
                         <Sparkles className="w-3.5 h-3.5" />
                         <span>Ask AI Tutor</span>

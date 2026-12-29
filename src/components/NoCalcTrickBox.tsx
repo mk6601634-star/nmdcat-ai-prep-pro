@@ -35,11 +35,11 @@ export const NoCalcTrickBox: React.FC<NoCalcTrickBoxProps> = ({
   const extractedNums = Array.from(new Set((questionText.match(/\d+(?:\.\d+)?/g) || []).slice(0, 4)));
 
   return (
-    <div className="mt-2.5 rounded-lg border border-amber-200 dark:border-amber-500/30 bg-amber-50/70 dark:bg-amber-500/10 overflow-hidden">
+    <div className="mt-2.5 rounded-lg border border-amber-200 dark:border-[#FFB703]/30 bg-amber-50/70 dark:bg-amber-500/10 overflow-hidden">
       <button
         type="button"
         onClick={() => setIsOpen(prev => !prev)}
-        className="w-full px-3 py-2 flex items-center justify-between text-xs font-semibold text-amber-800 dark:text-amber-300 hover:bg-amber-100/60 dark:hover:bg-amber-500/15 transition-colors cursor-pointer"
+        className="w-full px-3 py-2 flex items-center justify-between text-xs font-semibold text-amber-800 dark:text-[#141416] dark:text-[#FFB703] hover:bg-amber-100/60 dark:hover:bg-amber-500/15 transition-colors cursor-pointer"
       >
         <span className="inline-flex items-center gap-1.5">
           <Calculator className="w-3.5 h-3.5" />
@@ -49,11 +49,11 @@ export const NoCalcTrickBox: React.FC<NoCalcTrickBoxProps> = ({
       </button>
 
       {isOpen && (
-        <div className="px-3 pb-3 pt-1 text-xs text-slate-700 dark:text-slate-200 space-y-1.5 border-t border-amber-200/70 dark:border-amber-500/20">
+        <div className="px-3 pb-3 pt-1 text-xs text-slate-700 dark:text-slate-200 space-y-1.5 border-t border-amber-200/70 dark:border-[#FFB703]/20">
           <p>
             <strong>1. Convert to Scientific Notation:</strong> Rewrite{' '}
             {extractedNums.length > 0 ? (
-              <span className="font-mono text-indigo-700 dark:text-indigo-300">{extractedNums.join(', ')}</span>
+              <span className="font-mono text-[#141416] dark:text-[#BCA7FF] dark:text-[#141416] dark:text-[#BCA7FF]">{extractedNums.join(', ')}</span>
             ) : (
               'given values'
             )}{' '}

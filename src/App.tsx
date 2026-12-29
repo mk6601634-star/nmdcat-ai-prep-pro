@@ -552,7 +552,7 @@ export default function App() {
                       onClick={() => setActiveTab('topic_mastery')}
                       className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                         isStudyTopicMastery
-                          ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm'
+                          ? 'bg-white dark:bg-slate-900 text-[#141416] dark:text-[#BCA7FF] dark:text-[#141416] dark:text-[#BCA7FF] shadow-sm'
                           : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                       }`}
                     >
@@ -562,7 +562,7 @@ export default function App() {
                       onClick={() => setActiveTab('sequential_practice')}
                       className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                         isLearnGroup
-                          ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm'
+                          ? 'bg-white dark:bg-slate-900 text-[#141416] dark:text-[#BCA7FF] dark:text-[#141416] dark:text-[#BCA7FF] shadow-sm'
                           : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                       }`}
                     >
@@ -603,7 +603,7 @@ export default function App() {
                       onClick={() => setActiveTab('simple_ai_quiz')}
                       className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors shrink-0 cursor-pointer ${
                         isQuizGeneratorTab
-                          ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm'
+                          ? 'bg-white dark:bg-slate-900 text-[#141416] dark:text-[#BCA7FF] dark:text-[#141416] dark:text-[#BCA7FF] shadow-sm'
                           : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                       }`}
                     >
@@ -613,7 +613,7 @@ export default function App() {
                       onClick={() => setActiveTab('practice')}
                       className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors shrink-0 cursor-pointer ${
                         isPracticeGroup
-                          ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm'
+                          ? 'bg-white dark:bg-slate-900 text-[#141416] dark:text-[#BCA7FF] dark:text-[#141416] dark:text-[#BCA7FF] shadow-sm'
                           : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                       }`}
                     >

@@ -129,7 +129,7 @@ export const MnemonicsStage: React.FC<MnemonicsStageProps> = ({
 
               {/* Mnemonic Banner */}
               <div className="p-3.5 rounded-xl bg-purple-950/40 border border-purple-800/40 text-center">
-                <span className="text-base sm:text-lg font-black text-amber-300 tracking-wider font-mono">
+                <span className="text-base sm:text-lg font-black text-[#141416] dark:text-[#FFB703] tracking-wider font-mono">
                   {m.mnemonic || m.acronym || m.phrase}
                 </span>
               </div>
@@ -143,7 +143,7 @@ export const MnemonicsStage: React.FC<MnemonicsStageProps> = ({
               {/* Ask Tutor */}
               <button
                 onClick={() => onAskTutor(`Help me memorize ${context.topicName} with a custom, memorable medical story or mnemonic based on "${m.mnemonic || m.title}".`)}
-                className="w-full py-2 px-3 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/30 text-xs font-bold flex items-center justify-center gap-1.5 transition-all"
+                className="w-full py-2 px-3 rounded-xl bg-[#BCA7FF]/20 hover:bg-[#BCA7FF]/25 text-[#141416] dark:text-[#BCA7FF] border border-[#BCA7FF]/30 text-xs font-bold flex items-center justify-center gap-1.5 transition-all"
               >
                 <MessageSquare className="w-3.5 h-3.5" />
                 <span>Ask Tutor to Elaborate Story</span>
@@ -163,7 +163,7 @@ export const MnemonicsStage: React.FC<MnemonicsStageProps> = ({
           onClick={onToggleComplete}
           className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all ${
             isCompleted
-              ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shadow-md'
+              ? 'bg-[#22C997]/25 text-[#141416] dark:text-[#22C997] border border-[#22C997]/40 shadow-md'
               : 'bg-slate-800 text-slate-400 hover:text-white border border-slate-700'
           }`}
         >
@@ -174,7 +174,7 @@ export const MnemonicsStage: React.FC<MnemonicsStageProps> = ({
         {onNavigateStage && getNextStage(context.subjectName, 'core_aids') && (
           <button
             onClick={() => onNavigateStage(getNextStage(context.subjectName, 'core_aids'))}
-            className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-4 py-2 rounded-xl clay-pill-marigold text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <span>Next: Mind Map &amp; Traps</span>
             <ArrowRight className="w-3.5 h-3.5" />

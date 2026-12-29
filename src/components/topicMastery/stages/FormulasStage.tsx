@@ -112,13 +112,13 @@ export const FormulasStage: React.FC<FormulasStageProps> = ({
     <div className="space-y-6">
       <div className="p-5 rounded-2xl bg-gradient-to-r from-amber-950/70 via-slate-900/90 to-orange-950/70 border border-amber-800/40 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-2xl bg-amber-600/30 border border-amber-500/40 flex items-center justify-center text-amber-400 shadow-inner">
+          <div className="w-12 h-12 rounded-2xl bg-amber-600/30 border border-[#FFB703]/40 flex items-center justify-center text-[#141416] dark:text-[#FFB703] shadow-inner">
             <Calculator className="w-6 h-6" />
           </div>
           <div>
             <h2 className="text-base sm:text-lg font-black text-white tracking-tight">Formulas & Dimensional Analysis</h2>
             <p className="text-xs text-slate-400 mt-0.5">
-              High-Yield Equations for <strong className="text-amber-300">{context.topicName}</strong>
+              High-Yield Equations for <strong className="text-[#141416] dark:text-[#FFB703]">{context.topicName}</strong>
             </p>
           </div>
         </div>
@@ -140,12 +140,12 @@ export const FormulasStage: React.FC<FormulasStageProps> = ({
           {formulas.map((item, idx) => (
             <div
               key={item.id || idx}
-              className="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-amber-500/40 transition-all space-y-3 shadow-xl"
+              className="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-[#FFB703]/40 transition-all space-y-3 shadow-xl"
             >
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-amber-400">{item.title}</span>
+                <span className="text-xs font-bold text-[#141416] dark:text-[#FFB703]">{item.title}</span>
                 {item.isHighYield && (
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#FFB703]/25 text-[#141416] dark:text-[#FFB703]">
                     High Yield ★
                   </span>
                 )}
@@ -159,7 +159,7 @@ export const FormulasStage: React.FC<FormulasStageProps> = ({
               {/* Units & Dimensions */}
               {item.unitsAndDimensions && (
                 <div className="text-xs text-slate-300 bg-slate-800/60 p-2.5 rounded-xl border border-slate-700/50">
-                  <strong className="text-amber-300 block text-[11px] mb-0.5">Units & Dimensions:</strong>
+                  <strong className="text-[#141416] dark:text-[#FFB703] block text-[11px] mb-0.5">Units & Dimensions:</strong>
                   <FormattedMathContent content={item.unitsAndDimensions} />
                 </div>
               )}
@@ -180,8 +180,8 @@ export const FormulasStage: React.FC<FormulasStageProps> = ({
 
               {/* Common Mistakes */}
               {item.commonMistakes && (
-                <div className="flex items-start gap-2 p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs">
-                  <AlertTriangle className="w-4 h-4 shrink-0 text-rose-400 mt-0.5" />
+                <div className="flex items-start gap-2 p-2.5 rounded-xl bg-rose-500/10 border border-[#FF5A6E]/20 text-[#FF5A6E] text-xs">
+                  <AlertTriangle className="w-4 h-4 shrink-0 text-[#FF5A6E] mt-0.5" />
                   <div>
                     <strong className="block text-[11px]">Exam Trap:</strong>
                     <span>{item.commonMistakes}</span>
@@ -192,7 +192,7 @@ export const FormulasStage: React.FC<FormulasStageProps> = ({
               {/* Ask Tutor Action */}
               <button
                 onClick={() => onAskTutor(`Explain the formula "${item.title}: ${item.formula}" for ${context.topicName}. Provide step-by-step mathematical derivation and NMDCAT calculation tips.`)}
-                className="w-full py-2 px-3 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/30 text-xs font-bold flex items-center justify-center gap-1.5 transition-all"
+                className="w-full py-2 px-3 rounded-xl bg-[#BCA7FF]/20 hover:bg-[#BCA7FF]/25 text-[#141416] dark:text-[#BCA7FF] border border-[#BCA7FF]/30 text-xs font-bold flex items-center justify-center gap-1.5 transition-all"
               >
                 <MessageSquare className="w-3.5 h-3.5" />
                 <span>Ask Tutor About This Formula</span>
@@ -212,7 +212,7 @@ export const FormulasStage: React.FC<FormulasStageProps> = ({
           onClick={onToggleComplete}
           className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all ${
             isCompleted
-              ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shadow-md'
+              ? 'bg-[#22C997]/25 text-[#141416] dark:text-[#22C997] border border-[#22C997]/40 shadow-md'
               : 'bg-slate-800 text-slate-400 hover:text-white border border-slate-700'
           }`}
         >
@@ -223,7 +223,7 @@ export const FormulasStage: React.FC<FormulasStageProps> = ({
         {onNavigateStage && getNextStage(context.subjectName, 'core_aids') && (
           <button
             onClick={() => onNavigateStage(getNextStage(context.subjectName, 'core_aids'))}
-            className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-4 py-2 rounded-xl clay-pill-marigold text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <span>Next: Mind Map &amp; Traps</span>
             <ArrowRight className="w-3.5 h-3.5" />

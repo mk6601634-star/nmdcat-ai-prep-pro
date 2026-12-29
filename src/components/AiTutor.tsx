@@ -66,7 +66,7 @@ const ChatMessageItem = React.memo<ChatMessageItemProps>(({ msg, onCopy, onSpeec
     <div className={`flex gap-3 max-w-3xl ${isUser ? 'ml-auto flex-row-reverse' : ''}`}>
       {/* Avatar */}
       <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs shrink-0 shadow-md ${
-        isUser ? 'bg-emerald-500 text-slate-950' : 'bg-indigo-600 text-white'
+        isUser ? 'bg-emerald-500 text-slate-950' : 'clay-lavender'
       }`}>
         {isUser ? 'You' : <Sparkles className="w-4 h-4" />}
       </div>
@@ -74,13 +74,13 @@ const ChatMessageItem = React.memo<ChatMessageItemProps>(({ msg, onCopy, onSpeec
       {/* Message Bubble */}
       <div className={`p-4 rounded-2xl text-xs sm:text-sm leading-relaxed shadow-lg ${
         isUser
-          ? 'bg-emerald-500/20 text-emerald-100 border border-emerald-500/30 rounded-tr-none'
+          ? 'bg-emerald-500/20 text-emerald-100 border border-[#22C997]/30 rounded-tr-none'
           : 'bg-slate-800/95 text-slate-200 border border-slate-700/80 rounded-tl-none space-y-2'
       }`}>
         {/* Mode Badge for AI message */}
         {msg.modeUsed && !isUser && (
           <div className="flex items-center justify-between mb-1.5">
-            <span className="text-[9px] font-bold px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 uppercase tracking-wider">
+            <span className="text-[9px] font-bold px-2 py-0.5 rounded bg-[#BCA7FF]/25 text-[#141416] dark:text-[#BCA7FF] uppercase tracking-wider">
               Mode: {msg.modeUsed}
             </span>
           </div>
@@ -104,7 +104,7 @@ const ChatMessageItem = React.memo<ChatMessageItemProps>(({ msg, onCopy, onSpeec
               </button>
               <button
                 onClick={() => onSpeech(msg.text)}
-                className="flex items-center gap-1 text-indigo-400 hover:text-indigo-300 font-bold transition-colors"
+                className="flex items-center gap-1 text-[#141416] dark:text-[#BCA7FF] hover:text-[#141416] dark:text-[#BCA7FF] font-bold transition-colors"
               >
                 {isSpeaking ? <VolumeX className="w-3 h-3" /> : <Volume2 className="w-3 h-3" />}
                 <span>{isSpeaking ? 'Stop' : 'Speak'}</span>
@@ -563,13 +563,13 @@ export const AiTutor: React.FC<AiTutorProps> = ({
       title: 'Standard Direct',
       desc: 'Direct, clear academic explanations aligned with PMDC syllabus.',
       badge: 'Academic',
-      color: 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30'
+      color: 'bg-[#BCA7FF]/25 text-[#141416] dark:text-[#BCA7FF] border-[#BCA7FF]/30'
     },
     socratic: {
       title: 'Socratic Discovery',
       desc: 'Guides you with targeted questions to deduce concepts yourself.',
       badge: 'Interactive',
-      color: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
+      color: 'bg-[#22C997]/25 text-[#141416] dark:text-[#22C997] border-[#22C997]/30'
     },
     stepByStep: {
       title: 'Step-by-Step Logic',
@@ -581,7 +581,7 @@ export const AiTutor: React.FC<AiTutorProps> = ({
       title: 'Analogy Model',
       desc: 'Relatable real-world analogies with clear biological mappings.',
       badge: 'Intuitive',
-      color: 'bg-amber-500/20 text-amber-300 border-amber-500/30'
+      color: 'bg-[#FFB703]/25 text-[#141416] dark:text-[#FFB703] border-[#FFB703]/30'
     },
     teachUntilUnderstand: {
       title: 'Teach Until Mastery',
@@ -596,13 +596,13 @@ export const AiTutor: React.FC<AiTutorProps> = ({
       {/* Header & Mode Selector */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-900/80 p-5 rounded-[24px] border border-slate-800 shadow-xl backdrop-blur-md">
         <div className="flex items-center gap-3">
-          <div className="p-3 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl text-white shadow-lg shadow-indigo-500/20">
+          <div className="p-3 bg-gradient-to-br from-[#BCA7FF] to-purple-600 rounded-2xl text-white shadow-lg shadow-none">
             <Brain className="w-7 h-7" />
           </div>
           <div>
             <h2 className="text-xl font-black text-white flex items-center gap-2">
               AI NMDCAT Tutor & Clinical Mentor
-              <span className="px-2 py-0.5 text-[10px] uppercase font-mono tracking-wider bg-indigo-500/20 text-indigo-400 rounded-full border border-indigo-500/30">
+              <span className="px-2 py-0.5 text-[10px] uppercase font-mono tracking-wider bg-[#BCA7FF]/20 text-[#141416] dark:text-[#BCA7FF] rounded-full border border-[#BCA7FF]/30">
                 Active Memory
               </span>
             </h2>
@@ -618,7 +618,7 @@ export const AiTutor: React.FC<AiTutorProps> = ({
             onClick={() => setActiveSubTab('chat')}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
               activeSubTab === 'chat'
-                ? 'bg-indigo-600 text-white shadow-md'
+                ? 'clay-lavender shadow-md'
                 : 'text-slate-400 hover:text-white'
             }`}
           >
@@ -629,7 +629,7 @@ export const AiTutor: React.FC<AiTutorProps> = ({
             onClick={() => setActiveSubTab('imageDoubt')}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
               activeSubTab === 'imageDoubt'
-                ? 'bg-indigo-600 text-white shadow-md'
+                ? 'clay-lavender shadow-md'
                 : 'text-slate-400 hover:text-white'
             }`}
           >
@@ -640,7 +640,7 @@ export const AiTutor: React.FC<AiTutorProps> = ({
             onClick={() => setActiveSubTab('mnemonic')}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
               activeSubTab === 'mnemonic'
-                ? 'bg-indigo-600 text-white shadow-md'
+                ? 'clay-lavender shadow-md'
                 : 'text-slate-400 hover:text-white'
             }`}
           >
@@ -657,12 +657,12 @@ export const AiTutor: React.FC<AiTutorProps> = ({
           <div className={`${showHistoryDrawer ? 'fixed inset-0 z-50 bg-slate-950/80 p-4 flex flex-col justify-end' : 'hidden lg:flex lg:flex-col'} lg:static lg:z-auto bg-slate-900/90 rounded-[24px] border border-slate-800 p-4 space-y-4 shadow-xl h-auto lg:h-[680px]`}>
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div className="flex items-center gap-2 text-xs font-bold text-white">
-                <History className="w-4 h-4 text-emerald-400" />
+                <History className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
                 <span>Chat History ({conversations.length})</span>
               </div>
               <button
                 onClick={handleNewConversation}
-                className="px-2.5 py-1 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs rounded-lg flex items-center gap-1 transition-all shadow-md shrink-0 whitespace-nowrap"
+                className="px-2.5 py-1 clay-mint font-extrabold text-xs rounded-lg flex items-center gap-1 transition-all shadow-md shrink-0 whitespace-nowrap"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>New Chat</span>
@@ -683,12 +683,12 @@ export const AiTutor: React.FC<AiTutorProps> = ({
                       onClick={() => handleSelectConversation(conv)}
                       className={`p-2.5 rounded-xl border cursor-pointer transition-all flex items-center justify-between group ${
                         isActive
-                          ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-200 shadow-sm'
+                          ? 'bg-emerald-500/15 border-[#22C997]/40 text-emerald-200 shadow-sm'
                           : 'bg-slate-950/60 border-slate-800/80 hover:border-slate-700 text-slate-400'
                       }`}
                     >
                       <div className="flex items-center gap-2 overflow-hidden min-w-0">
-                        <MessageSquare className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-emerald-400' : 'text-slate-500'}`} />
+                        <MessageSquare className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-[#141416] dark:text-[#22C997]' : 'text-slate-500'}`} />
                         <div className="truncate">
                           <p className="text-xs font-semibold truncate text-white">{conv.title || 'Lesson'}</p>
                           <span className="text-[10px] text-slate-500">{conv.subject} • {conv.mode}</span>
@@ -697,7 +697,7 @@ export const AiTutor: React.FC<AiTutorProps> = ({
 
                       <button
                         onClick={(e) => handleDeleteConversation(e, conv.id)}
-                        className="opacity-0 group-hover:opacity-100 p-1 hover:text-rose-400 text-slate-500 transition-opacity shrink-0 ml-1"
+                        className="opacity-0 group-hover:opacity-100 p-1 hover:text-[#FF5A6E] text-slate-500 transition-opacity shrink-0 ml-1"
                         title="Delete conversation"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -730,7 +730,7 @@ export const AiTutor: React.FC<AiTutorProps> = ({
                     onClick={() => setShowHistoryDrawer(true)}
                     className="lg:hidden px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-xs font-bold flex items-center gap-1 shrink-0 whitespace-nowrap shadow-sm"
                   >
-                    <History className="w-3.5 h-3.5 text-emerald-400" />
+                    <History className="w-3.5 h-3.5 text-[#141416] dark:text-[#22C997]" />
                     <span>Chats</span>
                   </button>
 
@@ -754,7 +754,7 @@ export const AiTutor: React.FC<AiTutorProps> = ({
                   onClick={handleNewConversation}
                   className="hidden sm:flex px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold rounded-lg items-center gap-1 border border-slate-700 transition-all shrink-0 whitespace-nowrap"
                 >
-                  <Plus className="w-3.5 h-3.5 text-emerald-400" />
+                  <Plus className="w-3.5 h-3.5 text-[#141416] dark:text-[#22C997]" />
                   <span>New Chat</span>
                 </button>
               </div>
@@ -778,7 +778,7 @@ export const AiTutor: React.FC<AiTutorProps> = ({
                         onClick={() => handleModeChange(m.id as AiTeachingMode)}
                         className={`text-[11px] px-2.5 py-1 rounded-lg font-bold transition-all border shrink-0 whitespace-nowrap cursor-pointer ${
                           isSelected
-                            ? 'bg-indigo-600 text-white border-indigo-400 shadow-md ring-1 ring-indigo-400'
+                            ? 'clay-lavender border-[#BCA7FF] shadow-md ring-1 ring-[#BCA7FF]'
                             : 'bg-slate-900/90 text-slate-300 hover:text-white hover:bg-slate-800 border-slate-700/80 hover:border-slate-600'
                         }`}
                       >
@@ -831,7 +831,7 @@ export const AiTutor: React.FC<AiTutorProps> = ({
             {showScrollBottom && (
               <button
                 onClick={() => scrollToBottom('smooth')}
-                className="absolute bottom-20 right-4 sm:right-6 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold px-3.5 py-1.5 rounded-full shadow-2xl border border-emerald-300 flex items-center gap-1.5 text-xs transition-all z-20 shadow-slate-950/80 hover:scale-105 active:scale-95"
+                className="absolute bottom-20 right-4 sm:right-6 clay-mint font-extrabold px-3.5 py-1.5 rounded-full shadow-2xl border border-emerald-300 flex items-center gap-1.5 text-xs transition-all z-20 shadow-slate-950/80 hover:scale-105 active:scale-95"
               >
                 <ArrowDown className="w-3.5 h-3.5" />
                 <span>Jump to latest</span>
@@ -840,14 +840,14 @@ export const AiTutor: React.FC<AiTutorProps> = ({
 
             {/* Teach It Back (Feynman) Mode Banner */}
             {feynmanMode && (
-              <div className="px-4 py-2 bg-emerald-950/60 border-t border-emerald-500/30 flex items-center justify-between gap-2 text-[11px] text-emerald-200">
+              <div className="px-4 py-2 bg-emerald-950/60 border-t border-[#22C997]/30 flex items-center justify-between gap-2 text-[11px] text-emerald-200">
                 <span>
                   <strong>Teach It Back (Feynman Mode):</strong> Explain any concept in your own words (type or tap the mic) — AI will score what you got right, what you missed, and give 1 analogy to fix the gap.
                 </span>
                 <button
                   type="button"
                   onClick={() => setFeynmanMode(false)}
-                  className="underline text-emerald-300 shrink-0 cursor-pointer"
+                  className="underline text-[#141416] dark:text-[#22C997] shrink-0 cursor-pointer"
                 >
                   Exit
                 </button>
@@ -868,8 +868,8 @@ export const AiTutor: React.FC<AiTutorProps> = ({
                 onClick={() => setFeynmanMode((prev) => !prev)}
                 className={`shrink-0 px-2.5 py-3 rounded-xl border text-xs font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer ${
                   feynmanMode
-                    ? 'bg-emerald-600 text-white border-emerald-500'
-                    : 'bg-slate-800 hover:bg-slate-700 text-emerald-300 border-slate-700'
+                    ? 'clay-mint border-[#22C997]'
+                    : 'bg-slate-800 hover:bg-slate-700 text-[#141416] dark:text-[#22C997] border-slate-700'
                 }`}
                 title="Toggle Teach It Back (Feynman) Mode"
               >
@@ -917,12 +917,12 @@ export const AiTutor: React.FC<AiTutorProps> = ({
                 value={userInput}
                 disabled={chatAction.isLoading}
                 onChange={(e) => setUserInput(e.target.value)}
-                className="flex-1 min-w-0 bg-slate-900 border border-slate-700/80 rounded-xl px-4 py-3 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition-colors disabled:opacity-50"
+                className="flex-1 min-w-0 bg-slate-900 border border-slate-700/80 rounded-xl px-4 py-3 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-[#22C997] transition-colors disabled:opacity-50"
               />
               <button
                 type="submit"
                 disabled={chatAction.isLoading || !userInput.trim()}
-                className="shrink-0 px-4 sm:px-5 py-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1.5 shadow-lg active:scale-95 whitespace-nowrap"
+                className="shrink-0 px-4 sm:px-5 py-3 clay-mint font-extrabold text-xs sm:text-sm rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1.5 shadow-lg active:scale-95 whitespace-nowrap"
               >
                 {chatAction.isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                 <span className="hidden sm:inline">{chatAction.isLoading ? 'Answering...' : 'Send'}</span>
@@ -936,7 +936,7 @@ export const AiTutor: React.FC<AiTutorProps> = ({
       {activeSubTab === 'imageDoubt' && (
         <div className="bg-slate-900 p-6 rounded-2xl border border-slate-800 space-y-6 max-w-3xl mx-auto shadow-xl">
           <div className="flex items-center gap-3 border-b border-slate-800 pb-4">
-            <Image className="w-6 h-6 text-emerald-400" />
+            <Image className="w-6 h-6 text-[#141416] dark:text-[#22C997]" />
             <div>
               <h2 className="text-lg font-bold text-white">Image & Handwritten Notes Doubt Solver</h2>
               <p className="text-xs text-slate-400">Upload or select textbook diagrams, handwritten notes, or formula steps for AI vision analysis.</p>
@@ -950,7 +950,7 @@ export const AiTutor: React.FC<AiTutorProps> = ({
                 <div
                   onClick={() => setImageSample('handwritten_chem_rxn')}
                   className={`p-3 rounded-xl border cursor-pointer ${
-                    imageSample === 'handwritten_chem_rxn' ? 'border-emerald-500 bg-emerald-500/10' : 'border-slate-800 bg-slate-950'
+                    imageSample === 'handwritten_chem_rxn' ? 'border-[#22C997] bg-emerald-500/10' : 'border-slate-800 bg-slate-950'
                   }`}
                 >
                   <span className="font-bold text-white block">Handwritten Organic Chemistry Mechanism</span>
@@ -959,7 +959,7 @@ export const AiTutor: React.FC<AiTutorProps> = ({
                 <div
                   onClick={() => setImageSample('textbook_bio_diagram')}
                   className={`p-3 rounded-xl border cursor-pointer ${
-                    imageSample === 'textbook_bio_diagram' ? 'border-emerald-500 bg-emerald-500/10' : 'border-slate-800 bg-slate-950'
+                    imageSample === 'textbook_bio_diagram' ? 'border-[#22C997] bg-emerald-500/10' : 'border-slate-800 bg-slate-950'
                   }`}
                 >
                   <span className="font-bold text-white block">Textbook Nephron Physiology Diagram</span>
@@ -974,7 +974,7 @@ export const AiTutor: React.FC<AiTutorProps> = ({
                 value={imagePrompt}
                 onChange={(e) => setImagePrompt(e.target.value)}
                 rows={3}
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-slate-200 focus:outline-none focus:border-emerald-500"
+                className="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-slate-200 focus:outline-none focus:border-[#22C997]"
               />
             </div>
 
@@ -1002,7 +1002,7 @@ export const AiTutor: React.FC<AiTutorProps> = ({
       {activeSubTab === 'mnemonic' && (
         <div className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl max-w-2xl mx-auto space-y-6">
           <div className="flex items-center gap-3 border-b border-slate-800 pb-4">
-            <Lightbulb className="w-6 h-6 text-amber-400" />
+            <Lightbulb className="w-6 h-6 text-[#141416] dark:text-[#FFB703]" />
             <div>
               <h2 className="text-lg font-bold text-white">AI Mnemonic & Memory Trick Generator</h2>
               <p className="text-xs text-slate-400">Generate catchy acronyms and shortcuts for tricky NMDCAT facts</p>
@@ -1032,14 +1032,14 @@ export const AiTutor: React.FC<AiTutorProps> = ({
                 placeholder="e.g. 9 Essential Amino Acids or Electromagnetic Spectrum order..."
                 value={mnemonicTopic}
                 onChange={(e) => setMnemonicTopic(e.target.value)}
-                className="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+                className="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-[#BCA7FF]"
               />
             </div>
 
             <button
               type="submit"
               disabled={mnemonicAction.isLoading || !mnemonicTopic.trim()}
-              className="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-indigo-600/20 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              className="w-full py-3.5 rounded-xl clay-pill-marigold font-bold text-xs sm:text-sm shadow-lg shadow-[#BCA7FF] transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
               {mnemonicAction.isLoading ? (
                 <>
@@ -1065,9 +1065,9 @@ export const AiTutor: React.FC<AiTutorProps> = ({
 
           {/* Result Card */}
           {mnemonicResult && (
-            <div className="bg-slate-800/80 p-5 rounded-2xl border border-indigo-500/30 space-y-3 relative">
+            <div className="bg-slate-800/80 p-5 rounded-2xl border border-[#BCA7FF]/30 space-y-3 relative">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-indigo-400 flex items-center gap-1.5">
+                <span className="text-xs font-bold text-[#141416] dark:text-[#BCA7FF] flex items-center gap-1.5">
                   <Sparkles className="w-4 h-4" />
                   <span>AI Generated Mnemonic Trick:</span>
                 </span>
@@ -1075,7 +1075,7 @@ export const AiTutor: React.FC<AiTutorProps> = ({
                   onClick={() => copyToClipboard(mnemonicResult)}
                   className="p-1.5 text-slate-400 hover:text-white rounded bg-slate-700 text-xs flex items-center gap-1"
                 >
-                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copied ? <Check className="w-3.5 h-3.5 text-[#141416] dark:text-[#22C997]" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copied ? 'Copied' : 'Copy'}</span>
                 </button>
               </div>

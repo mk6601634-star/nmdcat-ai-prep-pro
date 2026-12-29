@@ -82,7 +82,7 @@ export const AdvancedAiAndExamStrategy: React.FC = () => {
       {/* Header Banner */}
       <div className="bg-slate-900/90 p-6 rounded-2xl border border-slate-800 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-indigo-400 text-xs font-semibold mb-1">
+          <div className="flex items-center gap-2 text-[#141416] dark:text-[#BCA7FF] text-xs font-semibold mb-1">
             <Brain className="w-4 h-4" />
             <span>Content Intelligence & Exam Strategy Engine</span>
           </div>
@@ -99,7 +99,7 @@ export const AdvancedAiAndExamStrategy: React.FC = () => {
           <button
             onClick={() => setActiveTab('discrepancy')}
             className={`px-3 py-1.5 rounded-lg font-bold transition-all ${
-              activeTab === 'discrepancy' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-slate-200'
+              activeTab === 'discrepancy' ? 'clay-lavender' : 'text-slate-400 hover:text-slate-200'
             }`}
           >
             Textbook Discrepancy
@@ -107,7 +107,7 @@ export const AdvancedAiAndExamStrategy: React.FC = () => {
           <button
             onClick={() => setActiveTab('calculator_pad')}
             className={`px-3 py-1.5 rounded-lg font-bold transition-all ${
-              activeTab === 'calculator_pad' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-slate-200'
+              activeTab === 'calculator_pad' ? 'clay-lavender' : 'text-slate-400 hover:text-slate-200'
             }`}
           >
             No-Calc Practice Pad
@@ -115,7 +115,7 @@ export const AdvancedAiAndExamStrategy: React.FC = () => {
           <button
             onClick={() => setActiveTab('mindmap')}
             className={`px-3 py-1.5 rounded-lg font-bold transition-all ${
-              activeTab === 'mindmap' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-slate-200'
+              activeTab === 'mindmap' ? 'clay-lavender' : 'text-slate-400 hover:text-slate-200'
             }`}
           >
             AI Mind Maps
@@ -123,7 +123,7 @@ export const AdvancedAiAndExamStrategy: React.FC = () => {
           <button
             onClick={() => setActiveTab('ocr_voice')}
             className={`px-3 py-1.5 rounded-lg font-bold transition-all ${
-              activeTab === 'ocr_voice' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-slate-200'
+              activeTab === 'ocr_voice' ? 'clay-lavender' : 'text-slate-400 hover:text-slate-200'
             }`}
           >
             OCR & Voice Assistant
@@ -137,7 +137,7 @@ export const AdvancedAiAndExamStrategy: React.FC = () => {
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
             <div>
               <h3 className="font-bold text-white text-base flex items-center gap-2">
-                <AlertTriangle className="w-4 h-4 text-amber-400" />
+                <AlertTriangle className="w-4 h-4 text-[#141416] dark:text-[#FFB703]" />
                 <span>Multi-Board Textbook Discrepancy Engine</span>
               </h3>
               <p className="text-xs text-slate-400">
@@ -161,7 +161,7 @@ export const AdvancedAiAndExamStrategy: React.FC = () => {
               <div key={item.id} className="p-5 bg-slate-950 rounded-2xl border border-slate-800 space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-extrabold text-amber-400 bg-amber-500/10 px-2.5 py-0.5 rounded border border-amber-500/20">
+                    <span className="text-xs font-extrabold text-[#141416] dark:text-[#FFB703] bg-amber-500/10 px-2.5 py-0.5 rounded border border-[#FFB703]/20">
                       {item.subject}
                     </span>
                     <span className="text-sm font-bold text-white">{item.topic}</span>
@@ -172,7 +172,7 @@ export const AdvancedAiAndExamStrategy: React.FC = () => {
                 {/* Grid Comparison */}
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs pt-1">
                   <div className="bg-slate-900 p-2.5 rounded-xl border border-slate-800">
-                    <span className="text-[10px] text-indigo-400 font-bold block mb-1">Punjab (PTB)</span>
+                    <span className="text-[10px] text-[#141416] dark:text-[#BCA7FF] font-bold block mb-1">Punjab (PTB)</span>
                     <span className="text-slate-200 font-medium">{item.punjab}</span>
                   </div>
                   <div className="bg-slate-900 p-2.5 rounded-xl border border-slate-800">
@@ -184,20 +184,20 @@ export const AdvancedAiAndExamStrategy: React.FC = () => {
                     <span className="text-slate-200 font-medium">{item.kpk}</span>
                   </div>
                   <div className="bg-slate-900 p-2.5 rounded-xl border border-slate-800">
-                    <span className="text-[10px] text-emerald-400 font-bold block mb-1">Federal Board</span>
+                    <span className="text-[10px] text-[#141416] dark:text-[#22C997] font-bold block mb-1">Federal Board</span>
                     <span className="text-slate-200 font-medium">{item.federal}</span>
                   </div>
                 </div>
 
                 {/* PMDC Standard Recommendation */}
-                <div className="p-3 bg-emerald-950/30 border border-emerald-500/30 rounded-xl text-xs space-y-1">
-                  <span className="font-bold text-emerald-400 flex items-center gap-1">
+                <div className="p-3 bg-emerald-950/30 border border-[#22C997]/30 rounded-xl text-xs space-y-1">
+                  <span className="font-bold text-[#141416] dark:text-[#22C997] flex items-center gap-1">
                     <CheckCircle className="w-3.5 h-3.5" />
                     <span>Official PMDC Key Recommendation:</span>
                   </span>
                   <p className="text-slate-200">{item.pmdcStandard}</p>
                   {item.trapWarning && (
-                    <p className="text-[11px] text-amber-300 font-medium pt-1">&bull; {item.trapWarning}</p>
+                    <p className="text-[11px] text-[#141416] dark:text-[#FFB703] font-medium pt-1">&bull; {item.trapWarning}</p>
                   )}
                 </div>
               </div>
@@ -211,7 +211,7 @@ export const AdvancedAiAndExamStrategy: React.FC = () => {
         <div className="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 space-y-6 max-w-2xl mx-auto">
           <div>
             <h3 className="font-bold text-white text-base flex items-center gap-2">
-              <Calculator className="w-4 h-4 text-emerald-400" />
+              <Calculator className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
               <span>No-Calculator Estimation Practice Pad</span>
             </h3>
             <p className="text-xs text-slate-400 mt-0.5">
@@ -220,7 +220,7 @@ export const AdvancedAiAndExamStrategy: React.FC = () => {
           </div>
 
           <div className="p-4 bg-slate-950 rounded-2xl border border-slate-800 space-y-4">
-            <span className="text-xs font-bold text-indigo-400 block">Sample Numerical Problem (Physics):</span>
+            <span className="text-xs font-bold text-[#141416] dark:text-[#BCA7FF] block">Sample Numerical Problem (Physics):</span>
             <div className="p-3 bg-slate-900 rounded-xl border border-slate-800 text-xs text-slate-200 font-mono">
               Calculate Photon Energy (E): <br/>
               E = (h × c) / λ <br/>
@@ -235,7 +235,7 @@ export const AdvancedAiAndExamStrategy: React.FC = () => {
                   value={userEstimation}
                   onChange={(e) => setUserEstimation(e.target.value)}
                   placeholder="e.g. 4e-19 J or 3.98 x 10^-19..."
-                  className="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500"
+                  className="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#BCA7FF]"
                 />
                 <button
                   onClick={() => setEstimationChecked(true)}
@@ -247,13 +247,13 @@ export const AdvancedAiAndExamStrategy: React.FC = () => {
             </div>
 
             {estimationChecked && (
-              <div className="p-3 bg-indigo-950/40 border border-indigo-500/30 rounded-xl text-xs space-y-2">
+              <div className="p-3 bg-[#BCA7FF]/12 border border-[#BCA7FF]/30 rounded-xl text-xs space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-emerald-400">Exact Scientific Answer:</span>
+                  <span className="font-bold text-[#141416] dark:text-[#22C997]">Exact Scientific Answer:</span>
                   <span className="font-mono text-white font-bold">{correctExactAnswer}</span>
                 </div>
                 <div className="text-[11px] text-slate-300 space-y-1 pt-1 border-t border-slate-800">
-                  <span className="font-bold text-amber-400 block">Fast Mental Trick:</span>
+                  <span className="font-bold text-[#141416] dark:text-[#FFB703] block">Fast Mental Trick:</span>
                   <p>1. Separate significands: (6.6 × 3) / 5 ≈ 20 / 5 = 4</p>
                   <p>2. Combine powers of 10: -34 + 8 - (-7) = -34 + 8 + 7 = -19</p>
                   <p>3. Result ≈ 4 × 10⁻¹⁹ J. Matches option immediately without writing detailed long division!</p>
@@ -270,7 +270,7 @@ export const AdvancedAiAndExamStrategy: React.FC = () => {
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
             <div>
               <h3 className="font-bold text-white text-base flex items-center gap-2">
-                <Layers className="w-4 h-4 text-indigo-400" />
+                <Layers className="w-4 h-4 text-[#141416] dark:text-[#BCA7FF]" />
                 <span>AI Concept Mind Map Visualizer</span>
               </h3>
               <p className="text-xs text-slate-400">Hierarchical visual flow of NMDCAT chapters.</p>
@@ -290,26 +290,26 @@ export const AdvancedAiAndExamStrategy: React.FC = () => {
           {/* Interactive Mind Map Visual Container */}
           <div className="bg-slate-950 p-6 rounded-2xl border border-slate-800 space-y-6 text-center">
             {/* Root Node */}
-            <div className="inline-block bg-indigo-600 text-white font-bold text-sm px-6 py-2.5 rounded-2xl shadow-lg border border-indigo-400/30">
+            <div className="inline-block clay-lavender font-bold text-sm px-6 py-2.5 rounded-2xl shadow-lg border border-[#BCA7FF]/30">
               {selectedMindMapTopic}
             </div>
 
-            <div className="w-0.5 h-6 bg-indigo-500/40 mx-auto" />
+            <div className="w-0.5 h-6 bg-[#BCA7FF]/20 mx-auto" />
 
             {/* Sub Nodes Grid */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
               <div className="bg-slate-900 p-4 rounded-xl border border-slate-800 space-y-2">
-                <span className="font-bold text-emerald-400 block">1. Active Site Structure</span>
+                <span className="font-bold text-[#141416] dark:text-[#22C997] block">1. Active Site Structure</span>
                 <p className="text-slate-400 text-[11px]">Binding site vs Catalytic site, Apoenzyme + Co-factor = Holoenzyme.</p>
               </div>
 
               <div className="bg-slate-900 p-4 rounded-xl border border-slate-800 space-y-2">
-                <span className="font-bold text-amber-400 block">2. Mechanism of Action</span>
+                <span className="font-bold text-[#141416] dark:text-[#FFB703] block">2. Mechanism of Action</span>
                 <p className="text-slate-400 text-[11px]">Lock & Key Model (Fisher) vs Induced Fit Model (Koshland).</p>
               </div>
 
               <div className="bg-slate-900 p-4 rounded-xl border border-slate-800 space-y-2">
-                <span className="font-bold text-rose-400 block">3. Inhibition Types</span>
+                <span className="font-bold text-[#FF5A6E] block">3. Inhibition Types</span>
                 <p className="text-slate-400 text-[11px]">Competitive (Vmax same, Km increases) vs Non-competitive (Vmax decreases).</p>
               </div>
             </div>
@@ -323,7 +323,7 @@ export const AdvancedAiAndExamStrategy: React.FC = () => {
           {/* OCR Upload Simulator */}
           <div className="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 space-y-4">
             <h3 className="font-bold text-white text-base flex items-center gap-2">
-              <Camera className="w-4 h-4 text-indigo-400" />
+              <Camera className="w-4 h-4 text-[#141416] dark:text-[#BCA7FF]" />
               <span>AI Photo-to-MCQ Scanner (OCR)</span>
             </h3>
             <p className="text-xs text-slate-400">
@@ -340,7 +340,7 @@ export const AdvancedAiAndExamStrategy: React.FC = () => {
           {/* Voice Assistant & Formula Audio Drills */}
           <div className="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 space-y-4">
             <h3 className="font-bold text-white text-base flex items-center gap-2">
-              <Volume2 className="w-4 h-4 text-emerald-400" />
+              <Volume2 className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
               <span>Voice Assistant & Formula TTS Drills</span>
             </h3>
             <p className="text-xs text-slate-400">
@@ -350,7 +350,7 @@ export const AdvancedAiAndExamStrategy: React.FC = () => {
             <div className="p-4 bg-slate-950 rounded-2xl border border-slate-800 space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-white">Physics Electromagnetic Formulas Audio Drill</span>
-                <span className="text-[10px] bg-emerald-500/10 text-emerald-400 font-bold px-2 py-0.5 rounded">
+                <span className="text-[10px] bg-emerald-500/10 text-[#141416] dark:text-[#22C997] font-bold px-2 py-0.5 rounded">
                   TTS Voice Ready
                 </span>
               </div>
@@ -364,7 +364,7 @@ export const AdvancedAiAndExamStrategy: React.FC = () => {
                   }
                 }}
                 className={`w-full py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-all ${
-                  isPlayingFormulaAudio ? 'bg-amber-500 text-slate-950' : 'bg-indigo-600 hover:bg-indigo-500 text-white'
+                  isPlayingFormulaAudio ? 'clay-marigold' : 'clay-pill-marigold'
                 }`}
               >
                 <Volume2 className="w-4 h-4" />

@@ -40,6 +40,14 @@ export const BottomMobileNav: React.FC<BottomMobileNavProps> = ({
       {navItems.map(item => {
         const Icon = item.icon;
         const isActive = isTabActive(item.id);
+        const activeClass =
+          item.id === 'topic_mastery'
+            ? 'clay-mint'
+            : item.id === 'review'
+            ? 'clay-coral'
+            : item.id === 'ai'
+            ? 'clay-lavender'
+            : 'clay-marigold';
 
         return (
           <button
@@ -47,11 +55,11 @@ export const BottomMobileNav: React.FC<BottomMobileNavProps> = ({
             onClick={() => setActiveTab(item.id)}
             className={`min-h-[44px] min-w-[48px] flex flex-col items-center justify-center gap-1 py-1 px-3 rounded-full transition-all duration-150 active:scale-[0.96] cursor-pointer ${
               isActive
-                ? 'bg-[#141416] dark:bg-[#FFB703] text-[#FFB703] dark:text-[#141416] font-bold'
+                ? `${activeClass} font-extrabold`
                 : 'text-[#5A5854] dark:text-[#9A968E] hover:text-[#141416] dark:hover:text-[#F5F2EB]'
             }`}
           >
-            <Icon className="w-4 h-4" strokeWidth={1.75} />
+            <Icon className="w-4 h-4" strokeWidth={1.85} />
             <span className="text-[10px] tracking-tight">{item.label}</span>
           </button>
         );

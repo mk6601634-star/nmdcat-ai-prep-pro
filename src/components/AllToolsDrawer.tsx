@@ -212,7 +212,7 @@ export const AllToolsDrawer: React.FC<AllToolsDrawerProps> = ({
                       onClick={tile.onClick}
                       className="min-h-[64px] p-3 rounded-xl studio-card-interactive text-left flex items-start gap-2.5 cursor-pointer group"
                     >
-                      <div className="w-7 h-7 rounded-lg bg-[#F2F2EF] dark:bg-[#111114] border border-black/[0.06] dark:border-white/[0.07] text-[#5C5C66] dark:text-[#9A9AA5] group-hover:text-[#059669] dark:group-hover:text-[#10B981] flex items-center justify-center shrink-0 mt-0.5 transition-colors duration-150">
+                      <div className="w-7 h-7 rounded-lg bg-[#F2F2EF] dark:bg-[#111114] border border-black/[0.06] dark:border-white/[0.07] text-[#5C5C66] dark:text-[#9A9AA5] group-hover:text-[#22C997] dark:group-hover:text-[#22C997] flex items-center justify-center shrink-0 mt-0.5 transition-colors duration-150">
                         <Icon className="w-3.5 h-3.5" strokeWidth={1.5} />
                       </div>
                       <div className="min-w-0">

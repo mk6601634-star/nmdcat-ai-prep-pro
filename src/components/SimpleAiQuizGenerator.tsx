@@ -709,10 +709,10 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
 
   const getSubjectIcon = (sub: SubjectType) => {
     switch (sub) {
-      case 'Biology': return <Dna className="w-5 h-5 text-emerald-400" />;
+      case 'Biology': return <Dna className="w-5 h-5 text-[#141416] dark:text-[#22C997]" />;
       case 'Chemistry': return <FlaskConical className="w-5 h-5 text-teal-400" />;
-      case 'Physics': return <Zap className="w-5 h-5 text-amber-400" />;
-      case 'English': return <Languages className="w-5 h-5 text-indigo-400" />;
+      case 'Physics': return <Zap className="w-5 h-5 text-[#141416] dark:text-[#FFB703]" />;
+      case 'English': return <Languages className="w-5 h-5 text-[#141416] dark:text-[#BCA7FF]" />;
       case 'Logical Reasoning': return <Brain className="w-5 h-5 text-purple-400" />;
     }
   };
@@ -720,8 +720,8 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <div className="overflow-hidden rounded-[28px] border border-indigo-500/20 bg-gradient-to-br from-indigo-950/80 via-slate-900 to-slate-950 p-6 shadow-[0_24px_80px_-32px_rgba(99,102,241,0.4)]">
-        <div className="mb-2 flex items-center gap-2 text-indigo-300 text-[11px] font-semibold uppercase tracking-[0.25em]">
+      <div className="overflow-hidden rounded-[28px] border border-[#BCA7FF]/20 bg-gradient-to-br from-[#BCA7FF] via-slate-900 to-slate-950 p-6 shadow-[0_24px_80px_-32px_rgba(99,102,241,0.4)]">
+        <div className="mb-2 flex items-center gap-2 text-[#141416] dark:text-[#BCA7FF] text-[11px] font-semibold uppercase tracking-[0.25em]">
           <Sparkles className="w-4 h-4" />
           <span>AI-Powered Quiz Generator</span>
         </div>
@@ -762,7 +762,7 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
             <h2 className="text-lg font-bold text-white">My AI Quizzes</h2>
             <button
               onClick={() => setViewMode('generator')}
-              className="flex items-center gap-2 px-4 py-2 bg-indigo-500 hover:bg-indigo-400 text-slate-950 font-bold text-sm rounded-lg transition-all"
+              className="flex items-center gap-2 px-4 py-2 clay-pill-marigold font-bold text-sm rounded-lg transition-all"
             >
               <Sparkles className="w-4 h-4" />
               Generate New Quiz
@@ -771,7 +771,7 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
 
           {isLoadingQuizzes ? (
             <div className="flex items-center justify-center py-12 bg-slate-900/50 rounded-2xl border border-slate-800">
-              <Loader2 className="w-6 h-6 animate-spin text-indigo-400" />
+              <Loader2 className="w-6 h-6 animate-spin text-[#141416] dark:text-[#BCA7FF]" />
             </div>
           ) : savedQuizzes.length === 0 ? (
             <div className="text-center py-12 bg-slate-900/50 rounded-2xl border border-slate-800 text-slate-400 text-sm">
@@ -779,7 +779,7 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
               <br />
               <button
                 onClick={() => setViewMode('generator')}
-                className="mt-4 text-indigo-400 hover:underline"
+                className="mt-4 text-[#141416] dark:text-[#BCA7FF] hover:underline"
               >
                 Generate your first quiz
               </button>
@@ -791,7 +791,7 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
                   <div className="flex items-start justify-between gap-3">
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-indigo-400 border border-slate-700">
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-[#141416] dark:text-[#BCA7FF] border border-slate-700">
                           {quiz.subject}
                         </span>
                         <span className="text-[10px] text-slate-500">{quiz.difficultyMode}</span>
@@ -801,7 +801,7 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
                     <button
                       onClick={() => handleDeleteQuiz(quiz.id)}
                       disabled={isDeleting[quiz.id]}
-                      className="p-1.5 text-slate-500 hover:text-rose-400 rounded-lg bg-slate-800/60 hover:bg-slate-800 disabled:opacity-50"
+                      className="p-1.5 text-slate-500 hover:text-[#FF5A6E] rounded-lg bg-slate-800/60 hover:bg-slate-800 disabled:opacity-50"
                     >
                       {isDeleting[quiz.id] ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />}
                     </button>
@@ -814,7 +814,7 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
                     </div>
                     <div className="bg-slate-800/40 p-2 rounded-lg border border-slate-800">
                       <div className="text-slate-400">Best Score</div>
-                      <div className="font-semibold text-emerald-400">{quiz.bestScore}/{quiz.questionCount}</div>
+                      <div className="font-semibold text-[#141416] dark:text-[#22C997]">{quiz.bestScore}/{quiz.questionCount}</div>
                     </div>
                     <div className="bg-slate-800/40 p-2 rounded-lg border border-slate-800">
                       <div className="text-slate-400">Attempts</div>
@@ -832,7 +832,7 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
 
                   <button
                     onClick={() => openSavedQuiz(quiz)}
-                    className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-slate-950 font-bold text-sm shadow-lg shadow-indigo-500/20 transition-all"
+                    className="w-full flex items-center justify-center gap-2 py-3 rounded-xl clay-pill-marigold font-bold text-sm shadow-lg shadow-none transition-all"
                   >
                     <RotateCcw className="w-4 h-4" />
                     <span>Retry Quiz</span>
@@ -858,8 +858,8 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
                 onClick={() => setShowReadingCheckPanel((prev) => !prev)}
                 className={`px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 border transition-colors cursor-pointer ${
                   showReadingCheckPanel
-                    ? 'bg-indigo-600 text-white border-indigo-500 shadow-sm'
-                    : 'bg-slate-800/80 text-indigo-300 border-indigo-500/40 hover:bg-slate-800'
+                    ? 'clay-lavender border-[#BCA7FF] shadow-sm'
+                    : 'bg-slate-800/80 text-[#141416] dark:text-[#BCA7FF] border-[#BCA7FF]/40 hover:bg-slate-800'
                 }`}
                 title="Generate a 5–10 MCQ check strictly on the textbook pages you just read on paper"
               >
@@ -879,8 +879,8 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
                 }}
                 className={`px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 border transition-colors cursor-pointer ${
                   edgeCaseMode
-                    ? 'bg-rose-600 text-white border-rose-500 shadow-sm'
-                    : 'bg-slate-800/80 text-amber-300 border-amber-500/40 hover:bg-slate-800'
+                    ? 'clay-coral border-[#FF5A6E] shadow-sm'
+                    : 'bg-slate-800/80 text-[#141416] dark:text-[#FFB703] border-[#FFB703]/40 hover:bg-slate-800'
                 }`}
                 title="Generate strictly high-difficulty NMDCAT edge-case, exception, and trap MCQs with a 5-minute countdown"
               >
@@ -891,10 +891,10 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
           </div>
 
           {showReadingCheckPanel && (
-            <div className="p-4 rounded-xl bg-indigo-950/40 border border-indigo-500/30 space-y-3 text-xs">
+            <div className="p-4 rounded-xl bg-[#BCA7FF]/12 border border-[#BCA7FF]/30 space-y-3 text-xs">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-bold text-indigo-200 flex items-center gap-1.5">
-                  <BookOpen className="w-4 h-4 text-indigo-400" />
+                <span className="font-bold text-[#141416] dark:text-[#BCA7FF] flex items-center gap-1.5">
+                  <BookOpen className="w-4 h-4 text-[#141416] dark:text-[#BCA7FF]" />
                   <span>Paper Reading Comprehension Check (5–10 MCQs)</span>
                 </span>
                 <button
@@ -938,7 +938,7 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
                       onClick={() => setQuestionCount(cnt)}
                       className={`px-2.5 py-1 rounded-md font-bold cursor-pointer ${
                         questionCount === cnt
-                          ? 'bg-indigo-600 text-white'
+                          ? 'clay-lavender'
                           : 'bg-slate-800 text-slate-300 border border-slate-700'
                       }`}
                     >
@@ -950,7 +950,7 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
                   type="button"
                   disabled={isGenerating || !topic.trim()}
                   onClick={() => generateQuiz()}
-                  className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2 rounded-lg bg-[#BCA7FF]/20 hover:bg-[#BCA7FF]/20 disabled:opacity-50 text-white font-semibold inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   {isGenerating ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
                   <span>Generate Reading Check</span>
@@ -959,14 +959,14 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
             </div>
           )}
           {edgeCaseMode && (
-            <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 flex items-center justify-between gap-2">
+            <div className="p-3 rounded-xl bg-amber-500/10 border border-[#FFB703]/30 text-xs text-amber-200 flex items-center justify-between gap-2">
               <span>
                 <strong>Rapid-Fire Edge-Case Mode:</strong> Strictly high-difficulty exceptions, sign/unit traps, and EXCEPT/NOT stems (5-minute timer).
               </span>
               <button
                 type="button"
                 onClick={() => setEdgeCaseMode(false)}
-                className="text-[11px] underline text-amber-300 shrink-0 cursor-pointer"
+                className="text-[11px] underline text-[#141416] dark:text-[#FFB703] shrink-0 cursor-pointer"
               >
                 Disable
               </button>
@@ -984,7 +984,7 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
                   onClick={() => setSubject(sub)}
                   className={`flex items-center gap-2 p-3 rounded-xl text-xs font-bold transition-all ${
                     subject === sub
-                      ? 'bg-indigo-500 text-slate-950 shadow-md shadow-indigo-500/20'
+                      ? 'clay-lavender shadow-md shadow-none'
                       : 'bg-slate-800/80 text-slate-300 hover:bg-slate-800 border border-slate-700/60'
                   }`}
                 >
@@ -1006,7 +1006,7 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
               value={topic}
               onChange={(e) => setTopic(e.target.value)}
               placeholder="e.g., Cell membrane transport, Photosynthesis, Thermodynamics, Organic reactions"
-              className="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-all"
+              className="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-white placeholder-slate-500 focus:outline-none focus:border-[#BCA7FF] transition-all"
             />
           </div>
 
@@ -1021,7 +1021,7 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
                   onClick={() => setDifficultyMode(mode)}
                   className={`p-3 rounded-xl text-xs font-bold transition-all ${
                     difficultyMode === mode
-                      ? 'bg-indigo-500 text-slate-950 shadow-md shadow-indigo-500/20'
+                      ? 'clay-lavender shadow-md shadow-none'
                       : 'bg-slate-800/80 text-slate-300 hover:bg-slate-800 border border-slate-700/60'
                   }`}
                 >
@@ -1043,7 +1043,7 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
                   onClick={() => setQuestionCount(count)}
                   className={`flex-1 py-3 rounded-xl text-xs font-bold transition-all ${
                     questionCount === count
-                      ? 'bg-indigo-500 text-slate-950 shadow-md shadow-indigo-500/20'
+                      ? 'clay-lavender shadow-md shadow-none'
                       : 'bg-slate-800/80 text-slate-300 hover:bg-slate-800 border border-slate-700/60'
                   }`}
                 >
@@ -1058,7 +1058,7 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
             type="button"
             onClick={generateQuiz}
             disabled={isGenerating}
-            className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl font-bold text-sm shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed bg-indigo-500 hover:bg-indigo-400 text-slate-950 shadow-indigo-500/20"
+            className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl font-bold text-sm shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed clay-pill-marigold shadow-none"
           >
             {isGenerating ? (
               <>
@@ -1075,21 +1075,21 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
 
           {/* Error */}
           {error && (
-            <div className="bg-rose-500/10 border border-rose-500/30 rounded-xl p-4 text-rose-400 text-xs">
+            <div className="bg-rose-500/10 border border-[#FF5A6E]/30 rounded-xl p-4 text-[#FF5A6E] text-xs">
               {error}
             </div>
           )}
 
           {/* Save Status */}
           {savedQuizId && !saveError && (
-            <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-4 text-emerald-400 text-xs flex items-center gap-2">
+            <div className="bg-emerald-500/10 border border-[#22C997]/30 rounded-xl p-4 text-[#141416] dark:text-[#22C997] text-xs flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4" />
               <span>Quiz saved to My AI Quizzes</span>
             </div>
           )}
 
           {saveError && (
-            <div className="bg-amber-500/10 border border-amber-500/30 rounded-xl p-4 text-amber-400 text-xs">
+            <div className="bg-amber-500/10 border border-[#FFB703]/30 rounded-xl p-4 text-[#141416] dark:text-[#FFB703] text-xs">
               {saveError}
             </div>
           )}
@@ -1106,11 +1106,11 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
                 <span className="text-sm font-bold text-white">
                   {subject} &bull; {topic}
                 </span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#BCA7FF]/25 text-[#141416] dark:text-[#BCA7FF] border border-[#BCA7FF]/30">
                   {difficultyMode}
                 </span>
                 {edgeCaseMode && (
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#FFB703]/25 text-[#141416] dark:text-[#FFB703] border border-[#FFB703]/40">
                     TRAPS &amp; EXCEPTIONS &bull; {Math.floor(rapidFireSecondsLeft / 60)}:{(rapidFireSecondsLeft % 60).toString().padStart(2, '0')}
                   </span>
                 )}
@@ -1125,7 +1125,7 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
                   disabled={isSaving}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                     savedQuizId
-                      ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30'
+                      ? 'bg-[#22C997]/25 text-[#141416] dark:text-[#22C997] border border-[#22C997]/40 hover:bg-emerald-500/30'
                       : 'bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700'
                   }`}
                   title="Save entire quiz to My AI Quizzes"
@@ -1133,7 +1133,7 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
                   {isSaving ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
                   ) : savedQuizId ? (
-                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                    <Check className="w-3.5 h-3.5 text-[#141416] dark:text-[#22C997]" />
                   ) : (
                     <Save className="w-3.5 h-3.5" />
                   )}
@@ -1146,7 +1146,7 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
                   disabled={isSavingAll}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                     savedAll
-                      ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/40'
+                      ? 'bg-[#BCA7FF]/25 text-[#141416] dark:text-[#BCA7FF] border border-[#BCA7FF]/40'
                       : 'bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700'
                   }`}
                   title="Save all MCQs into your Custom Question Bank"
@@ -1154,7 +1154,7 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
                   {isSavingAll ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
                   ) : (
-                    <Bookmark className={`w-3.5 h-3.5 ${savedAll ? 'fill-indigo-400 text-indigo-400' : ''}`} />
+                    <Bookmark className={`w-3.5 h-3.5 ${savedAll ? 'fill-indigo-400 text-[#141416] dark:text-[#BCA7FF]' : ''}`} />
                   )}
                   <span>{savedAll ? 'All MCQs Saved' : 'Save All MCQs'}</span>
                 </button>
@@ -1167,8 +1167,8 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
                 >
                   {copiedQuiz ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-emerald-400" />
-                      <span className="text-emerald-400">Copied!</span>
+                      <Check className="w-3.5 h-3.5 text-[#141416] dark:text-[#22C997]" />
+                      <span className="text-[#141416] dark:text-[#22C997]">Copied!</span>
                     </>
                   ) : (
                     <>
@@ -1184,7 +1184,7 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
             <div className="flex items-center gap-3">
               <div className="flex-1 bg-slate-800 h-2 rounded-full overflow-hidden">
                 <div
-                  className="bg-indigo-500 h-full rounded-full transition-all duration-300"
+                  className="bg-[#BCA7FF]/20 h-full rounded-full transition-all duration-300"
                   style={{ width: `${(Object.keys(userAnswers).length / generatedQuestions.length) * 100}%` }}
                 />
               </div>
@@ -1212,7 +1212,7 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
                     disabled={savingQuestionIndices[idx]}
                     className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                       savedQuestionIndices[idx]
-                        ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                        ? 'bg-[#22C997]/25 text-[#141416] dark:text-[#22C997] border border-[#22C997]/40'
                         : 'bg-slate-800/80 text-slate-400 hover:text-slate-200 hover:bg-slate-800 border border-slate-700/60'
                     }`}
                     title={savedQuestionIndices[idx] ? 'Saved to Question Bank' : 'Save Question to Bank'}
@@ -1220,7 +1220,7 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
                     {savingQuestionIndices[idx] ? (
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />
                     ) : (
-                      <Bookmark className={`w-3.5 h-3.5 ${savedQuestionIndices[idx] ? 'fill-emerald-400 text-emerald-400' : ''}`} />
+                      <Bookmark className={`w-3.5 h-3.5 ${savedQuestionIndices[idx] ? 'fill-emerald-400 text-[#141416] dark:text-[#22C997]' : ''}`} />
                     )}
                     <span>{savedQuestionIndices[idx] ? 'Saved' : 'Save MCQ'}</span>
                   </button>
@@ -1242,14 +1242,14 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
 
                   if (showCorrectness) {
                     if (isCorrect) {
-                      optionStyle = 'bg-emerald-500/20 border-emerald-500/60 text-emerald-200 font-semibold';
+                      optionStyle = 'bg-emerald-500/20 border-[#22C997]/60 text-emerald-200 font-semibold';
                     } else if (isSelected && !isCorrect) {
-                      optionStyle = 'bg-rose-500/20 border-rose-500/60 text-rose-200 font-semibold';
+                      optionStyle = 'bg-rose-500/20 border-[#FF5A6E]/60 text-rose-200 font-semibold';
                     } else {
                       optionStyle = 'bg-slate-800/40 border-slate-800 text-slate-500';
                     }
                   } else if (isSelected) {
-                    optionStyle = 'bg-indigo-500/20 border-indigo-500/60 text-indigo-200 font-semibold';
+                    optionStyle = 'bg-[#BCA7FF]/20 border-[#BCA7FF]/60 text-[#141416] dark:text-[#BCA7FF] font-semibold';
                   }
 
                   return (
@@ -1270,8 +1270,8 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
                         </div>
                       </div>
 
-                      {showCorrectness && isCorrect && <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 ml-2" />}
-                      {showCorrectness && isSelected && !isCorrect && <XCircle className="w-5 h-5 text-rose-400 shrink-0 ml-2" />}
+                      {showCorrectness && isCorrect && <CheckCircle2 className="w-5 h-5 text-[#141416] dark:text-[#22C997] shrink-0 ml-2" />}
+                      {showCorrectness && isSelected && !isCorrect && <XCircle className="w-5 h-5 text-[#FF5A6E] shrink-0 ml-2" />}
                     </button>
                   );
                 })}
@@ -1281,7 +1281,7 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
               {showResults && (
                 <div className="space-y-4 pt-4 border-t border-slate-800">
                   <div className="bg-slate-800/80 p-4 rounded-xl border border-slate-700/60 space-y-2">
-                    <div className="font-bold text-emerald-400">Explanation:</div>
+                    <div className="font-bold text-[#141416] dark:text-[#22C997]">Explanation:</div>
                     <FormattedMathContent content={q.explanation} className="text-slate-300 text-sm leading-relaxed" />
                     <NoCalcTrickBox
                       subject={subject}
@@ -1293,8 +1293,8 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
                   {/* Wrong Answer Analysis & Auto-Save Badge */}
                   {userAnswers[idx] !== q.correctAnswer && (
                     <div className="space-y-3">
-                      <div className="flex items-center gap-2 p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-medium">
-                        <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0" />
+                      <div className="flex items-center gap-2 p-3 rounded-xl bg-amber-500/10 border border-[#FFB703]/30 text-[#141416] dark:text-[#FFB703] text-xs font-medium">
+                        <CheckCircle2 className="w-4 h-4 text-[#141416] dark:text-[#FFB703] shrink-0" />
                         <span>This mistake was automatically added to your <strong>Mistake Book</strong> for SRS revision.</span>
                       </div>
 
@@ -1304,7 +1304,7 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
                           analyzeWrongAnswer(idx);
                         }}
                         disabled={loadingAnalysis[idx]}
-                        className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-slate-950 font-bold text-sm shadow-lg shadow-indigo-500/20 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full flex items-center justify-center gap-2 py-3 rounded-xl clay-pill-marigold font-bold text-sm shadow-lg shadow-none transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                       >
                         {loadingAnalysis[idx] ? (
                           <>
@@ -1321,7 +1321,7 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
 
                       {wrongAnswerAnalyses[idx] && (
                         <div className="bg-slate-800/80 p-4 rounded-xl border border-slate-700/60 space-y-3">
-                          <div className="font-bold text-indigo-300 flex items-center justify-between">
+                          <div className="font-bold text-[#141416] dark:text-[#BCA7FF] flex items-center justify-between">
                             <div className="flex items-center gap-2">
                               <Brain className="w-4 h-4" />
                               <span>AI Misconception Analysis</span>
@@ -1329,7 +1329,7 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
                             <button
                               onClick={() => analyzeWrongAnswer(idx)}
                               disabled={loadingAnalysis[idx]}
-                              className="text-[11px] text-slate-400 hover:text-indigo-300 transition-colors flex items-center gap-1"
+                              className="text-[11px] text-slate-400 hover:text-[#141416] dark:text-[#BCA7FF] transition-colors flex items-center gap-1"
                               title="Re-analyze misconception"
                             >
                               <RotateCcw className="w-3 h-3" />
@@ -1338,21 +1338,21 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
                           </div>
 
                           {wrongAnswerAnalyses[idx].error ? (
-                            <div className="bg-rose-500/10 border border-rose-500/30 rounded-xl p-3 text-rose-400 text-xs">
+                            <div className="bg-rose-500/10 border border-[#FF5A6E]/30 rounded-xl p-3 text-[#FF5A6E] text-xs">
                               {wrongAnswerAnalyses[idx].error}
                             </div>
                           ) : (
                             <div className="space-y-2 text-xs">
                               {wrongAnswerAnalyses[idx].whyYouWereWrong && (
                                 <div>
-                                  <div className="font-semibold text-amber-400 mb-1">Why You Were Wrong</div>
+                                  <div className="font-semibold text-[#141416] dark:text-[#FFB703] mb-1">Why You Were Wrong</div>
                                   <p className="text-slate-300 leading-relaxed">{wrongAnswerAnalyses[idx].whyYouWereWrong}</p>
                                 </div>
                               )}
 
                               {wrongAnswerAnalyses[idx].correctConcept && (
                                 <div>
-                                  <div className="font-semibold text-emerald-400 mb-1">Correct Concept</div>
+                                  <div className="font-semibold text-[#141416] dark:text-[#22C997] mb-1">Correct Concept</div>
                                   <p className="text-slate-300 leading-relaxed">{wrongAnswerAnalyses[idx].correctConcept}</p>
                                 </div>
                               )}
@@ -1366,7 +1366,7 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
 
                               {wrongAnswerAnalyses[idx].whyYourAnswerIsWrong && (
                                 <div>
-                                  <div className="font-semibold text-rose-400 mb-1">Why Your Answer Is Wrong</div>
+                                  <div className="font-semibold text-[#FF5A6E] mb-1">Why Your Answer Is Wrong</div>
                                   <p className="text-slate-300 leading-relaxed">{wrongAnswerAnalyses[idx].whyYourAnswerIsWrong}</p>
                                 </div>
                               )}
@@ -1380,14 +1380,14 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
 
                               {wrongAnswerAnalyses[idx].knowledgeGap && (
                                 <div>
-                                  <div className="font-semibold text-amber-400 mb-1">Knowledge Gap</div>
+                                  <div className="font-semibold text-[#141416] dark:text-[#FFB703] mb-1">Knowledge Gap</div>
                                   <p className="text-slate-300 leading-relaxed">{wrongAnswerAnalyses[idx].knowledgeGap}</p>
                                 </div>
                               )}
 
                               {wrongAnswerAnalyses[idx].recommendedRevision && (
                                 <div>
-                                  <div className="font-semibold text-indigo-400 mb-1">Recommended Revision</div>
+                                  <div className="font-semibold text-[#141416] dark:text-[#BCA7FF] mb-1">Recommended Revision</div>
                                   <p className="text-slate-300 leading-relaxed">{wrongAnswerAnalyses[idx].recommendedRevision}</p>
                                 </div>
                               )}
@@ -1419,7 +1419,7 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
                 autoSaveMistakesToVault();
               }}
               disabled={Object.keys(userAnswers).length < generatedQuestions.length}
-              className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/20 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl clay-mint font-bold text-sm shadow-lg shadow-emerald-500/20 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <span>Submit Quiz</span>
               <ArrowRight className="w-4 h-4" />
@@ -1447,7 +1447,7 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
                   disabled={isSaving}
                   className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
                     savedQuizId
-                      ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30'
+                      ? 'bg-[#22C997]/25 text-[#141416] dark:text-[#22C997] border border-[#22C997]/40 hover:bg-emerald-500/30'
                       : 'bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700'
                   }`}
                   title="Save entire quiz to My AI Quizzes"
@@ -1455,7 +1455,7 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
                   {isSaving ? (
                     <Loader2 className="w-4 h-4 animate-spin" />
                   ) : savedQuizId ? (
-                    <Check className="w-4 h-4 text-emerald-400" />
+                    <Check className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
                   ) : (
                     <Save className="w-4 h-4" />
                   )}
@@ -1468,7 +1468,7 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
                   disabled={isSavingAll}
                   className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
                     savedAll
-                      ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/40'
+                      ? 'bg-[#BCA7FF]/25 text-[#141416] dark:text-[#BCA7FF] border border-[#BCA7FF]/40'
                       : 'bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700'
                   }`}
                   title="Save all MCQs into your Custom Question Bank"
@@ -1476,7 +1476,7 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
                   {isSavingAll ? (
                     <Loader2 className="w-4 h-4 animate-spin" />
                   ) : (
-                    <Bookmark className={`w-4 h-4 ${savedAll ? 'fill-indigo-400 text-indigo-400' : ''}`} />
+                    <Bookmark className={`w-4 h-4 ${savedAll ? 'fill-indigo-400 text-[#141416] dark:text-[#BCA7FF]' : ''}`} />
                   )}
                   <span>{savedAll ? 'All MCQs Saved' : 'Save All MCQs'}</span>
                 </button>
@@ -1489,8 +1489,8 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
                 >
                   {copiedQuiz ? (
                     <>
-                      <Check className="w-4 h-4 text-emerald-400" />
-                      <span className="text-emerald-400">Copied!</span>
+                      <Check className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
+                      <span className="text-[#141416] dark:text-[#22C997]">Copied!</span>
                     </>
                   ) : (
                     <>
@@ -1502,7 +1502,7 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
 
                 <button
                   onClick={resetQuiz}
-                  className="flex items-center gap-2 px-4 py-2 bg-indigo-500 hover:bg-indigo-400 text-slate-950 font-bold text-xs rounded-xl shadow-lg shadow-indigo-500/20 transition-all"
+                  className="flex items-center gap-2 px-4 py-2 clay-pill-marigold font-bold text-xs rounded-xl shadow-lg shadow-none transition-all"
                 >
                   <RotateCcw className="w-4 h-4" />
                   <span>New Quiz</span>
@@ -1516,7 +1516,7 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
                 <button
                   onClick={generateDeepInsights}
                   disabled={loadingInsights}
-                  className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-slate-950 font-bold text-sm shadow-lg shadow-indigo-500/20 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl clay-pill-marigold font-bold text-sm shadow-lg shadow-none transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {loadingInsights ? (
                     <>
@@ -1532,11 +1532,11 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
                 </button>
 
                 {insightsError && (
-                  <div className="bg-rose-500/10 border border-rose-500/30 rounded-xl p-4 text-rose-400 text-xs flex items-center justify-between">
+                  <div className="bg-rose-500/10 border border-[#FF5A6E]/30 rounded-xl p-4 text-[#FF5A6E] text-xs flex items-center justify-between">
                     <span>{insightsError}</span>
                     <button
                       onClick={generateDeepInsights}
-                      className="px-3 py-1 bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 rounded-lg text-xs font-semibold"
+                      className="px-3 py-1 bg-rose-500/20 hover:bg-rose-500/30 text-[#FF5A6E] rounded-lg text-xs font-semibold"
                     >
                       Retry
                     </button>
@@ -1548,21 +1548,21 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
             {/* Deep AI Insights Display */}
             {deepInsights && (
               <div className="bg-slate-800/80 p-6 rounded-2xl border border-slate-700/60 space-y-4">
-                <div className="flex items-center gap-2 text-indigo-300 font-bold">
+                <div className="flex items-center gap-2 text-[#141416] dark:text-[#BCA7FF] font-bold">
                   <Brain className="w-5 h-5" />
                   <span>Deep AI Insights</span>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                   <div className="bg-slate-950/50 rounded-xl p-4 border border-slate-800">
-                    <div className="font-semibold text-emerald-400 mb-2 flex items-center gap-2">
+                    <div className="font-semibold text-[#141416] dark:text-[#22C997] mb-2 flex items-center gap-2">
                       <CheckCircle2 className="w-4 h-4" />
                       Strong Concepts
                     </div>
                     <ul className="text-slate-300 space-y-1">
                       {deepInsights.strongConcepts?.map((c: string, i: number) => (
                         <li key={i} className="flex items-start gap-2">
-                          <span className="text-emerald-400">•</span>
+                          <span className="text-[#141416] dark:text-[#22C997]">•</span>
                           <span>{c}</span>
                         </li>
                       ))}
@@ -1570,14 +1570,14 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
                   </div>
 
                   <div className="bg-slate-950/50 rounded-xl p-4 border border-slate-800">
-                    <div className="font-semibold text-rose-400 mb-2 flex items-center gap-2">
+                    <div className="font-semibold text-[#FF5A6E] mb-2 flex items-center gap-2">
                       <AlertTriangle className="w-4 h-4" />
                       Weak Concepts
                     </div>
                     <ul className="text-slate-300 space-y-1">
                       {deepInsights.weakConcepts?.map((c: string, i: number) => (
                         <li key={i} className="flex items-start gap-2">
-                          <span className="text-rose-400">•</span>
+                          <span className="text-[#FF5A6E]">•</span>
                           <span>{c}</span>
                         </li>
                       ))}
@@ -1585,14 +1585,14 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
                   </div>
 
                   <div className="bg-slate-950/50 rounded-xl p-4 border border-slate-800">
-                    <div className="font-semibold text-amber-400 mb-2 flex items-center gap-2">
+                    <div className="font-semibold text-[#141416] dark:text-[#FFB703] mb-2 flex items-center gap-2">
                       <Lightbulb className="w-4 h-4" />
                       Knowledge Gaps
                     </div>
                     <ul className="text-slate-300 space-y-1">
                       {deepInsights.knowledgeGaps?.map((c: string, i: number) => (
                         <li key={i} className="flex items-start gap-2">
-                          <span className="text-amber-400">•</span>
+                          <span className="text-[#141416] dark:text-[#FFB703]">•</span>
                           <span>{c}</span>
                         </li>
                       ))}
@@ -1631,7 +1631,7 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
                     <ul className="text-slate-300 text-sm space-y-1">
                       {deepInsights.recommendedNextTopics.map((t: string, i: number) => (
                         <li key={i} className="flex items-start gap-2">
-                          <span className="text-indigo-400">•</span>
+                          <span className="text-[#141416] dark:text-[#BCA7FF]">•</span>
                           <span>{t}</span>
                         </li>
                       ))}

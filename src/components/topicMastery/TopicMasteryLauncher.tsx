@@ -135,13 +135,13 @@ export const TopicMasteryLauncher: React.FC<TopicMasteryLauncherProps> = ({
         <div className="studio-card p-5 space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Clock className="w-3.5 h-3.5 text-[#059669] dark:text-[#10B981]" strokeWidth={1.5} />
+              <Clock className="w-3.5 h-3.5 text-[#22C997] dark:text-[#22C997]" strokeWidth={1.5} />
               <span className="studio-eyebrow">Resume In-Progress</span>
             </div>
             {onOpenHistory && (
               <button
                 onClick={onOpenHistory}
-                className="text-xs font-medium text-[#059669] dark:text-[#10B981] hover:underline inline-flex items-center gap-1 cursor-pointer"
+                className="text-xs font-medium text-[#22C997] dark:text-[#22C997] hover:underline inline-flex items-center gap-1 cursor-pointer"
               >
                 <History className="w-3.5 h-3.5" />
                 <span>All history ({inProgressSessions.length})</span>
@@ -157,13 +157,13 @@ export const TopicMasteryLauncher: React.FC<TopicMasteryLauncherProps> = ({
                 <button
                   key={sAny.sessionId || session.id}
                   onClick={() => onResumeSession(session)}
-                  className="text-left p-3.5 rounded-lg bg-slate-50 dark:bg-slate-950/65 border border-slate-200/70 dark:border-white/10 hover:border-black/[0.14] dark:hover:border-white/[0.14] dark:hover:border-[#2D5A4C] dark:border-[#6BA38E] transition-colors space-y-2 cursor-pointer"
+                  className="text-left p-3.5 rounded-lg bg-slate-50 dark:bg-slate-950/65 border border-slate-200/70 dark:border-white/10 hover:border-black/[0.14] dark:hover:border-white/[0.14] dark:hover:border-[#22C997] dark:border-[#22C997] transition-colors space-y-2 cursor-pointer"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">
                       {sAny.subjectName || session.subject}
                     </span>
-                    <span className={`text-[11px] font-semibold ${score >= 80 ? 'text-[#059669] dark:text-[#10B981]' : 'text-amber-600 dark:text-amber-300'}`}>
+                    <span className={`text-[11px] font-semibold ${score >= 80 ? 'text-[#22C997] dark:text-[#22C997]' : 'text-amber-600 dark:text-[#141416] dark:text-[#FFB703]'}`}>
                       {score}%
                     </span>
                   </div>
@@ -172,7 +172,7 @@ export const TopicMasteryLauncher: React.FC<TopicMasteryLauncherProps> = ({
                   </p>
                   <div className="h-1.5 w-full rounded-full bg-slate-200/80 dark:bg-white/10 overflow-hidden">
                     <div
-                      className={`h-full rounded-full ${score >= 80 ? 'bg-[#059669] dark:bg-[#10B981]' : 'bg-[#2D5A4C] dark:bg-[#6BA38E]'}`}
+                      className={`h-full rounded-full ${score >= 80 ? 'bg-[#22C997] dark:bg-[#22C997]' : 'bg-[#22C997] dark:bg-[#22C997]'}`}
                       style={{ width: `${Math.max(6, score)}%` }}
                     />
                   </div>
@@ -220,7 +220,7 @@ export const TopicMasteryLauncher: React.FC<TopicMasteryLauncherProps> = ({
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          <div className="inline-flex p-0.5 rounded-lg glass-pill">
+          <div className="inline-flex p-0.5 rounded-lg studio-btn-secondary">
             <button
               onClick={() => setMode('syllabus')}
               className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
@@ -280,7 +280,7 @@ export const TopicMasteryLauncher: React.FC<TopicMasteryLauncherProps> = ({
                 value={customTopicName}
                 onChange={e => setCustomTopicName(e.target.value)}
                 placeholder="e.g. Action Potential, SN1 vs SN2, Doppler Effect..."
-                className="w-full px-3.5 py-2.5 rounded-lg studio-well border border-slate-200/70 dark:border-white/10 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-[#059669] dark:focus:border-[#10B981]"
+                className="w-full px-3.5 py-2.5 rounded-lg studio-well border border-slate-200/70 dark:border-white/10 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-[#22C997] dark:focus:border-[#22C997]"
               />
             </div>
             <div className="sm:col-span-4 space-y-1.5">
@@ -292,7 +292,7 @@ export const TopicMasteryLauncher: React.FC<TopicMasteryLauncherProps> = ({
                 value={customChapterName}
                 onChange={e => setCustomChapterName(e.target.value)}
                 placeholder={activeChapter || 'General Unit'}
-                className="w-full px-3.5 py-2.5 rounded-lg studio-well border border-slate-200/70 dark:border-white/10 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-[#059669] dark:focus:border-[#10B981]"
+                className="w-full px-3.5 py-2.5 rounded-lg studio-well border border-slate-200/70 dark:border-white/10 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-[#22C997] dark:focus:border-[#22C997]"
               />
             </div>
           </div>
@@ -332,7 +332,7 @@ export const TopicMasteryLauncher: React.FC<TopicMasteryLauncherProps> = ({
                     }}
                     className={`w-full px-3 py-2.5 rounded-lg text-left transition-colors flex items-center justify-between gap-2 cursor-pointer ${
                       isSelected
-                        ? 'bg-[#059669]/10 dark:bg-[#10B981]/12 text-[#059669] dark:text-[#10B981] font-semibold'
+                        ? 'bg-[#22C997]/10 dark:bg-[#22C997]/12 text-[#22C997] dark:text-[#22C997] font-semibold'
                         : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/60'
                     }`}
                   >
@@ -359,7 +359,7 @@ export const TopicMasteryLauncher: React.FC<TopicMasteryLauncherProps> = ({
                   value={searchQuery}
                   onChange={e => setSearchQuery(e.target.value)}
                   placeholder="Filter topics..."
-                  className="w-full pl-8 pr-3 py-1.5 rounded-lg studio-well border border-slate-200/70 dark:border-white/10 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-[#059669] dark:focus:border-[#10B981]"
+                  className="w-full pl-8 pr-3 py-1.5 rounded-lg studio-well border border-slate-200/70 dark:border-white/10 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-[#22C997] dark:focus:border-[#22C997]"
                 />
               </div>
             </div>
@@ -397,7 +397,7 @@ export const TopicMasteryLauncher: React.FC<TopicMasteryLauncherProps> = ({
                       }}
                       className={`p-3.5 rounded-lg border transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer ${
                         selectedTopicId === topic.id
-                          ? 'border-[#2D5A4C] dark:border-[#6BA38E] bg-[#059669]/10 dark:bg-[#10B981]/12'
+                          ? 'border-[#22C997] dark:border-[#22C997] bg-[#22C997]/10 dark:bg-[#22C997]/12'
                           : 'border-slate-200/70 dark:border-white/10 hover:border-black/[0.14] dark:hover:border-white/[0.14]/60 bg-slate-50/50 dark:bg-slate-950/55'
                       }`}
                     >
@@ -407,11 +407,11 @@ export const TopicMasteryLauncher: React.FC<TopicMasteryLauncherProps> = ({
                             {topic.topic}
                           </span>
                           {isMastered ? (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-50 dark:bg-[#059669] dark:bg-[#10B981]/15 text-[#059669] dark:text-[#10B981]">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-50 dark:bg-[#22C997] dark:bg-[#22C997]/15 text-[#22C997] dark:text-[#22C997]">
                               <CheckCircle2 className="w-3 h-3" /> Mastered
                             </span>
                           ) : isInProgress ? (
-                            <span className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300">
+                            <span className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-[#141416] dark:text-[#FFB703]">
                               In Progress
                             </span>
                           ) : (
@@ -425,7 +425,7 @@ export const TopicMasteryLauncher: React.FC<TopicMasteryLauncherProps> = ({
                           <div className="h-1.5 w-32 rounded-full bg-slate-200/80 dark:bg-white/10 overflow-hidden">
                             <div
                               className={`h-full rounded-full ${
-                                isMastered ? 'bg-[#059669] dark:bg-[#10B981]' : isInProgress ? 'bg-amber-500' : 'bg-slate-300 dark:bg-slate-600'
+                                isMastered ? 'bg-[#22C997] dark:bg-[#22C997]' : isInProgress ? 'bg-amber-500' : 'bg-slate-300 dark:bg-slate-600'
                               }`}
                               style={{ width: `${isMastered ? Math.max(80, score) : score}%` }}
                             />
@@ -436,7 +436,7 @@ export const TopicMasteryLauncher: React.FC<TopicMasteryLauncherProps> = ({
                         </div>
                       </div>
 
-                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#059669] dark:text-[#10B981] shrink-0">
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#22C997] dark:text-[#22C997] shrink-0">
                         <span>{isInProgress ? 'Resume' : 'Open'}</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </span>

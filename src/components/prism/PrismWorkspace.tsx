@@ -253,10 +253,10 @@ export const PrismWorkspace: React.FC<PrismWorkspaceProps> = ({
   return (
     <div className="space-y-6">
       {/* PRISM Top Navigation Banner */}
-      <div className="bg-gradient-to-r from-cyan-950/80 via-slate-900 to-slate-950 border border-cyan-500/30 rounded-3xl p-6 shadow-2xl space-y-4">
+      <div className="bg-gradient-to-r from-[#22C997] via-slate-900 to-slate-950 border border-[#22C997]/30 rounded-3xl p-6 shadow-2xl space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-bold uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#22C997]/15 border border-[#22C997]/30 text-[#141416] dark:text-[#22C997] text-xs font-bold uppercase tracking-wider">
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>PRISM Engine &bull; Precision Reference & Integrated Source-verified Material</span>
             </div>
@@ -272,7 +272,7 @@ export const PrismWorkspace: React.FC<PrismWorkspaceProps> = ({
               onClick={() => setActiveStage('saved')}
               className="px-4 py-2 bg-slate-950 hover:bg-slate-900 border border-slate-800 text-slate-300 hover:text-white rounded-xl text-xs font-bold flex items-center gap-2 transition-all shadow-md"
             >
-              <FolderOpen className="w-4 h-4 text-cyan-400" />
+              <FolderOpen className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
               <span>Saved Sessions ({savedSessions.length})</span>
             </button>
           </div>
@@ -297,7 +297,7 @@ export const PrismWorkspace: React.FC<PrismWorkspaceProps> = ({
                 disabled={stg.disabled}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all shrink-0 ${
                   isActive
-                    ? 'bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/20 font-extrabold'
+                    ? 'bg-[#22C997] text-slate-950 shadow-lg shadow-[#22C997] font-extrabold'
                     : stg.disabled
                       ? 'bg-slate-950/40 text-slate-600 border border-slate-900 cursor-not-allowed'
                       : 'bg-slate-950 text-slate-400 hover:text-white border border-slate-800'
@@ -325,7 +325,7 @@ export const PrismWorkspace: React.FC<PrismWorkspaceProps> = ({
           <div className="lg:col-span-8 space-y-5 bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-xl">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
               <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                <FileText className="w-4 h-4 text-cyan-400" />
+                <FileText className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
                 Study Topic & Source Excerpts
               </h3>
 
@@ -337,7 +337,7 @@ export const PrismWorkspace: React.FC<PrismWorkspaceProps> = ({
                     onClick={() => handleSubjectChange(subj)}
                     className={`px-3 py-1 rounded-lg text-xs font-bold transition-all ${
                       subject === subj
-                        ? 'bg-cyan-500 text-slate-950 font-black'
+                        ? 'bg-[#22C997] text-slate-950 font-black'
                         : 'bg-slate-950 text-slate-400 hover:text-white border border-slate-800'
                     }`}
                   >
@@ -355,7 +355,7 @@ export const PrismWorkspace: React.FC<PrismWorkspaceProps> = ({
                 value={topic}
                 onChange={(e) => setTopic(e.target.value)}
                 placeholder="e.g. Chemical Equilibrium / Fluid Mosaic Model / Projectile Motion"
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-500 font-semibold"
+                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#22C997] font-semibold"
               />
             </div>
 
@@ -364,7 +364,7 @@ export const PrismWorkspace: React.FC<PrismWorkspaceProps> = ({
               <button
                 type="button"
                 onClick={() => setShowOptionalReferences(prev => !prev)}
-                className="text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1.5 cursor-pointer"
+                className="text-xs font-medium text-[#141416] dark:text-[#BCA7FF] dark:text-[#141416] dark:text-[#BCA7FF] hover:underline flex items-center gap-1.5 cursor-pointer"
               >
                 <FileText className="w-3.5 h-3.5" />
                 <span>{showOptionalReferences ? 'Hide optional textbook / syllabus excerpt' : 'Add optional textbook or syllabus excerpt'}</span>
@@ -377,7 +377,7 @@ export const PrismWorkspace: React.FC<PrismWorkspaceProps> = ({
                     value={textbookContent}
                     onChange={(e) => setTextbookContent(e.target.value)}
                     placeholder="Paste optional textbook sentences, formulas, or syllabus notes..."
-                    className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-indigo-500 leading-relaxed"
+                    className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#BCA7FF] leading-relaxed"
                   />
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <input
@@ -385,14 +385,14 @@ export const PrismWorkspace: React.FC<PrismWorkspaceProps> = ({
                       value={examReferences}
                       onChange={(e) => setExamReferences(e.target.value)}
                       placeholder="Optional PMDC exam reference..."
-                      className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-indigo-500"
+                      className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#BCA7FF]"
                     />
                     <input
                       type="text"
                       value={externalSnippets}
                       onChange={(e) => setExternalSnippets(e.target.value)}
                       placeholder="Optional scientific literature note..."
-                      className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-indigo-500"
+                      className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#BCA7FF]"
                     />
                   </div>
                 </div>
@@ -408,7 +408,7 @@ export const PrismWorkspace: React.FC<PrismWorkspaceProps> = ({
                     key={m}
                     onClick={() => setGenerationMode(m)}
                     className={`px-2 py-1 rounded-md text-[10px] font-bold ${
-                      generationMode === m ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/40' : 'text-slate-500 hover:text-slate-300'
+                      generationMode === m ? 'bg-[#BCA7FF]/25 text-[#141416] dark:text-[#BCA7FF] border border-[#BCA7FF]/40' : 'text-slate-500 hover:text-slate-300'
                     }`}
                   >
                     {m}
@@ -419,7 +419,7 @@ export const PrismWorkspace: React.FC<PrismWorkspaceProps> = ({
               <button
                 onClick={handleRunPrismSynthesis}
                 disabled={prismAction.isLoading || !topic.trim()}
-                className="px-6 py-3 bg-gradient-to-r from-cyan-500 via-teal-400 to-emerald-400 hover:scale-105 text-slate-950 font-black rounded-xl text-xs shadow-xl shadow-cyan-500/20 flex items-center justify-center gap-2 transition-transform disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-6 py-3 bg-gradient-to-r from-[#22C997] via-teal-400 to-emerald-400 hover:scale-105 text-slate-950 font-black rounded-xl text-xs shadow-xl shadow-[#22C997] flex items-center justify-center gap-2 transition-transform disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {prismAction.isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
                 <span>{prismAction.isLoading ? 'Synthesizing Knowledge...' : 'Execute PRISM Synthesis'}</span>
@@ -432,7 +432,7 @@ export const PrismWorkspace: React.FC<PrismWorkspaceProps> = ({
             {/* Quick Presets */}
             <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-3">
               <h4 className="text-xs font-bold text-white flex items-center gap-2">
-                <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+                <Sparkles className="w-3.5 h-3.5 text-[#141416] dark:text-[#22C997]" />
                 Quick NMDCAT Benchmark Presets
               </h4>
 
@@ -444,9 +444,9 @@ export const PrismWorkspace: React.FC<PrismWorkspaceProps> = ({
                     'The cell membrane follows the Fluid Mosaic Model (Singer & Nicolson 1972). Composed of phospholipid bilayer with hydrophobic nonpolar tails and hydrophilic polar heads. Glycoproteins on outer surface form glycocalyx. Cholesterol regulates fluidity.',
                     'PMDC Syllabus: Cell Biology - Structure and Function of Biological Membranes.'
                   )}
-                  className="w-full text-left p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-cyan-500/50 transition-all text-xs space-y-1"
+                  className="w-full text-left p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-[#22C997]/50 transition-all text-xs space-y-1"
                 >
-                  <span className="font-bold text-cyan-300 block">Biology: Fluid Mosaic Model</span>
+                  <span className="font-bold text-[#141416] dark:text-[#22C997] block">Biology: Fluid Mosaic Model</span>
                   <p className="text-[11px] text-slate-400 line-clamp-1">Lipid bilayer, cholesterol, membrane proteins</p>
                 </button>
 
@@ -457,9 +457,9 @@ export const PrismWorkspace: React.FC<PrismWorkspaceProps> = ({
                     'At chemical equilibrium, the rate of forward reaction equals the rate of reverse reaction. Dynamic in nature. Kc depends ONLY on temperature. Adding catalyst increases rate but does NOT shift equilibrium or change Kc. According to Le Chatelier, shifting conditions causes the system to counteract change.',
                     'PMDC Syllabus: Chemical Equilibrium - Equilibrium Constant and Factors Affecting Equilibrium.'
                   )}
-                  className="w-full text-left p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-cyan-500/50 transition-all text-xs space-y-1"
+                  className="w-full text-left p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-[#22C997]/50 transition-all text-xs space-y-1"
                 >
-                  <span className="font-bold text-emerald-300 block">Chemistry: Le Chatelier & Kc</span>
+                  <span className="font-bold text-[#141416] dark:text-[#22C997] block">Chemistry: Le Chatelier & Kc</span>
                   <p className="text-[11px] text-slate-400 line-clamp-1">Equilibrium constants, temperature effects, catalyst role</p>
                 </button>
 
@@ -470,9 +470,9 @@ export const PrismWorkspace: React.FC<PrismWorkspaceProps> = ({
                     'Work is scalar product of Force and Displacement (W = F.d = Fd cos theta). Work is zero when force is perpendicular to displacement. Gravitational potential energy U = mgh near Earth surface, but absolute gravitational PE = -GMm/r. Work-energy theorem states total work equals change in kinetic energy.',
                     'PMDC Syllabus: Work & Energy - Work done by constant and variable force, conservative forces.'
                   )}
-                  className="w-full text-left p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-cyan-500/50 transition-all text-xs space-y-1"
+                  className="w-full text-left p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-[#22C997]/50 transition-all text-xs space-y-1"
                 >
-                  <span className="font-bold text-indigo-300 block">Physics: Work & Energy</span>
+                  <span className="font-bold text-[#141416] dark:text-[#BCA7FF] block">Physics: Work & Energy</span>
                   <p className="text-[11px] text-slate-400 line-clamp-1">Dot product, conservative forces, PE derivations</p>
                 </button>
               </div>
@@ -482,13 +482,13 @@ export const PrismWorkspace: React.FC<PrismWorkspaceProps> = ({
             <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-3">
               <div className="flex items-center justify-between">
                 <h4 className="text-xs font-bold text-white flex items-center gap-2">
-                  <Search className="w-3.5 h-3.5 text-amber-400" />
+                  <Search className="w-3.5 h-3.5 text-[#141416] dark:text-[#FFB703]" />
                   Supplementary Inquiries
                 </h4>
                 <button
                   onClick={handleFetchResearchQueries}
                   disabled={isLoadingQueries}
-                  className="text-[10px] text-cyan-400 hover:text-cyan-300 font-bold flex items-center gap-1"
+                  className="text-[10px] text-[#141416] dark:text-[#22C997] hover:text-[#141416] dark:text-[#22C997] font-bold flex items-center gap-1"
                 >
                   {isLoadingQueries ? <Loader2 className="w-3 h-3 animate-spin" /> : <RefreshCw className="w-3 h-3" />}
                   <span>Generate</span>
@@ -503,7 +503,7 @@ export const PrismWorkspace: React.FC<PrismWorkspaceProps> = ({
                 <ul className="space-y-1.5 text-[11px] text-slate-300">
                   {researchQueries.map((q, idx) => (
                     <li key={idx} className="p-2 rounded-lg bg-slate-950 border border-slate-800/80 flex items-start gap-2">
-                      <span className="text-cyan-400 font-bold shrink-0">&bull;</span>
+                      <span className="text-[#141416] dark:text-[#22C997] font-bold shrink-0">&bull;</span>
                       <span>{q}</span>
                     </li>
                   ))}
@@ -522,7 +522,7 @@ export const PrismWorkspace: React.FC<PrismWorkspaceProps> = ({
           <div className="flex justify-end gap-3 pt-4 border-t border-slate-800">
             <button
               onClick={() => setActiveStage('materials')}
-              className="px-6 py-2.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black rounded-xl text-xs flex items-center gap-2 shadow-lg transition-all"
+              className="px-6 py-2.5 bg-[#22C997] hover:bg-[#22C997]/20 text-slate-950 font-black rounded-xl text-xs flex items-center gap-2 shadow-lg transition-all"
             >
               <span>Proceed to Study Materials</span>
               <ArrowRight className="w-4 h-4" />
@@ -553,7 +553,7 @@ export const PrismWorkspace: React.FC<PrismWorkspaceProps> = ({
             {materials.mcqs?.length > 0 && (
               <button
                 onClick={() => setActiveStage('quiz')}
-                className="px-6 py-2.5 bg-gradient-to-r from-indigo-500 to-cyan-500 hover:scale-105 text-white font-black rounded-xl text-xs flex items-center gap-2 shadow-lg transition-transform"
+                className="px-6 py-2.5 bg-gradient-to-r from-[#BCA7FF] to-[#22C997] hover:scale-105 text-white font-black rounded-xl text-xs flex items-center gap-2 shadow-lg transition-transform"
               >
                 <Brain className="w-4 h-4" />
                 <span>Start Interactive PRISM Quiz</span>
@@ -594,7 +594,7 @@ export const PrismWorkspace: React.FC<PrismWorkspaceProps> = ({
         <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
           <div className="flex items-center justify-between border-b border-slate-800 pb-3">
             <h3 className="text-sm font-bold text-white flex items-center gap-2">
-              <FolderOpen className="w-4 h-4 text-cyan-400" />
+              <FolderOpen className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
               Saved PRISM Syntheses Vault
             </h3>
             <span className="text-xs text-slate-400">{savedSessions.length} total saved</span>
@@ -610,11 +610,11 @@ export const PrismWorkspace: React.FC<PrismWorkspaceProps> = ({
               {savedSessions.map((sess) => (
                 <div
                   key={sess.id}
-                  className="bg-slate-950 border border-slate-800 hover:border-cyan-500/40 rounded-2xl p-5 space-y-3 transition-all flex flex-col justify-between"
+                  className="bg-slate-950 border border-slate-800 hover:border-[#22C997]/40 rounded-2xl p-5 space-y-3 transition-all flex flex-col justify-between"
                 >
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between">
-                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 uppercase">
+                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#22C997]/15 text-[#141416] dark:text-[#22C997] border border-[#22C997]/30 uppercase">
                         {sess.subject}
                       </span>
                       <span className="text-[10px] text-slate-500">
@@ -635,7 +635,7 @@ export const PrismWorkspace: React.FC<PrismWorkspaceProps> = ({
                     <div className="flex items-center gap-2">
                       <button
                         onClick={() => handleDeleteSession(sess.id)}
-                        className="p-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 transition-all"
+                        className="p-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-[#FF5A6E] transition-all"
                         title="Delete Session"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -643,7 +643,7 @@ export const PrismWorkspace: React.FC<PrismWorkspaceProps> = ({
 
                       <button
                         onClick={() => handleLoadSession(sess)}
-                        className="px-3 py-1.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold rounded-lg text-xs flex items-center gap-1 transition-all"
+                        className="px-3 py-1.5 bg-[#22C997] hover:bg-[#22C997]/20 text-slate-950 font-bold rounded-lg text-xs flex items-center gap-1 transition-all"
                       >
                         <span>Open</span>
                         <ChevronRight className="w-3.5 h-3.5" />

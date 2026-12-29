@@ -497,7 +497,7 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
       {/* Toast Notification Banner */}
       {approvalToastMessage && (
         <div className="fixed top-20 right-6 z-50 bg-emerald-500 text-slate-950 font-bold px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 border border-emerald-400 animate-bounce">
-          <CheckCircle2 className="w-5 h-5 fill-slate-950 text-emerald-400" />
+          <CheckCircle2 className="w-5 h-5 fill-slate-950 text-[#141416] dark:text-[#22C997]" />
           <span className="text-xs tracking-tight">{approvalToastMessage}</span>
         </div>
       )}
@@ -507,14 +507,14 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-slate-800/80 pb-4">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#22C997]/25 text-[#141416] dark:text-[#22C997] border border-[#22C997]/30">
                 Professional Educational CMS
               </span>
               <span className="text-xs text-slate-400 font-mono">&bull; AI-Assisted Content Processing Pipeline</span>
             </div>
             <h1 className="text-xl md:text-2xl font-black text-white tracking-tight flex items-center gap-2">
               <span>AI Content Processing Pipeline</span>
-              <span className="text-xs bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 px-2.5 py-0.5 rounded-full font-mono font-bold">
+              <span className="text-xs bg-[#BCA7FF]/25 text-[#141416] dark:text-[#BCA7FF] border border-[#BCA7FF]/30 px-2.5 py-0.5 rounded-full font-mono font-bold">
                 Quality Verified
               </span>
             </h1>
@@ -534,10 +534,10 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
             <button
               onClick={() => setActiveViewTab('validator')}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
-                activeViewTab === 'validator' ? 'bg-indigo-500 text-white shadow-md' : 'text-slate-400 hover:text-white'
+                activeViewTab === 'validator' ? 'clay-lavender shadow-md' : 'text-slate-400 hover:text-white'
               }`}
             >
-              <ShieldCheck className="w-3.5 h-3.5 text-indigo-300" />
+              <ShieldCheck className="w-3.5 h-3.5 text-[#141416] dark:text-[#BCA7FF]" />
               <span>Accuracy Audit</span>
             </button>
           </div>
@@ -552,19 +552,19 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
 
           <div className="bg-slate-950/70 p-3 rounded-xl border border-slate-800/80">
             <span className="text-[10px] font-bold text-slate-400 uppercase block mb-0.5">Processing</span>
-            <span className="text-lg font-black text-amber-400 flex items-center gap-1">
+            <span className="text-lg font-black text-[#141416] dark:text-[#FFB703] flex items-center gap-1">
               {pdfAction.isLoading || suiteAction.isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : '0'}
             </span>
           </div>
 
           <div className="bg-slate-950/70 p-3 rounded-xl border border-slate-800/80">
             <span className="text-[10px] font-bold text-slate-400 uppercase block mb-0.5">Pending Review</span>
-            <span className="text-lg font-black text-indigo-400">{pendingReviewCount}</span>
+            <span className="text-lg font-black text-[#141416] dark:text-[#BCA7FF]">{pendingReviewCount}</span>
           </div>
 
           <div className="bg-slate-950/70 p-3 rounded-xl border border-slate-800/80">
             <span className="text-[10px] font-bold text-slate-400 uppercase block mb-0.5">Approved</span>
-            <span className="text-lg font-black text-emerald-400">{approvedCount}</span>
+            <span className="text-lg font-black text-[#141416] dark:text-[#22C997]">{approvedCount}</span>
           </div>
 
           <div className="bg-slate-950/70 p-3 rounded-xl border border-slate-800/80 col-span-2 sm:col-span-1">
@@ -610,12 +610,12 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
                         isActive
                           ? 'bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-black shadow-lg scale-105'
                           : isCompleted
-                          ? 'bg-slate-800 text-emerald-300 hover:bg-slate-700'
+                          ? 'bg-slate-800 text-[#141416] dark:text-[#22C997] hover:bg-slate-700'
                           : 'bg-slate-950 text-slate-400 hover:text-white border border-slate-800'
                       }`}
                     >
                       <div className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-black ${
-                        isActive ? 'bg-slate-950 text-emerald-400' : isCompleted ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-400'
+                        isActive ? 'bg-slate-950 text-[#141416] dark:text-[#22C997]' : isCompleted ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-400'
                       }`}>
                         {isCompleted ? <Check className="w-3 h-3 stroke-[3]" /> : s.step}
                       </div>
@@ -624,7 +624,7 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
                     </button>
 
                     {idx < 4 && (
-                      <ChevronRight className={`w-4 h-4 shrink-0 ${currentStep > idx + 1 ? 'text-emerald-400' : 'text-slate-700'}`} />
+                      <ChevronRight className={`w-4 h-4 shrink-0 ${currentStep > idx + 1 ? 'text-[#141416] dark:text-[#22C997]' : 'text-slate-700'}`} />
                     )}
                   </React.Fragment>
                 );
@@ -640,7 +640,7 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
               <div className="border-b border-slate-800 pb-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                 <div>
                   <h2 className="text-base font-bold text-white flex items-center gap-2">
-                    <FileUp className="w-5 h-5 text-emerald-400" />
+                    <FileUp className="w-5 h-5 text-[#141416] dark:text-[#22C997]" />
                     <span>Step 1: Educational Source Material & Required Metadata</span>
                   </h2>
                   <p className="text-xs text-slate-400 mt-0.5">
@@ -676,7 +676,7 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
 
               {/* Upload Dropzone */}
               {inputType === 'pdf' || inputType === 'image' ? (
-                <div className="bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950/40 p-6 rounded-2xl border border-dashed border-emerald-500/40 hover:border-emerald-400 transition-all text-center relative space-y-3 shadow-inner">
+                <div className="bg-gradient-to-br from-slate-950 via-slate-900 to-[#BCA7FF] p-6 rounded-2xl border border-dashed border-[#22C997]/40 hover:border-emerald-400 transition-all text-center relative space-y-3 shadow-inner">
                   <input
                     type="file"
                     accept={inputType === 'pdf' ? ".pdf,.txt,.doc,.docx" : "image/*,.pdf"}
@@ -689,7 +689,7 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
                   />
 
                   <div className="flex flex-col items-center justify-center space-y-2">
-                    <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shadow-md">
+                    <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-[#22C997]/30 flex items-center justify-center text-[#141416] dark:text-[#22C997] shadow-md">
                       {pdfAction.isLoading ? <Loader2 className="w-6 h-6 animate-spin" /> : <FileUp className="w-6 h-6" />}
                     </div>
 
@@ -703,8 +703,8 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
                     </div>
 
                     {uploadedPdfName ? (
-                      <div className="inline-flex items-center gap-2 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-3 py-1.5 rounded-xl text-xs font-bold">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                      <div className="inline-flex items-center gap-2 bg-[#22C997]/25 text-[#141416] dark:text-[#22C997] border border-[#22C997]/30 px-3 py-1.5 rounded-xl text-xs font-bold">
+                        <CheckCircle2 className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
                         <span>Loaded: {uploadedPdfName} ({uploadedPdfPages || 1} Pages Extracted)</span>
                       </div>
                     ) : (
@@ -730,13 +730,13 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
                   onChange={(e) => setDocText(e.target.value)}
                   rows={6}
                   placeholder="Paste plain textbook text, guide excerpts, or lecture notes here..."
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs text-slate-100 focus:outline-none focus:border-emerald-500 font-mono leading-relaxed"
+                  className="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs text-slate-100 focus:outline-none focus:border-[#22C997] font-mono leading-relaxed"
                 />
               </div>
 
               {/* REQUIRED METADATA GRID */}
               <div className="space-y-3 bg-slate-950 p-4 rounded-xl border border-slate-800">
-                <h3 className="text-xs font-black uppercase tracking-wider text-emerald-400 flex items-center gap-2">
+                <h3 className="text-xs font-black uppercase tracking-wider text-[#141416] dark:text-[#22C997] flex items-center gap-2">
                   <Bookmark className="w-4 h-4" />
                   <span>Required Educational Metadata</span>
                 </h3>
@@ -747,7 +747,7 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
                     <select
                       value={selectedSubject}
                       onChange={(e) => setSelectedSubject(e.target.value as SubjectType)}
-                      className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500"
+                      className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-[#22C997]"
                     >
                       <option value="Biology">Biology</option>
                       <option value="Chemistry">Chemistry</option>
@@ -762,7 +762,7 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
                     <select
                       value={selectedBoard}
                       onChange={(e) => setSelectedBoard(e.target.value)}
-                      className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500"
+                      className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-[#22C997]"
                     >
                       <option value="PMDC">PMDC (National Syllabus)</option>
                       <option value="UHS">UHS (Punjab)</option>
@@ -778,7 +778,7 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
                     <select
                       value={selectedClass}
                       onChange={(e) => setSelectedClass(e.target.value)}
-                      className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500"
+                      className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-[#22C997]"
                     >
                       <option value="11">Class 11 (FSc Part I)</option>
                       <option value="12">Class 12 (FSc Part II)</option>
@@ -792,7 +792,7 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
                       value={bookName}
                       onChange={(e) => setBookName(e.target.value)}
                       placeholder="e.g. FSc Biology Part II"
-                      className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500"
+                      className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-[#22C997]"
                     />
                   </div>
 
@@ -803,7 +803,7 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
                       value={docChapter}
                       onChange={(e) => setDocChapter(e.target.value)}
                       placeholder="e.g. Cell Structure & Function"
-                      className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500"
+                      className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-[#22C997]"
                     />
                   </div>
 
@@ -814,7 +814,7 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
                       value={docTopic}
                       onChange={(e) => setDocTopic(e.target.value)}
                       placeholder="e.g. Fluid Mosaic Model"
-                      className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500"
+                      className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-[#22C997]"
                     />
                   </div>
 
@@ -825,7 +825,7 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
                       value={pageRange}
                       onChange={(e) => setPageRange(e.target.value)}
                       placeholder="e.g. pp. 95 - 110"
-                      className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500"
+                      className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-[#22C997]"
                     />
                   </div>
 
@@ -836,7 +836,7 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
                       value={sourceRef}
                       onChange={(e) => setSourceRef(e.target.value)}
                       placeholder="e.g. PTBB 2026 Edition"
-                      className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500"
+                      className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-[#22C997]"
                     />
                   </div>
                 </div>
@@ -871,7 +871,7 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
             <div className="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-6 shadow-xl">
               <div className="border-b border-slate-800 pb-4">
                 <h2 className="text-base font-bold text-white flex items-center gap-2">
-                  <BrainCircuit className="w-5 h-5 text-indigo-400" />
+                  <BrainCircuit className="w-5 h-5 text-[#141416] dark:text-[#BCA7FF]" />
                   <span>Step 2: AI Material Analysis & Syllabus Extraction Status</span>
                 </h2>
                 <p className="text-xs text-slate-400 mt-0.5">
@@ -883,41 +883,41 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                 <div className="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-3">
                   <h3 className="font-bold text-white flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                    <CheckCircle2 className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
                     <span>Pipeline Analysis Checklist</span>
                   </h3>
                   <div className="space-y-2 text-slate-300">
                     <div className="flex items-center justify-between p-2 rounded-lg bg-slate-900 border border-slate-800">
                       <span>1. Uploading & File Inspection</span>
-                      <span className="text-emerald-400 font-bold flex items-center gap-1">
+                      <span className="text-[#141416] dark:text-[#22C997] font-bold flex items-center gap-1">
                         <Check className="w-3.5 h-3.5" /> Complete
                       </span>
                     </div>
 
                     <div className="flex items-center justify-between p-2 rounded-lg bg-slate-900 border border-slate-800">
                       <span>2. Extracting Text & OCR Parsing</span>
-                      <span className="text-emerald-400 font-bold flex items-center gap-1">
+                      <span className="text-[#141416] dark:text-[#22C997] font-bold flex items-center gap-1">
                         <Check className="w-3.5 h-3.5" /> Complete ({docText.length} Chars)
                       </span>
                     </div>
 
                     <div className="flex items-center justify-between p-2 rounded-lg bg-slate-900 border border-slate-800">
                       <span>3. Understanding Scientific Concepts</span>
-                      <span className="text-emerald-400 font-bold flex items-center gap-1">
+                      <span className="text-[#141416] dark:text-[#22C997] font-bold flex items-center gap-1">
                         <Check className="w-3.5 h-3.5" /> Complete
                       </span>
                     </div>
 
                     <div className="flex items-center justify-between p-2 rounded-lg bg-slate-900 border border-slate-800">
                       <span>4. Mapping PMDC Syllabus ({selectedBoard})</span>
-                      <span className="text-emerald-400 font-bold flex items-center gap-1">
+                      <span className="text-[#141416] dark:text-[#22C997] font-bold flex items-center gap-1">
                         <Check className="w-3.5 h-3.5" /> Complete
                       </span>
                     </div>
 
                     <div className="flex items-center justify-between p-2 rounded-lg bg-slate-900 border border-slate-800">
                       <span>5. Detecting Core Learning Objectives</span>
-                      <span className="text-emerald-400 font-bold flex items-center gap-1">
+                      <span className="text-[#141416] dark:text-[#22C997] font-bold flex items-center gap-1">
                         <Check className="w-3.5 h-3.5" /> Complete
                       </span>
                     </div>
@@ -933,7 +933,7 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
                   <div className="space-y-2 text-slate-300">
                     <div className="flex justify-between border-b border-slate-800/80 pb-1.5">
                       <span className="text-slate-400">Detected Subject:</span>
-                      <span className="font-bold text-emerald-400">{selectedSubject}</span>
+                      <span className="font-bold text-[#141416] dark:text-[#22C997]">{selectedSubject}</span>
                     </div>
                     <div className="flex justify-between border-b border-slate-800/80 pb-1.5">
                       <span className="text-slate-400">Detected Chapter:</span>
@@ -941,11 +941,11 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
                     </div>
                     <div className="flex justify-between border-b border-slate-800/80 pb-1.5">
                       <span className="text-slate-400">Target Board / Class:</span>
-                      <span className="font-bold text-indigo-300">{selectedBoard} (Class {selectedClass})</span>
+                      <span className="font-bold text-[#141416] dark:text-[#BCA7FF]">{selectedBoard} (Class {selectedClass})</span>
                     </div>
                     <div className="flex justify-between border-b border-slate-800/80 pb-1.5">
                       <span className="text-slate-400">Page Range / Source:</span>
-                      <span className="font-bold text-amber-300">{pageRange || 'N/A'}</span>
+                      <span className="font-bold text-[#141416] dark:text-[#FFB703]">{pageRange || 'N/A'}</span>
                     </div>
                     <div className="space-y-1 pt-1">
                       <span className="text-slate-400 block font-semibold">Key Learning Objectives Identified:</span>
@@ -998,7 +998,7 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
             <div className="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-6 shadow-xl">
               <div className="border-b border-slate-800 pb-4">
                 <h2 className="text-base font-bold text-white flex items-center gap-2">
-                  <Sparkles className="w-5 h-5 text-amber-300" />
+                  <Sparkles className="w-5 h-5 text-[#141416] dark:text-[#FFB703]" />
                   <span>Step 3: Select Materials for AI Content Generation</span>
                 </h2>
                 <p className="text-xs text-slate-400 mt-0.5">
@@ -1009,7 +1009,7 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
               {/* Granular Generation Options Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
                 {/* MCQs Option */}
-                <div className={`p-4 rounded-xl border transition-all ${genMcqs ? 'bg-emerald-500/10 border-emerald-500/40' : 'bg-slate-950 border-slate-800'}`}>
+                <div className={`p-4 rounded-xl border transition-all ${genMcqs ? 'bg-emerald-500/10 border-[#22C997]/40' : 'bg-slate-950 border-slate-800'}`}>
                   <label className="flex items-start gap-3 cursor-pointer">
                     <input
                       type="checkbox"
@@ -1021,8 +1021,8 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
                       <span className="font-bold text-white block">High-Yield MCQs</span>
                       <p className="text-[11px] text-slate-400">Multiple choice questions with 4 options and detailed explanations.</p>
                       <div className="flex items-center gap-2 text-[10px] pt-1">
-                        <span className="bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded font-bold">Est: {mcqCount} MCQs</span>
-                        <span className="text-slate-400">Quality Score: <strong className="text-emerald-400">98%</strong></span>
+                        <span className="bg-[#22C997]/25 text-[#141416] dark:text-[#22C997] px-2 py-0.5 rounded font-bold">Est: {mcqCount} MCQs</span>
+                        <span className="text-slate-400">Quality Score: <strong className="text-[#141416] dark:text-[#22C997]">98%</strong></span>
                       </div>
                     </div>
                   </label>
@@ -1044,7 +1044,7 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
                 </div>
 
                 {/* Concept Notes Option */}
-                <div className={`p-4 rounded-xl border transition-all ${genConceptNotes ? 'bg-emerald-500/10 border-emerald-500/40' : 'bg-slate-950 border-slate-800'}`}>
+                <div className={`p-4 rounded-xl border transition-all ${genConceptNotes ? 'bg-emerald-500/10 border-[#22C997]/40' : 'bg-slate-950 border-slate-800'}`}>
                   <label className="flex items-start gap-3 cursor-pointer">
                     <input
                       type="checkbox"
@@ -1056,15 +1056,15 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
                       <span className="font-bold text-white block">Concept Notes & Summaries</span>
                       <p className="text-[11px] text-slate-400">High-yield bullet point facts and core chapter summaries.</p>
                       <div className="flex items-center gap-2 text-[10px] pt-1">
-                        <span className="bg-indigo-500/20 text-indigo-300 px-2 py-0.5 rounded font-bold">Est: 1-2 Summaries</span>
-                        <span className="text-slate-400">Quality Score: <strong className="text-emerald-400">95%</strong></span>
+                        <span className="bg-[#BCA7FF]/25 text-[#141416] dark:text-[#BCA7FF] px-2 py-0.5 rounded font-bold">Est: 1-2 Summaries</span>
+                        <span className="text-slate-400">Quality Score: <strong className="text-[#141416] dark:text-[#22C997]">95%</strong></span>
                       </div>
                     </div>
                   </label>
                 </div>
 
                 {/* Detailed Notes Option */}
-                <div className={`p-4 rounded-xl border transition-all ${genDetailedNotes ? 'bg-emerald-500/10 border-emerald-500/40' : 'bg-slate-950 border-slate-800'}`}>
+                <div className={`p-4 rounded-xl border transition-all ${genDetailedNotes ? 'bg-emerald-500/10 border-[#22C997]/40' : 'bg-slate-950 border-slate-800'}`}>
                   <label className="flex items-start gap-3 cursor-pointer">
                     <input
                       type="checkbox"
@@ -1076,15 +1076,15 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
                       <span className="font-bold text-white block">Detailed Tiered Notes</span>
                       <p className="text-[11px] text-slate-400">Basic, Intermediate, Advanced & PMDC specific level notes.</p>
                       <div className="flex items-center gap-2 text-[10px] pt-1">
-                        <span className="bg-indigo-500/20 text-indigo-300 px-2 py-0.5 rounded font-bold">Est: 4 Tiers</span>
-                        <span className="text-slate-400">Quality Score: <strong className="text-emerald-400">94%</strong></span>
+                        <span className="bg-[#BCA7FF]/25 text-[#141416] dark:text-[#BCA7FF] px-2 py-0.5 rounded font-bold">Est: 4 Tiers</span>
+                        <span className="text-slate-400">Quality Score: <strong className="text-[#141416] dark:text-[#22C997]">94%</strong></span>
                       </div>
                     </div>
                   </label>
                 </div>
 
                 {/* Revision Sheets Option */}
-                <div className={`p-4 rounded-xl border transition-all ${genRevisionSheets ? 'bg-emerald-500/10 border-emerald-500/40' : 'bg-slate-950 border-slate-800'}`}>
+                <div className={`p-4 rounded-xl border transition-all ${genRevisionSheets ? 'bg-emerald-500/10 border-[#22C997]/40' : 'bg-slate-950 border-slate-800'}`}>
                   <label className="flex items-start gap-3 cursor-pointer">
                     <input
                       type="checkbox"
@@ -1097,14 +1097,14 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
                       <p className="text-[11px] text-slate-400">1-Page last-minute review sheets for quick revision.</p>
                       <div className="flex items-center gap-2 text-[10px] pt-1">
                         <span className="bg-teal-500/20 text-teal-300 px-2 py-0.5 rounded font-bold">Est: 1 Cheat Sheet</span>
-                        <span className="text-slate-400">Quality Score: <strong className="text-emerald-400">96%</strong></span>
+                        <span className="text-slate-400">Quality Score: <strong className="text-[#141416] dark:text-[#22C997]">96%</strong></span>
                       </div>
                     </div>
                   </label>
                 </div>
 
                 {/* Flashcards Option */}
-                <div className={`p-4 rounded-xl border transition-all ${genFlashcards ? 'bg-emerald-500/10 border-emerald-500/40' : 'bg-slate-950 border-slate-800'}`}>
+                <div className={`p-4 rounded-xl border transition-all ${genFlashcards ? 'bg-emerald-500/10 border-[#22C997]/40' : 'bg-slate-950 border-slate-800'}`}>
                   <label className="flex items-start gap-3 cursor-pointer">
                     <input
                       type="checkbox"
@@ -1117,14 +1117,14 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
                       <p className="text-[11px] text-slate-400">Front/Back question and answer active recall cards.</p>
                       <div className="flex items-center gap-2 text-[10px] pt-1">
                         <span className="bg-purple-500/20 text-purple-300 px-2 py-0.5 rounded font-bold">Est: 15-20 Cards</span>
-                        <span className="text-slate-400">Quality Score: <strong className="text-emerald-400">97%</strong></span>
+                        <span className="text-slate-400">Quality Score: <strong className="text-[#141416] dark:text-[#22C997]">97%</strong></span>
                       </div>
                     </div>
                   </label>
                 </div>
 
                 {/* Cloze Flashcards Option */}
-                <div className={`p-4 rounded-xl border transition-all ${genClozeCards ? 'bg-emerald-500/10 border-emerald-500/40' : 'bg-slate-950 border-slate-800'}`}>
+                <div className={`p-4 rounded-xl border transition-all ${genClozeCards ? 'bg-emerald-500/10 border-[#22C997]/40' : 'bg-slate-950 border-slate-800'}`}>
                   <label className="flex items-start gap-3 cursor-pointer">
                     <input
                       type="checkbox"
@@ -1137,14 +1137,14 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
                       <p className="text-[11px] text-slate-400">Fill-in-the-blank cards for memorizing terminology.</p>
                       <div className="flex items-center gap-2 text-[10px] pt-1">
                         <span className="bg-purple-500/20 text-purple-300 px-2 py-0.5 rounded font-bold">Est: 10 Cloze Deletions</span>
-                        <span className="text-slate-400">Quality Score: <strong className="text-emerald-400">96%</strong></span>
+                        <span className="text-slate-400">Quality Score: <strong className="text-[#141416] dark:text-[#22C997]">96%</strong></span>
                       </div>
                     </div>
                   </label>
                 </div>
 
                 {/* Formulas Option */}
-                <div className={`p-4 rounded-xl border transition-all ${genFormulas ? 'bg-emerald-500/10 border-emerald-500/40' : 'bg-slate-950 border-slate-800'}`}>
+                <div className={`p-4 rounded-xl border transition-all ${genFormulas ? 'bg-emerald-500/10 border-[#22C997]/40' : 'bg-slate-950 border-slate-800'}`}>
                   <label className="flex items-start gap-3 cursor-pointer">
                     <input
                       type="checkbox"
@@ -1156,15 +1156,15 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
                       <span className="font-bold text-white block">Formulas & Equations</span>
                       <p className="text-[11px] text-slate-400">Key scientific formulas with units and variables.</p>
                       <div className="flex items-center gap-2 text-[10px] pt-1">
-                        <span className="bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded font-bold">Est: 5 Formulas</span>
-                        <span className="text-slate-400">Quality Score: <strong className="text-emerald-400">99%</strong></span>
+                        <span className="bg-[#FFB703]/25 text-[#141416] dark:text-[#FFB703] px-2 py-0.5 rounded font-bold">Est: 5 Formulas</span>
+                        <span className="text-slate-400">Quality Score: <strong className="text-[#141416] dark:text-[#22C997]">99%</strong></span>
                       </div>
                     </div>
                   </label>
                 </div>
 
                 {/* Definitions Option */}
-                <div className={`p-4 rounded-xl border transition-all ${genDefinitions ? 'bg-emerald-500/10 border-emerald-500/40' : 'bg-slate-950 border-slate-800'}`}>
+                <div className={`p-4 rounded-xl border transition-all ${genDefinitions ? 'bg-emerald-500/10 border-[#22C997]/40' : 'bg-slate-950 border-slate-800'}`}>
                   <label className="flex items-start gap-3 cursor-pointer">
                     <input
                       type="checkbox"
@@ -1176,15 +1176,15 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
                       <span className="font-bold text-white block">Definitions & Terms</span>
                       <p className="text-[11px] text-slate-400">High-yield glossary terms and textbook definitions.</p>
                       <div className="flex items-center gap-2 text-[10px] pt-1">
-                        <span className="bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded font-bold">Est: 10 Terms</span>
-                        <span className="text-slate-400">Quality Score: <strong className="text-emerald-400">98%</strong></span>
+                        <span className="bg-[#FFB703]/25 text-[#141416] dark:text-[#FFB703] px-2 py-0.5 rounded font-bold">Est: 10 Terms</span>
+                        <span className="text-slate-400">Quality Score: <strong className="text-[#141416] dark:text-[#22C997]">98%</strong></span>
                       </div>
                     </div>
                   </label>
                 </div>
 
                 {/* Mind Maps Option */}
-                <div className={`p-4 rounded-xl border transition-all ${genMindMaps ? 'bg-emerald-500/10 border-emerald-500/40' : 'bg-slate-950 border-slate-800'}`}>
+                <div className={`p-4 rounded-xl border transition-all ${genMindMaps ? 'bg-emerald-500/10 border-[#22C997]/40' : 'bg-slate-950 border-slate-800'}`}>
                   <label className="flex items-start gap-3 cursor-pointer">
                     <input
                       type="checkbox"
@@ -1196,8 +1196,8 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
                       <span className="font-bold text-white block">Mind Maps & Visual Diagrams</span>
                       <p className="text-[11px] text-slate-400">Concept breakdown nodes showing inter-topic connections.</p>
                       <div className="flex items-center gap-2 text-[10px] pt-1">
-                        <span className="bg-rose-500/20 text-rose-300 px-2 py-0.5 rounded font-bold">Est: 1 Interactive Map</span>
-                        <span className="text-slate-400">Quality Score: <strong className="text-emerald-400">93%</strong></span>
+                        <span className="bg-[#FF5A6E]/25 text-[#141416] dark:text-[#FF5A6E] px-2 py-0.5 rounded font-bold">Est: 1 Interactive Map</span>
+                        <span className="text-slate-400">Quality Score: <strong className="text-[#141416] dark:text-[#22C997]">93%</strong></span>
                       </div>
                     </div>
                   </label>
@@ -1226,7 +1226,7 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
                   type="button"
                   onClick={handleGenerateContent}
                   disabled={suiteAction.isLoading}
-                  className="px-8 py-3.5 bg-gradient-to-r from-emerald-500 via-teal-500 to-indigo-500 text-slate-950 font-black text-xs rounded-xl shadow-xl shadow-emerald-500/20 hover:scale-105 transition-all flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="px-8 py-3.5 bg-gradient-to-r from-emerald-500 via-teal-500 to-[#BCA7FF] text-slate-950 font-black text-xs rounded-xl shadow-xl shadow-emerald-500/20 hover:scale-105 transition-all flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {suiteAction.isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Zap className="w-4 h-4 fill-slate-950" />}
                   <span>{suiteAction.isLoading ? 'Generating Content...' : 'Generate Selected Content'}</span>
@@ -1243,7 +1243,7 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
               <div className="border-b border-slate-800 pb-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                 <div>
                   <h2 className="text-base font-bold text-white flex items-center gap-2">
-                    <ShieldCheck className="w-5 h-5 text-emerald-400" />
+                    <ShieldCheck className="w-5 h-5 text-[#141416] dark:text-[#22C997]" />
                     <span>Step 4: Quality Review & Human Approval</span>
                   </h2>
                   <p className="text-xs text-slate-400 mt-0.5">
@@ -1264,7 +1264,7 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
                 <div className="bg-slate-950 p-3 rounded-xl border border-slate-800">
                   <span className="text-[10px] text-slate-400 uppercase font-bold block">Generated MCQs</span>
-                  <span className="text-base font-black text-emerald-400">
+                  <span className="text-base font-black text-[#141416] dark:text-[#22C997]">
                     {stagedMcqItems.length + (stagedSuites[0]?.mcqs.length || 0)}
                   </span>
                 </div>
@@ -1278,14 +1278,14 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
 
                 <div className="bg-slate-950 p-3 rounded-xl border border-slate-800">
                   <span className="text-[10px] text-slate-400 uppercase font-bold block">Notes / Fact Lists</span>
-                  <span className="text-base font-black text-indigo-400">
+                  <span className="text-base font-black text-[#141416] dark:text-[#BCA7FF]">
                     {stagedSuites[0]?.notes?.keyFacts.length || 3}
                   </span>
                 </div>
 
                 <div className="bg-slate-950 p-3 rounded-xl border border-slate-800">
                   <span className="text-[10px] text-slate-400 uppercase font-bold block">Formulas / Defs</span>
-                  <span className="text-base font-black text-amber-400">
+                  <span className="text-base font-black text-[#141416] dark:text-[#FFB703]">
                     {stagedSuites[0]?.definitionsOrFormulas?.length || 5}
                   </span>
                 </div>
@@ -1299,7 +1299,7 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
               {/* Staged Items List with Quality Scores & Citation */}
               <div className="space-y-4">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
-                  <Layers className="w-4 h-4 text-emerald-400" />
+                  <Layers className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
                   <span>Staged Items Ready for Review ({stagedMcqItems.length})</span>
                 </h3>
 
@@ -1307,14 +1307,14 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
                   <div key={item.id} className="bg-slate-950 border border-slate-800 rounded-2xl p-5 space-y-4 shadow-lg">
                     <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
                       <div className="flex items-center gap-2">
-                        <span className="px-2.5 py-0.5 rounded text-[10px] font-bold bg-indigo-500/20 text-indigo-300">
+                        <span className="px-2.5 py-0.5 rounded text-[10px] font-bold bg-[#BCA7FF]/25 text-[#141416] dark:text-[#BCA7FF]">
                           {item.sourceType} &bull; {item.sourceTitle}
                         </span>
                         <span className="text-xs font-bold text-white">{item.question.subject} ({item.question.chapter})</span>
                       </div>
 
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/10 text-[#141416] dark:text-[#22C997] border border-[#22C997]/20">
                           Quality Score: {item.qualityScore}%
                         </span>
                         <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-500/10 text-blue-300 border border-blue-500/20">
@@ -1324,8 +1324,8 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
                           No Duplicate
                         </span>
                         <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded ${
-                          item.reviewStatus === 'Approved' ? 'bg-emerald-500/20 text-emerald-300' :
-                          item.reviewStatus === 'Rejected' ? 'bg-rose-500/20 text-rose-300' : 'bg-amber-500/20 text-amber-300'
+                          item.reviewStatus === 'Approved' ? 'bg-[#22C997]/25 text-[#141416] dark:text-[#22C997]' :
+                          item.reviewStatus === 'Rejected' ? 'bg-[#FF5A6E]/25 text-[#141416] dark:text-[#FF5A6E]' : 'bg-[#FFB703]/25 text-[#141416] dark:text-[#FFB703]'
                         }`}>
                           {item.reviewStatus}
                         </span>
@@ -1339,10 +1339,10 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
                           Source Citation: <strong className="text-white">{item.validationNotes}</strong>
                         </span>
                         <span className="bg-slate-900 border border-slate-800 text-slate-400 px-2 py-0.5 rounded">
-                          PMDC Mapping: <strong className="text-indigo-400">{item.question.pastPaperTag || 'PMDC Ref'}</strong>
+                          PMDC Mapping: <strong className="text-[#141416] dark:text-[#BCA7FF]">{item.question.pastPaperTag || 'PMDC Ref'}</strong>
                         </span>
                         <span className="bg-slate-900 border border-slate-800 text-slate-400 px-2 py-0.5 rounded">
-                          Difficulty: <strong className="text-amber-400">{item.question.difficulty || 'Medium'}</strong>
+                          Difficulty: <strong className="text-[#141416] dark:text-[#FFB703]">{item.question.difficulty || 'Medium'}</strong>
                         </span>
                       </div>
 
@@ -1353,7 +1353,7 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
                             key={oIdx}
                             className={`p-2.5 rounded-xl border ${
                               oIdx === item.question.correctIndex
-                                ? 'bg-emerald-500/10 border-emerald-500/40 text-emerald-300 font-semibold'
+                                ? 'bg-emerald-500/10 border-[#22C997]/40 text-[#141416] dark:text-[#22C997] font-semibold'
                                 : 'bg-slate-900 border-slate-800 text-slate-300'
                             }`}
                           >
@@ -1366,7 +1366,7 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
 
                     {/* Grounding Explanation */}
                     <div className="bg-slate-900 p-3 rounded-xl border border-slate-800 text-xs space-y-1">
-                      <span className="text-emerald-400 font-bold block text-[11px]">Explanation & Scientific Note:</span>
+                      <span className="text-[#141416] dark:text-[#22C997] font-bold block text-[11px]">Explanation & Scientific Note:</span>
                       <p className="text-slate-300 leading-relaxed">{item.question.explanation}</p>
                     </div>
 
@@ -1376,21 +1376,21 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
                         <>
                           <button
                             onClick={() => handleRejectSingleMcq(item.id)}
-                            className="px-3.5 py-1.5 bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 border border-rose-500/30 rounded-xl text-xs font-bold transition-all flex items-center gap-1"
+                            className="px-3.5 py-1.5 bg-rose-500/10 text-[#FF5A6E] hover:bg-rose-500/20 border border-[#FF5A6E]/30 rounded-xl text-xs font-bold transition-all flex items-center gap-1"
                           >
                             <XCircle className="w-3.5 h-3.5" />
                             <span>Reject</span>
                           </button>
                           <button
                             onClick={() => handleApproveSingleMcq(item.id)}
-                            className="px-4 py-1.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black rounded-xl text-xs transition-all flex items-center gap-1 shadow-md"
+                            className="px-4 py-1.5 clay-mint font-black rounded-xl text-xs transition-all flex items-center gap-1 shadow-md"
                           >
                             <CheckCircle2 className="w-3.5 h-3.5" />
                             <span>Approve Item</span>
                           </button>
                         </>
                       ) : (
-                        <span className="text-xs text-emerald-400 font-bold flex items-center gap-1">
+                        <span className="text-xs text-[#141416] dark:text-[#22C997] font-bold flex items-center gap-1">
                           <Check className="w-4 h-4" /> Approved
                         </span>
                       )}
@@ -1438,7 +1438,7 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
 
               {/* Destination Selection Grid */}
               <div className="space-y-3 bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs">
-                <h3 className="font-bold text-white block uppercase tracking-wider text-[11px] text-emerald-400">
+                <h3 className="font-bold text-white block uppercase tracking-wider text-[11px] text-[#141416] dark:text-[#22C997]">
                   Select Destination Database Collection:
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-5 gap-3">
@@ -1457,10 +1457,10 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
                         type="button"
                         onClick={() => setPublishDestination(dest.id as any)}
                         className={`p-3 rounded-xl border transition-all text-left space-y-2 ${
-                          isSelected ? 'bg-emerald-500/20 border-emerald-500 text-white font-bold shadow-md' : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'
+                          isSelected ? 'bg-emerald-500/20 border-[#22C997] text-white font-bold shadow-md' : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'
                         }`}
                       >
-                        <Icon className={`w-5 h-5 ${isSelected ? 'text-emerald-400' : 'text-slate-400'}`} />
+                        <Icon className={`w-5 h-5 ${isSelected ? 'text-[#141416] dark:text-[#22C997]' : 'text-slate-400'}`} />
                         <span className="block text-xs">{dest.label}</span>
                       </button>
                     );
@@ -1471,31 +1471,31 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
               {/* DATABASE METADATA VERIFICATION TABLE */}
               <div className="space-y-3">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                  <ShieldCheck className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
                   <span>Database Metadata Record Fields Attached to Each Item</span>
                 </h3>
 
                 <div className="bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs font-mono space-y-2 text-slate-300">
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 border-b border-slate-800 pb-2 text-[11px]">
                     <div><span className="text-slate-500 block">ID:</span><strong className="text-white">db-mcq-{Date.now()}</strong></div>
-                    <div><span className="text-slate-500 block">Source:</span><strong className="text-emerald-400">{uploadedPdfName || docTitle}</strong></div>
-                    <div><span className="text-slate-500 block">Subject:</span><strong className="text-indigo-400">{selectedSubject}</strong></div>
-                    <div><span className="text-slate-500 block">Chapter:</span><strong className="text-amber-400">{docChapter}</strong></div>
+                    <div><span className="text-slate-500 block">Source:</span><strong className="text-[#141416] dark:text-[#22C997]">{uploadedPdfName || docTitle}</strong></div>
+                    <div><span className="text-slate-500 block">Subject:</span><strong className="text-[#141416] dark:text-[#BCA7FF]">{selectedSubject}</strong></div>
+                    <div><span className="text-slate-500 block">Chapter:</span><strong className="text-[#141416] dark:text-[#FFB703]">{docChapter}</strong></div>
                   </div>
 
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
                     <div><span className="text-slate-500 block">Board / Class:</span><strong className="text-teal-300">{selectedBoard} (Class {selectedClass})</strong></div>
                     <div><span className="text-slate-500 block">AI Engine Used:</span><strong className="text-purple-300">Gemini 3.6 Flash</strong></div>
-                    <div><span className="text-slate-500 block">Quality Score:</span><strong className="text-emerald-300">98 / 100 Verified</strong></div>
-                    <div><span className="text-slate-500 block">Publisher & Status:</span><strong className="text-emerald-400">PMDC Admin (Approved)</strong></div>
+                    <div><span className="text-slate-500 block">Quality Score:</span><strong className="text-[#141416] dark:text-[#22C997]">98 / 100 Verified</strong></div>
+                    <div><span className="text-slate-500 block">Publisher & Status:</span><strong className="text-[#141416] dark:text-[#22C997]">PMDC Admin (Approved)</strong></div>
                   </div>
                 </div>
               </div>
 
               {/* Actions */}
               {isPublishing && publishStatusMessage ? (
-                <div className="bg-slate-950/80 border border-emerald-500/30 rounded-2xl p-4 text-emerald-300 text-xs font-bold flex items-center gap-2">
-                  <Loader2 className="w-4 h-4 animate-spin text-emerald-300" />
+                <div className="bg-slate-950/80 border border-[#22C997]/30 rounded-2xl p-4 text-[#141416] dark:text-[#22C997] text-xs font-bold flex items-center gap-2">
+                  <Loader2 className="w-4 h-4 animate-spin text-[#141416] dark:text-[#22C997]" />
                   <span>{publishStatusMessage}</span>
                 </div>
               ) : null}
@@ -1522,7 +1522,7 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
                     type="button"
                     onClick={handlePublishAllApproved}
                     disabled={isPublishing}
-                    className="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-emerald-500 via-teal-400 to-indigo-500 text-slate-950 font-black text-xs rounded-xl shadow-xl shadow-emerald-500/20 hover:scale-105 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-emerald-500 via-teal-400 to-[#BCA7FF] text-slate-950 font-black text-xs rounded-xl shadow-xl shadow-emerald-500/20 hover:scale-105 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {isPublishing ? (
                       <>
@@ -1531,7 +1531,7 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
                       </>
                     ) : (
                       <>
-                        <Globe className="w-4 h-4 fill-slate-950 text-emerald-400" />
+                        <Globe className="w-4 h-4 fill-slate-950 text-[#141416] dark:text-[#22C997]" />
                         <span>Publish Approved Items to {publishDestination.toUpperCase().replace('_', ' ')}</span>
                       </>
                     )}
@@ -1549,7 +1549,7 @@ export const AiContentStudio: React.FC<AiContentStudioProps> = ({
           <span className="w-5 h-5 rounded-full bg-emerald-500 text-slate-950 flex items-center justify-center text-[10px] font-black">
             {currentStep}
           </span>
-          <span className="text-emerald-400">Step {currentStep} of 5</span>
+          <span className="text-[#141416] dark:text-[#22C997]">Step {currentStep} of 5</span>
         </div>
 
         <div className="flex items-center gap-2">

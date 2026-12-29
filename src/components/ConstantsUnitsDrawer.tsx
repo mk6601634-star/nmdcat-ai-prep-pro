@@ -114,12 +114,12 @@ export const ConstantsUnitsDrawer: React.FC<ConstantsUnitsDrawerProps> = ({
           onClick={() => setOpen(true)}
           className={
             compact
-              ? 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-indigo-300 hover:bg-slate-700 border border-slate-700 transition-colors cursor-pointer'
+              ? 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-[#141416] dark:text-[#BCA7FF] hover:bg-slate-700 border border-slate-700 transition-colors cursor-pointer'
               : 'px-3 py-2 rounded-lg bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer'
           }
           title="Quick Physics & Chemistry Constants, SI Units & Conversions"
         >
-          <Atom className="w-3.5 h-3.5 text-indigo-500" />
+          <Atom className="w-3.5 h-3.5 text-[#141416] dark:text-[#BCA7FF]" />
           <span>Constants &amp; Units</span>
         </button>
       )}
@@ -130,7 +130,7 @@ export const ConstantsUnitsDrawer: React.FC<ConstantsUnitsDrawerProps> = ({
             {/* Header */}
             <div className="px-4 py-3.5 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Atom className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                <Atom className="w-4 h-4 text-[#141416] dark:text-[#BCA7FF] dark:text-[#141416] dark:text-[#BCA7FF]" />
                 <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">
                   Constants, SI Units &amp; Conversions
                 </h3>
@@ -154,7 +154,7 @@ export const ConstantsUnitsDrawer: React.FC<ConstantsUnitsDrawerProps> = ({
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Filter constants, units, eV, atm, Planck..."
-                  className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-indigo-500"
+                  className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#BCA7FF]"
                 />
               </div>
               <div className="grid grid-cols-3 gap-1 p-0.5 rounded-lg bg-slate-200/70 dark:bg-slate-900 text-xs">
@@ -169,7 +169,7 @@ export const ConstantsUnitsDrawer: React.FC<ConstantsUnitsDrawerProps> = ({
                     onClick={() => setTab(t.id as any)}
                     className={`py-1.5 rounded-md font-semibold transition-colors cursor-pointer ${
                       tab === t.id
-                        ? 'bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-xs'
+                        ? 'bg-white dark:bg-slate-800 text-[#141416] dark:text-[#BCA7FF] dark:text-[#141416] dark:text-[#BCA7FF] shadow-xs'
                         : 'text-slate-600 dark:text-slate-400'
                     }`}
                   >
@@ -189,13 +189,13 @@ export const ConstantsUnitsDrawer: React.FC<ConstantsUnitsDrawerProps> = ({
                   >
                     <div className="min-w-0">
                       <p className="font-bold text-slate-900 dark:text-slate-100">
-                        <span className="font-mono text-indigo-600 dark:text-indigo-400 mr-1.5">{c.symbol}</span>
+                        <span className="font-mono text-[#141416] dark:text-[#BCA7FF] dark:text-[#141416] dark:text-[#BCA7FF] mr-1.5">{c.symbol}</span>
                         {c.name}
                       </p>
                       <p className="font-mono text-[11px] text-slate-700 dark:text-slate-300 mt-0.5">{c.value}</p>
                     </div>
                     {c.approx && (
-                      <span className="shrink-0 text-[10px] font-semibold px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">
+                      <span className="shrink-0 text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#BCA7FF]/20 dark:bg-[#BCA7FF]/20 text-[#141416] dark:text-[#BCA7FF] dark:text-[#141416] dark:text-[#BCA7FF]">
                         {c.approx}
                       </span>
                     )}
@@ -212,7 +212,7 @@ export const ConstantsUnitsDrawer: React.FC<ConstantsUnitsDrawerProps> = ({
                       <p className="font-bold text-slate-900 dark:text-slate-100">{d.quantity}</p>
                       <p className="font-mono text-[11px] text-slate-600 dark:text-slate-400">{d.siUnit}</p>
                     </div>
-                    <span className="shrink-0 font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-200/80 dark:bg-slate-900 text-indigo-700 dark:text-indigo-300">
+                    <span className="shrink-0 font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-200/80 dark:bg-slate-900 text-[#141416] dark:text-[#BCA7FF] dark:text-[#141416] dark:text-[#BCA7FF]">
                       {d.dimension}
                     </span>
                   </div>
@@ -230,7 +230,7 @@ export const ConstantsUnitsDrawer: React.FC<ConstantsUnitsDrawerProps> = ({
                         {c.category}
                       </span>
                     </div>
-                    <p className="font-mono text-[11px] text-indigo-700 dark:text-indigo-300">= {c.to}</p>
+                    <p className="font-mono text-[11px] text-[#141416] dark:text-[#BCA7FF] dark:text-[#141416] dark:text-[#BCA7FF]">= {c.to}</p>
                   </div>
                 ))}
             </div>
