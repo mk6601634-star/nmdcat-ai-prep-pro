@@ -111,15 +111,15 @@ export const PhysicalBookTracker: React.FC<PhysicalBookTrackerProps> = ({
     const activeBook = sortedBookmarks.find((b) => b.currentPage < b.totalPages) || sortedBookmarks[0];
 
     return (
-      <div className="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
+      <div className="studio-card rounded-xl p-4 sm:p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <BookMarked className="w-4 h-4 text-violet-600 dark:text-cyan-300" />
+            <BookMarked className="w-4 h-4 text-[#059669] dark:text-[#10B981]" />
             <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-white">
               Physical Textbook Bookmark
             </h3>
             {pagesPerDay > 0 && (
-              <span className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 dark:bg-gradient-to-r from-teal-500 to-cyan-500/15 text-violet-600 dark:text-cyan-300">
+              <span className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 dark:bg-[#059669] dark:bg-[#10B981]/15 text-[#059669] dark:text-[#10B981]">
                 Read Today: {pagesPerDay} {pagesPerDay === 1 ? 'page' : 'pages'}
               </span>
             )}
@@ -129,7 +129,7 @@ export const PhysicalBookTracker: React.FC<PhysicalBookTrackerProps> = ({
             <button
               type="button"
               onClick={() => setShowAddForm((prev) => !prev)}
-              className="px-2.5 py-1 rounded-lg neu-pill text-slate-900 dark:text-white text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer"
+              className="px-2.5 py-1 rounded-lg studio-btn-secondary text-slate-900 dark:text-white text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer"
             >
               <Plus className="w-3 h-3" />
               <span>Add Book</span>
@@ -138,7 +138,7 @@ export const PhysicalBookTracker: React.FC<PhysicalBookTrackerProps> = ({
               <button
                 type="button"
                 onClick={onOpenFullTracker}
-                className="text-[11px] font-semibold text-violet-600 dark:text-cyan-300 hover:underline cursor-pointer"
+                className="text-[11px] font-semibold text-[#059669] dark:text-[#10B981] hover:underline cursor-pointer"
               >
                 All Chapters ({bookmarks.length})
               </button>
@@ -149,12 +149,12 @@ export const PhysicalBookTracker: React.FC<PhysicalBookTrackerProps> = ({
         {showAddForm && (
           <form
             onSubmit={handleAddBookmark}
-            className="p-3 rounded-lg neu-well border border-slate-200/70 dark:border-white/10 grid grid-cols-1 sm:grid-cols-12 gap-2 text-xs"
+            className="p-3 rounded-lg studio-well border border-slate-200/70 dark:border-white/10 grid grid-cols-1 sm:grid-cols-12 gap-2 text-xs"
           >
             <select
               value={subject}
               onChange={(e) => setSubject(e.target.value as SubjectType)}
-              className="sm:col-span-3 px-2.5 py-2 rounded-lg glass-card text-slate-900 dark:text-white"
+              className="sm:col-span-3 px-2.5 py-2 rounded-lg studio-card text-slate-900 dark:text-white"
             >
               {SUBJECTS.map((s) => (
                 <option key={s} value={s}>{s}</option>
@@ -166,7 +166,7 @@ export const PhysicalBookTracker: React.FC<PhysicalBookTrackerProps> = ({
               placeholder="Chapter (e.g., Ch. 1 Measurements)"
               value={chapter}
               onChange={(e) => setChapter(e.target.value)}
-              className="sm:col-span-4 px-2.5 py-2 rounded-lg glass-card text-slate-900 dark:text-white"
+              className="sm:col-span-4 px-2.5 py-2 rounded-lg studio-card text-slate-900 dark:text-white"
             />
             <input
               type="number"
@@ -174,7 +174,7 @@ export const PhysicalBookTracker: React.FC<PhysicalBookTrackerProps> = ({
               placeholder="Page"
               value={currentPage}
               onChange={(e) => setCurrentPage(e.target.value)}
-              className="sm:col-span-2 px-2.5 py-2 rounded-lg glass-card text-slate-900 dark:text-white"
+              className="sm:col-span-2 px-2.5 py-2 rounded-lg studio-card text-slate-900 dark:text-white"
               title="Current Page"
             />
             <input
@@ -183,12 +183,12 @@ export const PhysicalBookTracker: React.FC<PhysicalBookTrackerProps> = ({
               placeholder="Total"
               value={totalPages}
               onChange={(e) => setTotalPages(e.target.value)}
-              className="sm:col-span-2 px-2.5 py-2 rounded-lg glass-card text-slate-900 dark:text-white"
+              className="sm:col-span-2 px-2.5 py-2 rounded-lg studio-card text-slate-900 dark:text-white"
               title="Total Pages in Chapter"
             />
             <button
               type="submit"
-              className="sm:col-span-1 px-3 py-2 rounded-lg btn-sage font-semibold cursor-pointer"
+              className="sm:col-span-1 px-3 py-2 rounded-lg studio-btn-primary font-semibold cursor-pointer"
             >
               Save
             </button>
@@ -202,7 +202,7 @@ export const PhysicalBookTracker: React.FC<PhysicalBookTrackerProps> = ({
                 <p className="text-sm font-bold text-slate-900 dark:text-white truncate">
                   {activeBook.subject} &bull; {activeBook.chapter}
                 </p>
-                <span className="text-xs font-semibold text-violet-600 dark:text-cyan-300 shrink-0">
+                <span className="text-xs font-semibold text-[#059669] dark:text-[#10B981] shrink-0">
                   Page {activeBook.currentPage} / {activeBook.totalPages}
                 </span>
               </div>
@@ -230,7 +230,7 @@ export const PhysicalBookTracker: React.FC<PhysicalBookTrackerProps> = ({
                 <button
                   type="button"
                   onClick={() => handleUpdatePage(activeBook.id, parseInt(editPageVal, 10) || 0)}
-                  className="px-2.5 py-1.5 rounded-lg btn-sage text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
+                  className="px-2.5 py-1.5 rounded-lg studio-btn-primary text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
                 >
                   <Check className="w-3.5 h-3.5" />
                   <span>Save</span>
@@ -252,7 +252,7 @@ export const PhysicalBookTracker: React.FC<PhysicalBookTrackerProps> = ({
                     setEditingId(activeBook.id);
                     setEditPageVal(String(activeBook.currentPage));
                   }}
-                  className="px-3 py-1.5 rounded-lg btn-sage text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg studio-btn-primary text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Edit3 className="w-3.5 h-3.5" />
                   <span>Update Page</span>
@@ -266,7 +266,7 @@ export const PhysicalBookTracker: React.FC<PhysicalBookTrackerProps> = ({
             <button
               type="button"
               onClick={() => setShowAddForm(true)}
-              className="px-3 py-1.5 rounded-lg btn-sage font-semibold shrink-0 cursor-pointer"
+              className="px-3 py-1.5 rounded-lg studio-btn-primary font-semibold shrink-0 cursor-pointer"
             >
               Add First Chapter
             </button>
@@ -280,10 +280,10 @@ export const PhysicalBookTracker: React.FC<PhysicalBookTrackerProps> = ({
   return (
     <div className="space-y-5">
       {/* Header Summary Card */}
-      <div className="glass-card rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="studio-card rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <BookOpen className="w-4 h-4 text-violet-600 dark:text-cyan-300" />
+            <BookOpen className="w-4 h-4 text-[#059669] dark:text-[#10B981]" />
             <h2 className="text-base font-bold text-slate-900 dark:text-white">
               Physical Textbook Page-Number Tracker
             </h2>
@@ -294,8 +294,8 @@ export const PhysicalBookTracker: React.FC<PhysicalBookTrackerProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <div className="px-3.5 py-2 rounded-lg bg-emerald-50 dark:bg-gradient-to-r from-teal-500 to-cyan-500/15 border border-emerald-200 dark:border-emerald-500/30 text-xs">
-            <span className="text-violet-600 dark:text-cyan-300 font-bold">
+          <div className="px-3.5 py-2 rounded-lg bg-emerald-50 dark:bg-[#059669] dark:bg-[#10B981]/15 border border-emerald-200 dark:border-emerald-500/30 text-xs">
+            <span className="text-[#059669] dark:text-[#10B981] font-bold">
               Read Today: {pagesPerDay} {pagesPerDay === 1 ? 'page' : 'pages'}
             </span>
             <span className="text-emerald-600/80 dark:text-emerald-400/80 ml-1.5">
@@ -306,7 +306,7 @@ export const PhysicalBookTracker: React.FC<PhysicalBookTrackerProps> = ({
           <button
             type="button"
             onClick={() => setShowAddForm((prev) => !prev)}
-            className="px-3.5 py-2 rounded-lg btn-sage text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+            className="px-3.5 py-2 rounded-lg studio-btn-primary text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add Chapter</span>
@@ -318,7 +318,7 @@ export const PhysicalBookTracker: React.FC<PhysicalBookTrackerProps> = ({
       {showAddForm && (
         <form
           onSubmit={handleAddBookmark}
-          className="glass-card rounded-2xl p-5 space-y-4"
+          className="studio-card rounded-xl p-5 space-y-4"
         >
           <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             Bookmark a Physical Textbook Chapter
@@ -329,7 +329,7 @@ export const PhysicalBookTracker: React.FC<PhysicalBookTrackerProps> = ({
               <select
                 value={subject}
                 onChange={(e) => setSubject(e.target.value as SubjectType)}
-                className="w-full px-3 py-2 rounded-lg neu-well border border-slate-200/70 dark:border-white/10 text-slate-900 dark:text-white"
+                className="w-full px-3 py-2 rounded-lg studio-well border border-slate-200/70 dark:border-white/10 text-slate-900 dark:text-white"
               >
                 {SUBJECTS.map((s) => (
                   <option key={s} value={s}>{s}</option>
@@ -344,7 +344,7 @@ export const PhysicalBookTracker: React.FC<PhysicalBookTrackerProps> = ({
                 placeholder="e.g., Physics Ch. 1 — Measurements"
                 value={chapter}
                 onChange={(e) => setChapter(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg neu-well border border-slate-200/70 dark:border-white/10 text-slate-900 dark:text-white"
+                className="w-full px-3 py-2 rounded-lg studio-well border border-slate-200/70 dark:border-white/10 text-slate-900 dark:text-white"
               />
             </div>
             <div className="sm:col-span-2 space-y-1">
@@ -354,7 +354,7 @@ export const PhysicalBookTracker: React.FC<PhysicalBookTrackerProps> = ({
                 min={0}
                 value={currentPage}
                 onChange={(e) => setCurrentPage(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg neu-well border border-slate-200/70 dark:border-white/10 text-slate-900 dark:text-white"
+                className="w-full px-3 py-2 rounded-lg studio-well border border-slate-200/70 dark:border-white/10 text-slate-900 dark:text-white"
               />
             </div>
             <div className="sm:col-span-2 space-y-1">
@@ -364,7 +364,7 @@ export const PhysicalBookTracker: React.FC<PhysicalBookTrackerProps> = ({
                 min={1}
                 value={totalPages}
                 onChange={(e) => setTotalPages(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg neu-well border border-slate-200/70 dark:border-white/10 text-slate-900 dark:text-white"
+                className="w-full px-3 py-2 rounded-lg studio-well border border-slate-200/70 dark:border-white/10 text-slate-900 dark:text-white"
               />
             </div>
           </div>
@@ -378,7 +378,7 @@ export const PhysicalBookTracker: React.FC<PhysicalBookTrackerProps> = ({
             </button>
             <button
               type="submit"
-              className="px-4 py-2 rounded-lg btn-sage text-xs font-semibold cursor-pointer"
+              className="px-4 py-2 rounded-lg studio-btn-primary text-xs font-semibold cursor-pointer"
             >
               Save Bookmark
             </button>
@@ -388,7 +388,7 @@ export const PhysicalBookTracker: React.FC<PhysicalBookTrackerProps> = ({
 
       {/* Bookmarks Grid */}
       {sortedBookmarks.length === 0 ? (
-        <div className="glass-card rounded-2xl p-8 text-center space-y-3">
+        <div className="studio-card rounded-xl p-8 text-center space-y-3">
           <BookMarked className="w-8 h-8 text-slate-300 dark:text-slate-600 mx-auto" />
           <p className="text-sm font-semibold text-slate-900 dark:text-white">No physical chapters tracked yet</p>
           <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
@@ -397,7 +397,7 @@ export const PhysicalBookTracker: React.FC<PhysicalBookTrackerProps> = ({
           <button
             type="button"
             onClick={() => setShowAddForm(true)}
-            className="px-4 py-2 rounded-lg btn-sage text-xs font-semibold cursor-pointer"
+            className="px-4 py-2 rounded-lg studio-btn-primary text-xs font-semibold cursor-pointer"
           >
             Add First Chapter
           </button>
@@ -410,11 +410,11 @@ export const PhysicalBookTracker: React.FC<PhysicalBookTrackerProps> = ({
             return (
               <div
                 key={b.id}
-                className="glass-card rounded-2xl p-4 space-y-3"
+                className="studio-card rounded-xl p-4 space-y-3"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-violet-600 dark:text-cyan-300">
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-[#059669] dark:text-[#10B981]">
                       {b.subject}
                     </span>
                     <h4 className="text-sm font-bold text-slate-900 dark:text-white truncate">{b.chapter}</h4>
@@ -423,8 +423,8 @@ export const PhysicalBookTracker: React.FC<PhysicalBookTrackerProps> = ({
                     <span
                       className={`px-2 py-0.5 rounded-md text-[11px] font-semibold ${
                         isDone
-                          ? 'bg-emerald-50 dark:bg-gradient-to-r from-teal-500 to-cyan-500/15 text-violet-600 dark:text-cyan-300'
-                          : 'neu-well text-slate-900 dark:text-white'
+                          ? 'bg-emerald-50 dark:bg-[#059669] dark:bg-[#10B981]/15 text-[#059669] dark:text-[#10B981]'
+                          : 'studio-well text-slate-900 dark:text-white'
                       }`}
                     >
                       Page {b.currentPage} / {b.totalPages}
@@ -443,7 +443,7 @@ export const PhysicalBookTracker: React.FC<PhysicalBookTrackerProps> = ({
                 <div className="space-y-1">
                   <div className="h-1.5 w-full rounded-full bg-slate-200/80 dark:bg-white/10 overflow-hidden">
                     <div
-                      className={`h-full rounded-full transition-all ${isDone ? 'bg-gradient-to-r from-teal-500 to-cyan-500' : 'bg-indigo-600'}`}
+                      className={`h-full rounded-full transition-all ${isDone ? 'bg-[#059669] dark:bg-[#10B981]' : 'bg-indigo-600'}`}
                       style={{ width: `${pct}%` }}
                     />
                   </div>
@@ -458,7 +458,7 @@ export const PhysicalBookTracker: React.FC<PhysicalBookTrackerProps> = ({
                     <button
                       type="button"
                       onClick={() => handleUpdatePage(b.id, b.currentPage - 1)}
-                      className="p-1.5 rounded-lg neu-well hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 cursor-pointer"
+                      className="p-1.5 rounded-lg studio-well hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 cursor-pointer"
                       title="-1 page"
                     >
                       <Minus className="w-3.5 h-3.5" />
@@ -466,14 +466,14 @@ export const PhysicalBookTracker: React.FC<PhysicalBookTrackerProps> = ({
                     <button
                       type="button"
                       onClick={() => handleUpdatePage(b.id, b.currentPage + 1)}
-                      className="px-2.5 py-1 rounded-lg neu-well hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-900 dark:text-white text-xs font-semibold cursor-pointer"
+                      className="px-2.5 py-1 rounded-lg studio-well hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-900 dark:text-white text-xs font-semibold cursor-pointer"
                     >
                       +1 p
                     </button>
                     <button
                       type="button"
                       onClick={() => handleUpdatePage(b.id, b.currentPage + 5)}
-                      className="px-2.5 py-1 rounded-lg neu-well hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-900 dark:text-white text-xs font-semibold cursor-pointer"
+                      className="px-2.5 py-1 rounded-lg studio-well hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-900 dark:text-white text-xs font-semibold cursor-pointer"
                     >
                       +5 p
                     </button>
@@ -493,7 +493,7 @@ export const PhysicalBookTracker: React.FC<PhysicalBookTrackerProps> = ({
                       <button
                         type="button"
                         onClick={() => handleUpdatePage(b.id, parseInt(editPageVal, 10) || 0)}
-                        className="px-2.5 py-1 rounded-lg btn-sage text-xs font-semibold cursor-pointer"
+                        className="px-2.5 py-1 rounded-lg studio-btn-primary text-xs font-semibold cursor-pointer"
                       >
                         Save
                       </button>
@@ -505,7 +505,7 @@ export const PhysicalBookTracker: React.FC<PhysicalBookTrackerProps> = ({
                         setEditingId(b.id);
                         setEditPageVal(String(b.currentPage));
                       }}
-                      className="px-2.5 py-1 rounded-lg border border-slate-200/70 dark:border-white/10 hover:border-violet-500/45 dark:hover:border-cyan-400/45 text-xs font-semibold text-violet-600 dark:text-cyan-300 cursor-pointer"
+                      className="px-2.5 py-1 rounded-lg border border-slate-200/70 dark:border-white/10 hover:border-black/[0.14] dark:hover:border-white/[0.14] text-xs font-semibold text-[#059669] dark:text-[#10B981] cursor-pointer"
                     >
                       Set Page
                     </button>

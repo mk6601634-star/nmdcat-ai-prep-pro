@@ -485,7 +485,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen font-sans transition-colors duration-200 flex flex-col aurora-canvas text-slate-900 dark:text-slate-100">
+    <div className="min-h-screen font-sans transition-colors duration-150 flex flex-col studio-canvas text-[#111113] dark:text-[#F5F5F7]">
       <Sidebar
         activeTab={activeTab}
         setActiveTab={setActiveTab}
@@ -501,8 +501,8 @@ export default function App() {
         onToggleTheme={() => setIsDarkMode(prev => !prev)}
       />
 
-      <div className={`flex-1 flex flex-col transition-all duration-200 ease-in-out ${
-        isSidebarCollapsed ? 'lg:pl-[92px]' : 'lg:pl-[280px]'
+      <div className={`flex-1 flex flex-col transition-all duration-150 ease-out ${
+        isSidebarCollapsed ? 'lg:pl-[68px]' : 'lg:pl-60'
       }`}>
         <TopBar
           onOpenSearch={() => setIsSearchOpen(true)}

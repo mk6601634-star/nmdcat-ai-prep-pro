@@ -172,73 +172,63 @@ export const AllToolsDrawer: React.FC<AllToolsDrawerProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
+      className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-3xl max-h-[88vh] glass-surface rounded-3xl flex flex-col overflow-hidden"
+        className="w-full max-w-3xl max-h-[86vh] bg-[#FFFFFF] dark:bg-[#16161A] border border-black/[0.08] dark:border-white/[0.10] rounded-2xl shadow-2xl flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="px-6 py-4 border-b border-slate-200/70 dark:border-white/10 flex items-center justify-between gap-2">
+        <div className="px-5 py-4 border-b border-black/[0.07] dark:border-white/[0.08] flex items-center justify-between gap-2">
           <div>
-            <h3 className="font-serif text-lg font-bold text-slate-900 dark:text-white">All Study Tools</h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              Jump directly to any feature in 1 click
+            <h3 className="text-sm font-semibold tracking-[-0.02em] text-[#111113] dark:text-[#F5F5F7]">
+              All Study Tools
+            </h3>
+            <p className="text-xs text-[#5C5C66] dark:text-[#9A9AA5]">
+              Jump directly to any feature in one click
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-violet-500/10 cursor-pointer"
+            className="p-1.5 rounded-lg text-[#5C5C66] dark:text-[#9A9AA5] hover:text-[#111113] dark:hover:text-[#F5F5F7] hover:bg-black/[0.04] dark:hover:bg-white/[0.05] transition-colors duration-150 cursor-pointer"
             aria-label="Close All Tools"
           >
-            <X className="w-4 h-4" />
+            <X className="w-4 h-4" strokeWidth={1.5} />
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-5 custom-scrollbar">
-          {groups.map((group) => {
-            const grad =
-              group.title === 'Learn'
-                ? 'from-teal-500 to-cyan-500'
-                : group.title === 'Practice'
-                ? 'from-amber-500 to-rose-500'
-                : group.title === 'Review'
-                ? 'from-rose-600 to-fuchsia-600'
-                : 'from-violet-600 to-indigo-600';
-            return (
-              <div key={group.title} className="space-y-2.5">
-                <h4 className="text-[11px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
-                  {group.title}
-                </h4>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                  {group.tiles.map((tile) => {
-                    const Icon = tile.icon;
-                    return (
-                      <button
-                        key={tile.label}
-                        type="button"
-                        onClick={tile.onClick}
-                        className="min-h-[68px] p-3.5 rounded-2xl clay-card text-left flex items-start gap-2.5 cursor-pointer group"
-                      >
-                        <div className={`w-8 h-8 rounded-xl bg-gradient-to-br ${grad} text-white flex items-center justify-center shrink-0 mt-0.5 shadow-md`}>
-                          <Icon className="w-4 h-4" />
-                        </div>
-                        <div className="min-w-0">
-                          <p className="text-xs font-bold text-slate-900 dark:text-white leading-tight">
-                            {tile.label}
-                          </p>
-                          <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
-                            {tile.subtitle}
-                          </p>
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
+        <div className="flex-1 overflow-y-auto p-5 space-y-5 custom-scrollbar">
+          {groups.map((group) => (
+            <div key={group.title} className="space-y-2.5">
+              <h4 className="studio-eyebrow">{group.title}</h4>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                {group.tiles.map((tile) => {
+                  const Icon = tile.icon;
+                  return (
+                    <button
+                      key={tile.label}
+                      type="button"
+                      onClick={tile.onClick}
+                      className="min-h-[64px] p-3 rounded-xl studio-card-interactive text-left flex items-start gap-2.5 cursor-pointer group"
+                    >
+                      <div className="w-7 h-7 rounded-lg bg-[#F2F2EF] dark:bg-[#111114] border border-black/[0.06] dark:border-white/[0.07] text-[#5C5C66] dark:text-[#9A9AA5] group-hover:text-[#059669] dark:group-hover:text-[#10B981] flex items-center justify-center shrink-0 mt-0.5 transition-colors duration-150">
+                        <Icon className="w-3.5 h-3.5" strokeWidth={1.5} />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-xs font-medium text-[#111113] dark:text-[#F5F5F7] leading-tight">
+                          {tile.label}
+                        </p>
+                        <p className="text-[11px] text-[#8A8A96] dark:text-[#64646F] mt-0.5 leading-snug">
+                          {tile.subtitle}
+                        </p>
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
-            );
-          })}
+            </div>
+          ))}
         </div>
       </div>
     </div>

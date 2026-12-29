@@ -38,9 +38,6 @@ export interface NavCategory {
     id: string;
     label: string;
     icon: React.ElementType;
-    gradient?: string;
-    activeText?: string;
-    activeBg?: string;
   }[];
 }
 
@@ -50,46 +47,11 @@ export const NAV_CATEGORIES: NavCategory[] = [
     label: 'Workspace',
     icon: Home,
     items: [
-      {
-        id: 'dashboard',
-        label: 'Home',
-        icon: Home,
-        gradient: 'from-violet-600 to-indigo-600',
-        activeBg: 'bg-violet-500/15 dark:bg-violet-500/20 border-violet-500/30',
-        activeText: 'text-violet-700 dark:text-violet-300'
-      },
-      {
-        id: 'topic_mastery',
-        label: 'Study',
-        icon: BookOpen,
-        gradient: 'from-teal-500 to-cyan-500',
-        activeBg: 'bg-teal-500/15 dark:bg-cyan-500/20 border-teal-500/30',
-        activeText: 'text-teal-700 dark:text-cyan-300'
-      },
-      {
-        id: 'simple_ai_quiz',
-        label: 'Quiz & MCQ Bank',
-        icon: FileQuestion,
-        gradient: 'from-amber-500 to-rose-500',
-        activeBg: 'bg-amber-500/15 dark:bg-amber-500/20 border-amber-500/30',
-        activeText: 'text-amber-700 dark:text-amber-300'
-      },
-      {
-        id: 'review',
-        label: 'Mistake Book',
-        icon: RotateCcw,
-        gradient: 'from-rose-600 to-fuchsia-600',
-        activeBg: 'bg-rose-500/15 dark:bg-fuchsia-500/20 border-rose-500/30',
-        activeText: 'text-rose-700 dark:text-rose-300'
-      },
-      {
-        id: 'ai',
-        label: 'AI Tutor & PRISM',
-        icon: Bot,
-        gradient: 'from-indigo-500 to-cyan-400',
-        activeBg: 'bg-indigo-500/15 dark:bg-indigo-500/20 border-indigo-500/30',
-        activeText: 'text-indigo-700 dark:text-cyan-300'
-      }
+      { id: 'dashboard', label: 'Home', icon: Home },
+      { id: 'topic_mastery', label: 'Study', icon: BookOpen },
+      { id: 'simple_ai_quiz', label: 'Quiz & MCQ Bank', icon: FileQuestion },
+      { id: 'review', label: 'Mistake Book', icon: RotateCcw },
+      { id: 'ai', label: 'AI Tutor & PRISM', icon: Bot }
     ]
   },
   {
@@ -142,31 +104,33 @@ export const Sidebar: React.FC<SidebarProps> = ({
       {/* Mobile Backdrop */}
       {isMobileOpen && (
         <div
-          className="fixed inset-0 bg-slate-950/50 backdrop-blur-xs z-40 lg:hidden transition-opacity"
+          className="fixed inset-0 bg-black/50 z-40 lg:hidden transition-opacity"
           onClick={() => setIsMobileOpen(false)}
         />
       )}
 
-      {/* Detached Frosted Glass Sidebar Dock */}
+      {/* Architectural Docked Studio Sidebar */}
       <aside
         id="app-sidebar"
-        className={`fixed top-3 left-3 bottom-3 z-50 glass-surface rounded-3xl flex flex-col transition-all duration-200 ease-in-out ${
-          isCollapsed ? 'w-[74px]' : 'w-64'
+        className={`fixed top-0 left-0 bottom-0 z-50 bg-[#EFEFEC] dark:bg-[#111114] border-r border-black/[0.07] dark:border-white/[0.08] flex flex-col transition-all duration-150 ease-out ${
+          isCollapsed ? 'w-[68px]' : 'w-60'
         } ${
-          isMobileOpen ? 'translate-x-0' : '-translate-x-[120%] lg:translate-x-0'
+          isMobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
         {/* Brand Header */}
-        <div className="h-16 px-4 border-b border-slate-200/70 dark:border-white/10 flex items-center justify-between shrink-0">
+        <div className="h-14 px-4 border-b border-black/[0.07] dark:border-white/[0.08] flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2.5 overflow-hidden">
-            <div className="w-9 h-9 rounded-xl clay-violet flex items-center justify-center shrink-0 font-serif font-bold text-base">
+            <div className="w-7 h-7 rounded-lg bg-[#059669] dark:bg-[#10B981] text-white dark:text-[#052E16] flex items-center justify-center shrink-0 font-semibold text-xs tracking-tight">
               M
             </div>
             {!isCollapsed && (
               <div className="flex flex-col truncate leading-tight">
-                <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Mehran&apos;s</span>
-                <span className="font-serif font-bold text-slate-900 dark:text-white tracking-tight text-base truncate">
+                <span className="text-[13px] font-semibold tracking-[-0.02em] text-[#111113] dark:text-[#F5F5F7] truncate">
                   NMDCAT Pro
+                </span>
+                <span className="text-[11px] font-normal text-[#8A8A96] dark:text-[#64646F]">
+                  Mehran&apos;s Studio
                 </span>
               </div>
             )}
@@ -175,19 +139,21 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <button
             id="sidebar-collapse-toggle"
             onClick={() => setIsCollapsed(!isCollapsed)}
-            className="hidden lg:flex p-1.5 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-violet-500/10 transition-colors cursor-pointer"
+            className="hidden lg:flex p-1.5 rounded-lg text-[#5C5C66] dark:text-[#9A9AA5] hover:text-[#111113] dark:hover:text-[#F5F5F7] hover:bg-black/[0.04] dark:hover:bg-white/[0.05] transition-colors duration-150 cursor-pointer"
             title={isCollapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
           >
-            {isCollapsed ? <PanelLeftOpen className="w-4 h-4" /> : <PanelLeftClose className="w-4 h-4" />}
+            {isCollapsed ? (
+              <PanelLeftOpen className="w-4 h-4" strokeWidth={1.5} />
+            ) : (
+              <PanelLeftClose className="w-4 h-4" strokeWidth={1.5} />
+            )}
           </button>
         </div>
 
-        {/* Primary 5 Color-Coded Study Pillars */}
-        <nav className="flex-1 overflow-y-auto px-3 pt-5 pb-3 space-y-1.5 custom-scrollbar">
+        {/* Primary 5 Study Sections */}
+        <nav className="flex-1 overflow-y-auto px-3 pt-4 pb-3 space-y-0.5 custom-scrollbar">
           {!isCollapsed && (
-            <p className="px-2.5 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
-              Study Pillars
-            </p>
+            <p className="px-2.5 pb-2 studio-eyebrow">Workspace</p>
           )}
           {primaryItems.map(item => {
             const Icon = item.icon;
@@ -200,26 +166,23 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 id={`nav-item-${item.id}`}
                 onClick={() => handleItemClick(item.id)}
                 title={isCollapsed ? item.label : undefined}
-                className={`w-full flex items-center gap-3 px-2.5 py-2 rounded-2xl text-sm font-medium border transition-all active:scale-[0.98] cursor-pointer ${
+                className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] transition-colors duration-150 active:scale-[0.99] cursor-pointer ${
                   isActive
-                    ? `${item.activeBg} ${item.activeText} font-semibold shadow-xs`
-                    : 'border-transparent text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-white/5'
+                    ? 'bg-black/[0.06] dark:bg-white/[0.08] text-[#111113] dark:text-[#F5F5F7] font-medium'
+                    : 'text-[#5C5C66] dark:text-[#9A9AA5] hover:text-[#111113] dark:hover:text-[#F5F5F7] hover:bg-black/[0.03] dark:hover:bg-white/[0.04] font-normal'
                 } ${isCollapsed ? 'justify-center px-0' : ''}`}
               >
-                <span
-                  className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-transform ${
-                    isActive
-                      ? `bg-gradient-to-br ${item.gradient} text-white shadow-md`
-                      : 'bg-slate-200/70 dark:bg-white/8 text-slate-600 dark:text-slate-300'
+                <Icon
+                  className={`w-4 h-4 shrink-0 ${
+                    isActive ? 'text-[#059669] dark:text-[#10B981]' : 'text-[#8A8A96] dark:text-[#64646F]'
                   }`}
-                >
-                  <Icon className="w-4 h-4" />
-                </span>
+                  strokeWidth={1.5}
+                />
                 {!isCollapsed && (
                   <div className="flex-1 flex items-center justify-between truncate">
                     <span className="truncate">{item.label}</span>
                     {mistakeCount > 0 && (
-                      <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-gradient-to-r from-rose-600 to-fuchsia-600 text-white shadow-xs">
+                      <span className="text-[11px] font-medium tabular-nums px-1.5 py-0.5 rounded bg-rose-500/10 text-rose-600 dark:text-rose-400">
                         {mistakeCount}
                       </span>
                     )}
@@ -230,8 +193,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
           })}
         </nav>
 
-        {/* Footer Utilities cleanly pushed to bottom */}
-        <div className="mt-auto px-3 pt-4 pb-3 border-t border-slate-200/70 dark:border-white/10 space-y-1 shrink-0">
+        {/* Footer Utilities cleanly separated at bottom */}
+        <div className="mt-auto px-3 pt-4 pb-3 border-t border-black/[0.07] dark:border-white/[0.08] space-y-0.5 shrink-0">
           {footerItems.map(item => {
             const Icon = item.icon;
             const isActive = isItemActive(item.id);
@@ -242,13 +205,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 id={`nav-item-${item.id}`}
                 onClick={() => handleItemClick(item.id)}
                 title={isCollapsed ? item.label : undefined}
-                className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
+                className={`w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[12px] transition-colors duration-150 cursor-pointer ${
                   isActive
-                    ? 'bg-violet-500/15 dark:bg-violet-500/20 text-violet-700 dark:text-violet-300 font-semibold'
-                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-white/5'
+                    ? 'bg-black/[0.06] dark:bg-white/[0.08] text-[#111113] dark:text-[#F5F5F7] font-medium'
+                    : 'text-[#5C5C66] dark:text-[#9A9AA5] hover:text-[#111113] dark:hover:text-[#F5F5F7] hover:bg-black/[0.03] dark:hover:bg-white/[0.04]'
                 } ${isCollapsed ? 'justify-center px-0' : ''}`}
               >
-                <Icon className="w-4 h-4 shrink-0" />
+                <Icon className="w-3.5 h-3.5 shrink-0 text-[#8A8A96] dark:text-[#64646F]" strokeWidth={1.5} />
                 {!isCollapsed && <span className="truncate">{item.label}</span>}
               </button>
             );
@@ -257,17 +220,17 @@ export const Sidebar: React.FC<SidebarProps> = ({
           {onToggleTheme && (
             <button
               onClick={onToggleTheme}
-              title={isDarkMode ? 'Switch to Sunrise Prism Light Mode' : 'Switch to Aurora Twilight Dark Mode'}
-              className={`w-full mt-2 flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold neu-pill text-slate-800 dark:text-slate-100 cursor-pointer ${
+              title={isDarkMode ? 'Switch to Gallery Paper Light Mode' : 'Switch to Obsidian Studio Dark Mode'}
+              className={`w-full mt-2 flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[12px] font-medium studio-btn-secondary cursor-pointer ${
                 isCollapsed ? 'justify-center px-0' : ''
               }`}
             >
               {isDarkMode ? (
-                <Sun className="w-4 h-4 text-amber-400 shrink-0" />
+                <Sun className="w-3.5 h-3.5 text-[#9A9AA5] shrink-0" strokeWidth={1.5} />
               ) : (
-                <Moon className="w-4 h-4 text-violet-600 shrink-0" />
+                <Moon className="w-3.5 h-3.5 text-[#5C5C66] shrink-0" strokeWidth={1.5} />
               )}
-              {!isCollapsed && <span className="truncate">{isDarkMode ? 'Sunrise Prism' : 'Aurora Twilight'}</span>}
+              {!isCollapsed && <span className="truncate">{isDarkMode ? 'Gallery Paper' : 'Obsidian Dark'}</span>}
             </button>
           )}
         </div>

@@ -126,23 +126,19 @@ export const PomodoroTimerBar: React.FC<PomodoroTimerBarProps> = ({
 
   if (variant === 'card') {
     return (
-      <div className="glass-surface rounded-3xl p-6 flex flex-col justify-between gap-4 h-full">
+      <div className="studio-card p-5 flex flex-col justify-between gap-4 h-full">
         <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <span className="w-7 h-7 rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 text-white flex items-center justify-center shadow-md">
-              <Timer className="w-3.5 h-3.5" />
-            </span>
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
-              Focus Timer
-            </span>
+          <div className="flex items-center gap-1.5">
+            <Timer className="w-3.5 h-3.5 text-[#059669] dark:text-[#10B981]" strokeWidth={1.5} />
+            <span className="studio-eyebrow">Focus Timer</span>
           </div>
-          <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-violet-500/15 text-violet-700 dark:text-violet-300">
+          <span className="text-[11px] font-medium tabular-nums text-[#5C5C66] dark:text-[#9A9AA5]">
             Today: {todayMinutes}m
           </span>
         </div>
 
-        <div className="p-3.5 rounded-2xl neu-well flex items-center justify-between gap-2">
-          <span className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white tabular-nums">
+        <div className="p-3 rounded-lg studio-well flex items-center justify-between gap-2">
+          <span className="text-3xl font-semibold tracking-[-0.03em] text-[#111113] dark:text-[#F5F5F7] tabular-nums">
             {formatted}
           </span>
           <div className="flex items-center gap-1">
@@ -151,10 +147,10 @@ export const PomodoroTimerBar: React.FC<PomodoroTimerBarProps> = ({
                 key={key}
                 type="button"
                 onClick={() => handleSelectPreset(key)}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
+                className={`px-2 py-1 rounded text-[11px] font-medium tabular-nums transition-colors duration-150 cursor-pointer ${
                   preset === key
-                    ? 'clay-violet'
-                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                    ? 'bg-black/[0.08] dark:bg-white/[0.10] text-[#111113] dark:text-[#F5F5F7]'
+                    : 'text-[#8A8A96] dark:text-[#64646F] hover:text-[#111113] dark:hover:text-[#F5F5F7]'
                 }`}
               >
                 {PRESETS[key].label}
@@ -163,31 +159,33 @@ export const PomodoroTimerBar: React.FC<PomodoroTimerBarProps> = ({
           </div>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => setIsRunning((prev) => !prev)}
-            className={`flex-1 py-2.5 px-4 rounded-2xl text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer ${
-              isRunning ? 'clay-amber' : 'clay-violet'
+            className={`flex-1 py-2 px-3.5 rounded-lg text-xs font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors duration-150 ${
+              isRunning
+                ? 'bg-amber-600 hover:bg-amber-700 text-white'
+                : 'studio-btn-primary'
             }`}
           >
-            {isRunning ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+            {isRunning ? <Pause className="w-3.5 h-3.5" strokeWidth={1.5} /> : <Play className="w-3.5 h-3.5" strokeWidth={1.5} />}
             <span>{isRunning ? 'Pause Focus' : 'Start Focus'}</span>
           </button>
           <button
             type="button"
             onClick={handleReset}
-            className="p-2.5 rounded-2xl neu-pill text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+            className="p-2 rounded-lg studio-btn-secondary text-[#5C5C66] dark:text-[#9A9AA5] cursor-pointer"
             title="Reset Timer"
             aria-label="Reset Timer"
           >
-            <RotateCcw className="w-4 h-4" />
+            <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.5} />
           </button>
         </div>
 
         {justLoggedMsg && (
-          <p className="text-[11px] font-semibold text-teal-600 dark:text-cyan-400 inline-flex items-center gap-1">
-            <CheckCircle2 className="w-3.5 h-3.5" />
+          <p className="text-[11px] font-medium text-[#059669] dark:text-[#10B981] inline-flex items-center gap-1 tabular-nums">
+            <CheckCircle2 className="w-3.5 h-3.5" strokeWidth={1.5} />
             {justLoggedMsg}
           </p>
         )}
@@ -196,16 +194,16 @@ export const PomodoroTimerBar: React.FC<PomodoroTimerBarProps> = ({
   }
 
   return (
-    <div className="glass-card rounded-2xl overflow-hidden">
+    <div className="studio-card rounded-xl overflow-hidden">
       <div className="px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
         <button
           type="button"
           onClick={() => setExpanded((prev) => !prev)}
           className="flex items-center gap-2 text-xs font-semibold text-slate-900 dark:text-white cursor-pointer"
         >
-          <Timer className={`w-4 h-4 ${isRunning ? 'text-teal-600 dark:text-cyan-300' : 'text-violet-600 dark:text-cyan-300'}`} />
+          <Timer className={`w-4 h-4 ${isRunning ? 'text-[#059669] dark:text-[#10B981]' : 'text-[#059669] dark:text-[#10B981]'}`} />
           <span>Study Timer</span>
-          <span className="font-mono text-sm font-bold text-slate-900 dark:text-white px-2 py-0.5 rounded neu-well border border-slate-200/70 dark:border-white/10">
+          <span className="font-mono text-sm font-bold text-slate-900 dark:text-white px-2 py-0.5 rounded studio-well border border-slate-200/70 dark:border-white/10">
             {formatted}
           </span>
           <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
@@ -216,12 +214,12 @@ export const PomodoroTimerBar: React.FC<PomodoroTimerBarProps> = ({
 
         <div className="flex items-center gap-2">
           {justLoggedMsg && (
-            <span className="text-[11px] font-semibold text-teal-600 dark:text-cyan-300 inline-flex items-center gap-1">
+            <span className="text-[11px] font-semibold text-[#059669] dark:text-[#10B981] inline-flex items-center gap-1">
               <CheckCircle2 className="w-3.5 h-3.5" />
               {justLoggedMsg}
             </span>
           )}
-          <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-violet-500/12 dark:bg-violet-500/20 text-violet-600 dark:text-cyan-300">
+          <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-[#059669]/10 dark:bg-[#10B981]/12 text-[#059669] dark:text-[#10B981]">
             Today: {todayMinutes}m
           </span>
           <button
@@ -229,8 +227,8 @@ export const PomodoroTimerBar: React.FC<PomodoroTimerBarProps> = ({
             onClick={() => setIsRunning((prev) => !prev)}
             className={`px-3 py-1 rounded-lg text-xs font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors ${
               isRunning
-                ? 'bg-gradient-to-r from-amber-500 to-orange-500 hover:bg-amber-600 text-white'
-                : 'btn-sage'
+                ? 'bg-amber-500 hover:bg-amber-600 text-white'
+                : 'studio-btn-primary'
             }`}
           >
             {isRunning ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
@@ -250,7 +248,7 @@ export const PomodoroTimerBar: React.FC<PomodoroTimerBarProps> = ({
                 onClick={() => handleSelectPreset(key)}
                 className={`px-2.5 py-1 rounded-md font-semibold cursor-pointer ${
                   preset === key
-                    ? 'btn-sage'
+                    ? 'studio-btn-primary'
                     : 'bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200/70 dark:border-white/10'
                 }`}
               >

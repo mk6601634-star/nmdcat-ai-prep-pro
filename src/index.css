@@ -2,32 +2,44 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-serif: 'Fraunces', Georgia, Cambria, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 :root {
   color-scheme: light;
-  --bg-canvas: #F4F2FF;
-  --text-primary: #141226;
-  --text-secondary: #5B5675;
-  --glass-bg: rgba(255, 255, 255, 0.68);
-  --glass-panel-bg: rgba(255, 255, 255, 0.76);
-  --glass-border: rgba(255, 255, 255, 0.78);
-  --glass-shadow: 0 12px 34px rgba(79, 70, 229, 0.08);
-  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --canvas: #F6F6F4;
+  --chrome: #EFEFEC;
+  --surface: #FFFFFF;
+  --surface-hover: #FAFAFA;
+  --surface-subtle: #F2F2EF;
+  --hairline: rgba(0, 0, 0, 0.07);
+  --hairline-hover: rgba(0, 0, 0, 0.14);
+  --text-primary: #111113;
+  --text-secondary: #5C5C66;
+  --text-muted: #8A8A96;
+  --accent: #059669;
+  --accent-hover: #047857;
+  --accent-soft: rgba(5, 150, 105, 0.09);
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.02);
 }
 
 html.dark {
   color-scheme: dark;
-  --bg-canvas: #0B0D17;
-  --text-primary: #F8FAFC;
-  --text-secondary: #9CA3C2;
-  --glass-bg: rgba(19, 23, 38, 0.62);
-  --glass-panel-bg: rgba(17, 21, 36, 0.72);
-  --glass-border: rgba(255, 255, 255, 0.14);
-  --glass-shadow: 0 16px 42px rgba(0, 0, 0, 0.45);
-  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --canvas: #0A0A0C;
+  --chrome: #111114;
+  --surface: #16161A;
+  --surface-hover: #1C1C22;
+  --surface-subtle: #111114;
+  --hairline: rgba(255, 255, 255, 0.08);
+  --hairline-hover: rgba(255, 255, 255, 0.14);
+  --text-primary: #F5F5F7;
+  --text-secondary: #9A9AA5;
+  --text-muted: #64646F;
+  --accent: #10B981;
+  --accent-hover: #059669;
+  --accent-soft: rgba(16, 185, 129, 0.12);
+  --card-shadow: none;
 }
 
 html {
@@ -40,7 +52,7 @@ html {
 
 body {
   min-height: 100vh;
-  background-color: var(--bg-canvas);
+  background-color: var(--canvas);
   color: var(--text-primary);
   font-family: var(--font-sans);
   overflow-x: hidden;
@@ -50,292 +62,176 @@ body {
 }
 
 ::selection {
-  background: #7C3AED;
+  background: var(--accent);
   color: #FFFFFF;
 }
 
 /* =====================================================================
-   1. VIVID AURORA MESH BACKDROP (SUNRISE PRISM & AURORA TWILIGHT)
+   OBSIDIAN STUDIO / GALLERY PAPER — 3-TIER ARCHITECTURAL SYSTEM
    ===================================================================== */
 
-@keyframes auroraShift {
-  0% {
-    background-position: 0% 0%, 100% 10%, 80% 100%, 10% 90%;
-  }
-  100% {
-    background-position: 12% 8%, 88% 22%, 68% 88%, 22% 78%;
-  }
-}
-
+.studio-canvas,
 .aurora-canvas,
 .ambient-canvas {
-  background-color: #F4F2FF;
-  background-image:
-    radial-gradient(ellipse 58% 48% at 10% 8%, rgba(196, 181, 253, 0.62) 0%, transparent 60%),
-    radial-gradient(ellipse 52% 46% at 90% 12%, rgba(153, 246, 228, 0.55) 0%, transparent 58%),
-    radial-gradient(ellipse 50% 44% at 84% 88%, rgba(254, 205, 211, 0.55) 0%, transparent 60%),
-    radial-gradient(ellipse 48% 42% at 14% 86%, rgba(253, 230, 138, 0.48) 0%, transparent 60%);
-  background-attachment: fixed;
-  color: #141226;
+  background-color: var(--canvas);
+  background-image: none;
+  color: var(--text-primary);
 }
 
-html.dark .aurora-canvas,
-html.dark .ambient-canvas {
-  background-color: #0B0D17;
-  background-image:
-    radial-gradient(ellipse 54% 46% at 10% 6%, rgba(124, 58, 237, 0.24) 0%, transparent 60%),
-    radial-gradient(ellipse 50% 44% at 92% 14%, rgba(6, 182, 212, 0.20) 0%, transparent 58%),
-    radial-gradient(ellipse 48% 42% at 85% 90%, rgba(244, 63, 94, 0.16) 0%, transparent 60%),
-    radial-gradient(ellipse 46% 40% at 14% 88%, rgba(245, 158, 11, 0.14) 0%, transparent 60%);
-  background-attachment: fixed;
-  color: #F8FAFC;
+.studio-chrome {
+  background-color: var(--chrome);
+  border-color: var(--hairline);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .aurora-canvas,
-  .ambient-canvas {
-    background-size: 112% 112%;
-    animation: auroraShift 24s ease-in-out infinite alternate;
-  }
-}
-
-/* =====================================================================
-   2. MULTI-MORPHISM PRIMITIVES: GLASS + CLAY + SOFT NEUMORPHISM
-   ===================================================================== */
-
-/* GLASSMORPHISM: Main panels, Sidebar, TopBar, Modals */
+.studio-card,
 .glass-surface,
 .glass-panel,
-.glass-card {
-  background: var(--glass-bg);
-  backdrop-filter: blur(22px) saturate(160%);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow), var(--glass-highlight);
-}
-
-.glass-panel {
-  background: var(--glass-panel-bg);
-}
-
-.glass-card-interactive {
-  background: var(--glass-bg);
-  backdrop-filter: blur(22px) saturate(160%);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow), var(--glass-highlight);
-  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease, border-color 200ms ease;
-}
-
-.glass-card-interactive:hover {
-  transform: translateY(-3px);
-  border-color: rgba(124, 58, 237, 0.36);
-  box-shadow: 0 18px 42px rgba(124, 58, 237, 0.16), var(--glass-highlight);
-}
-
-html.dark .glass-card-interactive:hover {
-  border-color: rgba(139, 92, 246, 0.45);
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55), 0 0 24px rgba(124, 58, 237, 0.16), var(--glass-highlight);
-}
-
-.glass-card-interactive:active {
-  transform: scale(0.985);
-}
-
-/* CLAYMORPHISM: Chunky 3D Puffy Cards & Jewel Buttons */
+.glass-card,
 .clay-card {
-  border-radius: 1.5rem;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(244, 242, 255, 0.72));
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow:
-    0 14px 30px -10px rgba(79, 70, 229, 0.16),
-    inset 0 3px 6px rgba(255, 255, 255, 0.95),
-    inset 0 -6px 12px rgba(124, 58, 237, 0.08);
-  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease;
+  background-color: var(--surface);
+  background-image: none;
+  border: 1px solid var(--hairline);
+  border-radius: 0.75rem; /* rounded-xl */
+  box-shadow: var(--card-shadow);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
 }
 
+.studio-card-interactive,
+.glass-card-interactive {
+  background-color: var(--surface);
+  background-image: none;
+  border: 1px solid var(--hairline);
+  border-radius: 0.75rem;
+  box-shadow: var(--card-shadow);
+  transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
+}
+
+.studio-card-interactive:hover,
+.glass-card-interactive:hover,
 .clay-card:hover {
-  transform: translateY(-4px);
-  box-shadow:
-    0 20px 38px -10px rgba(79, 70, 229, 0.24),
-    inset 0 3px 8px rgba(255, 255, 255, 0.98),
-    inset 0 -6px 12px rgba(124, 58, 237, 0.12);
+  background-color: var(--surface-hover);
+  border-color: var(--hairline-hover);
+  transform: none;
 }
 
-.clay-card:active {
-  transform: scale(0.98);
+.studio-card-interactive:active,
+.glass-card-interactive:active {
+  transform: scale(0.99);
 }
 
-html.dark .clay-card {
-  background: linear-gradient(145deg, rgba(31, 38, 64, 0.86), rgba(18, 22, 38, 0.82));
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow:
-    0 16px 34px -10px rgba(0, 0, 0, 0.62),
-    inset 0 2px 5px rgba(255, 255, 255, 0.14),
-    inset 0 -6px 14px rgba(0, 0, 0, 0.42);
+/* Recessed subtle well (stat cells, search input) */
+.studio-well,
+.neu-well {
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--hairline);
+  border-radius: 0.5rem; /* rounded-lg */
+  box-shadow: none;
 }
 
-html.dark .clay-card:hover {
-  box-shadow:
-    0 22px 42px -10px rgba(0, 0, 0, 0.75),
-    0 0 28px rgba(124, 58, 237, 0.22),
-    inset 0 2px 6px rgba(255, 255, 255, 0.18),
-    inset 0 -6px 14px rgba(0, 0, 0, 0.45);
-}
-
-/* Jewel-Tone Clay CTA Buttons (5 Study Pillars) */
-.clay-violet,
-.btn-sage {
-  background: linear-gradient(135deg, #7C3AED 0%, #4F46E5 100%);
-  color: #FFFFFF !important;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  box-shadow:
-    0 10px 24px -6px rgba(124, 58, 237, 0.48),
-    inset 0 2px 4px rgba(255, 255, 255, 0.36),
-    inset 0 -4px 8px rgba(30, 14, 90, 0.28);
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, filter 180ms ease;
-}
-.clay-violet:hover,
-.btn-sage:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.06);
-  box-shadow:
-    0 14px 30px -6px rgba(124, 58, 237, 0.58),
-    inset 0 2px 5px rgba(255, 255, 255, 0.42),
-    inset 0 -4px 8px rgba(30, 14, 90, 0.32);
-}
-.clay-violet:active,
-.btn-sage:active {
-  transform: scale(0.97);
-}
-
-.clay-teal {
-  background: linear-gradient(135deg, #0D9488 0%, #06B6D4 100%);
-  color: #FFFFFF !important;
-  border: 1px solid rgba(255, 255, 255, 0.26);
-  box-shadow:
-    0 10px 24px -6px rgba(6, 182, 212, 0.45),
-    inset 0 2px 4px rgba(255, 255, 255, 0.38),
-    inset 0 -4px 8px rgba(6, 78, 86, 0.26);
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease;
-}
-.clay-teal:hover {
-  transform: translateY(-2px);
-}
-.clay-teal:active {
-  transform: scale(0.97);
-}
-
-.clay-amber,
-.btn-chai {
-  background: linear-gradient(135deg, #F59E0B 0%, #F43F5E 100%);
-  color: #FFFFFF !important;
-  border: 1px solid rgba(255, 255, 255, 0.26);
-  box-shadow:
-    0 10px 24px -6px rgba(244, 63, 94, 0.45),
-    inset 0 2px 4px rgba(255, 255, 255, 0.38),
-    inset 0 -4px 8px rgba(136, 19, 55, 0.26);
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease;
-}
-.clay-amber:hover,
-.btn-chai:hover {
-  transform: translateY(-2px);
-}
-.clay-amber:active,
-.btn-chai:active {
-  transform: scale(0.97);
-}
-
-.clay-rose {
-  background: linear-gradient(135deg, #E11D48 0%, #C026D3 100%);
-  color: #FFFFFF !important;
-  border: 1px solid rgba(255, 255, 255, 0.26);
-  box-shadow:
-    0 10px 24px -6px rgba(192, 38, 211, 0.45),
-    inset 0 2px 4px rgba(255, 255, 255, 0.38),
-    inset 0 -4px 8px rgba(112, 26, 117, 0.28);
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease;
-}
-.clay-rose:hover {
-  transform: translateY(-2px);
-}
-
-.clay-electric {
-  background: linear-gradient(135deg, #6366F1 0%, #22D3EE 100%);
-  color: #FFFFFF !important;
-  border: 1px solid rgba(255, 255, 255, 0.26);
-  box-shadow:
-    0 10px 24px -6px rgba(99, 102, 241, 0.45),
-    inset 0 2px 4px rgba(255, 255, 255, 0.38),
-    inset 0 -4px 8px rgba(30, 58, 138, 0.26);
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease;
-}
-.clay-electric:hover {
-  transform: translateY(-2px);
-}
-
-/* SOFT NEUMORPHISM: Raised Pills & Recessed Wells */
+/* Secondary architectural button / pill */
+.studio-btn-secondary,
 .neu-pill,
 .glass-pill {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.84), rgba(238, 235, 255, 0.76));
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow:
-    4px 4px 12px rgba(79, 70, 229, 0.10),
-    -4px -4px 10px rgba(255, 255, 255, 0.90);
-  transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+  background-color: var(--surface);
+  background-image: none;
+  border: 1px solid var(--hairline);
+  border-radius: 0.5rem; /* rounded-lg */
+  color: var(--text-primary);
+  box-shadow: none;
+  transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
 }
 
+.studio-btn-secondary:hover,
 .neu-pill:hover,
 .glass-pill:hover {
-  border-color: rgba(124, 58, 237, 0.35);
+  background-color: var(--surface-hover);
+  border-color: var(--hairline-hover);
 }
 
+.studio-btn-secondary:active,
 .neu-pill:active,
 .glass-pill:active {
-  box-shadow:
-    inset 3px 3px 7px rgba(79, 70, 229, 0.14),
-    inset -3px -3px 7px rgba(255, 255, 255, 0.85);
+  transform: scale(0.99);
 }
 
-html.dark .neu-pill,
-html.dark .glass-pill {
-  background: linear-gradient(145deg, rgba(26, 32, 54, 0.88), rgba(16, 20, 36, 0.88));
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  box-shadow:
-    4px 4px 12px rgba(0, 0, 0, 0.50),
-    -3px -3px 8px rgba(255, 255, 255, 0.04);
+/* Primary Signature Emerald CTA */
+.studio-btn-primary,
+.clay-violet,
+.clay-teal,
+.clay-amber,
+.clay-rose,
+.clay-electric,
+.btn-sage,
+.btn-chai {
+  background-color: var(--accent);
+  background-image: none;
+  color: #FFFFFF !important;
+  border: 1px solid transparent;
+  border-radius: 0.5rem; /* rounded-lg */
+  box-shadow: none;
+  transition: background-color 150ms ease, transform 150ms ease, opacity 150ms ease;
 }
 
-html.dark .neu-pill:hover,
-html.dark .glass-pill:hover {
-  border-color: rgba(139, 92, 246, 0.42);
+.studio-btn-primary:hover,
+.clay-violet:hover,
+.clay-teal:hover,
+.clay-amber:hover,
+.clay-rose:hover,
+.clay-electric:hover,
+.btn-sage:hover,
+.btn-chai:hover {
+  background-color: var(--accent-hover);
+  transform: none;
+  filter: none;
 }
 
-.neu-well {
-  background: rgba(235, 231, 252, 0.58);
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  box-shadow:
-    inset 3px 3px 8px rgba(79, 70, 229, 0.10),
-    inset -3px -3px 8px rgba(255, 255, 255, 0.85);
+.studio-btn-primary:active,
+.clay-violet:active,
+.clay-teal:active,
+.clay-amber:active,
+.clay-rose:active,
+.clay-electric:active,
+.btn-sage:active,
+.btn-chai:active {
+  transform: scale(0.99);
 }
 
-html.dark .neu-well {
-  background: rgba(11, 14, 26, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  box-shadow:
-    inset 4px 4px 10px rgba(0, 0, 0, 0.62),
-    inset -2px -2px 6px rgba(255, 255, 255, 0.04);
+html.dark .studio-btn-primary,
+html.dark .clay-violet,
+html.dark .clay-teal,
+html.dark .clay-amber,
+html.dark .clay-rose,
+html.dark .clay-electric,
+html.dark .btn-sage,
+html.dark .btn-chai {
+  color: #052E16 !important;
+  font-weight: 600;
+}
+
+.studio-eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 /* =====================================================================
-   LIGHT MODE SURFACE NORMALIZATION FOR NESTED SUBCOMPONENTS
+   GLOBAL TONAL HARMONIZATION FOR NESTED SUBCOMPONENTS
    ===================================================================== */
 
+/* Light Mode ("Gallery Paper") harmonization */
 html:not(.dark) main .bg-slate-950,
 html:not(.dark) main .bg-slate-950\/95,
 html:not(.dark) main .bg-slate-950\/90,
 html:not(.dark) main .bg-slate-950\/80 {
-  background-color: rgba(238, 235, 255, 0.72) !important;
+  background-color: #EFEFEC !important;
 }
 
 html:not(.dark) main .bg-slate-900,
@@ -343,8 +239,7 @@ html:not(.dark) main .bg-slate-900\/95,
 html:not(.dark) main .bg-slate-900\/90,
 html:not(.dark) main .bg-slate-900\/80,
 html:not(.dark) main .bg-slate-900\/60 {
-  background-color: rgba(255, 255, 255, 0.74) !important;
-  backdrop-filter: blur(20px) saturate(150%);
+  background-color: #FFFFFF !important;
 }
 
 html:not(.dark) main .bg-slate-800,
@@ -353,68 +248,101 @@ html:not(.dark) main .bg-slate-800\/80,
 html:not(.dark) main .bg-slate-800\/70,
 html:not(.dark) main .bg-slate-800\/60,
 html:not(.dark) main .bg-slate-800\/40 {
-  background-color: rgba(244, 242, 255, 0.80) !important;
+  background-color: #F2F2EF !important;
 }
 
 html:not(.dark) main .border-slate-800,
 html:not(.dark) main .border-slate-700,
-html:not(.dark) main .border-slate-700\/80 {
-  border-color: rgba(124, 58, 237, 0.14) !important;
+html:not(.dark) main .border-slate-700\/80,
+html:not(.dark) main .border-slate-200 {
+  border-color: rgba(0, 0, 0, 0.07) !important;
 }
 
 html:not(.dark) main .text-white,
 html:not(.dark) main .text-slate-100,
 html:not(.dark) main .text-slate-200 {
-  color: #141226 !important;
+  color: #111113 !important;
 }
 
 html:not(.dark) main .text-slate-300,
 html:not(.dark) main .text-slate-400 {
-  color: #5B5675 !important;
+  color: #5C5C66 !important;
 }
 
-html:not(.dark) main button.clay-violet,
-html:not(.dark) main button.clay-teal,
-html:not(.dark) main button.clay-amber,
-html:not(.dark) main button.clay-rose,
-html:not(.dark) main button.clay-electric,
-html:not(.dark) main button.btn-sage,
-html:not(.dark) main button.btn-chai,
-html:not(.dark) main button.bg-indigo-600,
-html:not(.dark) main button.bg-emerald-600,
-html:not(.dark) main button.bg-rose-600 {
+/* Dark Mode ("Obsidian Studio") harmonization */
+html.dark main .bg-slate-950,
+html.dark main .bg-slate-950\/95,
+html.dark main .bg-slate-950\/90,
+html.dark main .bg-slate-950\/80 {
+  background-color: #0A0A0C !important;
+}
+
+html.dark main .bg-slate-900,
+html.dark main .bg-slate-900\/95,
+html.dark main .bg-slate-900\/90,
+html.dark main .bg-slate-900\/80,
+html.dark main .bg-slate-900\/60 {
+  background-color: #16161A !important;
+}
+
+html.dark main .bg-slate-800,
+html.dark main .bg-slate-800\/90,
+html.dark main .bg-slate-800\/80,
+html.dark main .bg-slate-800\/70,
+html.dark main .bg-slate-800\/60,
+html.dark main .bg-slate-800\/40 {
+  background-color: #1C1C22 !important;
+}
+
+html.dark main .border-slate-800,
+html.dark main .border-slate-700,
+html.dark main .border-slate-700\/80 {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Replace any leftover generic SaaS indigo/violet buttons with Signature Emerald */
+.bg-indigo-600,
+.bg-indigo-500 {
+  background-color: var(--accent) !important;
   color: #FFFFFF !important;
 }
+html.dark .bg-indigo-600,
+html.dark .bg-indigo-500 {
+  color: #052E16 !important;
+}
+.hover\:bg-indigo-700:hover,
+.hover\:bg-indigo-500:hover {
+  background-color: var(--accent-hover) !important;
+}
+.text-indigo-600,
+.text-indigo-500,
+.text-indigo-400,
+.text-indigo-300 {
+  color: var(--accent) !important;
+}
 
-html:not(.dark) main button.clay-violet *,
-html:not(.dark) main button.clay-teal *,
-html:not(.dark) main button.clay-amber *,
-html:not(.dark) main button.clay-rose *,
-html:not(.dark) main button.clay-electric *,
-html:not(.dark) main button.btn-sage *,
-html:not(.dark) main button.btn-chai *,
-html:not(.dark) main button.bg-indigo-600 *,
+html:not(.dark) main button.studio-btn-primary,
+html:not(.dark) main button.studio-btn-primary *,
+html:not(.dark) main button.bg-emerald-600,
 html:not(.dark) main button.bg-emerald-600 *,
-html:not(.dark) main button.bg-rose-600 * {
+html:not(.dark) main button.bg-indigo-600,
+html:not(.dark) main button.bg-indigo-600 * {
   color: #FFFFFF !important;
 }
 
 /* Mobile thumb ergonomics: guarantee >= 44px touch targets */
 @media (max-width: 768px) {
   main button[type="submit"],
-  main button.clay-violet,
-  main button.clay-teal,
-  main button.clay-amber,
-  main button.btn-sage,
-  main button.bg-indigo-600,
+  main button.studio-btn-primary,
   main button.bg-emerald-600,
+  main button.bg-indigo-600,
   main [role="radio"],
   main .mcq-option-btn {
     min-height: 44px;
   }
 }
 
-/* Custom scrollbars */
+/* Crisp minimal scrollbars */
 .custom-scrollbar::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -423,11 +351,8 @@ html:not(.dark) main button.bg-rose-600 * {
   background: transparent;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(124, 58, 237, 0.24);
+  background: rgba(128, 128, 140, 0.24);
   border-radius: 999px;
-}
-html.dark .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.16);
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;

@@ -12,22 +12,22 @@ export const GlobalQuickActionsMenu: React.FC<GlobalQuickActionsMenuProps> = ({
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="fixed bottom-[calc(5.75rem+env(safe-area-inset-bottom))] lg:bottom-6 right-5 z-40 flex flex-col items-end gap-2.5">
+    <div className="fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] lg:bottom-6 right-5 z-40 flex flex-col items-end gap-2">
       {isOpen && (
-        <div className="w-56 p-2 rounded-2xl glass-panel space-y-1">
+        <div className="w-56 p-1.5 rounded-xl bg-[#FFFFFF] dark:bg-[#16161A] border border-black/[0.08] dark:border-white/[0.10] shadow-xl space-y-0.5">
           <button
             type="button"
             onClick={() => {
               setIsOpen(false);
               onNavigateToTab('book_tracker');
             }}
-            className="w-full min-h-[44px] px-3 py-2 rounded-xl hover:bg-[#2D5A4C]/10 dark:hover:bg-[#6BA38E]/15 text-left text-xs font-semibold text-slate-900 dark:text-white flex items-center gap-2.5 transition-colors cursor-pointer"
+            className="w-full min-h-[40px] px-3 py-2 rounded-lg hover:bg-black/[0.04] dark:hover:bg-white/[0.05] text-left text-xs font-medium text-[#111113] dark:text-[#F5F5F7] flex items-center gap-2.5 transition-colors duration-150 cursor-pointer"
           >
-            <BookMarked className="w-4 h-4 text-violet-600 dark:text-cyan-300 shrink-0" />
+            <BookMarked className="w-4 h-4 text-[#059669] dark:text-[#10B981] shrink-0" strokeWidth={1.5} />
             <span>Update Book Page</span>
           </button>
 
-          <div className="w-full [&>button]:w-full [&>button]:min-h-[44px] [&>button]:justify-start [&>button]:px-3 [&>button]:py-2 [&>button]:rounded-xl [&>button]:bg-transparent [&>button]:hover:bg-[#2D5A4C]/10 dark:[&>button]:hover:bg-[#6BA38E]/15 [&>button]:text-[#231F1A] dark:[&>button]:text-[#F4EDE4] [&>button]:shadow-none [&>button]:gap-2.5">
+          <div className="w-full [&>button]:w-full [&>button]:min-h-[40px] [&>button]:justify-start [&>button]:px-3 [&>button]:py-2 [&>button]:rounded-lg [&>button]:bg-transparent [&>button]:hover:bg-black/[0.04] dark:[&>button]:hover:bg-white/[0.05] [&>button]:text-[#111113] dark:[&>button]:text-[#F5F5F7] [&>button]:shadow-none [&>button]:font-medium [&>button]:gap-2.5">
             <SnapBookPageButton
               subject="NMDCAT"
               buttonLabel="Snap a Book Doubt"
@@ -40,9 +40,9 @@ export const GlobalQuickActionsMenu: React.FC<GlobalQuickActionsMenuProps> = ({
               setIsOpen(false);
               onNavigateToTab('simple_ai_quiz');
             }}
-            className="w-full min-h-[44px] px-3 py-2 rounded-xl hover:bg-[#2D5A4C]/10 dark:hover:bg-[#6BA38E]/15 text-left text-xs font-semibold text-slate-900 dark:text-white flex items-center gap-2.5 transition-colors cursor-pointer"
+            className="w-full min-h-[40px] px-3 py-2 rounded-lg hover:bg-black/[0.04] dark:hover:bg-white/[0.05] text-left text-xs font-medium text-[#111113] dark:text-[#F5F5F7] flex items-center gap-2.5 transition-colors duration-150 cursor-pointer"
           >
-            <FileQuestion className="w-4 h-4 text-[#C2703E] dark:text-[#D99B52] shrink-0" />
+            <FileQuestion className="w-4 h-4 text-[#059669] dark:text-[#10B981] shrink-0" strokeWidth={1.5} />
             <span>5-MCQ Quick Check</span>
           </button>
         </div>
@@ -53,9 +53,9 @@ export const GlobalQuickActionsMenu: React.FC<GlobalQuickActionsMenuProps> = ({
         onClick={() => setIsOpen((prev) => !prev)}
         aria-label={isOpen ? 'Close Quick Actions' : 'Open Quick Actions'}
         title="Quick Actions"
-        className="w-12 h-12 rounded-2xl btn-sage flex items-center justify-center cursor-pointer"
+        className="w-11 h-11 rounded-xl studio-btn-primary shadow-md flex items-center justify-center cursor-pointer"
       >
-        {isOpen ? <X className="w-5 h-5" /> : <Plus className="w-5 h-5" />}
+        {isOpen ? <X className="w-4 h-4" strokeWidth={1.75} /> : <Plus className="w-4 h-4" strokeWidth={1.75} />}
       </button>
     </div>
   );

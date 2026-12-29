@@ -68,14 +68,14 @@ export const ReviewWorkspace: React.FC<ReviewWorkspaceProps> = ({
                 onClick={() => onNavigateToTab(sub.id)}
                 className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium transition-colors shrink-0 cursor-pointer ${
                   isActive
-                    ? 'btn-sage shadow-sm'
+                    ? 'studio-btn-primary shadow-sm'
                     : 'glass-pill text-slate-500 dark:text-slate-400 hover:text-[#231F1A] dark:hover:text-[#F4EDE4]'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
                 <span>{sub.label}</span>
                 {typeof sub.count === 'number' && sub.count > 0 && (
-                  <span className={`text-[10px] px-1.5 py-0.5 rounded font-semibold ${isActive ? 'bg-white/20 text-white' : 'bg-rose-50 dark:bg-gradient-to-r from-rose-600 to-fuchsia-600/15 text-rose-600 dark:text-rose-400'}`}>
+                  <span className={`text-[10px] px-1.5 py-0.5 rounded font-semibold ${isActive ? 'bg-white/20 text-white' : 'bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400'}`}>
                     {sub.count}
                   </span>
                 )}
@@ -121,7 +121,7 @@ export const ReviewWorkspace: React.FC<ReviewWorkspaceProps> = ({
 
       {effectiveSubTab === 'bookmarks' && (
         <div className="space-y-6">
-          <div className="p-6 rounded-2xl glass-card space-y-2">
+          <div className="p-6 rounded-xl studio-card space-y-2">
             <div className="flex items-center gap-2 text-emerald-400 font-bold text-xs uppercase tracking-wider">
               <Bookmark className="w-4 h-4" />
               <span>Bookmarked Questions & Favorites</span>
@@ -132,7 +132,7 @@ export const ReviewWorkspace: React.FC<ReviewWorkspaceProps> = ({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {questionBank.slice(0, 4).map((q, idx) => (
-              <div key={q.id || idx} className="p-4 rounded-2xl glass-card border border-slate-800 space-y-3">
+              <div key={q.id || idx} className="p-4 rounded-xl studio-card border border-slate-800 space-y-3">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-bold text-emerald-400">{q.subject} &bull; {q.chapter}</span>
                   <span className="px-2 py-0.5 rounded bg-slate-800 text-slate-400 text-[10px]">{q.difficulty}</span>

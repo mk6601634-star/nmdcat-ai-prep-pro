@@ -34,11 +34,11 @@ export const OfflineSyncBanner: React.FC = () => {
   if (status === 'offline') {
     return (
       <div
-        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30"
+        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20"
         title="No internet connection — all changes are saved locally and will sync when you reconnect"
       >
-        <WifiOff className="w-3 h-3 shrink-0" />
-        <span className="hidden sm:inline">Offline &mdash; saved locally</span>
+        <WifiOff className="w-3 h-3 shrink-0" strokeWidth={1.5} />
+        <span className="hidden sm:inline">Offline — saved locally</span>
         <span className="sm:hidden">Offline</span>
       </div>
     );
@@ -47,21 +47,21 @@ export const OfflineSyncBanner: React.FC = () => {
   if (status === 'syncing') {
     return (
       <div
-        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-violet-500/15 text-violet-700 dark:text-violet-300 border border-violet-500/30"
+        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-[#FFFFFF] dark:bg-[#16161A] text-[#5C5C66] dark:text-[#9A9AA5] border border-black/[0.07] dark:border-white/[0.08]"
         title="Reconnected — syncing local progress to cloud"
       >
-        <RefreshCw className="w-3 h-3 animate-spin shrink-0" />
-        <span>Syncing&hellip;</span>
+        <RefreshCw className="w-3 h-3 animate-spin shrink-0 text-[#059669] dark:text-[#10B981]" strokeWidth={1.5} />
+        <span>Syncing…</span>
       </div>
     );
   }
 
   return (
     <div
-      className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-teal-500/12 dark:bg-cyan-500/15 text-teal-700 dark:text-cyan-300 border border-teal-500/25 dark:border-cyan-400/25"
+      className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-[#FFFFFF] dark:bg-[#16161A] text-[#5C5C66] dark:text-[#9A9AA5] border border-black/[0.07] dark:border-white/[0.08]"
       title="Connected — progress synced across devices"
     >
-      <Cloud className="w-3 h-3 shrink-0" />
+      <Cloud className="w-3 h-3 shrink-0 text-[#059669] dark:text-[#10B981]" strokeWidth={1.5} />
       <span>Synced</span>
     </div>
   );

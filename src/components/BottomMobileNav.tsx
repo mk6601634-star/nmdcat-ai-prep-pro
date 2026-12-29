@@ -28,40 +28,34 @@ export const BottomMobileNav: React.FC<BottomMobileNavProps> = ({
   };
 
   const navItems = [
-    { id: 'dashboard', label: 'Home', icon: Home, gradient: 'from-violet-600 to-indigo-600', text: 'text-violet-600 dark:text-violet-300' },
-    { id: 'topic_mastery', label: 'Study', icon: BookOpen, gradient: 'from-teal-500 to-cyan-500', text: 'text-teal-600 dark:text-cyan-300' },
-    { id: 'simple_ai_quiz', label: 'Quizzes', icon: FileQuestion, gradient: 'from-amber-500 to-rose-500', text: 'text-amber-600 dark:text-amber-300' },
-    { id: 'review', label: 'Mistakes', icon: RotateCcw, gradient: 'from-rose-600 to-fuchsia-600', text: 'text-rose-600 dark:text-rose-300' },
-    { id: 'ai', label: 'AI & PRISM', icon: Bot, gradient: 'from-indigo-500 to-cyan-400', text: 'text-indigo-600 dark:text-cyan-300' }
+    { id: 'dashboard', label: 'Home', icon: Home },
+    { id: 'topic_mastery', label: 'Study', icon: BookOpen },
+    { id: 'simple_ai_quiz', label: 'Quizzes', icon: FileQuestion },
+    { id: 'review', label: 'Mistakes', icon: RotateCcw },
+    { id: 'ai', label: 'AI & PRISM', icon: Bot }
   ];
 
   return (
-    <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 px-3 pb-[calc(0.65rem+env(safe-area-inset-bottom))] pt-1 pointer-events-none">
-      <nav className="pointer-events-auto glass-surface rounded-2xl min-h-16 px-2 py-1.5 flex items-center justify-around">
-        {navItems.map(item => {
-          const Icon = item.icon;
-          const isActive = isTabActive(item.id);
+    <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-40 min-h-16 pb-[env(safe-area-inset-bottom)] bg-[#EFEFEC] dark:bg-[#111114] border-t border-black/[0.07] dark:border-white/[0.08] px-2 pt-1 flex items-center justify-around">
+      {navItems.map(item => {
+        const Icon = item.icon;
+        const isActive = isTabActive(item.id);
 
-          return (
-            <button
-              key={item.id}
-              onClick={() => setActiveTab(item.id)}
-              className={`min-h-[44px] min-w-[48px] flex flex-col items-center justify-center gap-1 py-1 px-2.5 rounded-xl transition-all active:scale-[0.95] cursor-pointer ${
-                isActive ? `${item.text} font-bold` : 'text-slate-500 dark:text-slate-400'
-              }`}
-            >
-              <span
-                className={`p-1.5 rounded-lg transition-all ${
-                  isActive ? `bg-gradient-to-br ${item.gradient} text-white shadow-md` : ''
-                }`}
-              >
-                <Icon className="w-4 h-4" />
-              </span>
-              <span className="text-[10px] tracking-tight">{item.label}</span>
-            </button>
-          );
-        })}
-      </nav>
-    </div>
+        return (
+          <button
+            key={item.id}
+            onClick={() => setActiveTab(item.id)}
+            className={`min-h-[44px] min-w-[48px] flex flex-col items-center justify-center gap-1 py-1 px-2.5 rounded-lg transition-colors duration-150 active:scale-[0.99] cursor-pointer ${
+              isActive
+                ? 'text-[#059669] dark:text-[#10B981] font-medium'
+                : 'text-[#5C5C66] dark:text-[#9A9AA5] hover:text-[#111113] dark:hover:text-[#F5F5F7]'
+            }`}
+          >
+            <Icon className="w-4 h-4" strokeWidth={1.5} />
+            <span className="text-[10px] tracking-tight">{item.label}</span>
+          </button>
+        );
+      })}
+    </nav>
   );
 };
