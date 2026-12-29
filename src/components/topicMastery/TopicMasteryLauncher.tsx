@@ -185,9 +185,19 @@ export const TopicMasteryLauncher: React.FC<TopicMasteryLauncherProps> = ({
 
       {/* Subject Pills + Mode Toggle + History */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
           {SUBJECTS.map(sub => {
             const isSelected = selectedSubject === sub;
+            const clayColor =
+              sub === 'Biology'
+                ? '#22C997'
+                : sub === 'Chemistry'
+                ? '#FFB703'
+                : sub === 'Physics'
+                ? '#FF5A6E'
+                : sub === 'English'
+                ? '#FFF8E7'
+                : '#BCA7FF';
             return (
               <button
                 key={sub}
@@ -196,10 +206,11 @@ export const TopicMasteryLauncher: React.FC<TopicMasteryLauncherProps> = ({
                   setSelectedChapter('');
                   setSelectedTopicId('');
                 }}
-                className={`px-3.5 py-2 rounded-lg text-xs font-medium transition-colors shrink-0 cursor-pointer ${
+                style={isSelected ? { backgroundColor: clayColor } : undefined}
+                className={`px-4 py-2 rounded-full text-xs font-bold transition-all active:scale-[0.98] shrink-0 cursor-pointer ${
                   isSelected
-                    ? 'studio-btn-primary shadow-sm'
-                    : 'bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200/70 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-slate-700'
+                    ? 'text-[#141416] border border-black/10 shadow-md -translate-y-0.5'
+                    : 'studio-btn-secondary text-[#5A5854] dark:text-[#9A968E]'
                 }`}
               >
                 {sub}

@@ -670,15 +670,15 @@ export const FinalTestStage: React.FC<FinalTestStageProps> = ({
                 <button
                   key={optIdx}
                   onClick={() => handleSelectOption(optIdx)}
-                  className={`w-full p-4 rounded-2xl border text-left text-xs sm:text-sm font-medium transition-all flex items-center justify-between gap-3 ${
+                  className={`mcq-option-btn w-full p-4 rounded-2xl border text-left text-xs sm:text-sm font-semibold transition-all flex items-center justify-between gap-3 cursor-pointer ${
                     isSelected
-                      ? 'bg-indigo-600/30 border-indigo-500 text-white ring-2 ring-indigo-500/40 shadow-lg'
-                      : 'bg-slate-800/80 hover:bg-slate-800 border-slate-700 text-slate-200'
+                      ? 'bg-[#FFB703]/20 border-[#FFB703] text-[#141416] dark:text-[#F5F2EB]'
+                      : 'studio-card hover:border-black/20 dark:hover:border-white/20 text-[#141416] dark:text-[#F5F2EB]'
                   }`}
                 >
                   <div className="flex items-center gap-3">
-                    <span className={`w-6 h-6 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 ${
-                      isSelected ? 'bg-indigo-500 text-white' : 'bg-slate-900 text-slate-400 border border-slate-700'
+                    <span className={`w-8 h-8 rounded-full flex items-center justify-center font-extrabold text-xs shrink-0 ${
+                      isSelected ? 'omr-bubble-jade' : 'omr-bubble'
                     }`}>
                       {String.fromCharCode(65 + optIdx)}
                     </span>

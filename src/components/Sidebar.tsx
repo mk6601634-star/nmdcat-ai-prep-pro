@@ -109,27 +109,27 @@ export const Sidebar: React.FC<SidebarProps> = ({
         />
       )}
 
-      {/* Architectural Docked Studio Sidebar */}
+      {/* Matte Neutral Studio Sidebar Frame */}
       <aside
         id="app-sidebar"
-        className={`fixed top-0 left-0 bottom-0 z-50 bg-[#EFEFEC] dark:bg-[#111114] border-r border-black/[0.07] dark:border-white/[0.08] flex flex-col transition-all duration-150 ease-out ${
+        className={`fixed top-0 left-0 bottom-0 z-50 bg-[#EFECE3] dark:bg-[#16161A] border-r border-black/[0.08] dark:border-white/[0.08] flex flex-col transition-all duration-150 ease-out ${
           isCollapsed ? 'w-[68px]' : 'w-60'
         } ${
           isMobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
         {/* Brand Header */}
-        <div className="h-14 px-4 border-b border-black/[0.07] dark:border-white/[0.08] flex items-center justify-between shrink-0">
+        <div className="h-14 px-4 border-b border-black/[0.08] dark:border-white/[0.08] flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2.5 overflow-hidden">
-            <div className="w-7 h-7 rounded-lg bg-[#059669] dark:bg-[#10B981] text-white dark:text-[#052E16] flex items-center justify-center shrink-0 font-semibold text-xs tracking-tight">
+            <div className="w-8 h-8 rounded-full bg-[#FFB703] text-[#141416] border border-black/10 flex items-center justify-center shrink-0 font-display font-extrabold text-sm shadow-xs">
               M
             </div>
             {!isCollapsed && (
               <div className="flex flex-col truncate leading-tight">
-                <span className="text-[13px] font-semibold tracking-[-0.02em] text-[#111113] dark:text-[#F5F5F7] truncate">
+                <span className="font-display text-sm font-extrabold tracking-tight text-[#141416] dark:text-[#F5F2EB] truncate">
                   NMDCAT Pro
                 </span>
-                <span className="text-[11px] font-normal text-[#8A8A96] dark:text-[#64646F]">
+                <span className="text-[11px] font-medium text-[#5A5854] dark:text-[#9A968E]">
                   Mehran&apos;s Studio
                 </span>
               </div>
@@ -166,23 +166,23 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 id={`nav-item-${item.id}`}
                 onClick={() => handleItemClick(item.id)}
                 title={isCollapsed ? item.label : undefined}
-                className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] transition-colors duration-150 active:scale-[0.99] cursor-pointer ${
+                className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-full text-[13px] transition-all duration-150 active:scale-[0.985] cursor-pointer ${
                   isActive
-                    ? 'bg-black/[0.06] dark:bg-white/[0.08] text-[#111113] dark:text-[#F5F5F7] font-medium'
-                    : 'text-[#5C5C66] dark:text-[#9A9AA5] hover:text-[#111113] dark:hover:text-[#F5F5F7] hover:bg-black/[0.03] dark:hover:bg-white/[0.04] font-normal'
+                    ? 'bg-[#141416] dark:bg-[#F5F2EB] text-[#F6F3EC] dark:text-[#141416] font-semibold shadow-xs'
+                    : 'text-[#5A5854] dark:text-[#9A968E] hover:text-[#141416] dark:hover:text-[#F5F2EB] hover:bg-black/[0.04] dark:hover:bg-white/[0.05] font-medium'
                 } ${isCollapsed ? 'justify-center px-0' : ''}`}
               >
                 <Icon
                   className={`w-4 h-4 shrink-0 ${
-                    isActive ? 'text-[#059669] dark:text-[#10B981]' : 'text-[#8A8A96] dark:text-[#64646F]'
+                    isActive ? 'text-[#FFB703] dark:text-[#141416]' : 'text-[#5A5854] dark:text-[#9A968E]'
                   }`}
-                  strokeWidth={1.5}
+                  strokeWidth={1.75}
                 />
                 {!isCollapsed && (
                   <div className="flex-1 flex items-center justify-between truncate">
                     <span className="truncate">{item.label}</span>
                     {mistakeCount > 0 && (
-                      <span className="text-[11px] font-medium tabular-nums px-1.5 py-0.5 rounded bg-rose-500/10 text-rose-600 dark:text-rose-400">
+                      <span className="text-[11px] font-bold tabular-nums px-2 py-0.5 rounded-full bg-[#FF5A6E] text-[#141416]">
                         {mistakeCount}
                       </span>
                     )}
@@ -230,7 +230,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               ) : (
                 <Moon className="w-3.5 h-3.5 text-[#5C5C66] shrink-0" strokeWidth={1.5} />
               )}
-              {!isCollapsed && <span className="truncate">{isDarkMode ? 'Gallery Paper' : 'Obsidian Dark'}</span>}
+              {!isCollapsed && <span className="truncate">{isDarkMode ? 'Warm Cream' : 'Matte Carbon'}</span>}
             </button>
           )}
         </div>

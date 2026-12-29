@@ -36,7 +36,7 @@ export const BottomMobileNav: React.FC<BottomMobileNavProps> = ({
   ];
 
   return (
-    <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-40 min-h-16 pb-[env(safe-area-inset-bottom)] bg-[#EFEFEC] dark:bg-[#111114] border-t border-black/[0.07] dark:border-white/[0.08] px-2 pt-1 flex items-center justify-around">
+    <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-40 min-h-16 pb-[env(safe-area-inset-bottom)] bg-[#EFECE3] dark:bg-[#16161A] border-t border-black/[0.08] dark:border-white/[0.08] px-2 pt-1 flex items-center justify-around">
       {navItems.map(item => {
         const Icon = item.icon;
         const isActive = isTabActive(item.id);
@@ -45,13 +45,13 @@ export const BottomMobileNav: React.FC<BottomMobileNavProps> = ({
           <button
             key={item.id}
             onClick={() => setActiveTab(item.id)}
-            className={`min-h-[44px] min-w-[48px] flex flex-col items-center justify-center gap-1 py-1 px-2.5 rounded-lg transition-colors duration-150 active:scale-[0.99] cursor-pointer ${
+            className={`min-h-[44px] min-w-[48px] flex flex-col items-center justify-center gap-1 py-1 px-3 rounded-full transition-all duration-150 active:scale-[0.96] cursor-pointer ${
               isActive
-                ? 'text-[#059669] dark:text-[#10B981] font-medium'
-                : 'text-[#5C5C66] dark:text-[#9A9AA5] hover:text-[#111113] dark:hover:text-[#F5F5F7]'
+                ? 'bg-[#141416] dark:bg-[#FFB703] text-[#FFB703] dark:text-[#141416] font-bold'
+                : 'text-[#5A5854] dark:text-[#9A968E] hover:text-[#141416] dark:hover:text-[#F5F2EB]'
             }`}
           >
-            <Icon className="w-4 h-4" strokeWidth={1.5} />
+            <Icon className="w-4 h-4" strokeWidth={1.75} />
             <span className="text-[10px] tracking-tight">{item.label}</span>
           </button>
         );

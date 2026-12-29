@@ -1,13 +1,13 @@
 {
   "name": "Mehran's NMDCAT PRO",
   "short_name": "NMDCAT PRO",
-  "description": "Precision PMDC NMDCAT study studio with Physical Textbook Tracker, AI Tutor, Topic Mastery, and Mistake Book.",
+  "description": "Tactile 3D Clay-OMR PMDC NMDCAT study studio with Physical Textbook Tracker, AI Tutor, Topic Mastery, and Mistake Book.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#0A0A0C",
-  "theme_color": "#059669",
+  "background_color": "#F6F3EC",
+  "theme_color": "#FFB703",
   "icons": [
     {
       "src": "/icon.svg",

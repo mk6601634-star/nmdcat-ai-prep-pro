@@ -100,6 +100,14 @@ export const Dashboard: React.FC<DashboardProps> = ({
   const [textbookBookmarks, setTextbookBookmarks] = useState<TextbookBookmark[]>([]);
   const [weeklyStudyMinutes, setWeeklyStudyMinutes] = useState<number>(0);
   const [showWeeklySnapshot, setShowWeeklySnapshot] = useState<boolean>(true);
+  const [omrBubbles, setOmrBubbles] = useState<Record<number, number>>({
+    0: 1,
+    1: 2,
+    2: 0,
+    3: 3,
+    4: 1,
+    5: 2
+  });
   const [recallDeck, setRecallDeck] = useState<QuickRecallItem[]>([]);
   const [recallIndex, setRecallIndex] = useState(0);
   const [recallRevealed, setRecallRevealed] = useState(false);
@@ -347,86 +355,234 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Top Header Row: Architectural Greeting + Single Countdown Pill */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-1">
-        <div>
-          <p className="studio-eyebrow mb-1">Overview</p>
-          <h2 className="text-2xl sm:text-[28px] font-semibold tracking-[-0.025em] text-[#111113] dark:text-[#F5F5F7]">
-            Welcome back, {firstName}
-          </h2>
-          <p className="text-xs sm:text-sm font-normal text-[#5C5C66] dark:text-[#9A9AA5] mt-1 tabular-nums">
-            Target {targetScore}/{NMDCAT_CONFIG.TOTAL_MCQS} &middot; {accuracyResult.hasData ? `${accuracyResult.formattedAccuracy} overall accuracy` : 'Ready for your first study block'}
-          </p>
-        </div>
-
-        <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg studio-card text-xs self-start sm:self-auto tabular-nums">
-          <Clock className="w-3.5 h-3.5 text-[#059669] dark:text-[#10B981]" strokeWidth={1.5} />
-          <span className="font-semibold text-[#111113] dark:text-[#F5F5F7]">{daysRemaining} days</span>
-          <span className="text-[#5C5C66] dark:text-[#9A9AA5]">until NMDCAT</span>
-          <button
-            onClick={() => setIsEditingQuickProfile(true)}
-            className="ml-1 p-1 rounded text-[#8A8A96] dark:text-[#64646F] hover:text-[#111113] dark:hover:text-[#F5F5F7] hover:bg-black/[0.04] dark:hover:bg-white/[0.05] transition-colors duration-150 cursor-pointer"
-            title="Edit name or exam date"
-          >
-            <Edit3 className="w-3.5 h-3.5" strokeWidth={1.5} />
-          </button>
-        </div>
-      </div>
-
-      {/* Above-the-Fold Row 1: Main Hero Card (Left 2/3) + Compact Focus Timer Card (Right 1/3) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-        <div className="lg:col-span-8 studio-card p-5 flex flex-col justify-between gap-5">
-          <div className="space-y-2">
-            <div className="flex items-center gap-1.5">
-              <Play className="w-3 h-3 text-[#059669] dark:text-[#10B981]" strokeWidth={1.75} />
-              <span className="studio-eyebrow">Continue Learning</span>
-            </div>
-            <h3 className="text-lg sm:text-xl font-semibold tracking-[-0.025em] text-[#111113] dark:text-[#F5F5F7] leading-snug">
-              {lastAttempt
-                ? `Resume after "${lastAttempt.title || lastAttempt.subject}"`
-                : 'Pick a PMDC topic and start your Mastery Flow'}
-            </h3>
-            <p className="text-sm font-normal text-[#5C5C66] dark:text-[#9A9AA5] max-w-xl leading-relaxed tabular-nums">
-              {lastAttempt
-                ? `Last score: ${lastAttempt.score}/${lastAttempt.totalQuestions} (${Math.round((lastAttempt.score / Math.max(1, lastAttempt.totalQuestions)) * 100)}%). Jump back into Topic Mastery or drill a fresh set of MCQs.`
-                : 'Review high-yield notes, equations, mind maps, and practice MCQs in one focused workspace.'}
-            </p>
+      {/* Interactive Tactile Editorial Hero + Tilted 3D OMR Bubble-Sheet Card */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pt-1">
+        {/* Left: Bold Editorial Headline + Live Stats + Marigold Tactile CTA */}
+        <div className="lg:col-span-7 space-y-5">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full studio-card text-xs font-semibold tabular-nums">
+              <Clock className="w-3.5 h-3.5 text-[#FF5A6E]" strokeWidth={2} />
+              <span className="text-[#141416] dark:text-[#F5F2EB]">{daysRemaining} days</span>
+              <span className="text-[#5A5854] dark:text-[#9A968E]">until NMDCAT</span>
+              <button
+                onClick={() => setIsEditingQuickProfile(true)}
+                className="ml-0.5 p-0.5 rounded-full text-[#5A5854] dark:text-[#9A968E] hover:text-[#141416] dark:hover:text-[#F5F2EB] cursor-pointer"
+                title="Edit name or exam date"
+              >
+                <Edit3 className="w-3 h-3" strokeWidth={1.75} />
+              </button>
+            </span>
+            <span className="text-xs font-semibold text-[#5A5854] dark:text-[#9A968E] tabular-nums">
+              Target {targetScore}/{NMDCAT_CONFIG.TOTAL_MCQS} &middot; {accuracyResult.hasData ? `${accuracyResult.formattedAccuracy} accuracy` : 'Fresh start'}
+            </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="space-y-2">
+            <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] text-[#141416] dark:text-[#F5F2EB] leading-[1.06]">
+              Welcome back, {firstName}.
+            </h2>
+            <p className="text-base sm:text-lg font-medium text-[#5A5854] dark:text-[#9A968E]">
+              White coat starts with one bubble.
+            </p>
+            {lastAttempt && (
+              <p className="text-xs sm:text-sm text-[#5A5854] dark:text-[#9A968E] tabular-nums pt-0.5">
+                Last session: <strong className="text-[#141416] dark:text-[#F5F2EB]">{lastAttempt.title || lastAttempt.subject}</strong> &middot; {lastAttempt.score}/{lastAttempt.totalQuestions} ({Math.round((lastAttempt.score / Math.max(1, lastAttempt.totalQuestions)) * 100)}%)
+              </p>
+            )}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 pt-1">
             <button
               onClick={() => setActiveTab('topic_mastery')}
-              className="px-4 py-2 rounded-lg studio-btn-primary text-xs sm:text-sm font-medium inline-flex items-center gap-2 cursor-pointer"
+              className="px-6 py-3 rounded-full clay-pill-marigold text-sm inline-flex items-center gap-2 cursor-pointer"
             >
               <span>Continue Last Session</span>
-              <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
+              <ArrowRight className="w-4 h-4" strokeWidth={2.25} />
             </button>
             <button
               onClick={() => setActiveTab('simple_ai_quiz')}
-              className="px-4 py-2 rounded-lg studio-btn-secondary text-xs sm:text-sm font-medium cursor-pointer"
+              className="px-5 py-3 rounded-full studio-btn-secondary text-sm font-semibold cursor-pointer"
             >
               Quick Quiz
             </button>
           </div>
         </div>
 
-        <div className="lg:col-span-4">
-          <PomodoroTimerBar firebaseUser={firebaseUser} variant="card" />
+        {/* Right: Interactive 3D OMR Bubble-Sheet Card (Slightly Tilted) */}
+        <div className="lg:col-span-5 flex justify-center lg:justify-end">
+          <div className="w-full max-w-sm omr-card p-5 sm:p-6 rotate-[2deg] hover:rotate-0 transition-transform duration-300 space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-black/[0.08] dark:border-white/[0.08]">
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#5A5854] dark:text-[#9A968E]">
+                  PMDC OMR Response Sheet
+                </p>
+                <p className="font-display text-sm font-bold text-[#141416] dark:text-[#F5F2EB]">
+                  Tap any bubble to shade
+                </p>
+              </div>
+              <span className="px-2.5 py-1 rounded-full bg-[#22C997] text-[#141416] text-[11px] font-extrabold tabular-nums">
+                {Object.keys(omrBubbles).length}/6
+              </span>
+            </div>
+
+            <div className="space-y-2.5">
+              {[0, 1, 2, 3, 4, 5].map((rowIdx) => {
+                const selectedOpt = omrBubbles[rowIdx];
+                const isCoralRow = rowIdx === 1 || rowIdx === 4;
+                return (
+                  <div key={rowIdx} className="flex items-center justify-between gap-2">
+                    <span className="w-6 text-xs font-bold tabular-nums text-[#5A5854] dark:text-[#9A968E]">
+                      0{rowIdx + 1}
+                    </span>
+                    <div className="flex items-center gap-2.5 flex-1 justify-end">
+                      {['A', 'B', 'C', 'D'].map((letter, optIdx) => {
+                        const isFilled = selectedOpt === optIdx;
+                        return (
+                          <button
+                            key={letter}
+                            type="button"
+                            onClick={() =>
+                              setOmrBubbles((prev) => ({ ...prev, [rowIdx]: optIdx }))
+                            }
+                            className={`w-9 h-9 omr-bubble text-xs font-extrabold flex items-center justify-center cursor-pointer ${
+                              isFilled
+                                ? isCoralRow
+                                  ? 'omr-bubble-coral'
+                                  : 'omr-bubble-jade'
+                                : ''
+                            }`}
+                            aria-label={`Question ${rowIdx + 1} Option ${letter}`}
+                          >
+                            {letter}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* Above-the-Fold Row 2: Clean 2-Column Bento (Left: Quick Actions, Right: 2x2 Weekly Snapshot) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-        {/* Left: Quick Actions */}
-        <div className="lg:col-span-6 studio-card p-5 flex flex-col justify-between gap-4">
+      {/* Iconic 5-Subject "Pick Your Battle" 3D Clay Bento Grid */}
+      <div className="space-y-3 pt-2">
+        <div className="flex items-center justify-between">
+          <div>
+            <p className="studio-eyebrow">Pick Your Battle</p>
+            <h3 className="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-[#141416] dark:text-[#F5F2EB]">
+              5 NMDCAT Subjects
+            </h3>
+          </div>
+          <button
+            onClick={() => setActiveTab('topic_mastery')}
+            className="text-xs font-bold text-[#141416] dark:text-[#F5F2EB] hover:underline cursor-pointer"
+          >
+            Browse full syllabus &rarr;
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          {([
+            {
+              name: 'Biology' as SubjectType,
+              subtitle: 'Cells, genetics, human physiology',
+              bg: '#22C997',
+              span: 'md:col-span-2 lg:col-span-2',
+              weight: '45% Weight'
+            },
+            {
+              name: 'Chemistry' as SubjectType,
+              subtitle: 'Organic, physical, inorganic',
+              bg: '#FFB703',
+              span: 'lg:col-span-1',
+              weight: '25% Weight'
+            },
+            {
+              name: 'Physics' as SubjectType,
+              subtitle: 'Concepts and numericals',
+              bg: '#FF5A6E',
+              span: 'lg:col-span-1',
+              weight: '20% Weight'
+            },
+            {
+              name: 'English' as SubjectType,
+              subtitle: 'Grammar and vocabulary',
+              bg: '#FFF8E7',
+              span: 'lg:col-span-2',
+              weight: '5% Weight'
+            },
+            {
+              name: 'Logical Reasoning' as SubjectType,
+              subtitle: 'Patterns and logic',
+              bg: '#BCA7FF',
+              span: 'lg:col-span-2',
+              weight: '5% Weight'
+            }
+          ]).map((tile) => {
+            const stat = subjects.find((s) => s.name === tile.name);
+            const pct = stat?.pct || 0;
+            const solved = stat?.solved || 0;
+            return (
+              <button
+                key={tile.name}
+                type="button"
+                onClick={() => setActiveTab('topic_mastery')}
+                style={{ backgroundColor: tile.bg }}
+                className={`${tile.span} clay-block p-5 sm:p-6 text-left flex flex-col justify-between gap-4 min-h-[144px] cursor-pointer text-[#141416]`}
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <span className="inline-block px-2.5 py-0.5 rounded-full bg-black/10 text-[#141416] text-[10px] font-bold uppercase tracking-wider mb-2">
+                      {tile.weight}
+                    </span>
+                    <h4 className="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-[#141416] leading-tight">
+                      {tile.name}
+                    </h4>
+                    <p className="text-xs font-medium text-[#141416]/75 mt-1">
+                      {tile.subtitle}
+                    </p>
+                  </div>
+                  <span className="font-display text-2xl font-extrabold tabular-nums text-[#141416]">
+                    {solved > 0 ? `${pct}%` : 'Start'}
+                  </span>
+                </div>
+
+                <div className="space-y-1.5">
+                  <div className="h-2 w-full rounded-full bg-black/12 overflow-hidden">
+                    <div
+                      className="h-full rounded-full bg-[#141416] transition-all"
+                      style={{ width: `${solved > 0 ? Math.max(8, pct) : 8}%` }}
+                    />
+                  </div>
+                  <div className="flex items-center justify-between text-[11px] font-semibold text-[#141416]/80 tabular-nums">
+                    <span>{solved > 0 ? `${solved} MCQs solved` : '1-click Topic Mastery'}</span>
+                    <span>Launch &rarr;</span>
+                  </div>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Organized Tools Bento Row: Compact Focus Timer + Quick Actions + Weekly Snapshot */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <div className="lg:col-span-4">
+          <PomodoroTimerBar firebaseUser={firebaseUser} variant="card" />
+        </div>
+
+        {/* Middle: Quick Actions */}
+        <div className="lg:col-span-4 studio-card p-5 flex flex-col justify-between gap-4">
           <div>
             <p className="studio-eyebrow">Quick Actions</p>
-            <h3 className="text-sm font-semibold tracking-[-0.02em] text-[#111113] dark:text-[#F5F5F7] mt-0.5">
+            <h3 className="font-display text-base font-bold text-[#141416] dark:text-[#F5F2EB] mt-0.5">
               Daily Study Shortcuts
             </h3>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
             {[
               { label: 'Log Page', icon: BookMarked, onClick: () => setActiveTab('book_tracker') },
               { label: 'Snap Doubt', icon: Camera, onClick: () => dispatchAppAction('open_snap_doubt') },
@@ -440,10 +596,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
                   key={act.label}
                   type="button"
                   onClick={act.onClick}
-                  className="p-3 rounded-lg studio-well hover:border-black/[0.14] dark:hover:border-white/[0.14] hover:bg-[#FFFFFF] dark:hover:bg-[#1C1C22] flex flex-col items-center justify-center text-center gap-2 min-h-[76px] transition-colors duration-150 active:scale-[0.99] cursor-pointer group"
+                  className="p-2.5 rounded-2xl studio-well hover:border-black/20 dark:hover:border-white/20 flex flex-col items-center justify-center text-center gap-1.5 min-h-[68px] transition-transform active:scale-[0.98] cursor-pointer"
                 >
-                  <Icon className="w-4 h-4 text-[#5C5C66] dark:text-[#9A9AA5] group-hover:text-[#059669] dark:group-hover:text-[#10B981] transition-colors duration-150" strokeWidth={1.5} />
-                  <span className="text-[11px] font-medium text-[#111113] dark:text-[#F5F5F7] leading-tight">
+                  <Icon className="w-4 h-4 text-[#141416] dark:text-[#FFB703]" strokeWidth={1.75} />
+                  <span className="text-[11px] font-semibold text-[#141416] dark:text-[#F5F2EB] leading-tight">
                     {act.label}
                   </span>
                 </button>
@@ -453,37 +609,37 @@ export const Dashboard: React.FC<DashboardProps> = ({
         </div>
 
         {/* Right: Weekly Snapshot 2x2 Stat Grid */}
-        <div className="lg:col-span-6 studio-card p-5 flex flex-col justify-between gap-4">
+        <div className="lg:col-span-4 studio-card p-5 flex flex-col justify-between gap-4">
           <div className="flex items-center justify-between gap-2">
             <div>
               <p className="studio-eyebrow">Weekly Snapshot</p>
-              <h3 className="text-sm font-semibold tracking-[-0.02em] text-[#111113] dark:text-[#F5F5F7] mt-0.5">
+              <h3 className="font-display text-base font-bold text-[#141416] dark:text-[#F5F2EB] mt-0.5">
                 Last 7 Days
               </h3>
             </div>
-            <CalendarDays className="w-4 h-4 text-[#8A8A96] dark:text-[#64646F]" strokeWidth={1.5} />
+            <CalendarDays className="w-4 h-4 text-[#5A5854] dark:text-[#9A968E]" strokeWidth={1.75} />
           </div>
 
           <div className="grid grid-cols-2 gap-2.5">
-            <div className="p-3 rounded-lg studio-well">
-              <p className="text-[11px] font-medium text-[#8A8A96] dark:text-[#64646F]">Pages Read</p>
-              <p className="text-lg font-semibold tracking-[-0.02em] text-[#111113] dark:text-[#F5F5F7] mt-0.5 tabular-nums">{weeklyPagesRead}</p>
+            <div className="p-3 rounded-2xl studio-well">
+              <p className="text-[11px] font-medium text-[#5A5854] dark:text-[#9A968E]">Pages Read</p>
+              <p className="font-display text-lg font-extrabold text-[#141416] dark:text-[#F5F2EB] mt-0.5 tabular-nums">{weeklyPagesRead}</p>
             </div>
-            <div className="p-3 rounded-lg studio-well">
-              <p className="text-[11px] font-medium text-[#8A8A96] dark:text-[#64646F]">Study Time</p>
-              <p className="text-lg font-semibold tracking-[-0.02em] text-[#111113] dark:text-[#F5F5F7] mt-0.5 tabular-nums">
+            <div className="p-3 rounded-2xl studio-well">
+              <p className="text-[11px] font-medium text-[#5A5854] dark:text-[#9A968E]">Study Time</p>
+              <p className="font-display text-lg font-extrabold text-[#141416] dark:text-[#F5F2EB] mt-0.5 tabular-nums">
                 {totalWeeklyMinutes >= 60
                   ? `${Math.floor(totalWeeklyMinutes / 60)}h ${totalWeeklyMinutes % 60}m`
                   : `${totalWeeklyMinutes}m`}
               </p>
             </div>
-            <div className="p-3 rounded-lg studio-well">
-              <p className="text-[11px] font-medium text-[#8A8A96] dark:text-[#64646F]">MCQs Solved</p>
-              <p className="text-lg font-semibold tracking-[-0.02em] text-[#059669] dark:text-[#10B981] mt-0.5 tabular-nums">{weeklyMcqsSolved}</p>
+            <div className="p-3 rounded-2xl studio-well">
+              <p className="text-[11px] font-medium text-[#5A5854] dark:text-[#9A968E]">MCQs Solved</p>
+              <p className="font-display text-lg font-extrabold text-[#22C997] mt-0.5 tabular-nums">{weeklyMcqsSolved}</p>
             </div>
-            <div className="p-3 rounded-lg studio-well">
-              <p className="text-[11px] font-medium text-[#8A8A96] dark:text-[#64646F]">Top Weak Topic</p>
-              <p className="text-xs font-medium text-rose-600 dark:text-rose-400 mt-1.5 truncate" title={weeklyTopWeak}>
+            <div className="p-3 rounded-2xl studio-well">
+              <p className="text-[11px] font-medium text-[#5A5854] dark:text-[#9A968E]">Top Weak</p>
+              <p className="text-xs font-bold text-[#FF5A6E] mt-1.5 truncate" title={weeklyTopWeak}>
                 {weeklyTopWeak}
               </p>
             </div>
