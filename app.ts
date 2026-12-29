@@ -3335,11 +3335,16 @@ app.post("/api/prism/synthesize", async (req, res) => {
     const {
       subject,
       topic,
+      excerpt = '',
       textbookContent = '',
       examReferences = '',
       externalSnippets = '',
-      generationMode = 'NORMAL'
-    } = req.body;
+      mode = '',
+      generationMode = 'ADVANCED'
+    } = req.body || {};
+
+    const effectiveExcerpt = (textbookContent || excerpt || '').trim();
+    const effectiveMode = mode || generationMode || 'ADVANCED';
 
     const subjectVal = validateSubjectParam(subject, false);
     if (!subjectVal.valid) {
@@ -3362,12 +3367,12 @@ CORE LAW:
 - If evidence is weak or missing, mark "INSUFFICIENT_EVIDENCE" or "DISPUTED".
 
 INPUT SPECIFICATIONS:
-- Subject: ${validatedSubject}
+- Subject: ${validatedSubject} (STRICT SUBJECT LOCK — EVERY claim, MCQ, flashcard, formula, reaction, and mind-map node MUST strictly belong to ${validatedSubject}: "${topic}". NEVER output unrelated subjects or generic Biology examples.)
 - Topic: ${topic}
-- Prescribed Textbook Content: ${textbookContent ? textbookContent : "Standard PMDC / Provincial FSc Textbook curriculum coverage for " + topic}
-- Official Exam References: ${examReferences ? examReferences : "PMDC NMDCAT Syllabus guidelines & past exam standards for " + topic}
-- External Scientific Context: ${externalSnippets ? externalSnippets : "Standard peer-reviewed biological / chemical / physical literature"}
-- Generation Mode: ${generationMode}
+- Prescribed Textbook Content: ${effectiveExcerpt ? effectiveExcerpt : "Standard PMDC / Provincial FSc " + validatedSubject + " Textbook curriculum coverage for " + topic}
+- Official Exam References: ${examReferences ? examReferences : "PMDC NMDCAT " + validatedSubject + " Syllabus guidelines & past exam standards for " + topic}
+- External Scientific Context: ${externalSnippets ? externalSnippets : "Standard peer-reviewed " + validatedSubject + " literature for " + topic}
+- Generation Mode: ${effectiveMode}
 
 PIPELINE TO EXECUTE:
 1. SOURCE CLASSIFICATION: Classify input sources into Tier 1 (Official Exam), Tier 2 (Textbook), Tier 3 (Scientific Reference), Tier 4 (Secondary).
@@ -3495,9 +3500,27 @@ CRITICAL: Return ONLY valid JSON adhering strictly to this exact JSON schema:
         }
       ]
     },
-    "formulas": [],
-    "reactions": [],
-    "definitions": []
+    "formulas": [
+      {
+        "title": "Formula name (REQUIRED for Physics & Physical Chemistry, e.g. Coulomb's Law)",
+        "formula": "LaTeX or equation string (e.g. F = k q_1 q_2 / r^2)",
+        "units": "SI unit & dimension",
+        "trap": "Common numerical or sign-convention trap"
+      }
+    ],
+    "reactions": [
+      {
+        "name": "Reaction name (REQUIRED for Chemistry when applicable; empty array for Physics/Biology)",
+        "equation": "Balanced chemical equation",
+        "conditions": "Catalyst, temperature, or pressure"
+      }
+    ],
+    "definitions": [
+      {
+        "term": "Key term",
+        "definition": "Exact PMDC textbook definition"
+      }
+    ]
   }
 }
 
@@ -3505,18 +3528,26 @@ Do not include any text outside the JSON object. Do not include markdown formatt
 
     const result = await callWithFallback({
       prompt,
-      temperature: 0.6,
+      temperature: 0.5,
       maxTokens: 8192,
       jsonMode: true,
     });
 
-    const parsed = extractJsonFromText(result.text) || {};
+    const cleanedRawText = (result.text || '')
+      .replace(/^```(?:json)?\s*/i, '')
+      .replace(/\s*```\s*$/i, '')
+      .trim();
 
-    if (!parsed.knowledgeLayer || !parsed.materials) {
-      throw new Error("PRISM output missing required knowledgeLayer or materials structure.");
+    const parsed = extractJsonFromText(cleanedRawText);
+
+    if (!parsed || !parsed.knowledgeLayer || !parsed.materials) {
+      return res.status(502).json({
+        success: false,
+        error: "AI returned invalid or incomplete JSON for PRISM synthesis. Please retry."
+      });
     }
 
-    const rawCorpus = [textbookContent, examReferences, externalSnippets].filter(Boolean).join("\n");
+    const rawCorpus = [effectiveExcerpt, examReferences, externalSnippets].filter(Boolean).join("\n");
     const rawSources = Array.isArray(parsed.knowledgeLayer.sources) ? parsed.knowledgeLayer.sources : [];
     const rawClaims = Array.isArray(parsed.knowledgeLayer.claims) ? parsed.knowledgeLayer.claims : [];
     const validatedClaims = rawClaims.map((c: any) => validateAndEnrichPrismClaim(c, rawSources, rawCorpus));

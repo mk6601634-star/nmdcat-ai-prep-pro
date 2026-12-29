@@ -70,17 +70,22 @@ export const PrismWorkspace: React.FC<PrismWorkspaceProps> = ({
     }
   }, [selectedSubject]);
 
-  const handleSubjectChange = (newSubject: SubjectType) => {
+  const handleSubjectChange = (newSubject: SubjectType, preserveInputs = false) => {
     setSubject(newSubject);
     onSubjectChange?.(newSubject);
+    if (!preserveInputs) {
+      setTextbookContent('');
+      setExamReferences('');
+      setExternalSnippets('');
+      setPrismError(null);
+    }
   };
-  const [topic, setTopic] = useState<string>('Cell Membrane & Fluid Mosaic Model');
-  const [textbookContent, setTextbookContent] = useState<string>(
-    'The cell membrane follows the Fluid Mosaic Model proposed by Singer and Nicolson (1972). It is composed of a phospholipid bilayer with embedded intrinsic and extrinsic proteins. Phospholipids have hydrophilic polar phosphate heads and hydrophobic non-polar fatty acid tails. Carbohydrates form glycoproteins and glycolipids on the outer surface (glycocalyx). Cholesterol regulates membrane fluidity at varying temperatures. In plants and bacteria, active transport is driven by proton gradients.'
-  );
-  const [examReferences, setExamReferences] = useState<string>('PMDC NMDCAT Syllabus Section: Cell Structure and Function (Biomembranes and Transport Mechanisms).');
-  const [externalSnippets, setExternalSnippets] = useState<string>('Biophysical studies show lipid rafts and membrane microdomains with distinct protein segregation.');
+  const [topic, setTopic] = useState<string>('');
+  const [textbookContent, setTextbookContent] = useState<string>('');
+  const [examReferences, setExamReferences] = useState<string>('');
+  const [externalSnippets, setExternalSnippets] = useState<string>('');
   const [generationMode, setGenerationMode] = useState<'SIMPLE' | 'ADVANCED' | 'ULTRA_ADVANCED'>('ADVANCED');
+  const [prismError, setPrismError] = useState<string | null>(null);
 
   // Synthesized outputs
   const [currentSession, setCurrentSession] = useState<PrismSession | null>(null);
@@ -124,11 +129,12 @@ export const PrismWorkspace: React.FC<PrismWorkspaceProps> = ({
 
   // Pre-fill quick preset topics
   const handleSelectPreset = (presetSubject: SubjectType, presetTopic: string, presetText: string, presetExam: string, presetExternal = '') => {
-    handleSubjectChange(presetSubject);
+    handleSubjectChange(presetSubject, true);
     setTopic(presetTopic);
     setTextbookContent(presetText);
     setExamReferences(presetExam);
     setExternalSnippets(presetExternal);
+    setPrismError(null);
   };
 
   // Generate Supplementary Research Queries
@@ -155,7 +161,12 @@ export const PrismWorkspace: React.FC<PrismWorkspaceProps> = ({
 
   // Run PRISM Synthesis
   const handleRunPrismSynthesis = async () => {
-    if (prismAction.isLoading || !topic.trim()) return;
+    const cleanTopic = topic.trim();
+    if (prismAction.isLoading || !cleanTopic) return;
+
+    setPrismError(null);
+    setKnowledgeLayer(null);
+    setMaterials(null);
 
     try {
       const data = await prismAction.runRequest(
@@ -165,62 +176,69 @@ export const PrismWorkspace: React.FC<PrismWorkspaceProps> = ({
             knowledgeLayer: PrismKnowledgeLayer;
             materials: PrismGeneratedMaterials;
             provider: string;
+            error?: string;
           }>('/api/prism/synthesize', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               subject,
-              topic,
-              textbookContent,
-              examReferences,
-              externalSnippets,
+              topic: cleanTopic,
+              excerpt: textbookContent.trim(),
+              textbookContent: textbookContent.trim(),
+              examReferences: examReferences.trim(),
+              externalSnippets: externalSnippets.trim(),
+              mode: generationMode,
               generationMode
             })
           }, { signal }),
         {
-          pending: `Auditing sources & synthesizing verified knowledge for "${topic}"...`,
-          success: 'PRISM Knowledge Synthesis complete! Sources audited and verified.',
+          pending: `Synthesizing verified ${subject} knowledge for "${cleanTopic}"...`,
+          success: `PRISM Synthesis complete for ${subject}: ${cleanTopic}.`,
           cancelled: 'PRISM synthesis cancelled.',
           failure: 'PRISM synthesis failed. Please retry.'
         }
       );
 
-      if (data && data.knowledgeLayer && data.materials) {
-        setKnowledgeLayer(data.knowledgeLayer);
-        setMaterials(data.materials);
-        setAiProvider(data.provider);
-
-        const newSession: PrismSession = {
-          id: `prism_sess_${Date.now()}`,
-          userId: firebaseUser ? firebaseUser.uid : 'local_student',
-          subject,
-          topic,
-          textbookInput: textbookContent,
-          examReferenceInput: examReferences,
-          externalSnippetsInput: externalSnippets,
-          knowledgeLayer: data.knowledgeLayer,
-          materials: data.materials,
-          createdAt: new Date().toISOString(),
-          updatedAt: new Date().toISOString(),
-          provider: data.provider
-        };
-
-        setCurrentSession(newSession);
-        setSavedSessions(prev => [newSession, ...prev]);
-
-        if (firebaseUser) {
-          try {
-            await saveUserPrismSession(firebaseUser.uid, newSession);
-          } catch (e) {
-            console.warn('Failed to background save PRISM session to Firestore', e);
-          }
-        }
-
-        // Switch to Evidence View automatically
-        setActiveStage('evidence');
+      if (!data || !data.knowledgeLayer || !data.materials) {
+        throw new Error(data?.error || 'AI returned an incomplete PRISM synthesis response. Please retry.');
       }
+
+      setKnowledgeLayer(data.knowledgeLayer);
+      setMaterials(data.materials);
+      setAiProvider(data.provider);
+
+      const newSession: PrismSession = {
+        id: `prism_sess_${Date.now()}`,
+        userId: firebaseUser ? firebaseUser.uid : 'local_student',
+        subject,
+        topic: cleanTopic,
+        textbookInput: textbookContent.trim(),
+        examReferenceInput: examReferences.trim(),
+        externalSnippetsInput: externalSnippets.trim(),
+        knowledgeLayer: data.knowledgeLayer,
+        materials: data.materials,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+        provider: data.provider
+      };
+
+      setCurrentSession(newSession);
+      setSavedSessions(prev => [newSession, ...prev]);
+
+      if (firebaseUser) {
+        try {
+          await saveUserPrismSession(firebaseUser.uid, newSession);
+        } catch (e) {
+          console.warn('Failed to background save PRISM session to Firestore', e);
+        }
+      }
+
+      // Switch to Evidence View automatically
+      setActiveStage('evidence');
     } catch (err) {
       if (isAiRequestCancelled(err)) return;
+      const friendly = getAiFriendlyMessage(err) || 'PRISM synthesis failed or timed out. Please retry.';
+      setPrismError(friendly);
       if (import.meta.env.DEV) console.error('PRISM synthesis failed:', err);
     }
   };
@@ -317,6 +335,27 @@ export const PrismWorkspace: React.FC<PrismWorkspaceProps> = ({
         errorMessage={prismAction.errorMessage}
         isLoading={prismAction.isLoading}
       />
+
+      {/* Real Error Banner with Retry (Zero Fake Fallback Data) */}
+      {prismError && !prismAction.isLoading && (
+        <div className="p-4 rounded-2xl bg-[#FF5A6E]/15 border-2 border-[#FF5A6E] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-start gap-2.5 text-xs sm:text-sm text-[#141416] dark:text-[#F5F2EB]">
+            <AlertTriangle className="w-5 h-5 text-[#FF5A6E] shrink-0 mt-0.5" />
+            <div>
+              <p className="font-bold text-[#FF5A6E]">PRISM Synthesis Error</p>
+              <p className="mt-0.5">{prismError}</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={handleRunPrismSynthesis}
+            className="px-4 py-2 rounded-full clay-coral text-xs font-extrabold inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
+          >
+            <RefreshCw className="w-3.5 h-3.5" />
+            <span>Retry Synthesis</span>
+          </button>
+        </div>
+      )}
 
       {/* STAGE 1: INPUT WORKSPACE */}
       {activeStage === 'input' && (
