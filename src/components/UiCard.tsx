@@ -7,7 +7,7 @@ interface UiCardProps extends React.HTMLAttributes<HTMLDivElement> {
 export const UiCard: React.FC<UiCardProps> = ({ children, className = '', ...rest }) => {
   return (
     <div
-      className={`bg-slate-950/95 border border-slate-800/70 p-6 rounded-[28px] shadow-[0_25px_80px_-45px_rgba(15,23,42,0.9)] backdrop-blur-sm ${className}`}
+      className={`bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-5 rounded-xl shadow-sm ${className}`}
       {...rest}
     >
       {children}

@@ -7,41 +7,46 @@ import {
   SubjectType
 } from '../types';
 import {
-  Flame,
-  Sparkles,
-  Target,
-  CheckCircle2,
   Clock,
   ArrowRight,
-  PlayCircle,
-  Sliders,
-  Layers,
   AlertTriangle,
-  Bot,
-  TrendingUp,
-  Dna,
-  FlaskConical,
-  Zap,
-  Languages,
-  Brain,
-  CheckSquare,
-  Square,
-  Calendar,
-  Award,
+  CheckCircle2,
+  Circle,
   BookOpen,
+  FileQuestion,
+  Bot,
   Edit3,
   X,
   Save,
-  RefreshCw
+  RefreshCw,
+  Play,
+  ChevronLeft,
+  ChevronRight,
+  ChevronDown,
+  ChevronUp,
+  CalendarDays,
+  Zap,
+  Eye
 } from 'lucide-react';
-import UiCard from './UiCard';
+import type { User } from '../lib/firebase';
+import {
+  subscribeToUserTopicMasterySessions,
+  subscribeToUserTextbookBookmarks,
+  getWeeklyStudyMinutes
+} from '../lib/firestoreService';
+import { TopicMasterySession } from '../types/topicMastery';
+import { TextbookBookmark } from '../types';
+import { FORMULA_DATABASE, REACTION_DATABASE } from '../data/nmdcatData';
+import { FormattedMathContent } from './FormattedMathContent';
+import { PhysicalBookTracker } from './PhysicalBookTracker';
+import { PomodoroTimerBar } from './PomodoroTimerBar';
 import { generateAiPlanFromActualData } from '../utils/aiPlanner';
 import NMDCAT_CONFIG from '../constants/nmdcatConfig';
 import {
   calculateOverallAccuracy,
-  calculateReadinessScore,
   calculateSubjectAnalytics
 } from '../utils/analyticsCalculations';
+import { getDueMistakes } from '../utils/srsScheduler';
 
 export interface DashboardProps {
   topics: SyllabusTopic[];
@@ -56,6 +61,16 @@ export interface DashboardProps {
   examDate?: string;
   setExamDate?: (date: string) => void;
   targetScore?: number;
+  firebaseUser?: User | null;
+}
+
+interface QuickRecallItem {
+  id: string;
+  kind: 'Formula' | 'Reaction' | 'Mnemonic';
+  subject: string;
+  prompt: string;
+  answer: string;
+  detail?: string;
 }
 
 export const Dashboard: React.FC<DashboardProps> = ({
@@ -70,128 +85,170 @@ export const Dashboard: React.FC<DashboardProps> = ({
   setUserName,
   examDate = '2026-08-25',
   setExamDate,
-  targetScore = NMDCAT_CONFIG.TOTAL_MCQS
+  targetScore = NMDCAT_CONFIG.TOTAL_MCQS,
+  firebaseUser
 }) => {
   const [isEditingQuickProfile, setIsEditingQuickProfile] = useState(false);
   const [tempName, setTempName] = useState(userName);
   const [tempDate, setTempDate] = useState(examDate);
+  const [masterySessions, setMasterySessions] = useState<TopicMasterySession[]>([]);
+  const [textbookBookmarks, setTextbookBookmarks] = useState<TextbookBookmark[]>([]);
+  const [weeklyStudyMinutes, setWeeklyStudyMinutes] = useState<number>(0);
+  const [showWeeklySnapshot, setShowWeeklySnapshot] = useState<boolean>(true);
+  const [recallDeck, setRecallDeck] = useState<QuickRecallItem[]>([]);
+  const [recallIndex, setRecallIndex] = useState(0);
+  const [recallRevealed, setRecallRevealed] = useState(false);
+  const [touchStartX, setTouchStartX] = useState<number | null>(null);
+
+  // Subscribe to saved Topic Mastery sessions for the 60-Second Daily Recall Card
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem('nmdcat_topic_mastery_sessions');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) setMasterySessions(parsed);
+      }
+    } catch {}
+
+    if (!firebaseUser?.uid) return;
+    const unsub = subscribeToUserTopicMasterySessions(firebaseUser.uid, (sessions) => {
+      if (sessions && sessions.length > 0) {
+        setMasterySessions(sessions);
+      }
+    });
+    return () => unsub();
+  }, [firebaseUser?.uid]);
+
+  // Subscribe to physical textbook bookmarks & 7-day study minutes for Weekly Snapshot
+  useEffect(() => {
+    const unsubBooks = subscribeToUserTextbookBookmarks(firebaseUser?.uid, (items) => {
+      setTextbookBookmarks(items || []);
+    });
+    getWeeklyStudyMinutes(firebaseUser?.uid)
+      .then((mins) => setWeeklyStudyMinutes(mins))
+      .catch(() => {});
+    return () => unsubBooks();
+  }, [firebaseUser?.uid]);
+
+  const buildRecallDeck = (sessions: TopicMasterySession[]): QuickRecallItem[] => {
+    const pool: QuickRecallItem[] = [];
+    // Prioritize weak / needs_review / in_progress sessions first
+    const ordered = [...sessions].sort((a, b) => (a.masteryScore || 0) - (b.masteryScore || 0));
+    ordered.forEach((s) => {
+      const subj = s.subjectName || s.subject || 'General';
+      const sd = s.stageData || {};
+      (sd.formulas || []).forEach((f: any, idx: number) => {
+        if (f?.title && f?.formula) {
+          pool.push({
+            id: `sf_${s.id}_${idx}`,
+            kind: 'Formula',
+            subject: subj,
+            prompt: f.title,
+            answer: `$${f.formula}$`,
+            detail: f.unitsAndDimensions || s.topicName
+          });
+        }
+      });
+      (sd.reactions || []).forEach((r: any, idx: number) => {
+        if (r?.reactionName && r?.chemicalEquation) {
+          pool.push({
+            id: `sr_${s.id}_${idx}`,
+            kind: 'Reaction',
+            subject: subj,
+            prompt: r.reactionName,
+            answer: r.chemicalEquation,
+            detail: r.conditions || s.topicName
+          });
+        }
+      });
+      (sd.mnemonics || []).forEach((m: any, idx: number) => {
+        if (m?.mnemonic || m?.title) {
+          pool.push({
+            id: `sm_${s.id}_${idx}`,
+            kind: 'Mnemonic',
+            subject: subj,
+            prompt: m.title || `${s.topicName} Memory Hook`,
+            answer: m.mnemonic || m.title,
+            detail: m.explanation || ''
+          });
+        }
+      });
+    });
+
+    if (pool.length < 3) {
+      FORMULA_DATABASE.slice(0, 8).forEach((f) => {
+        pool.push({
+          id: `db_f_${f.id}`,
+          kind: 'Formula',
+          subject: f.subject,
+          prompt: f.title,
+          answer: `$${f.formula}$`,
+          detail: f.unitsAndDimensions
+        });
+      });
+      REACTION_DATABASE.slice(0, 6).forEach((r) => {
+        pool.push({
+          id: `db_r_${r.id}`,
+          kind: 'Reaction',
+          subject: 'Chemistry',
+          prompt: r.reactionName,
+          answer: r.chemicalEquation,
+          detail: r.conditions
+        });
+      });
+    }
+
+    const shuffled = [...pool].sort(() => Math.random() - 0.5);
+    return shuffled.slice(0, 3);
+  };
+
+  useEffect(() => {
+    setRecallDeck(buildRecallDeck(masterySessions));
+    setRecallIndex(0);
+    setRecallRevealed(false);
+  }, [masterySessions.length]);
+
+  const handleShuffleRecall = () => {
+    setRecallDeck(buildRecallDeck(masterySessions));
+    setRecallIndex(0);
+    setRecallRevealed(false);
+  };
+
+  const handleNextRecall = () => {
+    if (recallDeck.length === 0) return;
+    setRecallIndex((prev) => (prev + 1) % recallDeck.length);
+    setRecallRevealed(false);
+  };
+
+  const handlePrevRecall = () => {
+    if (recallDeck.length === 0) return;
+    setRecallIndex((prev) => (prev - 1 + recallDeck.length) % recallDeck.length);
+    setRecallRevealed(false);
+  };
+
+  useEffect(() => {
+    setTempName(userName);
+    setTempDate(examDate);
+  }, [userName, examDate]);
+
+  useEffect(() => {
+    if (dailyTargets.length === 0) {
+      const freshPlan = generateAiPlanFromActualData(topics, savedMistakes, examHistory);
+      setDailyTargets(freshPlan);
+    }
+  }, [topics.length, savedMistakes.length]);
 
   const handleSaveQuickProfile = (e: React.FormEvent) => {
     e.preventDefault();
-    if (setUserName) setUserName(tempName.trim() || 'Mehran Khan');
+    if (setUserName) setUserName(tempName.trim() || 'NMDCAT Aspirant');
     if (setExamDate) setExamDate(tempDate);
     setIsEditingQuickProfile(false);
   };
 
-  const firstName = userName.trim().split(/\s+/)[0] || userName;
-  const toggleTarget = (id: string) => {
-    setDailyTargets(prev =>
-      prev.map(t => (t.id === id ? { ...t, completed: !t.completed } : t))
-    );
-  };
-
-  const completedTargetsCount = dailyTargets.filter(t => t.completed).length;
-  const targetPct = dailyTargets.length > 0 ? Math.round((completedTargetsCount / dailyTargets.length) * 100) : 0;
-
-  // Deterministic calculation engine for dashboard metrics
-  const accuracyResult = calculateOverallAccuracy(examHistory);
-  const readinessResult = calculateReadinessScore(examHistory, savedMistakes);
-  const subjectAnalytics = calculateSubjectAnalytics(examHistory);
-
-  const hasUserActivity = accuracyResult.hasData;
-  const overallProgressPct = accuracyResult.accuracyPercentage;
-  const readinessPct = readinessResult.readinessScore;
-
-  // Subject Progress Calculations dynamically from real user exam history
-  const subjects: { name: SubjectType; icon: React.ElementType; color: string; pct: number }[] = (
-    [
-      { name: 'Biology' as SubjectType, icon: Dna, color: 'text-cyan-400' },
-      { name: 'Chemistry' as SubjectType, icon: FlaskConical, color: 'text-teal-400' },
-      { name: 'Physics' as SubjectType, icon: Zap, color: 'text-amber-400' },
-      { name: 'English' as SubjectType, icon: Languages, color: 'text-indigo-400' },
-      { name: 'Logical Reasoning' as SubjectType, icon: Brain, color: 'text-purple-400' }
-    ]
-  ).map(sub => {
-    const stats = subjectAnalytics[sub.name];
-    return { ...sub, pct: stats.accuracy };
-  });
-
-  const primaryActions = [
-    {
-      id: 'topic_quiz',
-      title: 'Topic Quiz',
-      subtitle: 'Targeted topic practice (DB or AI)',
-      icon: CheckSquare,
-      badge: 'Topic',
-      color: 'bg-cyan-500/20 text-cyan-300 hover:bg-cyan-500/30 border border-cyan-500/30',
-      action: () => setActiveTab('practice')
-    },
-    {
-      id: 'ai_material_studio',
-      title: 'AI Textbook & Guide Extractor',
-      subtitle: 'Paste textbook text -> 1-Click Database Approval',
-      icon: Bot,
-      badge: '1-Click DB',
-      color: 'bg-cyan-500/20 text-cyan-300 hover:bg-cyan-500/30 border border-cyan-500/30',
-      action: () => setActiveTab('ai_question_gen')
-    },
-    {
-      id: 'quick_practice_launch',
-      title: 'Practice MCQs & Drills',
-      subtitle: 'Instant subject-wise PMDC question bank',
-      icon: Zap,
-      badge: '2000+ MCQs',
-      color: 'bg-cyan-500/20 text-cyan-300 hover:bg-cyan-500/30 border border-cyan-500/30',
-      action: () => setActiveTab('quick_practice')
-    },
-    {
-      id: 'sequential_practice_launch',
-      title: 'PMDC Syllabus Guide',
-      subtitle: 'Chapter-wise step-by-step preparation',
-      icon: PlayCircle,
-      badge: 'FSc Syllabus',
-      color: 'bg-violet-500/20 text-violet-300 hover:bg-violet-500/30 border border-violet-500/30',
-      action: () => setActiveTab('sequential_practice')
-    },
-    {
-      id: 'mock_exams_launch',
-      title: 'PMDC Mock Exams',
-      subtitle: `Timed full-length exam simulation (${NMDCAT_CONFIG.TOTAL_MCQS} MCQs)`,
-      icon: Award,
-      badge: 'Real Exam',
-      color: 'bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 border border-amber-500/30',
-      action: () => setActiveTab('mock_exams')
-    },
-    {
-      id: 'review_flashcards_launch',
-      title: 'Study Library & Flashcards',
-      subtitle: 'Cloze cards, formulas, and mind maps',
-      icon: Layers,
-      badge: 'Cloze Decks',
-      color: 'bg-purple-500/20 text-purple-300 hover:bg-purple-500/30 border border-purple-500/30',
-      action: () => setActiveTab('notes')
-    },
-    {
-      id: 'mistake_book_launch',
-      title: 'Mistake Book & Vault',
-      subtitle: savedMistakes.length > 0 ? `${savedMistakes.length} mistakes saved for SRS review` : 'Review incorrect question history',
-      icon: AlertTriangle,
-      badge: `${savedMistakes.length} Logged`,
-      color: 'bg-rose-500/20 text-rose-300 hover:bg-rose-500/30 border border-rose-500/30',
-      action: () => setActiveTab('mistake_book')
-    }
-  ];
-
-  const handleSyncPlanFromActualData = () => {
+  const handleRefreshTasks = () => {
     const freshPlan = generateAiPlanFromActualData(topics, savedMistakes, examHistory);
     setDailyTargets(freshPlan);
   };
-
-  useEffect(() => {
-    if (dailyTargets.length === 0) {
-      handleSyncPlanFromActualData();
-    }
-  }, [topics.length, savedMistakes.length]);
 
   const toggleStudyTask = (taskId: string) => {
     setDailyTargets(prev =>
@@ -199,368 +256,599 @@ export const Dashboard: React.FC<DashboardProps> = ({
     );
   };
 
-  const completedStudyPlanCount = dailyTargets.filter(t => t.completed).length;
-  const studyPlanPct = dailyTargets.length > 0 ? Math.round((completedStudyPlanCount / dailyTargets.length) * 100) : 0;
+  const firstName = userName.trim().split(/\s+/)[0] || userName;
+  const accuracyResult = calculateOverallAccuracy(examHistory);
+  const subjectAnalytics = calculateSubjectAnalytics(examHistory);
+  const unresolvedMistakes = savedMistakes.filter(m => !m.isResolved);
+  const dueMistakes = getDueMistakes(savedMistakes);
+  const visibleTasks = dailyTargets.slice(0, 3);
+  const lastAttempt = examHistory[0];
+
+  const subjects: { name: SubjectType; pct: number; solved: number }[] = (
+    ['Biology', 'Chemistry', 'Physics', 'English', 'Logical Reasoning'] as SubjectType[]
+  ).map(name => ({
+    name,
+    pct: subjectAnalytics[name]?.accuracy || 0,
+    solved: subjectAnalytics[name]?.solved || 0
+  }));
+
+  // Derive top weak topics from unresolved mistakes
+  const weakTopicCounts = new Map<string, { subject: string; topic: string; count: number }>();
+  unresolvedMistakes.forEach(m => {
+    const subj = m.question?.subject || 'General';
+    const topic = m.question?.topic || m.question?.chapter || 'General Concept';
+    const key = `${subj}::${topic}`;
+    const prev = weakTopicCounts.get(key);
+    weakTopicCounts.set(key, { subject: subj, topic, count: (prev?.count || 0) + 1 });
+  });
+  const topWeakTopics = Array.from(weakTopicCounts.values())
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 3);
+
+  // Error-type breakdown across unresolved mistakes
+  const errorTagCounts = {
+    'Concept Gap': 0,
+    'Silly Error': 0,
+    'Formula/Unit': 0,
+    'Calc Error': 0
+  };
+  unresolvedMistakes.forEach((m) => {
+    const p = m.errorPattern;
+    if (p === 'Concept Gap' || p === 'Conceptual Gap') errorTagCounts['Concept Gap'] += 1;
+    else if (p === 'Formula/Unit') errorTagCounts['Formula/Unit'] += 1;
+    else if (p === 'Calc Error' || p === 'Calculation Mistake') errorTagCounts['Calc Error'] += 1;
+    else if (p === 'Silly Error' || p === 'Misread Question' || p === 'Time Rush') errorTagCounts['Silly Error'] += 1;
+    else errorTagCounts['Concept Gap'] += 1;
+  });
+  const activeRecallCard = recallDeck[recallIndex] || null;
+
+  // Weekly Study Snapshot (Last 7 Days)
+  const sevenDaysAgoMs = Date.now() - 7 * 24 * 60 * 60 * 1000;
+  const weeklyMcqsSolved = examHistory
+    .filter((a) => new Date(a.date || 0).getTime() >= sevenDaysAgoMs)
+    .reduce((sum, a) => sum + (a.totalQuestions || 0), 0);
+  const weeklySessionMins = masterySessions
+    .filter((s) => new Date(s.updatedAt || 0).getTime() >= sevenDaysAgoMs)
+    .reduce((sum, s) => sum + (s.timeSpentMinutes || 0), 0);
+  const totalWeeklyMinutes = Math.max(weeklyStudyMinutes, weeklySessionMins);
+  const weeklyPagesRead = textbookBookmarks.reduce((sum, b) => sum + (b.currentPage || 0), 0);
+  const weeklyWeakTopicCounts = new Map<string, { label: string; count: number }>();
+  unresolvedMistakes
+    .filter((m) => new Date(m.dateAdded || 0).getTime() >= sevenDaysAgoMs)
+    .forEach((m) => {
+      const label = m.question?.topic || m.question?.chapter || m.question?.subject || 'General';
+      const prev = weeklyWeakTopicCounts.get(label);
+      weeklyWeakTopicCounts.set(label, { label, count: (prev?.count || 0) + 1 });
+    });
+  const weeklyTopWeak =
+    Array.from(weeklyWeakTopicCounts.values()).sort((a, b) => b.count - a.count)[0]?.label ||
+    topWeakTopics[0]?.topic ||
+    'None yet';
+
+  const getMasteryColor = (pct: number, solved: number) => {
+    if (solved === 0) return 'bg-slate-300 dark:bg-slate-600';
+    if (pct >= 80) return 'bg-emerald-500';
+    if (pct >= 55) return 'bg-amber-500';
+    return 'bg-rose-500';
+  };
+
+  const getMasteryTextClass = (pct: number, solved: number) => {
+    if (solved === 0) return 'text-slate-400 dark:text-slate-500';
+    if (pct >= 80) return 'text-emerald-600 dark:text-emerald-400';
+    if (pct >= 55) return 'text-amber-600 dark:text-amber-400';
+    return 'text-rose-600 dark:text-rose-400';
+  };
 
   return (
     <div className="space-y-6">
-      <UiCard className="rounded-[32px] border-cyan-500/20 bg-gradient-to-br from-cyan-950/70 via-slate-900 to-slate-950 p-6 shadow-2xl shadow-cyan-950/30">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
-          <div className="space-y-4 flex-1">
-            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.24em] text-cyan-300">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Learning command center</span>
-            </div>
-            <div className="flex flex-wrap items-center gap-3">
-              <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-100">
-                Good morning, {userName}
-              </h2>
-              <span className="rounded-full border border-cyan-500/30 bg-slate-950/40 px-2.5 py-1 text-[11px] font-semibold text-cyan-300">
-                PMDC Aspirant
-              </span>
-            </div>
-            <p className="max-w-2xl text-sm leading-6 text-slate-300">
-              Your study flow is centered on one simple loop: learn, revise, practice, and review. You have <span className="font-semibold text-cyan-300">{daysRemaining} days</span> left until your target exam date.
-            </p>
-            <div className="flex flex-wrap gap-2">
-              <button
-                onClick={() => {
-                  setTempName(userName);
-                  setTempDate(examDate);
-                  setIsEditingQuickProfile(!isEditingQuickProfile);
-                }}
-                className="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-slate-900/70 px-3 py-2 text-xs font-semibold text-cyan-300 transition-colors hover:border-cyan-500/40"
-              >
-                <Edit3 className="w-3.5 h-3.5" />
-                <span>{isEditingQuickProfile ? 'Cancel edit' : 'Edit profile & date'}</span>
-              </button>
-              <div className="rounded-full border border-slate-700 bg-slate-900/70 px-3 py-2 text-xs font-semibold text-slate-300">
-                Target score: {Math.max(150, Math.min(180, targetScore || NMDCAT_CONFIG.TOTAL_MCQS))} / 180
-              </div>
-            </div>
-
-            {isEditingQuickProfile && (
-              <form onSubmit={handleSaveQuickProfile} className="max-w-xl rounded-2xl border border-cyan-500/20 bg-slate-950/60 p-4 text-xs shadow-inner">
-                <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-                  <span className="flex items-center gap-2 font-bold text-slate-200">
-                    <Edit3 className="w-4 h-4 text-cyan-300" /> Quick profile update
-                  </span>
-                  <button type="button" onClick={() => setIsEditingQuickProfile(false)} className="text-slate-400 hover:text-slate-200">
-                    <X className="w-4 h-4" />
-                  </button>
-                </div>
-                <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                  <div>
-                    <label className="mb-1 block text-slate-400">Full name</label>
-                    <input type="text" value={tempName} onChange={e => setTempName(e.target.value)} placeholder="Enter full name" className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-slate-100 outline-none focus:border-cyan-500" />
-                  </div>
-                  <div>
-                    <label className="mb-1 block text-slate-400">Exam date</label>
-                    <input type="date" value={tempDate} onChange={e => setTempDate(e.target.value)} className="w-full cursor-pointer rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-slate-100 outline-none focus:border-cyan-500" />
-                  </div>
-                </div>
-                <div className="mt-3 flex justify-end gap-2">
-                  <button type="button" onClick={() => setIsEditingQuickProfile(false)} className="rounded-lg bg-slate-800 px-3 py-2 font-semibold text-slate-300">Cancel</button>
-                  <button type="submit" className="inline-flex items-center gap-2 rounded-lg bg-cyan-500 px-4 py-2 font-bold text-slate-950">
-                    <Save className="w-3.5 h-3.5" /> Save
-                  </button>
-                </div>
-              </form>
-            )}
-          </div>
-
-          <div className="flex items-center gap-4 rounded-3xl border border-slate-800/80 bg-slate-950/70 p-4">
-            <div className="relative flex h-16 w-16 items-center justify-center">
-              <svg className="h-16 w-16 -rotate-90">
-                <circle cx="32" cy="32" r="24" stroke="currentColor" strokeWidth="4" className="text-slate-800" fill="transparent" />
-                <circle cx="32" cy="32" r="24" stroke="currentColor" strokeWidth="4" className="text-cyan-400 transition-all duration-1000" fill="transparent" strokeDasharray={150} strokeDashoffset={hasUserActivity ? 150 - (150 * (readinessPct / 100)) : 150} />
-              </svg>
-              <span className="absolute text-sm font-black text-slate-100">{hasUserActivity ? `${readinessPct}%` : '0%'}</span>
-            </div>
-            <div className="space-y-1">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-slate-400">Readiness</p>
-              <p className="text-sm font-bold text-cyan-300">{hasUserActivity ? `Target: ${NMDCAT_CONFIG.TOTAL_MCQS}+ / 180` : 'Not started yet'}</p>
-              <p className="text-xs text-slate-400">{completedTargetsCount}/{dailyTargets.length} daily tasks covered</p>
-            </div>
-          </div>
+      {/* Clean Top Greeting & Exam Countdown */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+            Welcome back, {firstName}
+          </h2>
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+            Target {targetScore}/{NMDCAT_CONFIG.TOTAL_MCQS} &bull; {accuracyResult.hasData ? `${accuracyResult.formattedAccuracy} overall accuracy` : 'Ready for your first study block'}
+          </p>
         </div>
-      </UiCard>
 
-      {/* Primary Action Cards (Quick Access Grid) */}
-      <div className="space-y-3">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
-          What Should I Do Now?
-        </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          {primaryActions.map(act => {
-            const Icon = act.icon;
-            return (
-              <button
-                key={act.id}
-                onClick={act.action}
-                className="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 hover:border-cyan-500/40 hover:bg-slate-900 transition-all text-left flex items-center justify-between group shadow-2xl shadow-cyan-950/10"
-              >
-                <div className="flex items-center gap-3.5 min-w-0">
-                  <div className={`w-11 h-11 rounded-xl ${act.color} flex items-center justify-center shrink-0 shadow-lg`}>
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <div className="truncate">
-                    <h4 className="text-xs sm:text-sm font-bold text-slate-100 group-hover:text-cyan-300 transition-colors truncate">
-                      {act.title}
-                    </h4>
-                    <p className="text-[11px] text-slate-400 truncate">{act.subtitle}</p>
-                  </div>
-                </div>
-                <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-cyan-300 transition-colors shrink-0 ml-2" />
-              </button>
-            );
-          })}
+        <div className="flex items-center gap-2">
+          <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm text-xs">
+            <Clock className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+            <span className="font-semibold text-slate-900 dark:text-slate-100">{daysRemaining} days</span>
+            <span className="text-slate-500 dark:text-slate-400">until NMDCAT</span>
+            <button
+              onClick={() => setIsEditingQuickProfile(true)}
+              className="ml-1 p-1 rounded-md text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer"
+              title="Edit name or exam date"
+            >
+              <Edit3 className="w-3.5 h-3.5" />
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Progress Overview (Subject Breakdown) */}
-      <UiCard className="p-5 rounded-3xl bg-slate-900/95 border border-slate-800 space-y-4">
-        <div className="flex items-center justify-between">
+      {/* Collapsible Built-In Pomodoro Study Timer */}
+      <PomodoroTimerBar firebaseUser={firebaseUser} />
+
+      {/* Weekly Study Snapshot Card (Last 7 Days — Collapsible Sunday Review) */}
+      <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm overflow-hidden">
+        <button
+          type="button"
+          onClick={() => setShowWeeklySnapshot((prev) => !prev)}
+          className="w-full px-4 py-3 flex items-center justify-between gap-2 text-left cursor-pointer hover:bg-slate-50/70 dark:hover:bg-slate-700/30 transition-colors"
+        >
           <div className="flex items-center gap-2">
-            <TrendingUp className="w-4 h-4 text-cyan-400" />
-            <h3 className="text-xs font-bold text-slate-100 uppercase tracking-wider">Your Progress Overview</h3>
+            <CalendarDays className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-200">
+              Weekly Study Snapshot (Last 7 Days)
+            </span>
           </div>
-          <span className="text-xs font-semibold text-cyan-300">
-            Overall Progress {overallProgressPct}%
-          </span>
-        </div>
+          {showWeeklySnapshot ? (
+            <ChevronUp className="w-4 h-4 text-slate-400" />
+          ) : (
+            <ChevronDown className="w-4 h-4 text-slate-400" />
+          )}
+        </button>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-          {subjects.map(sub => {
-            const Icon = sub.icon;
-            return (
-              <div key={sub.name} className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800/80 space-y-2">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <Icon className={`w-4 h-4 ${sub.color}`} />
-                    <span className="text-xs font-bold text-slate-200 truncate">{sub.name}</span>
-                  </div>
-                  <span className={`text-xs font-black ${sub.color}`}>{sub.pct}%</span>
-                </div>
-                <div className="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
-                  <div className="h-full bg-cyan-400 rounded-full" style={{ width: `${sub.pct}%` }} />
-                </div>
+        {showWeeklySnapshot && (
+          <div className="px-4 pb-4 pt-1 grid grid-cols-2 lg:grid-cols-4 gap-3 border-t border-slate-100 dark:border-slate-700/60">
+            <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700/70">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Pages Read</p>
+              <p className="text-base font-bold text-slate-900 dark:text-slate-100 mt-0.5">{weeklyPagesRead}</p>
+            </div>
+            <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700/70">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Study Time</p>
+              <p className="text-base font-bold text-indigo-600 dark:text-indigo-400 mt-0.5">
+                {totalWeeklyMinutes >= 60
+                  ? `${Math.floor(totalWeeklyMinutes / 60)}h ${totalWeeklyMinutes % 60}m`
+                  : `${totalWeeklyMinutes}m`}
+              </p>
+            </div>
+            <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700/70">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">MCQs Solved</p>
+              <p className="text-base font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">{weeklyMcqsSolved}</p>
+            </div>
+            <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700/70">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Top Weak Topic</p>
+              <p className="text-xs font-bold text-rose-600 dark:text-rose-400 mt-1 truncate" title={weeklyTopWeak}>
+                {weeklyTopWeak}
+              </p>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Quick Profile / Date Editor Modal */}
+      {isEditingQuickProfile && (
+        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+          <form
+            onSubmit={handleSaveQuickProfile}
+            className="w-full max-w-md bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-lg p-5 space-y-4"
+          >
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Update Study Goal</h3>
+              <button
+                type="button"
+                onClick={() => setIsEditingQuickProfile(false)}
+                className="p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="space-y-3 text-xs">
+              <div>
+                <label className="block font-medium text-slate-600 dark:text-slate-300 mb-1">Your Name</label>
+                <input
+                  type="text"
+                  value={tempName}
+                  onChange={e => setTempName(e.target.value)}
+                  className="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-indigo-500"
+                />
               </div>
-            );
-          })}
+              <div>
+                <label className="block font-medium text-slate-600 dark:text-slate-300 mb-1">Target Exam Date</label>
+                <input
+                  type="date"
+                  value={tempDate}
+                  onChange={e => setTempDate(e.target.value)}
+                  className="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-indigo-500"
+                />
+              </div>
+            </div>
+            <div className="flex justify-end gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setIsEditingQuickProfile(false)}
+                className="px-3.5 py-2 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <Save className="w-3.5 h-3.5" />
+                Save
+              </button>
+            </div>
+          </form>
         </div>
-      </UiCard>
+      )}
 
-      {/* Two Column Layout: Today's AI Study Plan & Upcoming Items */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Today's AI Study Plan */}
-        <div className="lg:col-span-2 p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
-          <div className="flex flex-wrap items-center justify-between pb-3 border-b border-slate-800 gap-2">
+      {/* 1-Click Continue Last Session Hero Card */}
+      <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div className="space-y-1.5">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+            <Play className="w-3.5 h-3.5 fill-current" />
+            Continue Learning
+          </span>
+          <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
+            {lastAttempt
+              ? `Resume after "${lastAttempt.title || lastAttempt.subject}"`
+              : 'Pick a PMDC topic and start your Mastery Flow'}
+          </h3>
+          <p className="text-sm text-slate-500 dark:text-slate-400 max-w-xl">
+            {lastAttempt
+              ? `Last score: ${lastAttempt.score}/${lastAttempt.totalQuestions} (${Math.round((lastAttempt.score / Math.max(1, lastAttempt.totalQuestions)) * 100)}%). Jump back into Topic Mastery or drill a fresh set of MCQs.`
+              : 'Review high-yield notes, equations, mind maps, and practice MCQs in one focused workspace.'}
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <button
+            onClick={() => setActiveTab('topic_mastery')}
+            className="px-4 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium inline-flex items-center gap-2 transition-colors cursor-pointer"
+          >
+            <span>Continue Last Session</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
+          <button
+            onClick={() => setActiveTab('simple_ai_quiz')}
+            className="px-4 py-2.5 rounded-lg bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-100 text-sm font-medium transition-colors cursor-pointer"
+          >
+            Quick Quiz
+          </button>
+        </div>
+      </div>
+
+      {/* Physical Textbook Page-Number Bookmark & Daily Reading Target */}
+      <PhysicalBookTracker
+        firebaseUser={firebaseUser}
+        daysRemaining={daysRemaining}
+        compact
+        onOpenFullTracker={() => setActiveTab('book_tracker')}
+      />
+
+      {/* Anki-Style Spaced Repetition Queue Card */}
+      <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="space-y-1">
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+              Spaced Repetition (1d &rarr; 3d &rarr; 7d &rarr; 14d)
+            </span>
+            {dueMistakes.length > 0 && (
+              <span className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300">
+                {dueMistakes.length} due
+              </span>
+            )}
+          </div>
+          <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">
+            {dueMistakes.length > 0
+              ? `Due for Review Today: ${dueMistakes.length} ${dueMistakes.length === 1 ? 'mistake' : 'mistakes'}`
+              : 'All caught up on spaced repetition today'}
+          </h3>
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            {dueMistakes.length > 0
+              ? 'Review overdue mistakes now to push them to the next interval.'
+              : 'Every logged mistake is scheduled ahead. Great retention momentum!'}
+          </p>
+        </div>
+
+        <button
+          onClick={() => setActiveTab('mistake_book')}
+          className={`px-4 py-2 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer ${
+            dueMistakes.length > 0
+              ? 'bg-indigo-600 hover:bg-indigo-700 text-white'
+              : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200'
+          }`}
+        >
+          <span>{dueMistakes.length > 0 ? 'Review Due Now' : 'Open Mistake Book'}</span>
+          <ArrowRight className="w-3.5 h-3.5" />
+        </button>
+      </div>
+
+      {/* Quick 60-Second Daily Recall Card (Swipeable / Clickable Active Recall) */}
+      {activeRecallCard && (
+        <div
+          onTouchStart={(e) => setTouchStartX(e.changedTouches[0]?.clientX ?? null)}
+          onTouchEnd={(e) => {
+            if (touchStartX === null) return;
+            const delta = (e.changedTouches[0]?.clientX ?? 0) - touchStartX;
+            setTouchStartX(null);
+            if (Math.abs(delta) > 40) {
+              if (delta < 0) handleNextRecall();
+              else handlePrevRecall();
+            }
+          }}
+          className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm p-4 sm:p-5 space-y-3"
+        >
+          <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-cyan-300" />
-              <h3 className="text-xs font-bold text-slate-100 uppercase tracking-wider">Today&apos;s AI Study Plan</h3>
-              <span className="text-[10px] px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-semibold flex items-center gap-1">
+              <Zap className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-200">
+                60-Second Daily Recall ({recallIndex + 1}/{recallDeck.length})
+              </h3>
+              <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">
+                {activeRecallCard.subject} &bull; {activeRecallCard.kind}
               </span>
             </div>
-            
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={handlePrevRecall}
+                className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer"
+                aria-label="Previous recall card"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={handleNextRecall}
+                className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer"
+                aria-label="Next recall card"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={handleShuffleRecall}
+                className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer"
+                title="Shuffle 3 new recall cards"
+              >
+                <RefreshCw className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setRecallRevealed((prev) => !prev)}
+            className="w-full text-left p-4 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition-colors cursor-pointer space-y-2"
+          >
+            <p className="text-sm font-bold text-slate-900 dark:text-slate-100">
+              {activeRecallCard.prompt}
+            </p>
+            {recallRevealed ? (
+              <div className="pt-2 border-t border-slate-200 dark:border-slate-700 space-y-1">
+                <div className="text-sm font-mono font-semibold text-indigo-700 dark:text-indigo-300">
+                  <FormattedMathContent content={activeRecallCard.answer} />
+                </div>
+                {activeRecallCard.detail && (
+                  <p className="text-xs text-slate-500 dark:text-slate-400">{activeRecallCard.detail}</p>
+                )}
+              </div>
+            ) : (
+              <p className="text-xs text-indigo-600 dark:text-indigo-400 font-medium inline-flex items-center gap-1">
+                <Eye className="w-3.5 h-3.5" />
+                <span>Tap to reveal answer &bull; Swipe for next</span>
+              </p>
+            )}
+          </button>
+        </div>
+      )}
+
+      {/* Main 2-Column Academic Grid: Today's 3 Tasks + Weak Topics Shortcut */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        {/* Daily Tasks (Max 3) */}
+        <div className="lg:col-span-7 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm p-5 space-y-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Today&apos;s Focus</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Keep it manageable — 3 high-impact tasks</p>
+            </div>
             <button
-              onClick={handleSyncPlanFromActualData}
-              className="text-xs text-cyan-300 hover:text-cyan-200 flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/20 font-medium transition-colors"
-              title="Regenerate AI study plan using your real PMDC syllabus progress and saved mistakes"
+              onClick={handleRefreshTasks}
+              className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer"
+              title="Refresh daily plan"
             >
-              <RefreshCw className="w-3.5 h-3.5" />
-              <span>Sync with My Data</span>
+              <RefreshCw className="w-4 h-4" />
             </button>
           </div>
 
-          <div className="space-y-2">
-            {dailyTargets.length === 0 ? (
-              <div className="p-6 text-center text-slate-400 text-xs">
-                No active targets in plan. Click <span className="text-cyan-300 font-semibold cursor-pointer" onClick={handleSyncPlanFromActualData}>Sync with My Data</span> to generate today&apos;s AI targets!
-              </div>
-            ) : (
-              dailyTargets.map(task => (
-                <div
+          {visibleTasks.length === 0 ? (
+            <div className="py-8 text-center space-y-3">
+              <p className="text-sm text-slate-500 dark:text-slate-400">No tasks scheduled for today yet.</p>
+              <button
+                onClick={handleRefreshTasks}
+                className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium cursor-pointer"
+              >
+                Generate 3 Daily Tasks
+              </button>
+            </div>
+          ) : (
+            <div className="space-y-2">
+              {visibleTasks.map(task => (
+                <button
                   key={task.id}
-                  className={`p-3 rounded-xl border flex items-center justify-between gap-3 text-xs transition-all ${
-                    task.completed 
-                      ? 'bg-slate-950/40 border-slate-800/60 opacity-75' 
-                      : 'bg-slate-950/70 border-slate-800 hover:border-cyan-500/30'
+                  onClick={() => toggleStudyTask(task.id)}
+                  className={`w-full text-left p-3.5 rounded-lg border transition-colors flex items-start gap-3 cursor-pointer ${
+                    task.completed
+                      ? 'bg-slate-50 dark:bg-slate-900/50 border-slate-200 dark:border-slate-700/60'
+                      : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-indigo-500/50'
                   }`}
                 >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <button
-                      onClick={() => toggleStudyTask(task.id)}
-                      className="text-cyan-300 shrink-0 hover:scale-110 transition-transform"
-                      aria-label="Toggle task completion"
-                    >
-                      {task.completed ? <CheckCircle2 className="w-4 h-4 text-cyan-300" /> : <Square className="w-4 h-4 text-slate-600 hover:text-cyan-300" />}
-                    </button>
-
-                    <div className="truncate">
-                      <div className="flex items-center gap-2">
-                        <p className={`font-semibold truncate ${task.completed ? 'line-through text-slate-400' : 'text-slate-200'}`}>
-                          {task.title}
-                        </p>
-                        {task.autoCovered && (
-                          <span className="text-[9px] px-1.5 py-0.2 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 font-medium shrink-0 flex items-center gap-1">
-                            <Sparkles className="w-2.5 h-2.5" /> Auto-Covered by AI
-                          </span>
-                        )}
-                      </div>
-                      <div className="flex items-center gap-2 text-[10px] text-slate-400 mt-0.5">
-                        <span className="font-medium text-slate-300">{task.subject}</span>
-                        {task.duration && (
-                          <>
-                            <span>&bull;</span>
-                            <span>{task.duration}</span>
-                          </>
-                        )}
-                        {task.topicName && (
-                          <>
-                            <span>&bull;</span>
-                            <span className="truncate max-w-[140px] text-slate-400">{task.topicName}</span>
-                          </>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-
-                  <span className={`text-[10px] px-2 py-0.5 rounded font-semibold shrink-0 ${
-                    task.priority === 'High' ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30' : 'bg-slate-800 text-slate-400'
-                  }`}>
-                    {task.priority || 'Medium'} Priority
-                  </span>
-                </div>
-              ))
-            )}
-          </div>
-
-          <div className="pt-2 flex items-center justify-between text-xs text-slate-400 border-t border-slate-800">
-            <span>{completedStudyPlanCount} / {dailyTargets.length} Tasks Covered</span>
-            <div className="w-48 h-2 bg-slate-800 rounded-full overflow-hidden">
-              <div className="h-full bg-cyan-400 rounded-full transition-all duration-300" style={{ width: `${studyPlanPct}%` }} />
-            </div>
-          </div>
-        </div>
-
-        {/* Upcoming Section */}
-        <div className="lg:col-span-1">
-          <UiCard className="p-5 rounded-3xl bg-slate-900/95 border border-slate-800 space-y-4">
-            <div className="flex items-center gap-2 pb-3 border-b border-slate-800">
-              <Calendar className="w-4 h-4 text-cyan-300" />
-              <h3 className="text-xs font-bold text-slate-100 uppercase tracking-wider">Upcoming Tasks & SRS</h3>
-            </div>
-
-            <div className="space-y-3">
-              <div
-                onClick={() => setActiveTab('flashcards')}
-                className="p-3 rounded-xl bg-slate-950/60 border border-slate-800 hover:border-cyan-500/40 cursor-pointer transition-colors flex items-center justify-between"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-lg bg-indigo-500/10 text-indigo-400">
-                    <Layers className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h4 className="text-xs font-bold text-slate-200">SRS Reviews</h4>
-                    <p className="text-[10px] text-slate-400">
-                      {savedMistakes.length > 0 ? `${savedMistakes.length} cards queued for spaced repetition` : 'No reviews pending'}
+                  {task.completed ? (
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 mt-0.5 shrink-0" />
+                  ) : (
+                    <Circle className="w-4 h-4 text-slate-300 dark:text-slate-600 mt-0.5 shrink-0" />
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <p className={`text-sm font-medium ${task.completed ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-900 dark:text-slate-100'}`}>
+                      {task.title}
                     </p>
+                    {task.subject && (
+                      <span className="text-xs text-slate-500 dark:text-slate-400">{task.subject}</span>
+                    )}
                   </div>
-                </div>
-                <ArrowRight className="w-4 h-4 text-slate-600" />
-              </div>
-
-              <div
-                onClick={() => setActiveTab('mock_exams')}
-                className="p-3 rounded-xl bg-slate-950/60 border border-slate-800 hover:border-cyan-500/40 cursor-pointer transition-colors flex items-center justify-between"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-lg bg-cyan-500/10 text-cyan-300">
-                    <Award className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h4 className="text-xs font-bold text-slate-200">Mock Exam</h4>
-                    <p className="text-[10px] text-slate-400">
-                      {examHistory.length > 0 ? `${examHistory.length} attempts completed` : `Full PMDC ${NMDCAT_CONFIG.TOTAL_MCQS} MCQ Practice Ready`}
-                    </p>
-                  </div>
-                </div>
-                <ArrowRight className="w-4 h-4 text-slate-600" />
-              </div>
-
-              <div
-                onClick={() => setActiveTab('sequential_practice')}
-                className="p-3 rounded-xl bg-slate-950/60 border border-slate-800 hover:border-cyan-500/40 cursor-pointer transition-colors flex items-center justify-between"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-lg bg-amber-500/10 text-amber-400">
-                    <BookOpen className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h4 className="text-xs font-bold text-slate-200">Sequential Practice</h4>
-                    <p className="text-[10px] text-slate-400">Cell Biology & Organelles Unit</p>
-                  </div>
-                </div>
-                <ArrowRight className="w-4 h-4 text-slate-600" />
-              </div>
-
-              <div
-                onClick={() => setActiveTab('weak_topics')}
-                className="p-3 rounded-xl bg-slate-950/60 border border-slate-800 hover:border-cyan-500/40 cursor-pointer transition-colors flex items-center justify-between"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-lg bg-rose-500/10 text-rose-400">
-                    <Target className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h4 className="text-xs font-bold text-slate-200">Weak Topics</h4>
-                    <p className="text-[10px] text-slate-400">
-                      {savedMistakes.length > 0 ? `${savedMistakes.length} flagged questions to review` : '0 weak topics identified'}
-                    </p>
-                  </div>
-                </div>
-                <ArrowRight className="w-4 h-4 text-slate-600" />
-              </div>
-            </div>
-          </UiCard>
-        </div>
-      </div>
-
-      {/* Recent Activity Widget */}
-      <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
-        <h3 className="text-xs font-bold text-slate-100 uppercase tracking-wider">Recent Activity</h3>
-        <div className="space-y-2">
-          {examHistory.length > 0 ? (
-            examHistory.slice(-3).reverse().map((item, idx) => (
-              <div key={idx} className="p-3 rounded-xl bg-slate-950/60 border border-slate-800 flex items-center justify-between gap-4 text-xs">
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-cyan-500/10 text-cyan-300 flex items-center justify-center font-bold">
-                    #{idx + 1}
-                  </div>
-                  <div>
-                    <p className="font-semibold text-slate-200">{item.examTitle || `${item.subject} Practice Session`}</p>
-                    <p className="text-[10px] text-slate-400">{item.dateCompleted ? new Date(item.dateCompleted).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Recently'}</p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <span className="text-xs font-bold text-cyan-300">{item.score} / {item.totalQuestions} ({item.percentage}%)</span>
-                  <button
-                    onClick={() => setActiveTab('mistake_book')}
-                    className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 text-slate-300 text-xs font-bold transition-colors"
-                  >
-                    Review
-                  </button>
-                </div>
-              </div>
-            ))
-          ) : (
-            <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800 text-center text-xs text-slate-400">
-              No recent exam activity recorded yet. Take a test or start sequential practice to see your activity logged here!
+                </button>
+              ))}
             </div>
           )}
         </div>
+
+        {/* Compact Weak Topics & Mistake Book Shortcut */}
+        <div className="lg:col-span-5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm p-5 flex flex-col justify-between space-y-4">
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <AlertTriangle className="w-4 h-4 text-rose-500" />
+                <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Weak Topics</h3>
+              </div>
+              <span className="text-xs font-medium px-2 py-0.5 rounded-md bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-300">
+                {unresolvedMistakes.length} open
+              </span>
+            </div>
+
+            {unresolvedMistakes.length > 0 && (
+              <div className="flex flex-wrap gap-1.5">
+                {([
+                  { label: 'Concept Gap', count: errorTagCounts['Concept Gap'], cls: 'bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300' },
+                  { label: 'Silly Error', count: errorTagCounts['Silly Error'], cls: 'bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300' },
+                  { label: 'Formula/Unit', count: errorTagCounts['Formula/Unit'], cls: 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' },
+                  { label: 'Calc Error', count: errorTagCounts['Calc Error'], cls: 'bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300' }
+                ] as const).map((pill) => (
+                  <span
+                    key={pill.label}
+                    className={`px-2 py-0.5 rounded-md text-[10px] font-semibold ${pill.cls}`}
+                  >
+                    {pill.label}: {pill.count}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            {topWeakTopics.length === 0 ? (
+              <div className="py-6 text-center space-y-2.5">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  No unresolved mistakes logged yet. Your review queue is clear.
+                </p>
+                <button
+                  onClick={() => setActiveTab('simple_ai_quiz')}
+                  className="px-3.5 py-2 rounded-lg bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 text-xs font-medium cursor-pointer"
+                >
+                  Start a Practice Quiz
+                </button>
+              </div>
+            ) : (
+              <div className="space-y-2">
+                {topWeakTopics.map((item, idx) => (
+                  <div
+                    key={idx}
+                    className="p-3 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700/70 flex items-center justify-between gap-3"
+                  >
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold text-slate-900 dark:text-slate-100 truncate">{item.topic}</p>
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400">{item.subject}</p>
+                    </div>
+                    <span className="text-xs font-semibold text-rose-600 dark:text-rose-400 shrink-0">
+                      {item.count} missed
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <button
+            onClick={() => setActiveTab('review')}
+            className="w-full py-2.5 px-4 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/60 text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+          >
+            <span>Open Mistake Book</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      </div>
+
+      {/* Subject Mastery Strip (Thin Progress Bars + Semantic States) */}
+      <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm p-5 space-y-4">
+        <div className="flex items-center justify-between">
+          <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Subject Mastery</h3>
+          <button
+            onClick={() => setActiveTab('progress')}
+            className="text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+          >
+            View analytics
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          {subjects.map(sub => (
+            <button
+              key={sub.name}
+              onClick={() => setActiveTab('topic_mastery')}
+              className="text-left p-3.5 rounded-lg bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700/70 hover:border-indigo-300 dark:hover:border-indigo-500/50 transition-colors space-y-2 cursor-pointer"
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold text-slate-900 dark:text-slate-100 truncate">{sub.name}</span>
+                <span className={`text-xs font-semibold ${getMasteryTextClass(sub.pct, sub.solved)}`}>
+                  {sub.solved > 0 ? `${sub.pct}%` : '—'}
+                </span>
+              </div>
+              <div className="h-1.5 w-full rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                <div
+                  className={`h-full rounded-full transition-all ${getMasteryColor(sub.pct, sub.solved)}`}
+                  style={{ width: `${sub.solved > 0 ? Math.max(4, sub.pct) : 0}%` }}
+                />
+              </div>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                {sub.solved > 0 ? `${sub.solved} questions solved` : 'Not practiced yet'}
+              </p>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Quiet Quick Jump Strip */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <button
+          onClick={() => setActiveTab('topic_mastery')}
+          className="p-4 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-indigo-500 shadow-sm text-left flex items-center gap-3 transition-colors cursor-pointer"
+        >
+          <div className="w-9 h-9 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+            <BookOpen className="w-4 h-4" />
+          </div>
+          <div className="min-w-0">
+            <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">Study a Topic</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400 truncate">Notes, formulas, mind map &amp; drills</p>
+          </div>
+        </button>
+
+        <button
+          onClick={() => setActiveTab('simple_ai_quiz')}
+          className="p-4 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-indigo-500 shadow-sm text-left flex items-center gap-3 transition-colors cursor-pointer"
+        >
+          <div className="w-9 h-9 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+            <FileQuestion className="w-4 h-4" />
+          </div>
+          <div className="min-w-0">
+            <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">Quiz &amp; MCQ Bank</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400 truncate">AI generator, saved bank &amp; mocks</p>
+          </div>
+        </button>
+
+        <button
+          onClick={() => setActiveTab('ai')}
+          className="p-4 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-indigo-500 shadow-sm text-left flex items-center gap-3 transition-colors cursor-pointer"
+        >
+          <div className="w-9 h-9 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+            <Bot className="w-4 h-4" />
+          </div>
+          <div className="min-w-0">
+            <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">AI Tutor &amp; PRISM</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400 truncate">Doubt resolution &amp; source synthesis</p>
+          </div>
+        </button>
       </div>
     </div>
   );

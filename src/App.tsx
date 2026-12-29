@@ -22,27 +22,21 @@ const TopicMasteryWorkspace = lazy(() => import('./components/topicMastery/Topic
 const UniversalSearchModal = lazy(() => import('./components/UniversalSearchModal').then(m => ({ default: m.UniversalSearchModal })));
 
 const WorkspaceLoadingSkeleton = () => (
-  <div className="w-full space-y-6 animate-pulse py-2">
-    <div className="h-32 bg-slate-900/60 rounded-3xl border border-slate-800/80 p-6 flex items-center justify-between shadow-xl">
-      <div className="space-y-3 w-1/2">
-        <div className="h-4 bg-slate-800 rounded-lg w-1/3" />
-        <div className="h-6 bg-slate-800/80 rounded-lg w-2/3" />
+  <div className="w-full space-y-5 animate-pulse py-2">
+    <div className="h-24 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5 flex items-center justify-between shadow-sm">
+      <div className="space-y-2.5 w-1/2">
+        <div className="h-3.5 bg-slate-200 dark:bg-slate-700 rounded w-1/3" />
+        <div className="h-5 bg-slate-200 dark:bg-slate-700 rounded w-2/3" />
       </div>
-      <div className="h-10 w-28 bg-slate-800 rounded-xl" />
+      <div className="h-9 w-24 bg-slate-200 dark:bg-slate-700 rounded-lg" />
     </div>
     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-      <div className="h-48 bg-slate-900/50 rounded-2xl border border-slate-800/60 p-5 space-y-3">
-        <div className="h-4 bg-slate-800 rounded w-1/2" />
-        <div className="h-20 bg-slate-800/40 rounded-xl" />
-      </div>
-      <div className="h-48 bg-slate-900/50 rounded-2xl border border-slate-800/60 p-5 space-y-3">
-        <div className="h-4 bg-slate-800 rounded w-1/2" />
-        <div className="h-20 bg-slate-800/40 rounded-xl" />
-      </div>
-      <div className="h-48 bg-slate-900/50 rounded-2xl border border-slate-800/60 p-5 space-y-3">
-        <div className="h-4 bg-slate-800 rounded w-1/2" />
-        <div className="h-20 bg-slate-800/40 rounded-xl" />
-      </div>
+      {[1, 2, 3].map(i => (
+        <div key={i} className="h-36 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5 space-y-3 shadow-sm">
+          <div className="h-3.5 bg-slate-200 dark:bg-slate-700 rounded w-1/2" />
+          <div className="h-16 bg-slate-100 dark:bg-slate-700/60 rounded-lg" />
+        </div>
+      ))}
     </div>
   </div>
 );
@@ -79,16 +73,33 @@ import {
   saveTopicStatusToFirestore,
   subscribeToSavedMistakes,
   saveMistakeToFirestore,
+  removeMistakeFromFirestore,
   subscribeToExamAttempts,
   saveExamAttemptToFirestore,
+  removeUndefinedFields,
   subscribeToDailyTargets,
   saveDailyTargetToFirestore,
   subscribeToPublishedMcqs
 } from './lib/firestoreService';
 import { usePresenceHeartbeat } from './hooks/usePresenceHeartbeat';
+import { GlobalQuickActionsMenu } from './components/GlobalQuickActionsMenu';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<string>('dashboard');
+  const [activeTab, setActiveTab] = useState<string>(() => {
+    try {
+      const saved = localStorage.getItem('nmdcat_last_active_tab');
+      if (saved && saved !== 'admin' && saved !== 'admin_suite') return saved;
+    } catch {}
+    return 'dashboard';
+  });
+
+  useEffect(() => {
+    try {
+      if (activeTab && activeTab !== 'admin' && activeTab !== 'admin_suite') {
+        localStorage.setItem('nmdcat_last_active_tab', activeTab);
+      }
+    } catch {}
+  }, [activeTab]);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState<boolean>(false);
   const [isMobileOpen, setIsMobileOpen] = useState<boolean>(false);
   const [isSearchOpen, setIsSearchOpen] = useState<boolean>(false);
@@ -122,7 +133,7 @@ export default function App() {
 
   const [isDarkMode, setIsDarkMode] = useState<boolean>(() => {
     const saved = localStorage.getItem('nmdcat_theme');
-    return saved ? saved === 'dark' : true;
+    return saved ? saved === 'dark' : false;
   });
 
   useEffect(() => {
@@ -343,7 +354,7 @@ export default function App() {
     setExamHistory((prev: ExamAttempt[]) => {
       const updated = typeof newHistory === 'function' ? newHistory(prev) : newHistory;
       if (firebaseUser && updated.length > 0) {
-        saveExamAttemptToFirestore(firebaseUser.uid, updated[0]);
+        saveExamAttemptToFirestore(firebaseUser.uid, removeUndefinedFields(updated[0]));
       }
       return updated;
     });
@@ -353,7 +364,18 @@ export default function App() {
     setSavedMistakes((prev: SavedMistake[]) => {
       const updated = typeof newMistakes === 'function' ? newMistakes(prev) : newMistakes;
       if (firebaseUser) {
-        updated.forEach((m: SavedMistake) => saveMistakeToFirestore(firebaseUser.uid, m));
+        const updatedIds = new Set(updated.map((m: SavedMistake) => m.questionId));
+        prev.forEach((m: SavedMistake) => {
+          if (m.questionId && !updatedIds.has(m.questionId)) {
+            removeMistakeFromFirestore(firebaseUser.uid, m.questionId);
+          }
+        });
+        updated.forEach((m: SavedMistake) => {
+          const prevMatch = prev.find((p: SavedMistake) => p.questionId === m.questionId);
+          if (!prevMatch || JSON.stringify(prevMatch) !== JSON.stringify(m)) {
+            saveMistakeToFirestore(firebaseUser.uid, removeUndefinedFields(m));
+          }
+        });
       }
       return updated;
     });
@@ -393,40 +415,42 @@ export default function App() {
     }
 
     const fallbackMap: Record<string, { category: string; title: string }> = {
-      home: { category: 'HOME', title: 'Dashboard' },
-      dashboard: { category: 'HOME', title: 'Dashboard' },
-      learn: { category: 'LEARNING', title: 'Learn' },
-      practice: { category: 'PRACTICE', title: 'Practice' },
-      review: { category: 'REVIEW', title: 'Mistake Book' },
-      mistake_book: { category: 'REVIEW', title: 'Mistake Book' },
-      mistake_vault: { category: 'REVIEW', title: 'Mistake Book' },
-      progress: { category: 'PROGRESS', title: 'Progress' },
-      ai: { category: 'AI WORKSPACE', title: 'AI Workspace' },
-      resources: { category: 'RESOURCES', title: 'Resources' },
-      settings: { category: 'ACCOUNT', title: 'Settings' },
-      quick_practice: { category: 'PRACTICE', title: 'Practice Drill' },
-      mock: { category: 'PRACTICE', title: 'Mock Exam' },
-      aitutor: { category: 'LEARN', title: 'AI Tutor' },
-      mistakes: { category: 'REVIEW', title: 'Mistake Book' },
-      flashcards: { category: 'RESOURCES', title: 'Flashcards' },
-      srs: { category: 'REVIEW', title: 'SRS Review' },
-      simple_ai_quiz: { category: 'AI WORKSPACE', title: 'AI Quiz Generator' },
-      topic_mastery: { category: 'STUDY CORE', title: 'Topic Mastery' },
-      prism: { category: 'RESOURCES', title: 'PRISM Engine' }
+      home: { category: 'Workspace', title: 'Home' },
+      dashboard: { category: 'Workspace', title: 'Home' },
+      learn: { category: 'Study', title: 'Syllabus & Study Plan' },
+      topic_mastery: { category: 'Study', title: 'Study' },
+      practice: { category: 'Quiz & MCQ Bank', title: 'Practice & Mocks' },
+      simple_ai_quiz: { category: 'Quiz & MCQ Bank', title: 'Quiz & MCQ Bank' },
+      review: { category: 'Review', title: 'Mistake Book' },
+      mistake_book: { category: 'Review', title: 'Mistake Book' },
+      mistake_vault: { category: 'Review', title: 'Mistake Book' },
+      progress: { category: 'More', title: 'Progress & Analytics' },
+      ai: { category: 'AI', title: 'AI Tutor & PRISM' },
+      prism: { category: 'AI', title: 'AI Tutor & PRISM' },
+      resources: { category: 'More', title: 'Resources' },
+      settings: { category: 'More', title: 'Settings' },
+      quick_practice: { category: 'Quiz & MCQ Bank', title: 'Practice & Mocks' },
+      mock: { category: 'Quiz & MCQ Bank', title: 'Mock Exams' },
+      aitutor: { category: 'AI', title: 'AI Tutor & PRISM' },
+      mistakes: { category: 'Review', title: 'Mistake Book' },
+      flashcards: { category: 'More', title: 'Flashcards' },
+      srs: { category: 'Review', title: 'SRS Review' }
     };
 
-    return fallbackMap[tabId] || { category: 'HOME', title: 'Dashboard' };
+    return fallbackMap[tabId] || { category: 'Workspace', title: 'Home' };
   };
 
   const currentTabInfo = getTabInfo(activeTab);
 
   const isDashboard = ['dashboard', 'home', 'continue_learning', 'todays_plan', 'notifications'].includes(activeTab);
-  const isLearnGroup = ['learn', 'sequential_practice', 'study_plan', 'learning_paths', 'ai_tutor', 'aitutor'].includes(activeTab);
+  const isStudyTopicMastery = activeTab === 'topic_mastery';
+  const isLearnGroup = ['learn', 'book_tracker', 'sequential_practice', 'study_plan', 'learning_paths'].includes(activeTab);
+  const isQuizGeneratorTab = activeTab === 'simple_ai_quiz';
   const isPracticeGroup = ['practice', 'quick_practice', 'custom_builder', 'mock_exams', 'past_papers', 'challenge_mode', 'mock'].includes(activeTab);
   const isResourceGroup = ['resources', 'notes', 'flashcards', 'formula_lib', 'reaction_lib', 'definitions', 'mind_maps', 'mnemonics', 'knowledge_graph', 'vault'].includes(activeTab);
   const isReviewGroup = ['review', 'mistake_book', 'mistake_vault', 'weak_topics', 'bookmarks', 'srs_review', 'incorrect_qs', 'revision_queue', 'mistakes', 'srs', 'adaptive'].includes(activeTab);
   const isInsightsGroup = ['progress', 'performance_dash', 'subject_analytics', 'achievements', 'study_streak', 'ai_insights', 'rewards', 'ecosystem', 'productivity'].includes(activeTab);
-  const isAIGroup = ['ai', 'ai_chat', 'ai_strategy', 'ai_recommendations', 'ai_question_gen', 'ai_study_planner', 'advanced_ai', 'studio'].includes(activeTab);
+  const isAIGroup = ['ai', 'prism', 'ai_chat', 'ai_tutor', 'aitutor', 'ai_strategy', 'ai_recommendations', 'ai_question_gen', 'ai_study_planner', 'advanced_ai', 'studio'].includes(activeTab);
   const isSettingsGroup = ['settings', 'profile', 'downloads', 'offline_content', 'preferences', 'help', 'feedback', 'logout', 'content_pipeline'].includes(activeTab);
 
   if (activeTab === 'admin' || activeTab === 'admin_suite') {
@@ -442,11 +466,7 @@ export default function App() {
   }
 
   return (
-    <div className={`min-h-screen font-sans transition-colors duration-200 flex flex-col ${
-      isDarkMode
-        ? 'bg-slate-950 text-slate-100 selection:bg-emerald-500 selection:text-slate-950'
-        : 'bg-slate-100 text-slate-900 selection:bg-emerald-500 selection:text-white'
-    }`}>
+    <div className="min-h-screen font-sans transition-colors duration-200 flex flex-col bg-[#F8FAFC] text-[#0F172A] dark:bg-[#0F172A] dark:text-slate-100">
       <Sidebar
         activeTab={activeTab}
         setActiveTab={setActiveTab}
@@ -458,10 +478,12 @@ export default function App() {
         userName={userName}
         examHistory={examHistory}
         savedMistakes={savedMistakes}
+        isDarkMode={isDarkMode}
+        onToggleTheme={() => setIsDarkMode(prev => !prev)}
       />
 
-      <div className={`flex-1 flex flex-col transition-all duration-300 ease-in-out ${
-        isSidebarCollapsed ? 'lg:pl-20' : 'lg:pl-72'
+      <div className={`flex-1 flex flex-col transition-all duration-200 ease-in-out ${
+        isSidebarCollapsed ? 'lg:pl-[72px]' : 'lg:pl-64'
       }`}>
         <TopBar
           onOpenSearch={() => setIsSearchOpen(true)}
@@ -482,9 +504,9 @@ export default function App() {
           daysRemaining={daysRemaining}
         />
 
-        <div className="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex gap-8">
-          <main className="flex-1 min-w-0 pb-20 lg:pb-12">
-            <ErrorBoundary fallbackTitle="Workspace temporary error" onReset={() => setActiveTab('home')}>
+        <div className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <main className="w-full min-w-0 pb-24 lg:pb-12">
+            <ErrorBoundary fallbackTitle="Workspace temporary error" onReset={() => setActiveTab('dashboard')}>
               <Suspense fallback={<WorkspaceLoadingSkeleton />}>
               {isDashboard && (
                 <Dashboard
@@ -500,37 +522,111 @@ export default function App() {
                   examDate={examDate}
                   setExamDate={setExamDate}
                   targetScore={targetScore}
+                  firebaseUser={firebaseUser}
                 />
               )}
 
-              {isLearnGroup && (
-                <LearnWorkspace
-                  activeSubTab={activeTab}
-                  onNavigateToTab={setActiveTab}
-                  questionBank={questionBank}
-                  topics={topics}
-                  dailyTargets={dailyTargets}
-                  setDailyTargets={handleSetDailyTargets}
-                  daysRemaining={daysRemaining}
-                  savedMistakes={savedMistakes}
-                  examHistory={examHistory}
-                />
+              {(isStudyTopicMastery || isLearnGroup) && (
+                <div className="space-y-5">
+                  <div className="inline-flex items-center p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                    <button
+                      onClick={() => setActiveTab('topic_mastery')}
+                      className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                        isStudyTopicMastery
+                          ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm'
+                          : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                      }`}
+                    >
+                      Topic Mastery
+                    </button>
+                    <button
+                      onClick={() => setActiveTab('sequential_practice')}
+                      className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                        isLearnGroup
+                          ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm'
+                          : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                      }`}
+                    >
+                      Syllabus &amp; Study Plan
+                    </button>
+                  </div>
+
+                  {isStudyTopicMastery ? (
+                    <TopicMasteryWorkspace
+                      firebaseUser={firebaseUser}
+                      topics={topics}
+                      questionBank={questionBank}
+                      savedMistakes={savedMistakes}
+                      setSavedMistakes={handleSetSavedMistakes}
+                      onSignIn={handleSignInGoogle}
+                    />
+                  ) : (
+                    <LearnWorkspace
+                      activeSubTab={activeTab}
+                      onNavigateToTab={setActiveTab}
+                      questionBank={questionBank}
+                      topics={topics}
+                      dailyTargets={dailyTargets}
+                      setDailyTargets={handleSetDailyTargets}
+                      daysRemaining={daysRemaining}
+                      savedMistakes={savedMistakes}
+                      examHistory={examHistory}
+                      firebaseUser={firebaseUser}
+                    />
+                  )}
+                </div>
               )}
 
-              {isPracticeGroup && (
-                <PracticeWorkspace
-                  activeSubTab={activeTab}
-                  onNavigateToTab={setActiveTab}
-                  questionBank={questionBank}
-                  savedMistakes={savedMistakes}
-                  setSavedMistakes={handleSetSavedMistakes}
-                  examHistory={examHistory}
-                  setExamHistory={handleSetExamHistory}
-                  topics={topics}
-                  drillSubject={drillSubject}
-                  drillTopic={drillTopic}
-                  setDailyTargets={handleSetDailyTargets}
-                />
+              {(isQuizGeneratorTab || isPracticeGroup) && (
+                <div className="space-y-5">
+                  <div className="inline-flex items-center p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 overflow-x-auto max-w-full">
+                    <button
+                      onClick={() => setActiveTab('simple_ai_quiz')}
+                      className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors shrink-0 cursor-pointer ${
+                        isQuizGeneratorTab
+                          ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm'
+                          : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                      }`}
+                    >
+                      AI Generator &amp; Saved MCQ Bank
+                    </button>
+                    <button
+                      onClick={() => setActiveTab('practice')}
+                      className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors shrink-0 cursor-pointer ${
+                        isPracticeGroup
+                          ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm'
+                          : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                      }`}
+                    >
+                      Practice &amp; Mocks
+                    </button>
+                  </div>
+
+                  {isQuizGeneratorTab ? (
+                    <SimpleAiQuizGenerator
+                      questionBank={questionBank}
+                      savedMistakes={savedMistakes}
+                      setSavedMistakes={handleSetSavedMistakes}
+                      firebaseUser={firebaseUser}
+                      setExamHistory={handleSetExamHistory}
+                      onSignIn={handleSignInGoogle}
+                    />
+                  ) : (
+                    <PracticeWorkspace
+                      activeSubTab={activeTab}
+                      onNavigateToTab={setActiveTab}
+                      questionBank={questionBank}
+                      savedMistakes={savedMistakes}
+                      setSavedMistakes={handleSetSavedMistakes}
+                      examHistory={examHistory}
+                      setExamHistory={handleSetExamHistory}
+                      topics={topics}
+                      drillSubject={drillSubject}
+                      drillTopic={drillTopic}
+                      setDailyTargets={handleSetDailyTargets}
+                    />
+                  )}
+                </div>
               )}
 
               {isResourceGroup && (
@@ -566,38 +662,6 @@ export default function App() {
                 />
               )}
 
-              {activeTab === 'simple_ai_quiz' && (
-                <SimpleAiQuizGenerator
-                  questionBank={questionBank}
-                  savedMistakes={savedMistakes}
-                  setSavedMistakes={handleSetSavedMistakes}
-                  firebaseUser={firebaseUser}
-                  setExamHistory={handleSetExamHistory}
-                  onSignIn={handleSignInGoogle}
-                />
-              )}
-
-              {activeTab === 'topic_mastery' && (
-                <TopicMasteryWorkspace
-                  firebaseUser={firebaseUser}
-                  topics={topics}
-                  questionBank={questionBank}
-                  savedMistakes={savedMistakes}
-                  setSavedMistakes={handleSetSavedMistakes}
-                  onSignIn={handleSignInGoogle}
-                />
-              )}
-
-              {activeTab === 'prism' && (
-                <PrismWorkspace
-                  firebaseUser={firebaseUser}
-                  onSignIn={handleSignInGoogle}
-                  savedMistakes={savedMistakes}
-                  setSavedMistakes={handleSetSavedMistakes}
-                  setExamHistory={handleSetExamHistory}
-                />
-              )}
-
               {isAIGroup && (
                 <AIWorkspace
                   activeSubTab={activeTab}
@@ -611,6 +675,8 @@ export default function App() {
                   dailyTargets={dailyTargets}
                   setDailyTargets={handleSetDailyTargets}
                   daysRemaining={daysRemaining}
+                  firebaseUser={firebaseUser}
+                  onSignIn={handleSignInGoogle}
                 />
               )}
 
@@ -626,26 +692,15 @@ export default function App() {
                   setTargetScore={setTargetScore}
                   userEmail={firebaseUser?.email ?? undefined}
                   daysRemaining={daysRemaining}
+                  isDarkMode={isDarkMode}
+                  onToggleTheme={() => setIsDarkMode(prev => !prev)}
                 />
               )}
             </Suspense>
           </ErrorBoundary>
         </main>
-
-          <RightSidebar
-            onNavigateToTab={setActiveTab}
-            examHistory={examHistory}
-            savedMistakes={savedMistakes}
-            topics={topics}
-            daysRemaining={daysRemaining}
-          />
         </div>
       </div>
-
-      <QuickActionFAB
-        onNavigateToTab={setActiveTab}
-        onOpenSearch={() => setIsSearchOpen(true)}
-      />
 
       <BottomMobileNav
         activeTab={activeTab}
@@ -653,12 +708,17 @@ export default function App() {
         onOpenSearch={() => setIsSearchOpen(true)}
       />
 
+      <GlobalQuickActionsMenu onNavigateToTab={setActiveTab} />
+
       {isSearchOpen && (
         <Suspense fallback={null}>
           <UniversalSearchModal
             isOpen={isSearchOpen}
             onClose={() => setIsSearchOpen(false)}
             onSelectResult={(tabId) => setActiveTab(tabId)}
+            topics={topics}
+            savedMistakes={savedMistakes}
+            firebaseUser={firebaseUser}
           />
         </Suspense>
       )}

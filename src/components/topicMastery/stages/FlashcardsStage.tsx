@@ -20,6 +20,7 @@ import { FormattedMathContent } from '../../FormattedMathContent';
 import { aiFetch } from '../../../lib/aiRequest';
 import { useAiRequestAction } from '../../../lib/useAiRequestAction';
 import { AiActionStatus } from '../../AiActionStatus';
+import { getNextStage } from '../../../utils/topicMasteryUtils';
 
 interface FlashcardsStageProps {
   context: TopicMasteryContext;
@@ -92,14 +93,14 @@ export const FlashcardsStage: React.FC<FlashcardsStageProps> = ({
         setCards([
           {
             id: `c_${Date.now()}_1`,
-            subject: context.subjectId,
+            subject: context.subjectName as any,
             topic: context.topicName,
             front: `What is the primary physiological/chemical principle of ${context.topicName}?`,
             back: `It governs the specific regulatory pathway and rate-limiting reactions adhering strictly to PMDC standards.`
           },
           {
             id: `c_${Date.now()}_2`,
-            subject: context.subjectId,
+            subject: context.subjectName as any,
             topic: context.topicName,
             front: `What is the most common distractor/trap in ${context.topicName} MCQs?`,
             back: `Failing to account for cofactors, temperature/pH changes, or vector signs.`
@@ -295,12 +296,12 @@ export const FlashcardsStage: React.FC<FlashcardsStageProps> = ({
           {isCompleted ? 'Flashcards Stage Completed ✓' : 'Mark Flashcards as Complete'}
         </button>
 
-        {onNavigateStage && (
+        {onNavigateStage && getNextStage(context.subjectName, 'flashcards_tutor') && (
           <button
-            onClick={() => onNavigateStage('weak_areas')}
-            className="px-4 py-2 rounded-xl bg-violet-600/20 hover:bg-violet-600/30 text-violet-300 border border-violet-500/40 text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer"
+            onClick={() => onNavigateStage(getNextStage(context.subjectName, 'flashcards_tutor'))}
+            className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
           >
-            <span>Next Recommended: Weak Area Diagnostic</span>
+            <span>Next: Practice MCQs &amp; Weak Areas</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         )}

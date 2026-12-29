@@ -35,12 +35,14 @@ import { aiFetch, getAiFriendlyMessage, isAiRequestCancelled } from '../lib/aiRe
 import { useAiRequestAction } from '../lib/useAiRequestAction';
 import { AiActionStatus } from './AiActionStatus';
 import { FormattedMathContent } from './FormattedMathContent';
+import { SnapBookPageButton } from './SnapBookPageButton';
+import { VoiceMicButton } from './VoiceMicButton';
 import { 
   saveAiConversation, 
   subscribeToAiConversations, 
   deleteAiConversation 
 } from '../lib/firestoreService';
-import { auth } from '../lib/firebase';
+import { auth, onAuthStateChanged } from '../lib/firebase';
 
 interface AiTutorProps {
   savedMistakes?: SavedMistake[];
@@ -122,6 +124,7 @@ export const AiTutor: React.FC<AiTutorProps> = ({
   const [activeSubTab, setActiveSubTab] = useState<'chat' | 'imageDoubt' | 'mnemonic'>('chat');
   const [subject, setSubject] = useState<SubjectType>('Biology');
   const [teachingMode, setTeachingMode] = useState<AiTeachingMode>('standard');
+  const [feynmanMode, setFeynmanMode] = useState<boolean>(false);
   const [userInput, setUserInput] = useState('');
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [showHistoryDrawer, setShowHistoryDrawer] = useState(false);
@@ -168,35 +171,61 @@ export const AiTutor: React.FC<AiTutorProps> = ({
   const [mnemonicResult, setMnemonicResult] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
-  // Current User ID
-  const currentUserId = auth.currentUser?.uid || 'anonymous_user';
+  // Reactive User ID synced with Firebase Auth restoration
+  const [currentUserId, setCurrentUserId] = useState<string>(() => auth.currentUser?.uid || 'anonymous_user');
+  const hasAutoLoadedConvRef = useRef<boolean>(false);
+
+  useEffect(() => {
+    const unsubscribeAuth = onAuthStateChanged(auth, (user) => {
+      const uid = user?.uid || 'anonymous_user';
+      setCurrentUserId(uid);
+    });
+    return () => unsubscribeAuth();
+  }, []);
+
+  const hydrateLatestConversation = useCallback((items: AiConversation[]) => {
+    if (hasAutoLoadedConvRef.current || !items || items.length === 0) return;
+    const latest = items[0];
+    if (latest && Array.isArray(latest.messages) && latest.messages.length > 0) {
+      hasAutoLoadedConvRef.current = true;
+      setActiveConversationId(latest.id);
+      setSubject(latest.subject || 'Biology');
+      setTeachingMode(latest.mode || 'standard');
+      setMessages(latest.messages);
+      if (latest.masteryState) {
+        setMasteryState(latest.masteryState);
+      }
+    }
+  }, []);
 
   // 1. Subscribe to Saved Conversations in Firestore & LocalStorage
   useEffect(() => {
-    // Load cached conversations from localStorage first
+    // Load cached conversations from localStorage first for instant hydration
     try {
       const cached = localStorage.getItem(`nmdcat_conversations_${currentUserId}`);
       if (cached) {
         const parsed = JSON.parse(cached);
         if (Array.isArray(parsed) && parsed.length > 0) {
           setConversations(parsed);
+          hydrateLatestConversation(parsed);
         }
       }
     } catch {}
 
-    // Live subscription to Firestore
-    if (auth.currentUser?.uid) {
-      const unsubscribe = subscribeToAiConversations(auth.currentUser.uid, (items) => {
+    // Live subscription to Firestore once authenticated
+    if (currentUserId && currentUserId !== 'anonymous_user') {
+      const unsubscribe = subscribeToAiConversations(currentUserId, (items) => {
+        setConversations(items || []);
+        try {
+          localStorage.setItem(`nmdcat_conversations_${currentUserId}`, JSON.stringify(items || []));
+        } catch {}
         if (items && items.length > 0) {
-          setConversations(items);
-          try {
-            localStorage.setItem(`nmdcat_conversations_${auth.currentUser?.uid}`, JSON.stringify(items));
-          } catch {}
+          hydrateLatestConversation(items);
         }
       });
       return () => unsubscribe();
     }
-  }, [currentUserId]);
+  }, [currentUserId, hydrateLatestConversation]);
 
   // 2. Scroll listener to show/hide "Scroll to Bottom" button
   const handleScroll = () => {
@@ -271,7 +300,13 @@ export const AiTutor: React.FC<AiTutorProps> = ({
     if (auth.currentUser?.uid) {
       await deleteAiConversation(convId);
     }
-    setConversations(prev => prev.filter(c => c.id !== convId));
+    setConversations(prev => {
+      const remaining = prev.filter(c => c.id !== convId);
+      try {
+        localStorage.setItem(`nmdcat_conversations_${currentUserId}`, JSON.stringify(remaining));
+      } catch {}
+      return remaining;
+    });
     if (activeConversationId === convId) {
       handleNewConversation();
     }
@@ -305,10 +340,16 @@ export const AiTutor: React.FC<AiTutorProps> = ({
     const textToSend = (queryText || userInput).trim();
     if (!textToSend || chatAction.isLoading) return;
 
+    const displayUserText = feynmanMode && !queryText ? `🎓 Teach It Back: ${textToSend}` : textToSend;
+    const promptForAi =
+      feynmanMode && !queryText
+        ? `TEACH IT BACK (FEYNMAN TECHNIQUE) EVALUATION:\nThe student is explaining a ${subject} concept in their own words:\n"${textToSend}"\n\nEvaluate their explanation strictly with this exact 4-part structure:\n1. **Understanding Score (0–100%)**\n2. **What You Got Right** (bullet points)\n3. **What You Missed / Misconceptions** (bullet points)\n4. **One Simple Analogy to Fix the Gap** (1 crisp, memorable analogy)`
+        : textToSend;
+
     const userMsg: AiChatMessage = {
       id: `msg_user_${Date.now()}`,
       sender: 'user',
-      text: textToSend,
+      text: displayUserText,
       time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       timestamp: Date.now()
     };
@@ -327,9 +368,9 @@ export const AiTutor: React.FC<AiTutorProps> = ({
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              question: textToSend,
+              question: promptForAi,
               subject,
-              mode: teachingMode,
+              mode: feynmanMode ? 'analogy' : teachingMode,
               context: contextSummary,
               messages: updatedMessages.map(m => ({
                 sender: m.sender,
@@ -376,9 +417,11 @@ export const AiTutor: React.FC<AiTutorProps> = ({
         updatedAt: new Date().toISOString()
       };
 
+      // Mark as loaded so snapshot updates don't overwrite active chat
+      hasAutoLoadedConvRef.current = true;
       // Save to localStorage immediately
       try {
-        const existing = [...conversations.filter(c => c.id !== activeConversationId), currentConv];
+        const existing = [currentConv, ...conversations.filter(c => c.id !== activeConversationId)];
         setConversations(existing);
         localStorage.setItem(`nmdcat_conversations_${currentUserId}`, JSON.stringify(existing));
       } catch {}
@@ -772,6 +815,22 @@ export const AiTutor: React.FC<AiTutorProps> = ({
               </button>
             )}
 
+            {/* Teach It Back (Feynman) Mode Banner */}
+            {feynmanMode && (
+              <div className="px-4 py-2 bg-emerald-950/60 border-t border-emerald-500/30 flex items-center justify-between gap-2 text-[11px] text-emerald-200">
+                <span>
+                  <strong>Teach It Back (Feynman Mode):</strong> Explain any concept in your own words (type or tap the mic) — AI will score what you got right, what you missed, and give 1 analogy to fix the gap.
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setFeynmanMode(false)}
+                  className="underline text-emerald-300 shrink-0 cursor-pointer"
+                >
+                  Exit
+                </button>
+              </div>
+            )}
+
             {/* Input Form */}
             <form
               onSubmit={(e) => {
@@ -781,11 +840,57 @@ export const AiTutor: React.FC<AiTutorProps> = ({
               className="p-3.5 bg-slate-950/90 border-t border-slate-800 flex items-center gap-2"
             >
               <label htmlFor="ai-tutor-query" className="sr-only">Ask AI Tutor</label>
+              <button
+                type="button"
+                onClick={() => setFeynmanMode((prev) => !prev)}
+                className={`shrink-0 px-2.5 py-3 rounded-xl border text-xs font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer ${
+                  feynmanMode
+                    ? 'bg-emerald-600 text-white border-emerald-500'
+                    : 'bg-slate-800 hover:bg-slate-700 text-emerald-300 border-slate-700'
+                }`}
+                title="Toggle Teach It Back (Feynman) Mode"
+              >
+                <GraduationCap className="w-4 h-4" />
+                <span className="hidden md:inline">Teach It Back</span>
+              </button>
+              <VoiceMicButton
+                disabled={chatAction.isLoading}
+                onTranscript={(text) => setUserInput((prev) => (prev ? `${prev} ${text}` : text))}
+              />
+              <SnapBookPageButton
+                compact
+                subject={subject}
+                buttonLabel="Snap Page"
+                onExplained={(explanation, pageNum, note) => {
+                  const nowTs = Date.now();
+                  const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                  const userMsg: AiChatMessage = {
+                    id: `snap_u_${nowTs}`,
+                    sender: 'user',
+                    text: `📷 Snapped a physical textbook page${pageNum ? ` (Page ${pageNum})` : ''}${note ? `: ${note}` : ''}`,
+                    time: nowTime,
+                    timestamp: nowTs
+                  };
+                  const aiMsg: AiChatMessage = {
+                    id: `snap_a_${nowTs + 1}`,
+                    sender: 'ai',
+                    text: explanation,
+                    time: nowTime,
+                    timestamp: nowTs + 1,
+                    modeUsed: 'analogy'
+                  };
+                  setMessages((prev) => [...prev, userMsg, aiMsg]);
+                }}
+              />
               <input
                 id="ai-tutor-query"
                 type="text"
                 aria-label="Ask AI Tutor"
-                placeholder={`Ask ${subject} question in ${teachingMode} mode...`}
+                placeholder={
+                  feynmanMode
+                    ? `Explain a ${subject} concept in your own words (type or tap mic)...`
+                    : `Ask ${subject} question in ${teachingMode} mode...`
+                }
                 value={userInput}
                 disabled={chatAction.isLoading}
                 onChange={(e) => setUserInput(e.target.value)}

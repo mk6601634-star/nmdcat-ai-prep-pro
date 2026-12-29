@@ -92,6 +92,8 @@ export const PrismWorkspace: React.FC<PrismWorkspaceProps> = ({
   const [researchQueries, setResearchQueries] = useState<string[]>([]);
   const [isLoadingQueries, setIsLoadingQueries] = useState(false);
 
+  const [showOptionalReferences, setShowOptionalReferences] = useState(false);
+
   // Saved Sessions list
   const [savedSessions, setSavedSessions] = useState<PrismSession[]>(() => {
     try {
@@ -111,27 +113,22 @@ export const PrismWorkspace: React.FC<PrismWorkspaceProps> = ({
     } catch {}
   }, [savedSessions]);
 
-  // Subscribe to Firestore for signed in users
+  // Subscribe to Firestore for signed in users (Firestore is authoritative so deletions stay deleted)
   useEffect(() => {
     if (!firebaseUser) return;
     const unsubscribe = subscribeToUserPrismSessions(firebaseUser.uid, (sessions) => {
-      if (sessions && sessions.length > 0) {
-        setSavedSessions(prev => {
-          const map = new Map();
-          [...prev, ...sessions].forEach(s => map.set(s.id, s));
-          return Array.from(map.values());
-        });
-      }
+      setSavedSessions(sessions || []);
     });
     return () => unsubscribe();
   }, [firebaseUser]);
 
   // Pre-fill quick preset topics
-  const handleSelectPreset = (presetSubject: SubjectType, presetTopic: string, presetText: string, presetExam: string) => {
-    setSubject(presetSubject);
+  const handleSelectPreset = (presetSubject: SubjectType, presetTopic: string, presetText: string, presetExam: string, presetExternal = '') => {
+    handleSubjectChange(presetSubject);
     setTopic(presetTopic);
     setTextbookContent(presetText);
     setExamReferences(presetExam);
+    setExternalSnippets(presetExternal);
   };
 
   // Generate Supplementary Research Queries
@@ -337,7 +334,7 @@ export const PrismWorkspace: React.FC<PrismWorkspaceProps> = ({
                 {(['Biology', 'Chemistry', 'Physics'] as SubjectType[]).map(subj => (
                   <button
                     key={subj}
-                    onClick={() => setSubject(subj)}
+                    onClick={() => handleSubjectChange(subj)}
                     className={`px-3 py-1 rounded-lg text-xs font-bold transition-all ${
                       subject === subj
                         ? 'bg-cyan-500 text-slate-950 font-black'
@@ -362,49 +359,44 @@ export const PrismWorkspace: React.FC<PrismWorkspaceProps> = ({
               />
             </div>
 
-            {/* Prescribed Textbook Excerpt */}
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between">
-                <label className="text-xs font-bold text-slate-300">
-                  Prescribed Textbook / Curriculum Content (Tier 2):
-                </label>
-                <span className="text-[10px] text-slate-500">Auto-filled or paste textbook section</span>
-              </div>
-              <textarea
-                rows={4}
-                value={textbookContent}
-                onChange={(e) => setTextbookContent(e.target.value)}
-                placeholder="Enter textbook sentences, formulas, reaction conditions, or definition statements..."
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-xs text-slate-200 focus:outline-none focus:border-cyan-500 leading-relaxed font-sans scrollbar-thin"
-              />
-            </div>
+            {/* Optional Reference Paste Toggle (Simplified from 3 large boxes) */}
+            <div className="space-y-2">
+              <button
+                type="button"
+                onClick={() => setShowOptionalReferences(prev => !prev)}
+                className="text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1.5 cursor-pointer"
+              >
+                <FileText className="w-3.5 h-3.5" />
+                <span>{showOptionalReferences ? 'Hide optional textbook / syllabus excerpt' : 'Add optional textbook or syllabus excerpt'}</span>
+              </button>
 
-            {/* Official Exam Reference (Tier 1) */}
-            <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-300">
-                Official PMDC Exam Reference / Syllabus Guidelines (Tier 1):
-              </label>
-              <input
-                type="text"
-                value={examReferences}
-                onChange={(e) => setExamReferences(e.target.value)}
-                placeholder="PMDC Syllabus Learning Outcome & Past Exam Emphasis"
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-xs text-slate-200 focus:outline-none focus:border-cyan-500"
-              />
-            </div>
-
-            {/* External Research / Scientific Snippets (Tier 3) */}
-            <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-300">
-                External Scientific Research / Literature Snippets (Tier 3 - Optional):
-              </label>
-              <input
-                type="text"
-                value={externalSnippets}
-                onChange={(e) => setExternalSnippets(e.target.value)}
-                placeholder="Peer-reviewed findings, IUPAC conventions, modern biophysics context"
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-xs text-slate-200 focus:outline-none focus:border-cyan-500"
-              />
+              {showOptionalReferences && (
+                <div className="space-y-3 pt-1">
+                  <textarea
+                    rows={4}
+                    value={textbookContent}
+                    onChange={(e) => setTextbookContent(e.target.value)}
+                    placeholder="Paste optional textbook sentences, formulas, or syllabus notes..."
+                    className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-indigo-500 leading-relaxed"
+                  />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <input
+                      type="text"
+                      value={examReferences}
+                      onChange={(e) => setExamReferences(e.target.value)}
+                      placeholder="Optional PMDC exam reference..."
+                      className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-indigo-500"
+                    />
+                    <input
+                      type="text"
+                      value={externalSnippets}
+                      onChange={(e) => setExternalSnippets(e.target.value)}
+                      placeholder="Optional scientific literature note..."
+                      className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-indigo-500"
+                    />
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Action Buttons */}

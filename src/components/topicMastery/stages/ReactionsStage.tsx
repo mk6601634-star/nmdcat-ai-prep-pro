@@ -15,6 +15,7 @@ import { FormattedMathContent } from '../../FormattedMathContent';
 import { aiFetch } from '../../../lib/aiRequest';
 import { useAiRequestAction } from '../../../lib/useAiRequestAction';
 import { AiActionStatus } from '../../AiActionStatus';
+import { getNextStage } from '../../../utils/topicMasteryUtils';
 
 interface ReactionsStageProps {
   context: TopicMasteryContext;
@@ -22,6 +23,8 @@ interface ReactionsStageProps {
   isCompleted: boolean;
   onToggleComplete: () => void;
   onNavigateStage?: (stageId: any) => void;
+  savedData?: ReactionItem[];
+  onSaveData?: (items: ReactionItem[]) => void;
 }
 
 export const ReactionsStage: React.FC<ReactionsStageProps> = ({
@@ -29,12 +32,18 @@ export const ReactionsStage: React.FC<ReactionsStageProps> = ({
   onAskTutor,
   isCompleted,
   onToggleComplete,
-  onNavigateStage
+  onNavigateStage,
+  savedData,
+  onSaveData
 }) => {
-  const [reactions, setReactions] = useState<ReactionItem[]>([]);
+  const [reactions, setReactions] = useState<ReactionItem[]>(savedData && savedData.length > 0 ? savedData : []);
   const reactionAction = useAiRequestAction();
 
   useEffect(() => {
+    if (savedData && savedData.length > 0) {
+      setReactions(savedData);
+      return;
+    }
     // 1. Filter local database
     const localMatches = REACTION_DATABASE.filter(r => 
       r.chapter.toLowerCase().includes(context.chapterName.toLowerCase()) || 
@@ -44,6 +53,7 @@ export const ReactionsStage: React.FC<ReactionsStageProps> = ({
 
     if (localMatches.length > 0) {
       setReactions(localMatches);
+      onSaveData?.(localMatches);
     } else {
       loadOrGenerateReactions();
     }
@@ -73,6 +83,7 @@ export const ReactionsStage: React.FC<ReactionsStageProps> = ({
       const items = data.reactions || data.items || [];
       if (items.length > 0) {
         setReactions(items);
+        onSaveData?.(items);
       } else {
         setReactions([
           {
@@ -201,12 +212,12 @@ export const ReactionsStage: React.FC<ReactionsStageProps> = ({
           {isCompleted ? 'Reactions Stage Completed ✓' : 'Mark Reactions as Complete'}
         </button>
 
-        {onNavigateStage && (
+        {onNavigateStage && getNextStage(context.subjectName, 'core_aids') && (
           <button
-            onClick={() => onNavigateStage('mcqs')}
-            className="px-4 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/40 text-xs font-bold flex items-center gap-1.5 transition-all"
+            onClick={() => onNavigateStage(getNextStage(context.subjectName, 'core_aids'))}
+            className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
           >
-            <span>Next Recommended: MCQ Practice</span>
+            <span>Next: Mind Map &amp; Traps</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         )}

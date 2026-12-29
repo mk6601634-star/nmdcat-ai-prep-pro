@@ -17,6 +17,8 @@ import { FormattedMathContent } from '../../FormattedMathContent';
 import { aiFetch } from '../../../lib/aiRequest';
 import { useAiRequestAction } from '../../../lib/useAiRequestAction';
 import { AiActionStatus } from '../../AiActionStatus';
+import { getNextStage } from '../../../utils/topicMasteryUtils';
+import { SnapBookPageButton } from '../../SnapBookPageButton';
 
 interface SmartNotesStageProps {
   context: TopicMasteryContext;
@@ -24,6 +26,8 @@ interface SmartNotesStageProps {
   isCompleted: boolean;
   onToggleComplete: () => void;
   onNavigateStage?: (stageId: any) => void;
+  savedData?: string[];
+  onSaveData?: (items: string[]) => void;
 }
 
 export const SmartNotesStage: React.FC<SmartNotesStageProps> = ({
@@ -31,10 +35,12 @@ export const SmartNotesStage: React.FC<SmartNotesStageProps> = ({
   onAskTutor,
   isCompleted,
   onToggleComplete,
-  onNavigateStage
+  onNavigateStage,
+  savedData,
+  onSaveData
 }) => {
   const [activeTab, setActiveTab] = useState<'high_yield' | 'textbook' | 'checklist'>('high_yield');
-  const [customKeyPoints, setCustomKeyPoints] = useState<string[]>([]);
+  const [customKeyPoints, setCustomKeyPoints] = useState<string[]>(savedData && savedData.length > 0 ? savedData : []);
   const notesAction = useAiRequestAction();
 
   // Find syllabus topic metadata
@@ -44,6 +50,10 @@ export const SmartNotesStage: React.FC<SmartNotesStageProps> = ({
   );
 
   React.useEffect(() => {
+    if (savedData && savedData.length > 0) {
+      setCustomKeyPoints(savedData);
+      return;
+    }
     if (!syllabusEntry) {
       loadCustomNotes();
     }
@@ -71,23 +81,35 @@ export const SmartNotesStage: React.FC<SmartNotesStageProps> = ({
       );
 
       if (data && (data.keyPoints || data.points)) {
-        setCustomKeyPoints(data.keyPoints || data.points || []);
+        const pts = data.keyPoints || data.points || [];
+        setCustomKeyPoints(pts);
+        if (pts.length > 0) onSaveData?.(pts);
       }
     } catch (err) {
       console.warn('Smart notes generation notice:', err);
     }
   };
 
+  const savedBookDoubts = customKeyPoints.filter((p) => p.startsWith('[Book Doubt'));
+  const nonDoubtCustomPoints = customKeyPoints.filter((p) => !p.startsWith('[Book Doubt'));
+
   const keyPoints = (syllabusEntry && syllabusEntry.keyPoints && syllabusEntry.keyPoints.length > 0)
     ? syllabusEntry.keyPoints
-    : customKeyPoints.length > 0
-    ? customKeyPoints
+    : nonDoubtCustomPoints.length > 0
+    ? nonDoubtCustomPoints
     : [
         `Core high-yield principle of ${context.topicName} according to PMDC guidelines.`,
         `Frequently tested in national entrance exams with high weightage.`,
         `Connects directly with prerequisite chapter concepts in ${context.chapterName}.`,
         `Key clinical and biochemical/physical mechanisms tested in competitive distractors.`
       ];
+
+  const handleSaveBookDoubt = (formattedNote: string) => {
+    const base = customKeyPoints.length > 0 ? customKeyPoints : keyPoints;
+    const updated = [formattedNote, ...base];
+    setCustomKeyPoints(updated);
+    onSaveData?.(updated);
+  };
 
   return (
     <div className="space-y-6">
@@ -105,8 +127,15 @@ export const SmartNotesStage: React.FC<SmartNotesStageProps> = ({
           </div>
         </div>
 
-        {/* Tab Navigation */}
-        <div className="flex items-center gap-1.5 p-1 bg-slate-900 rounded-xl border border-slate-800">
+        {/* Tab Navigation + Snap a Confusing Page */}
+        <div className="flex flex-wrap items-center gap-2">
+          <SnapBookPageButton
+            subject={context.subjectName}
+            topic={context.topicName}
+            buttonLabel="Snap Book Page"
+            onSaveToNotes={handleSaveBookDoubt}
+          />
+          <div className="flex items-center gap-1.5 p-1 bg-slate-900 rounded-xl border border-slate-800">
           <button
             onClick={() => setActiveTab('high_yield')}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
@@ -131,10 +160,41 @@ export const SmartNotesStage: React.FC<SmartNotesStageProps> = ({
           >
             Checklist
           </button>
+          </div>
         </div>
       </div>
 
       <AiActionStatus action={notesAction} />
+
+      {/* Saved Book Doubts (Synced in stageData.notes) */}
+      {savedBookDoubts.length > 0 && (
+        <div className="p-5 rounded-2xl bg-indigo-950/30 border border-indigo-500/30 space-y-3">
+          <div className="flex items-center justify-between">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-indigo-300 flex items-center gap-2">
+              <Bookmark className="w-4 h-4 text-indigo-400" />
+              <span>Saved Book Doubts ({savedBookDoubts.length})</span>
+            </h4>
+            <span className="text-[10px] text-indigo-300/80">Synced across devices</span>
+          </div>
+          <div className="space-y-2.5">
+            {savedBookDoubts.map((doubt, idx) => {
+              const match = doubt.match(/^\[(Book Doubt[^\]]*)\]\s*([\s\S]*)$/);
+              const badge = match ? match[1] : 'Book Doubt';
+              const body = match ? match[2] : doubt;
+              return (
+                <div key={idx} className="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2">
+                  <span className="inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300">
+                    {badge}
+                  </span>
+                  <div className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                    <FormattedMathContent content={body} />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {/* Main Content Area */}
       {activeTab === 'high_yield' && (
@@ -268,17 +328,12 @@ export const SmartNotesStage: React.FC<SmartNotesStageProps> = ({
           {isCompleted ? 'Smart Notes Stage Completed ✓' : 'Mark Smart Notes as Complete'}
         </button>
 
-        {onNavigateStage && (
+        {onNavigateStage && getNextStage(context.subjectName, 'notes') && (
           <button
-            onClick={() => onNavigateStage(
-              context.subjectName === 'Physics' ? 'formulas' :
-              context.subjectName === 'Chemistry' ? 'reactions' :
-              context.subjectName === 'Biology' ? 'definitions' :
-              context.subjectName === 'English' ? 'definitions' : 'traps'
-            )}
-            className="px-4 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer"
+            onClick={() => onNavigateStage(getNextStage(context.subjectName, 'notes'))}
+            className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
           >
-            <span>Next: Subject Fundamentals & Traps</span>
+            <span>Next: Core Aids</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         )}

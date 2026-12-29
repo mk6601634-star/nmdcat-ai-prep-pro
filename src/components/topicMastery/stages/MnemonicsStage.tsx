@@ -13,6 +13,7 @@ import { FormattedMathContent } from '../../FormattedMathContent';
 import { aiFetch } from '../../../lib/aiRequest';
 import { useAiRequestAction } from '../../../lib/useAiRequestAction';
 import { AiActionStatus } from '../../AiActionStatus';
+import { getNextStage } from '../../../utils/topicMasteryUtils';
 
 interface MnemonicsStageProps {
   context: TopicMasteryContext;
@@ -20,6 +21,8 @@ interface MnemonicsStageProps {
   isCompleted: boolean;
   onToggleComplete: () => void;
   onNavigateStage?: (stageId: any) => void;
+  savedData?: any[];
+  onSaveData?: (items: any[]) => void;
 }
 
 export const MnemonicsStage: React.FC<MnemonicsStageProps> = ({
@@ -27,12 +30,18 @@ export const MnemonicsStage: React.FC<MnemonicsStageProps> = ({
   onAskTutor,
   isCompleted,
   onToggleComplete,
-  onNavigateStage
+  onNavigateStage,
+  savedData,
+  onSaveData
 }) => {
-  const [mnemonics, setMnemonics] = useState<any[]>([]);
+  const [mnemonics, setMnemonics] = useState<any[]>(savedData && savedData.length > 0 ? savedData : []);
   const mnemonicAction = useAiRequestAction();
 
   useEffect(() => {
+    if (savedData && savedData.length > 0) {
+      setMnemonics(savedData);
+      return;
+    }
     loadOrGenerateMnemonics();
   }, [context.topicName, context.subjectName]);
 
@@ -61,6 +70,7 @@ export const MnemonicsStage: React.FC<MnemonicsStageProps> = ({
       const items = data.mnemonics || data.items || [];
       if (items.length > 0) {
         setMnemonics(items);
+        onSaveData?.(items);
       } else {
         setMnemonics([
           {
@@ -161,12 +171,12 @@ export const MnemonicsStage: React.FC<MnemonicsStageProps> = ({
           {isCompleted ? 'Mnemonics Stage Completed ✓' : 'Mark Mnemonics as Complete'}
         </button>
 
-        {onNavigateStage && (
+        {onNavigateStage && getNextStage(context.subjectName, 'core_aids') && (
           <button
-            onClick={() => onNavigateStage('flashcards')}
-            className="px-4 py-2 rounded-xl bg-purple-600/20 hover:bg-purple-600/30 text-purple-300 border border-purple-500/40 text-xs font-bold flex items-center gap-1.5 transition-all"
+            onClick={() => onNavigateStage(getNextStage(context.subjectName, 'core_aids'))}
+            className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
           >
-            <span>Next Recommended: Flashcards</span>
+            <span>Next: Mind Map &amp; Traps</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         )}

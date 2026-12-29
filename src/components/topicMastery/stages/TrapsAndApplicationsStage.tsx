@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { TopicMasteryContext } from '../../../types/topicMastery';
 import { FormattedMathContent } from '../../FormattedMathContent';
+import { getNextStage } from '../../../utils/topicMasteryUtils';
 
 interface TrapsAndApplicationsStageProps {
   context: TopicMasteryContext;
@@ -144,12 +145,12 @@ export const TrapsAndApplicationsStage: React.FC<TrapsAndApplicationsStageProps>
           {isCompleted ? 'Exam Traps Stage Completed ✓' : 'Mark Traps as Complete'}
         </button>
 
-        {onNavigateStage && (
+        {onNavigateStage && getNextStage(context.subjectName, 'mindmap_traps') && (
           <button
-            onClick={() => onNavigateStage('flashcards')}
-            className="px-4 py-2 rounded-xl bg-red-600/20 hover:bg-red-600/30 text-red-300 border border-red-500/40 text-xs font-bold flex items-center gap-1.5 transition-all"
+            onClick={() => onNavigateStage(getNextStage(context.subjectName, 'mindmap_traps'))}
+            className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
           >
-            <span>Next Recommended: Flashcards</span>
+            <span>Next: Flashcards &amp; AI Tutor</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         )}

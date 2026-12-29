@@ -1,31 +1,65 @@
 import React from 'react';
-import { AlertCircle, CheckCircle2, Loader2, Sparkles, XCircle } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Loader2 } from 'lucide-react';
 
-interface AiActionStatusProps {
-  statusMessage: string;
-  errorMessage: string | null;
-  isLoading: boolean;
+interface AiActionLike {
+  statusMessage?: string;
+  errorMessage?: string | null;
+  isLoading?: boolean;
+  loading?: boolean;
+  error?: string | null;
+  status?: string;
 }
 
-export const AiActionStatus: React.FC<AiActionStatusProps> = ({ statusMessage, errorMessage, isLoading }) => {
-  if (!statusMessage && !errorMessage && !isLoading) return null;
+interface AiActionStatusProps {
+  statusMessage?: string;
+  message?: string;
+  errorMessage?: string | null;
+  isLoading?: boolean;
+  action?: AiActionLike;
+  status?: AiActionLike | string;
+  state?: AiActionLike | string;
+  onRetry?: () => void;
+  onCancel?: () => void;
+}
 
-  const isError = Boolean(errorMessage);
-  const icon = isError ? <AlertCircle className="w-4 h-4 text-rose-300" /> : isLoading ? <Loader2 className="w-4 h-4 animate-spin text-emerald-300" /> : <CheckCircle2 className="w-4 h-4 text-emerald-300" />;
+export const AiActionStatus: React.FC<AiActionStatusProps> = ({
+  statusMessage,
+  message,
+  errorMessage,
+  isLoading,
+  action,
+  status,
+  state
+}) => {
+  const source = action || (typeof state === 'object' ? state : undefined) || (typeof status === 'object' ? status : undefined);
+  const resolvedMessage = statusMessage ?? message ?? source?.statusMessage ?? (typeof status === 'string' && status !== 'idle' ? status : '');
+  const resolvedError = errorMessage ?? source?.errorMessage ?? source?.error ?? null;
+  const resolvedLoading = Boolean(isLoading ?? source?.isLoading ?? source?.loading ?? status === 'loading' ?? state === 'loading');
+
+  if (!resolvedMessage && !resolvedError && !resolvedLoading) return null;
+
+  const isError = Boolean(resolvedError);
+  const icon = isError ? (
+    <AlertCircle className="w-4 h-4 text-rose-500" />
+  ) : resolvedLoading ? (
+    <Loader2 className="w-4 h-4 animate-spin text-indigo-600" />
+  ) : (
+    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+  );
   const bannerClass = isError
-    ? 'bg-rose-500/10 border-rose-500/20 text-rose-100'
-    : isLoading
-    ? 'bg-slate-950 border-indigo-500/30 text-slate-200'
-    : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-100';
+    ? 'bg-rose-50 dark:bg-rose-500/10 border-rose-200 dark:border-rose-500/20 text-rose-800 dark:text-rose-100'
+    : resolvedLoading
+    ? 'bg-slate-50 dark:bg-slate-900 border-indigo-200 dark:border-indigo-500/30 text-slate-700 dark:text-slate-200'
+    : 'bg-emerald-50 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/20 text-emerald-800 dark:text-emerald-100';
 
   return (
-    <div className={`rounded-2xl border p-4 text-xs font-semibold flex items-center gap-3 ${bannerClass}`}>
-      <div className="flex items-center justify-center rounded-full bg-slate-950/40 w-9 h-9">
+    <div className={`rounded-xl border p-3.5 text-xs font-medium flex items-center gap-3 ${bannerClass}`}>
+      <div className="flex items-center justify-center rounded-full bg-white/80 dark:bg-slate-950/40 w-8 h-8 shrink-0">
         {icon}
       </div>
-      <div className="space-y-1">
-        <p>{errorMessage || statusMessage}</p>
-        {isError && <p className="text-[11px] text-rose-200">Please retry the action or refresh the page.</p>}
+      <div className="space-y-0.5">
+        <p>{resolvedError || resolvedMessage}</p>
+        {isError && <p className="text-[11px] opacity-80">Please retry the action or refresh the page.</p>}
       </div>
     </div>
   );

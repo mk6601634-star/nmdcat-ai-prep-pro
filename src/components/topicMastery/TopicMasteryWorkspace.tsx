@@ -1,57 +1,57 @@
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
-import { 
-  Target, 
-  Sparkles, 
-  ArrowLeft, 
+import {
+  ArrowLeft,
   ArrowRight,
-  CheckCircle2, 
-  Clock, 
-  History, 
-  RotateCcw, 
-  BookOpen, 
-  Bot, 
-  ChevronRight, 
-  Layers, 
-  Award, 
-  AlertTriangle,
-  HelpCircle,
-  Minimize2,
-  Maximize2,
+  CheckCircle2,
+  History,
+  RotateCcw,
+  Bot,
+  Layers,
+  Award,
   X,
   Send,
-  MessageSquare,
+  Zap,
+  Target,
+  Sparkles,
   FileText,
   Calculator,
   Network,
-  FlaskConical,
-  Zap,
-  Trophy
+  Trophy,
+  Printer,
+  BookOpen
 } from 'lucide-react';
-import { 
-  TopicMasterySession, 
-  TopicMasteryContext, 
+import {
+  TopicMasterySession,
+  TopicMasteryContext,
   TopicMasteryStageId,
-  TopicMasteryChatMessage
+  TopicMasteryStageData
 } from '../../types/topicMastery';
-import { SyllabusTopic, MCQQuestion, SavedMistake, ExamAttempt } from '../../types';
+import { SyllabusTopic, MCQQuestion, SavedMistake } from '../../types';
 import { PMDC_SYLLABUS_TOPICS } from '../../data/nmdcatData';
-import { 
-  getRelevantStagesForSubject, 
-  getRecommendedNextStage, 
+import {
+  getRelevantStagesForSubject,
+  getNextStage,
+  getPreviousStage,
+  normalizeStageId,
   calculateTopicMasteryScore,
-  filterDatabaseMCQsForTopic
+  computeTopicMasteryStatus,
+  normalizeTopicMasterySession,
+  identifyWeakAreasFromResults
 } from '../../utils/topicMasteryUtils';
-import { 
-  saveTopicMasterySession, 
-  subscribeToUserTopicMasterySessions, 
-  deleteTopicMasterySession 
+import {
+  saveTopicMasterySession,
+  subscribeToUserTopicMasterySessions,
+  deleteTopicMasterySession
 } from '../../lib/firestoreService';
+import { auth, onAuthStateChanged } from '../../lib/firebase';
 import type { User } from '../../lib/firebase';
-import { FormattedMathContent } from '../FormattedMathContent';
 
 // Components
 import { TopicMasteryLauncher } from './TopicMasteryLauncher';
 import { TopicMasteryHistory } from './TopicMasteryHistory';
+import { StudySheetExportModal } from './StudySheetExportModal';
+import { PomodoroTimerBar } from '../PomodoroTimerBar';
+import { ConstantsUnitsDrawer } from '../ConstantsUnitsDrawer';
 
 // Stages
 import { TutorStage } from './stages/TutorStage';
@@ -83,243 +83,366 @@ export const TopicMasteryWorkspace: React.FC<TopicMasteryWorkspaceProps> = ({
   questionBank = [],
   savedMistakes = [],
   setSavedMistakes,
-  onSignIn,
   initialTopicContext
 }) => {
+  // Wait for Firebase Auth resolution before subscribing or writing
+  const [resolvedUid, setResolvedUid] = useState<string | null>(() => firebaseUser?.uid || auth.currentUser?.uid || null);
+  const [authReady, setAuthReady] = useState<boolean>(() => Boolean(firebaseUser?.uid || auth.currentUser?.uid));
+
+  useEffect(() => {
+    if (firebaseUser?.uid) {
+      setResolvedUid(firebaseUser.uid);
+      setAuthReady(true);
+    }
+    const unsubAuth = onAuthStateChanged(auth, (usr) => {
+      setResolvedUid(usr?.uid || null);
+      setAuthReady(true);
+    });
+    return () => unsubAuth();
+  }, [firebaseUser?.uid]);
+
   // Navigation View State
   const [viewState, setViewState] = useState<'launcher' | 'workspace' | 'history'>('launcher');
   const [userSessions, setUserSessions] = useState<TopicMasterySession[]>([]);
   const [currentSession, setCurrentSession] = useState<TopicMasterySession | null>(null);
   const [isReviewMode, setIsReviewMode] = useState<boolean>(false);
-  const [viewMode, setViewMode] = useState<'fast_track' | 'focus'>('fast_track');
+  const [viewMode, setViewMode] = useState<'focus' | 'fast_track'>('focus');
 
-  // Floating AI Assistant Drawer
+  // Floating AI Assistant Drawer & Study Sheet Export Modal
   const [isAssistantOpen, setIsAssistantOpen] = useState<boolean>(false);
   const [assistantQuestion, setAssistantQuestion] = useState<string>('');
-
-  // Target stage requested by other stages (e.g. asking tutor from mindmap)
   const [initialTutorPrompt, setInitialTutorPrompt] = useState<string | undefined>(undefined);
+  const [isExportModalOpen, setIsExportModalOpen] = useState<boolean>(false);
+  const hasAutoResumedLastRef = useRef<boolean>(false);
+  const [isReadingQuizOpen, setIsReadingQuizOpen] = useState<boolean>(false);
+  const [readingSubheading, setReadingSubheading] = useState<string>('');
+  const [readingPageRange, setReadingPageRange] = useState<string>('');
+  const [readingQuizCount, setReadingQuizCount] = useState<number>(5);
+  const [readingQuizLoading, setReadingQuizLoading] = useState<boolean>(false);
+  const [readingQuizError, setReadingQuizError] = useState<string | null>(null);
+  const [readingQuizItems, setReadingQuizItems] = useState<Array<{ question: string; options: string[]; correctAnswer: string; explanation: string }>>([]);
+  const [readingQuizAnswers, setReadingQuizAnswers] = useState<Record<number, number>>({});
+  const [readingQuizSubmitted, setReadingQuizSubmitted] = useState<boolean>(false);
 
-  // Subscribe to user's persistent topic mastery sessions from Firestore / LocalStorage
+  // Subscribe to Firestore + localStorage (merged by updatedAt) once auth is resolved
   useEffect(() => {
-    const userId = firebaseUser?.uid || 'anonymous_student';
-    const unsubscribe = subscribeToUserTopicMasterySessions(userId, (sessions) => {
-      setUserSessions(sessions);
+    if (!authReady || !resolvedUid) return;
+
+    const unsubscribe = subscribeToUserTopicMasterySessions(resolvedUid, (rawSessions) => {
+      const normalizedList = (rawSessions || []).map(normalizeTopicMasterySession);
+      setUserSessions(normalizedList);
+
+      // Reconcile currently open session if another device saved a newer updatedAt
+      setCurrentSession(prev => {
+        if (!prev) return prev;
+        const match = normalizedList.find(s => s.sessionId === prev.sessionId);
+        if (!match) return prev;
+        const remoteTs = new Date(match.updatedAt || 0).getTime();
+        const localTs = new Date(prev.updatedAt || 0).getTime();
+        if (remoteTs > localTs) {
+          return match;
+        }
+        return prev;
+      });
+
+      // Zero-Friction Resume: auto-open the last active Topic Mastery session on reopen
+      if (!hasAutoResumedLastRef.current && !initialTopicContext) {
+        hasAutoResumedLastRef.current = true;
+        try {
+          const lastId = localStorage.getItem('nmdcat_last_tm_session_id');
+          if (lastId) {
+            const match = normalizedList.find(s => (s.sessionId || s.id) === lastId);
+            if (match) {
+              setCurrentSession(match);
+              setIsReviewMode(match.status === 'completed');
+              setViewState('workspace');
+            }
+          }
+        } catch {}
+      }
     });
+
     return () => unsubscribe();
-  }, [firebaseUser?.uid]);
+  }, [authReady, resolvedUid]);
 
   // Handle initial topic context if provided from outside
   useEffect(() => {
-    if (initialTopicContext && viewState === 'launcher' && !currentSession) {
+    if (initialTopicContext && viewState === 'launcher' && !currentSession && authReady) {
       handleStartNewSession(initialTopicContext);
     }
-  }, [initialTopicContext]);
+  }, [initialTopicContext, authReady]);
 
-  // Autosave current session whenever it changes
+  // Autosave current session whenever it changes (never during Review Mode)
   const saveSessionRef = useRef<(session: TopicMasterySession) => void>(() => {});
   saveSessionRef.current = (session: TopicMasterySession) => {
-    if (!session) return;
+    if (!session || isReviewMode) return;
     saveTopicMasterySession(session).catch(err => {
       console.warn('Auto-saving topic mastery session notice:', err);
     });
   };
 
-  const updateSession = useCallback((updater: (prev: TopicMasterySession) => TopicMasterySession) => {
-    setCurrentSession(prev => {
-      if (!prev) return prev;
-      const updated = updater(prev);
-      saveSessionRef.current(updated);
-      return updated;
-    });
-  }, []);
+  const updateSession = useCallback(
+    (updater: (prev: TopicMasterySession) => TopicMasterySession) => {
+      if (isReviewMode) return;
+      setCurrentSession(prev => {
+        if (!prev) return prev;
+        const rawUpdated = updater(prev);
+        const normalized = normalizeTopicMasterySession({
+          ...rawUpdated,
+          updatedAt: new Date().toISOString()
+        });
+        saveSessionRef.current(normalized);
+        return normalized;
+      });
+    },
+    [isReviewMode]
+  );
 
-  // Handler: Start a brand new mastery session
-  const handleStartNewSession = (context: TopicMasteryContext) => {
-    const userId = firebaseUser?.uid || 'anonymous_student';
-    const firstStage = getRelevantStagesForSubject(context.subjectName)[0]?.id || 'notes';
-    const newSession: TopicMasterySession = {
-      sessionId: context.sessionId || `tms_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
+  // Persist last active Topic Mastery session ID for Zero-Friction Resume
+  useEffect(() => {
+    try {
+      if (viewState === 'workspace' && currentSession?.sessionId) {
+        localStorage.setItem('nmdcat_last_tm_session_id', currentSession.sessionId);
+      } else if (viewState === 'launcher') {
+        localStorage.removeItem('nmdcat_last_tm_session_id');
+      }
+    } catch {}
+  }, [viewState, currentSession?.sessionId]);
+
+  // Track active study timeSpentMinutes every 60s
+  useEffect(() => {
+    if (viewState !== 'workspace' || !currentSession || isReviewMode) return;
+    const interval = setInterval(() => {
+      updateSession(prev => ({
+        ...prev,
+        timeSpentMinutes: (prev.timeSpentMinutes || 0) + 1,
+        timeSpent: (prev.timeSpentMinutes || 0) + 1
+      }));
+    }, 60000);
+    return () => clearInterval(interval);
+  }, [viewState, currentSession?.sessionId, isReviewMode, updateSession]);
+
+  // Helper to persist AI-generated stageData onto the session document
+  const updateStageData = useCallback(
+    <K extends keyof TopicMasteryStageData>(key: K, value: TopicMasteryStageData[K]) => {
+      updateSession(prev => ({
+        ...prev,
+        stageData: {
+          ...(prev.stageData || {}),
+          [key]: value
+        }
+      }));
+    },
+    [updateSession]
+  );
+
+  // Handler: Start a brand new mastery session (or resume existing in-progress session for the same topic)
+  const handleStartNewSession = (context: TopicMasteryContext, forceNew = false) => {
+    const userId = resolvedUid || firebaseUser?.uid || auth.currentUser?.uid || '';
+    const normalizeKey = (val?: string) => (val || '').trim().toLowerCase().replace(/\s+/g, ' ');
+
+    if (!forceNew) {
+      const existingInProgress = userSessions.find(
+        s =>
+          s &&
+          (s.status === 'in_progress' || s.status === 'not_started') &&
+          normalizeKey(s.subjectName || s.subject) === normalizeKey(context.subjectName || String(context.subjectId)) &&
+          (
+            (s.topicId && context.topicId && s.topicId === context.topicId) ||
+            normalizeKey(s.topicName || s.topic) === normalizeKey(context.topicName)
+          )
+      );
+
+      if (existingInProgress) {
+        const resumed = normalizeTopicMasterySession({
+          ...existingInProgress,
+          updatedAt: new Date().toISOString()
+        });
+        setCurrentSession(resumed);
+        setIsReviewMode(false);
+        setViewMode('focus');
+        setViewState('workspace');
+        if (userId) {
+          saveTopicMasterySession(userId, resumed).catch(err => console.warn(err));
+        }
+        return;
+      }
+    }
+
+    const sessionId = context.sessionId || `tms_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
+    const newSession = normalizeTopicMasterySession({
+      id: sessionId,
+      sessionId,
       userId,
-      subjectId: context.subjectId,
-      chapterId: context.chapterId,
-      topicId: context.topicId,
+      subject: context.subjectName,
+      subjectId: String(context.subjectId || context.subjectName).toLowerCase(),
       subjectName: context.subjectName,
+      chapter: context.chapterName,
+      chapterId: context.chapterId,
       chapterName: context.chapterName,
+      topicId: context.topicId,
+      topic: context.topicName,
       topicName: context.topicName,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
       status: 'in_progress',
-      currentStage: firstStage,
+      currentStage: 'notes',
       completedStages: [],
-      progress: 0,
       tutorConversation: [],
+      mcqResults: [],
       mcqPerformance: [],
+      flashcardResults: [],
       flashcardPerformance: [],
       weakAreas: [],
-      remediationHistory: [],
-      masteryScore: 0,
-      timeSpent: 0
-    };
+      stageData: {},
+      timeSpentMinutes: 0
+    });
 
     setCurrentSession(newSession);
     setIsReviewMode(false);
-    setViewMode('fast_track');
+    setViewMode('focus');
     setViewState('workspace');
-    saveTopicMasterySession(newSession).catch(err => console.warn(err));
+    if (userId) {
+      saveTopicMasterySession(userId, newSession).catch(err => console.warn(err));
+    }
   };
 
   // Handler: Resume an unfinished session
   const handleResumeSession = (session: TopicMasterySession) => {
-    setCurrentSession(session);
+    setCurrentSession(normalizeTopicMasterySession(session));
     setIsReviewMode(false);
+    setViewMode('focus');
     setViewState('workspace');
   };
 
-  // Handler: Review an existing completed session
+  // Handler: Review an existing completed session (read-only)
   const handleReviewSession = (session: TopicMasterySession) => {
-    setCurrentSession(session);
+    setCurrentSession(normalizeTopicMasterySession(session));
     setIsReviewMode(true);
+    setViewMode('focus');
     setViewState('workspace');
   };
 
   // Handler: Practice Again (Creates a fresh new session for the same topic)
   const handlePracticeAgain = (session: TopicMasterySession) => {
     const context: TopicMasteryContext = {
-      subjectId: session.subjectId,
-      subjectName: session.subjectName,
-      chapterId: session.chapterId,
-      chapterName: session.chapterName,
+      subjectId: session.subjectId || session.subject,
+      subjectName: session.subjectName || session.subject,
+      chapterId: session.chapterId || 'chapter',
+      chapterName: session.chapterName || session.chapter,
       topicId: session.topicId,
-      topicName: session.topicName,
+      topicName: session.topicName || session.topic,
       sessionId: `tms_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`
     };
-
-    handleStartNewSession(context);
+    handleStartNewSession(context, true);
   };
 
   // Handler: Delete session
   const handleDeleteSession = async (sessionId: string) => {
-    const userId = firebaseUser?.uid || 'anonymous_student';
+    const userId = resolvedUid || firebaseUser?.uid || auth.currentUser?.uid || '';
     await deleteTopicMasterySession(userId, sessionId);
-    if (currentSession?.sessionId === sessionId) {
+    setUserSessions(prev => prev.filter(s => (s.sessionId || s.id) !== sessionId));
+    if (currentSession && (currentSession.sessionId === sessionId || currentSession.id === sessionId)) {
       setCurrentSession(null);
       setViewState('launcher');
     }
   };
 
-  // Handler: Change active stage
+  // Handler: Change active stage (automatically switches from fast_track to focus)
   const handleStageSelect = (stageId: TopicMasteryStageId) => {
     if (!currentSession) return;
-    updateSession(prev => ({
-      ...prev,
-      currentStage: stageId,
-      updatedAt: new Date().toISOString()
-    }));
+    const normalizedId = normalizeStageId(stageId);
+    setViewMode('focus');
+    if (isReviewMode) {
+      setCurrentSession(prev => (prev ? { ...prev, currentStage: normalizedId } : prev));
+    } else {
+      updateSession(prev => ({
+        ...prev,
+        currentStage: normalizedId
+      }));
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Handler: Mark stage completed & advance or recommend
+  // Handler: Mark stage completed
   const handleStageComplete = (completedStageId: TopicMasteryStageId) => {
-    if (!currentSession) return;
+    if (!currentSession || isReviewMode) return;
+    const normalizedId = normalizeStageId(completedStageId);
     updateSession(prev => {
-      const alreadyCompleted = prev.completedStages.includes(completedStageId);
+      const validIds = new Set(getRelevantStagesForSubject(prev.subjectName).map(s => s.id));
+      if (!validIds.has(normalizedId)) return prev;
+      const alreadyCompleted = prev.completedStages.includes(normalizedId);
       const newCompletedStages = alreadyCompleted
         ? prev.completedStages
-        : [...prev.completedStages, completedStageId];
-
-      const stages = getRelevantStagesForSubject(prev.subjectName);
-      const nextStage = getRecommendedNextStage(prev.subjectName, newCompletedStages);
-
-      const progress = Math.round((newCompletedStages.length / stages.length) * 100);
-      const score = calculateTopicMasteryScore({
-        ...prev,
-        completedStages: newCompletedStages,
-        progress
-      });
-
+        : [...prev.completedStages, normalizedId];
       return {
         ...prev,
-        completedStages: newCompletedStages,
-        progress,
-        masteryScore: score,
-        updatedAt: new Date().toISOString()
+        completedStages: newCompletedStages
       };
     });
   };
 
-  // Handler: Cross-stage quick tutor prompt (e.g. clicking "Ask Tutor" in MindMap or WeakAreas)
+  // Handler: Cross-stage quick tutor prompt (always switches to focus + Step 4 Flashcards & AI Tutor)
   const handleAskTutor = (prompt: string) => {
     setInitialTutorPrompt(prompt);
-    if (currentSession?.currentStage !== 'tutor') {
-      handleStageSelect('tutor');
-    }
-    // Also scroll top if needed
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setViewMode('focus');
+    handleStageSelect('flashcards_tutor');
   };
 
-  // Dynamic stages relevant for current subject
+  // Dynamic 6-step stages for current subject
   const currentSubjectStages = useMemo(() => {
     if (!currentSession) return [];
     return getRelevantStagesForSubject(currentSession.subjectName);
   }, [currentSession?.subjectName]);
-
-  const recommendedStage = useMemo(() => {
-    if (!currentSession) return null;
-    return getRecommendedNextStage(currentSession.subjectName, currentSession.completedStages);
-  }, [currentSession?.subjectName, currentSession?.completedStages]);
 
   const activeMasteryScore = useMemo(() => {
     if (!currentSession) return 0;
     return calculateTopicMasteryScore(currentSession);
   }, [currentSession]);
 
+  const activeStageId = normalizeStageId(currentSession?.currentStage);
   const currentStageIndex = useMemo(() => {
-    if (!currentSession) return 0;
-    const idx = currentSubjectStages.findIndex(s => s.id === currentSession.currentStage);
+    const idx = currentSubjectStages.findIndex(s => s.id === activeStageId);
     return idx >= 0 ? idx : 0;
-  }, [currentSubjectStages, currentSession?.currentStage]);
+  }, [currentSubjectStages, activeStageId]);
 
   const currentStageDef = currentSubjectStages[currentStageIndex];
-  const prevStage = currentStageIndex > 0 ? currentSubjectStages[currentStageIndex - 1] : null;
-  const nextStage = currentStageIndex >= 0 && currentStageIndex < currentSubjectStages.length - 1 
-    ? currentSubjectStages[currentStageIndex + 1] 
-    : null;
+  const prevStageId = currentSession ? getPreviousStage(currentSession.subjectName, activeStageId) : null;
+  const nextStageId = currentSession ? getNextStage(currentSession.subjectName, activeStageId) : null;
+  const prevStageDef = currentSubjectStages.find(s => s.id === prevStageId) || null;
+  const nextStageDef = currentSubjectStages.find(s => s.id === nextStageId) || null;
 
-  // Handler: Advance to next stage smoothly
+  // Save & Continue to Next Step
   const handleAdvanceToNextStage = () => {
     if (!currentSession) return;
-    handleStageComplete(currentSession.currentStage);
-
-    if (nextStage) {
-      handleStageSelect(nextStage.id);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (!isReviewMode) {
+      handleStageComplete(activeStageId);
+    }
+    if (nextStageId) {
+      handleStageSelect(nextStageId);
     }
   };
 
   const handleGoToPreviousStage = () => {
-    if (!currentSession || !prevStage) return;
-    handleStageSelect(prevStage.id);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (!currentSession || !prevStageId) return;
+    handleStageSelect(prevStageId);
   };
 
+  // Only marks pre-reading steps that actually exist for this subject (Steps 1-3)
   const handleMarkAllPreReadingsComplete = () => {
     if (!currentSession) return;
-    const preReadingStageIds: TopicMasteryStageId[] = ['notes', 'formulas', 'reactions', 'definitions', 'traps', 'mnemonics', 'mindmap'];
-    updateSession(prev => {
-      const combined = Array.from(new Set([...prev.completedStages, ...preReadingStageIds]));
-      const progress = Math.round((combined.length / currentSubjectStages.length) * 100);
-      const score = calculateTopicMasteryScore({ ...prev, completedStages: combined, progress });
-      return {
+    const validIds = new Set(currentSubjectStages.map(s => s.id));
+    const preReadingIds: TopicMasteryStageId[] = (['notes', 'core_aids', 'mindmap_traps'] as TopicMasteryStageId[]).filter(
+      id => validIds.has(id)
+    );
+    if (!isReviewMode) {
+      updateSession(prev => ({
         ...prev,
-        completedStages: combined,
-        currentStage: 'mcqs',
-        progress,
-        masteryScore: score,
-        updatedAt: new Date().toISOString()
-      };
-    });
+        completedStages: Array.from(new Set([...prev.completedStages, ...preReadingIds])),
+        currentStage: 'mcqs_weak_areas'
+      }));
+    }
     setViewMode('focus');
-    handleStageSelect('mcqs');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -328,7 +451,7 @@ export const TopicMasteryWorkspace: React.FC<TopicMasteryWorkspaceProps> = ({
     return (
       <TopicMasteryLauncher
         topics={topics}
-        onStartMastery={handleStartNewSession}
+        onStartMastery={(ctx) => handleStartNewSession(ctx, false)}
         inProgressSessions={userSessions}
         onResumeSession={handleResumeSession}
         onOpenHistory={() => setViewState('history')}
@@ -336,25 +459,25 @@ export const TopicMasteryWorkspace: React.FC<TopicMasteryWorkspaceProps> = ({
     );
   }
 
-  // Render History View
+  // Render History View (with exact matching prop names)
   if (viewState === 'history') {
     return (
-      <div className="max-w-7xl mx-auto px-4 py-6 space-y-6">
-        <div className="flex items-center justify-between">
-          <button
-            onClick={() => setViewState('launcher')}
-            className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Back to Topic Selector
-          </button>
-        </div>
+      <div className="space-y-5">
+        <button
+          onClick={() => setViewState('launcher')}
+          className="px-3.5 py-2 rounded-lg bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          Back to Study Browser
+        </button>
+
         <TopicMasteryHistory
           sessions={userSessions}
-          onResume={handleResumeSession}
-          onReview={handleReviewSession}
+          onResumeSession={handleResumeSession}
+          onReviewSession={handleReviewSession}
           onPracticeAgain={handlePracticeAgain}
-          onDelete={handleDeleteSession}
+          onDeleteSession={handleDeleteSession}
+          onStartNewTopic={() => setViewState('launcher')}
         />
       </div>
     );
@@ -363,11 +486,11 @@ export const TopicMasteryWorkspace: React.FC<TopicMasteryWorkspaceProps> = ({
   // Render Main Workspace View
   if (!currentSession) {
     return (
-      <div className="text-center py-20">
-        <p className="text-slate-400">No active topic mastery session.</p>
+      <div className="text-center py-16 space-y-3">
+        <p className="text-sm text-slate-500 dark:text-slate-400">No active topic mastery session.</p>
         <button
           onClick={() => setViewState('launcher')}
-          className="mt-4 px-6 py-2 rounded-xl bg-amber-500 text-slate-950 font-bold text-sm"
+          className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-xs cursor-pointer"
         >
           Select a Topic
         </button>
@@ -385,20 +508,113 @@ export const TopicMasteryWorkspace: React.FC<TopicMasteryWorkspaceProps> = ({
     sessionId: currentSession.sessionId
   };
 
+  const subjLower = (currentSession.subjectName || '').toLowerCase();
+  const stageData = currentSession.stageData || {};
+
+  // Helper to render Step 2: Subject-aligned Core Aids
+  const renderCoreAids = () => (
+    <div className="space-y-6">
+      {subjLower === 'physics' && (
+        <FormulasStage
+          context={topicContext}
+          onAskTutor={handleAskTutor}
+          isCompleted={currentSession.completedStages.includes('core_aids')}
+          onToggleComplete={() => handleStageComplete('core_aids')}
+          onNavigateStage={handleStageSelect}
+          savedData={stageData.formulas}
+          onSaveData={(items) => updateStageData('formulas', items)}
+        />
+      )}
+
+      {subjLower === 'chemistry' && (
+        <>
+          <ReactionsStage
+            context={topicContext}
+            onAskTutor={handleAskTutor}
+            isCompleted={currentSession.completedStages.includes('core_aids')}
+            onToggleComplete={() => handleStageComplete('core_aids')}
+            onNavigateStage={handleStageSelect}
+            savedData={stageData.reactions}
+            onSaveData={(items) => updateStageData('reactions', items)}
+          />
+          <FormulasStage
+            context={topicContext}
+            onAskTutor={handleAskTutor}
+            isCompleted={currentSession.completedStages.includes('core_aids')}
+            onToggleComplete={() => handleStageComplete('core_aids')}
+            onNavigateStage={handleStageSelect}
+            savedData={stageData.formulas}
+            onSaveData={(items) => updateStageData('formulas', items)}
+          />
+          <DefinitionsStage
+            context={topicContext}
+            onAskTutor={handleAskTutor}
+            isCompleted={currentSession.completedStages.includes('core_aids')}
+            onToggleComplete={() => handleStageComplete('core_aids')}
+            onNavigateStage={handleStageSelect}
+            savedData={stageData.definitions}
+            onSaveData={(items) => updateStageData('definitions', items)}
+          />
+          <MnemonicsStage
+            context={topicContext}
+            onAskTutor={handleAskTutor}
+            isCompleted={currentSession.completedStages.includes('core_aids')}
+            onToggleComplete={() => handleStageComplete('core_aids')}
+            onNavigateStage={handleStageSelect}
+            savedData={stageData.mnemonics}
+            onSaveData={(items) => updateStageData('mnemonics', items)}
+          />
+        </>
+      )}
+
+      {(subjLower === 'biology' || subjLower === 'english') && (
+        <>
+          <DefinitionsStage
+            context={topicContext}
+            onAskTutor={handleAskTutor}
+            isCompleted={currentSession.completedStages.includes('core_aids')}
+            onToggleComplete={() => handleStageComplete('core_aids')}
+            onNavigateStage={handleStageSelect}
+            savedData={stageData.definitions}
+            onSaveData={(items) => updateStageData('definitions', items)}
+          />
+          <MnemonicsStage
+            context={topicContext}
+            onAskTutor={handleAskTutor}
+            isCompleted={currentSession.completedStages.includes('core_aids')}
+            onToggleComplete={() => handleStageComplete('core_aids')}
+            onNavigateStage={handleStageSelect}
+            savedData={stageData.mnemonics}
+            onSaveData={(items) => updateStageData('mnemonics', items)}
+          />
+        </>
+      )}
+
+      {subjLower !== 'physics' && subjLower !== 'chemistry' && subjLower !== 'biology' && subjLower !== 'english' && (
+        <TrapsAndApplicationsStage
+          context={topicContext}
+          onAskTutor={handleAskTutor}
+          isCompleted={currentSession.completedStages.includes('core_aids')}
+          onToggleComplete={() => handleStageComplete('core_aids')}
+          onNavigateStage={handleStageSelect}
+        />
+      )}
+    </div>
+  );
+
   return (
-    <div className="max-w-7xl mx-auto px-4 py-4 space-y-5 animate-in fade-in duration-300 relative">
+    <div className="space-y-5 relative">
       {/* Review Mode Banner */}
       {isReviewMode && (
-        <div className="p-3.5 rounded-2xl bg-indigo-950/80 border border-indigo-500/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs shadow-lg">
-          <div className="flex items-center gap-2.5 text-indigo-200">
-            <span className="w-2.5 h-2.5 rounded-full bg-indigo-400 animate-ping" />
-            <span>
-              <strong className="font-bold text-white">Review Mode:</strong> You are viewing a completed historical attempt. Your changes will not overwrite past results.
-            </span>
-          </div>
+        <div className="p-3.5 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-200 dark:border-indigo-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <span className="text-indigo-900 dark:text-indigo-200">
+            <strong>Review Mode (Read-Only):</strong> Viewing a completed session. Changes will not overwrite past results.
+          </span>
+          <ConstantsUnitsDrawer />
+
           <button
             onClick={() => handlePracticeAgain(currentSession)}
-            className="px-4 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 shrink-0 transition-all cursor-pointer"
+            className="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-xs inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             Practice Again
@@ -406,781 +622,667 @@ export const TopicMasteryWorkspace: React.FC<TopicMasteryWorkspaceProps> = ({
         </div>
       )}
 
-      {/* Top Workspace Header Bar */}
-      <div className="p-5 rounded-3xl bg-slate-900/90 border border-slate-800 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        {/* Topic Breadcrumb & Name */}
-        <div className="space-y-1.5 min-w-0">
-          <div className="flex items-center gap-2 flex-wrap text-xs text-slate-400">
+      {/* Top Workspace Header */}
+      <div className="p-5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="space-y-1 min-w-0">
+          <div className="flex items-center gap-2 flex-wrap text-xs text-slate-500 dark:text-slate-400">
             <button
               onClick={() => setViewState('launcher')}
-              className="hover:text-amber-400 transition-colors flex items-center gap-1 font-semibold"
+              className="hover:text-indigo-600 dark:hover:text-indigo-400 inline-flex items-center gap-1 font-medium cursor-pointer"
             >
-              <ArrowLeft className="w-3.5 h-3.5" /> Topic Mastery
+              <ArrowLeft className="w-3.5 h-3.5" /> Topics
             </button>
             <span>/</span>
-            <span className="font-bold text-indigo-400">{currentSession.subjectName}</span>
+            <span className="font-semibold text-indigo-600 dark:text-indigo-400">{currentSession.subjectName}</span>
             <span>/</span>
-            <span className="text-slate-300 truncate max-w-xs">{currentSession.chapterName}</span>
+            <span className="truncate max-w-xs">{currentSession.chapterName}</span>
           </div>
-          <h1 className="text-xl md:text-2xl font-extrabold text-white tracking-tight flex items-center gap-3">
+          <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100 tracking-tight flex items-center gap-2.5 flex-wrap">
             <span>{currentSession.topicName}</span>
             {currentSession.status === 'completed' && (
-              <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-bold border border-emerald-500/30 flex items-center gap-1">
-                <CheckCircle2 className="w-3 h-3" /> Mastered
+              <span className="px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-semibold inline-flex items-center gap-1">
+                <CheckCircle2 className="w-3.5 h-3.5" /> {currentSession.masteryStatus}
               </span>
             )}
           </h1>
         </div>
 
-        {/* Mastery Score & Quick Actions */}
-        <div className="flex items-center gap-3 flex-wrap">
-          {/* Mastery Progress Card */}
-          <div className="px-4 py-2 rounded-2xl bg-slate-800/80 border border-slate-700/80 flex items-center gap-3">
-            <div className="text-right">
-              <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider block">Mastery Score</span>
-              <span className={`text-base font-extrabold ${activeMasteryScore >= 80 ? 'text-emerald-400' : activeMasteryScore >= 60 ? 'text-amber-400' : 'text-slate-300'}`}>
+        <div className="flex items-center gap-2.5 flex-wrap">
+          <div className="px-3.5 py-2 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center gap-2.5">
+            <Award className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+            <div className="text-xs">
+              <span className="text-slate-500 dark:text-slate-400 mr-1.5">Mastery:</span>
+              <strong className={activeMasteryScore >= 80 ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-900 dark:text-slate-100'}>
                 {activeMasteryScore}%
-              </span>
-            </div>
-            <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
-              <Award className="w-5 h-5" />
+              </strong>
             </div>
           </div>
 
-          {/* Quick Buttons */}
           <button
-            onClick={() => setViewState('history')}
-            className="p-2.5 rounded-2xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer"
-            title="Session History"
+            onClick={() => setIsExportModalOpen(true)}
+            className="px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
           >
-            <History className="w-4 h-4 text-indigo-400" />
-            <span className="hidden sm:inline">History</span>
+            <Printer className="w-3.5 h-3.5" />
+            <span>Export Study Sheet</span>
           </button>
 
           <button
-            onClick={() => handlePracticeAgain(currentSession)}
-            className="p-2.5 rounded-2xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer"
-            title="Restart Topic from scratch"
+            onClick={() => setViewState('history')}
+            className="px-3 py-2 rounded-lg bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
           >
-            <RotateCcw className="w-4 h-4 text-amber-400" />
-            <span className="hidden sm:inline">Practice Again</span>
+            <History className="w-3.5 h-3.5" />
+            <span>History</span>
+          </button>
+
+          <ConstantsUnitsDrawer />
+
+          <button
+            onClick={() => handlePracticeAgain(currentSession)}
+            className="px-3 py-2 rounded-lg bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+            <span>Restart</span>
           </button>
         </div>
       </div>
 
-      {/* Study Mode Selector & Rapid Jump Toolbar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-md">
-        <div className="flex items-center gap-2">
-          <button
-            onClick={() => setViewMode('fast_track')}
-            className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all cursor-pointer ${
-              viewMode === 'fast_track'
-                ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-black shadow-md shadow-amber-500/20'
-                : 'bg-slate-800 text-slate-400 hover:text-white border border-slate-700'
-            }`}
-          >
-            <Zap className="w-3.5 h-3.5" />
-            <span>Fast-Track Flow (All-in-One)</span>
-          </button>
-
+      {/* View Mode Switcher + Skip Shortcut */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="inline-flex items-center p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
           <button
             onClick={() => setViewMode('focus')}
-            className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all cursor-pointer ${
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
               viewMode === 'focus'
-                ? 'bg-amber-500 text-slate-950 font-black shadow-md shadow-amber-500/20'
-                : 'bg-slate-800 text-slate-400 hover:text-white border border-slate-700'
+                ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm'
+                : 'text-slate-600 dark:text-slate-300'
             }`}
           >
             <Target className="w-3.5 h-3.5" />
-            <span>Step-by-Step Focus</span>
+            <span>6-Step Focus</span>
+          </button>
+          <button
+            onClick={() => setViewMode('fast_track')}
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+              viewMode === 'fast_track'
+                ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm'
+                : 'text-slate-600 dark:text-slate-300'
+            }`}
+          >
+            <Zap className="w-3.5 h-3.5" />
+            <span>Fast-Track Overview</span>
           </button>
         </div>
 
-        <div className="flex items-center gap-2">
-          <button
-            onClick={handleMarkAllPreReadingsComplete}
-            className="px-3.5 py-2 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/30 text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer"
-            title="Mark theory as reviewed and jump straight into MCQs"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
-            <span>Skip to Practice MCQs ⚡</span>
-          </button>
+        {!isReviewMode && (
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setReadingSubheading(currentSession.topicName || '');
+                setReadingPageRange('');
+                setReadingQuizItems([]);
+                setReadingQuizAnswers({});
+                setReadingQuizSubmitted(false);
+                setReadingQuizError(null);
+                setIsReadingQuizOpen(true);
+              }}
+              className="px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+              title="Test comprehension on the exact textbook pages you just read on paper"
+            >
+              <BookOpen className="w-3.5 h-3.5" />
+              <span>Test Me on What I Just Read</span>
+            </button>
+            <button
+              onClick={handleMarkAllPreReadingsComplete}
+              className="px-3.5 py-2 rounded-lg bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-indigo-600 dark:text-indigo-400 border border-slate-200 dark:border-slate-700 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Skip to Practice MCQs</span>
+            </button>
+          </div>
+        )}
+      </div>
+
+      {/* Collapsible Pomodoro Study Timer (logs directly to daily stats + active session) */}
+      <PomodoroTimerBar
+        firebaseUser={firebaseUser}
+        sessionLabel={currentSession.topicName}
+        onLogMinutes={(mins) => {
+          updateSession((prev) => ({
+            ...prev,
+            timeSpentMinutes: (prev.timeSpentMinutes || 0) + mins
+          }));
+        }}
+      />
+
+      {/* Numbered Horizontal 6-Step Indicator */}
+      <div className="bg-white dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-x-auto no-scrollbar">
+        <div className="flex items-center gap-1.5 min-w-max">
+          {currentSubjectStages.map((stage, idx) => {
+            const isActive = viewMode === 'focus' && activeStageId === stage.id;
+            const isCompleted = currentSession.completedStages.includes(stage.id);
+
+            return (
+              <button
+                key={stage.id}
+                onClick={() => handleStageSelect(stage.id)}
+                className={`px-3 py-2 rounded-lg text-xs font-medium flex items-center gap-2 transition-colors cursor-pointer ${
+                  isActive
+                    ? 'bg-indigo-600 text-white font-semibold shadow-sm'
+                    : isCompleted
+                    ? 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30'
+                    : 'bg-slate-50 dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'
+                }`}
+              >
+                <span
+                  className={`w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center ${
+                    isActive
+                      ? 'bg-white/20 text-white'
+                      : isCompleted
+                      ? 'bg-emerald-600 text-white'
+                      : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
+                  }`}
+                >
+                  {isCompleted ? <CheckCircle2 className="w-3 h-3" /> : idx + 1}
+                </span>
+                <span>{stage.shortLabel}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
       {viewMode === 'fast_track' ? (
-        /* FAST-TRACK CONTINUOUS FLOW (Zero-click comprehensive study stream) */
-        <div className="space-y-8 animate-in fade-in duration-300">
-          {/* Quick Nav Anchors Bar */}
-          <div className="sticky top-2 z-30 bg-slate-900/95 backdrop-blur-md p-2.5 rounded-2xl border border-slate-800 shadow-xl flex items-center justify-between gap-2 overflow-x-auto custom-scrollbar">
-            <div className="flex items-center gap-1.5 shrink-0">
-              <span className="text-[11px] font-bold text-amber-400 uppercase tracking-wider px-2">Jump To:</span>
-              <button
-                onClick={() => document.getElementById('ft-notes')?.scrollIntoView({ behavior: 'smooth' })}
-                className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer"
-              >
-                <FileText className="w-3.5 h-3.5 text-indigo-400" />
-                <span>1. Summary</span>
-              </button>
-              <button
-                onClick={() => document.getElementById('ft-fundamentals')?.scrollIntoView({ behavior: 'smooth' })}
-                className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer"
-              >
-                <Calculator className="w-3.5 h-3.5 text-amber-400" />
-                <span>2. Key Equations & Traps</span>
-              </button>
-              <button
-                onClick={() => document.getElementById('ft-mindmap')?.scrollIntoView({ behavior: 'smooth' })}
-                className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer"
-              >
-                <Network className="w-3.5 h-3.5 text-cyan-400" />
-                <span>3. Mind Map</span>
-              </button>
-              <button
-                onClick={() => document.getElementById('ft-practice')?.scrollIntoView({ behavior: 'smooth' })}
-                className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer"
-              >
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                <span>4. Drills & Exam</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Section 1: Smart Notes & High-Yield Summary */}
-          <div id="ft-notes" className="space-y-3">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="w-6 h-6 rounded-lg bg-indigo-500/20 border border-indigo-500/30 text-indigo-400 font-bold text-xs flex items-center justify-center">1</span>
-                <h3 className="text-base font-bold text-white">Smart Notes & High-Yield Summary</h3>
-              </div>
-              <button
-                onClick={() => handleStageComplete('notes')}
-                className={`px-3 py-1 rounded-xl text-xs font-bold flex items-center gap-1.5 border transition-all ${
-                  currentSession.completedStages.includes('notes')
-                    ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30'
-                    : 'bg-slate-800 text-slate-400 border-slate-700 hover:text-white'
-                }`}
-              >
-                <CheckCircle2 className="w-3.5 h-3.5" />
-                {currentSession.completedStages.includes('notes') ? 'Completed' : 'Mark Done'}
-              </button>
-            </div>
+        /* FAST-TRACK OVERVIEW (Strictly aligned with the 6-step sequence) */
+        <div className="space-y-8">
+          <section className="space-y-3">
+            <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+              <FileText className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+              <span>1. Notes &amp; Concepts</span>
+            </h3>
             <SmartNotesStage
               context={topicContext}
               onAskTutor={handleAskTutor}
               isCompleted={currentSession.completedStages.includes('notes')}
               onToggleComplete={() => handleStageComplete('notes')}
               onNavigateStage={handleStageSelect}
+              savedData={stageData.notes}
+              onSaveData={(items) => updateStageData('notes', items)}
             />
-          </div>
+          </section>
 
-          {/* Section 2: Subject-Specific Fundamentals */}
-          <div id="ft-fundamentals" className="space-y-6">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="w-6 h-6 rounded-lg bg-amber-500/20 border border-amber-500/30 text-amber-400 font-bold text-xs flex items-center justify-center">2</span>
-                <h3 className="text-base font-bold text-white">
-                  {currentSession.subjectName === 'Physics' ? 'Formulas, Units & Exam Traps' :
-                   currentSession.subjectName === 'Chemistry' ? 'Reactions, Formulas & Traps' :
-                   currentSession.subjectName === 'Biology' ? 'Key Terms, Traps & Mnemonics' :
-                   'Rules, Traps & Distractors'}
-                </h3>
-              </div>
-            </div>
+          <section className="space-y-3">
+            <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+              <Calculator className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+              <span>2. Core Aids ({currentSession.subjectName})</span>
+            </h3>
+            {renderCoreAids()}
+          </section>
 
-            {currentSession.subjectName === 'Physics' && (
-              <div className="space-y-6">
-                <FormulasStage
-                  context={topicContext}
-                  onAskTutor={handleAskTutor}
-                  isCompleted={currentSession.completedStages.includes('formulas')}
-                  onToggleComplete={() => handleStageComplete('formulas')}
-                  onNavigateStage={handleStageSelect}
-                />
-                <TrapsAndApplicationsStage
-                  context={topicContext}
-                  onAskTutor={handleAskTutor}
-                  isCompleted={currentSession.completedStages.includes('traps')}
-                  onToggleComplete={() => handleStageComplete('traps')}
-                  onNavigateStage={handleStageSelect}
-                />
-              </div>
-            )}
-
-            {currentSession.subjectName === 'Chemistry' && (
-              <div className="space-y-6">
-                <ReactionsStage
-                  context={topicContext}
-                  onAskTutor={handleAskTutor}
-                  isCompleted={currentSession.completedStages.includes('reactions')}
-                  onToggleComplete={() => handleStageComplete('reactions')}
-                  onNavigateStage={handleStageSelect}
-                />
-                <FormulasStage
-                  context={topicContext}
-                  onAskTutor={handleAskTutor}
-                  isCompleted={currentSession.completedStages.includes('formulas')}
-                  onToggleComplete={() => handleStageComplete('formulas')}
-                  onNavigateStage={handleStageSelect}
-                />
-                <TrapsAndApplicationsStage
-                  context={topicContext}
-                  onAskTutor={handleAskTutor}
-                  isCompleted={currentSession.completedStages.includes('traps')}
-                  onToggleComplete={() => handleStageComplete('traps')}
-                  onNavigateStage={handleStageSelect}
-                />
-              </div>
-            )}
-
-            {currentSession.subjectName === 'Biology' && (
-              <div className="space-y-6">
-                <DefinitionsStage
-                  context={topicContext}
-                  onAskTutor={handleAskTutor}
-                  isCompleted={currentSession.completedStages.includes('definitions')}
-                  onToggleComplete={() => handleStageComplete('definitions')}
-                  onNavigateStage={handleStageSelect}
-                />
-                <TrapsAndApplicationsStage
-                  context={topicContext}
-                  onAskTutor={handleAskTutor}
-                  isCompleted={currentSession.completedStages.includes('traps')}
-                  onToggleComplete={() => handleStageComplete('traps')}
-                  onNavigateStage={handleStageSelect}
-                />
-                <MnemonicsStage
-                  context={topicContext}
-                  onAskTutor={handleAskTutor}
-                  isCompleted={currentSession.completedStages.includes('mnemonics')}
-                  onToggleComplete={() => handleStageComplete('mnemonics')}
-                  onNavigateStage={handleStageSelect}
-                />
-              </div>
-            )}
-
-            {(currentSession.subjectName === 'English' || currentSession.subjectName === 'Logical Reasoning') && (
-              <div className="space-y-6">
-                {currentSession.subjectName === 'English' && (
-                  <DefinitionsStage
-                    context={topicContext}
-                    onAskTutor={handleAskTutor}
-                    isCompleted={currentSession.completedStages.includes('definitions')}
-                    onToggleComplete={() => handleStageComplete('definitions')}
-                    onNavigateStage={handleStageSelect}
-                  />
-                )}
-                <TrapsAndApplicationsStage
-                  context={topicContext}
-                  onAskTutor={handleAskTutor}
-                  isCompleted={currentSession.completedStages.includes('traps')}
-                  onToggleComplete={() => handleStageComplete('traps')}
-                  onNavigateStage={handleStageSelect}
-                />
-              </div>
-            )}
-          </div>
-
-          {/* Section 3: Visual Concept Mind Map */}
-          <div id="ft-mindmap" className="space-y-3">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="w-6 h-6 rounded-lg bg-cyan-500/20 border border-cyan-500/30 text-cyan-400 font-bold text-xs flex items-center justify-center">3</span>
-                <h3 className="text-base font-bold text-white">Visual Concept Mind Map</h3>
-              </div>
-              <button
-                onClick={() => handleStageComplete('mindmap')}
-                className={`px-3 py-1 rounded-xl text-xs font-bold flex items-center gap-1.5 border transition-all ${
-                  currentSession.completedStages.includes('mindmap')
-                    ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30'
-                    : 'bg-slate-800 text-slate-400 border-slate-700 hover:text-white'
-                }`}
-              >
-                <CheckCircle2 className="w-3.5 h-3.5" />
-                {currentSession.completedStages.includes('mindmap') ? 'Completed' : 'Mark Done'}
-              </button>
-            </div>
+          <section className="space-y-4">
+            <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+              <Network className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+              <span>3. Mind Map &amp; Exam Traps</span>
+            </h3>
             <MindMapStage
               context={topicContext}
               onAskTutor={handleAskTutor}
-              isCompleted={currentSession.completedStages.includes('mindmap')}
-              onToggleComplete={() => handleStageComplete('mindmap')}
+              isCompleted={currentSession.completedStages.includes('mindmap_traps')}
+              onToggleComplete={() => handleStageComplete('mindmap_traps')}
+              onNavigateStage={handleStageSelect}
+              savedData={stageData.mindMap}
+              onSaveData={(map) => updateStageData('mindMap', map)}
+            />
+            <TrapsAndApplicationsStage
+              context={topicContext}
+              onAskTutor={handleAskTutor}
+              isCompleted={currentSession.completedStages.includes('mindmap_traps')}
+              onToggleComplete={() => handleStageComplete('mindmap_traps')}
               onNavigateStage={handleStageSelect}
             />
-          </div>
+          </section>
 
-          {/* Section 4: Interactive Drills & Testing Dashboard */}
-          <div id="ft-practice" className="space-y-4 pt-4">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="w-6 h-6 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 font-bold text-xs flex items-center justify-center">4</span>
-                <h3 className="text-base font-bold text-white">Practice Drills & Final Certification</h3>
-              </div>
-            </div>
+          {/* Interactive Steps 4-6 Launch Cards (including Weak Area Repair) */}
+          <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <button
+              onClick={() => handleStageSelect('flashcards_tutor')}
+              className="p-5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 shadow-sm text-left space-y-2 cursor-pointer"
+            >
+              <Layers className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+              <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100">4. Flashcards &amp; AI Tutor</h4>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                {(currentSession.flashcardResults || []).length} cards reviewed &bull; {(currentSession.tutorConversation || []).length} tutor msgs
+              </p>
+            </button>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {/* Card 1: Practice MCQs */}
-              <div className="p-5 rounded-3xl bg-slate-900/90 border border-emerald-500/30 shadow-xl space-y-4">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
-                      <CheckCircle2 className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h4 className="text-sm font-bold text-white">Practice MCQs Drill</h4>
-                      <p className="text-xs text-slate-400">PMDC Past Papers + AI Generation</p>
-                    </div>
-                  </div>
-                  {currentSession.completedStages.includes('mcqs') && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-bold border border-emerald-500/30 flex items-center gap-1">
-                      <CheckCircle2 className="w-3 h-3" /> Done
-                    </span>
-                  )}
-                </div>
-                <p className="text-xs text-slate-300 leading-relaxed">
-                  Solve topic MCQs with instant explanations, distractor analysis, and automatic mistake vault integration.
-                </p>
-                <div className="flex items-center justify-between pt-2">
-                  <span className="text-xs text-slate-400 font-semibold">
-                    {(currentSession.mcqPerformance || []).length} questions attempted
-                  </span>
-                  <button
-                    onClick={() => {
-                      setViewMode('focus');
-                      handleStageSelect('mcqs');
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                    className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer shadow-md shadow-emerald-500/20"
-                  >
-                    <span>Start Practice MCQs</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
+            <button
+              onClick={() => handleStageSelect('mcqs_weak_areas')}
+              className="p-5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 shadow-sm text-left space-y-2 cursor-pointer"
+            >
+              <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+              <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100">5. MCQs &amp; Weak Areas</h4>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                {(currentSession.mcqResults || []).length} MCQs attempted &bull; {(currentSession.weakAreas || []).length} weak areas
+              </p>
+            </button>
 
-              {/* Card 2: Flashcards */}
-              <div className="p-5 rounded-3xl bg-slate-900/90 border border-indigo-500/30 shadow-xl space-y-4">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
-                      <Layers className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h4 className="text-sm font-bold text-white">Active Recall Flashcards</h4>
-                      <p className="text-xs text-slate-400">Spaced Repetition Flashcards</p>
-                    </div>
-                  </div>
-                  {currentSession.completedStages.includes('flashcards') && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-500/30 flex items-center gap-1">
-                      <CheckCircle2 className="w-3 h-3" /> Done
-                    </span>
-                  )}
-                </div>
-                <p className="text-xs text-slate-300 leading-relaxed">
-                  Reinforce terms, definitions, and values with 3D active recall flip cards.
-                </p>
-                <div className="flex items-center justify-between pt-2">
-                  <span className="text-xs text-slate-400 font-semibold">
-                    {(currentSession.flashcardPerformance || []).length} cards reviewed
-                  </span>
-                  <button
-                    onClick={() => {
-                      setViewMode('focus');
-                      handleStageSelect('flashcards');
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                    className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer shadow-md shadow-indigo-600/20"
-                  >
-                    <span>Start Flashcards</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
-
-              {/* Card 3: AI Medical Tutor */}
-              <div className="p-5 rounded-3xl bg-slate-900/90 border border-amber-500/30 shadow-xl space-y-4">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
-                      <Bot className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h4 className="text-sm font-bold text-white">AI Medical Tutor</h4>
-                      <p className="text-xs text-slate-400">Interactive Socratic Dialogue & Q&A</p>
-                    </div>
-                  </div>
-                  {currentSession.completedStages.includes('tutor') && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-500/30 flex items-center gap-1">
-                      <CheckCircle2 className="w-3 h-3" /> Done
-                    </span>
-                  )}
-                </div>
-                <p className="text-xs text-slate-300 leading-relaxed">
-                  Clarify any doubt, request analogies, or drill high-yield clinical correlations with the dedicated tutor.
-                </p>
-                <div className="flex items-center justify-between pt-2">
-                  <span className="text-xs text-slate-400 font-semibold">
-                    {(currentSession.tutorConversation || []).length} messages exchanged
-                  </span>
-                  <button
-                    onClick={() => {
-                      setViewMode('focus');
-                      handleStageSelect('tutor');
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                    className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer shadow-md shadow-amber-500/20"
-                  >
-                    <span>Chat with Tutor</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
-
-              {/* Card 4: Final Timed Mastery Test */}
-              <div className="p-5 rounded-3xl bg-slate-900/90 border border-rose-500/30 shadow-xl space-y-4">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-2xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400">
-                      <Trophy className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h4 className="text-sm font-bold text-white">Final Timed Mastery Test</h4>
-                      <p className="text-xs text-slate-400">10 Questions • 80% Required for Badge</p>
-                    </div>
-                  </div>
-                  {currentSession.completedStages.includes('final_test') && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 text-xs font-bold border border-rose-500/30 flex items-center gap-1">
-                      <CheckCircle2 className="w-3 h-3" /> Done
-                    </span>
-                  )}
-                </div>
-                <p className="text-xs text-slate-300 leading-relaxed">
-                  Demonstrate complete mastery under timed exam conditions. Score ≥ 80% to earn your verified badge.
-                </p>
-                <div className="flex items-center justify-between pt-2">
-                  <span className="text-xs text-amber-400 font-bold">
-                    {currentSession.finalTestResult ? `${currentSession.finalTestResult.percentage}% Score` : 'Not attempted yet'}
-                  </span>
-                  <button
-                    onClick={() => {
-                      setViewMode('focus');
-                      handleStageSelect('final_test');
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                    className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black text-xs flex items-center gap-1.5 transition-all cursor-pointer shadow-md shadow-amber-500/20"
-                  >
-                    <span>Take Final Test</span>
-                    <Trophy className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
+            <button
+              onClick={() => handleStageSelect('final_test')}
+              className="p-5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 shadow-sm text-left space-y-2 cursor-pointer"
+            >
+              <Trophy className="w-5 h-5 text-amber-500" />
+              <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100">6. Final Test</h4>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                {currentSession.finalTestResult ? `Scored ${currentSession.finalTestResult.percentage}%` : 'Timed 10-question mastery check'}
+              </p>
+            </button>
+          </section>
         </div>
       ) : (
-        /* STEP-BY-STEP FOCUS VIEW WITH PERSISTENT PROGRESSION BAR */
-        <div className="space-y-5 animate-in fade-in duration-300">
-          {/* Non-Linear Learning Stage Tabs */}
-          <div className="bg-slate-900/60 p-2 rounded-2xl border border-slate-800/80 shadow-md">
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 custom-scrollbar">
-              {currentSubjectStages.map((stage, idx) => {
-                const Icon = stage.icon || Layers;
-                const isActive = currentSession.currentStage === stage.id;
-                const isCompleted = currentSession.completedStages.includes(stage.id);
-                const isRecommended = recommendedStage === stage.id && !isCompleted;
-
-                return (
-                  <button
-                    key={stage.id}
-                    onClick={() => handleStageSelect(stage.id)}
-                    className={`px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 shrink-0 transition-all cursor-pointer relative ${
-                      isActive
-                        ? 'bg-amber-500 text-slate-950 font-bold shadow-md shadow-amber-500/20'
-                        : isCompleted
-                        ? 'bg-slate-800/90 text-emerald-300 border border-emerald-500/30 hover:bg-slate-800'
-                        : isRecommended
-                        ? 'bg-indigo-950/80 text-indigo-200 border border-indigo-500/50 hover:bg-indigo-900/60'
-                        : 'bg-slate-900/40 text-slate-400 border border-slate-800/80 hover:text-slate-200 hover:bg-slate-800/40'
-                    }`}
-                  >
-                    <span className={`w-4 h-4 rounded-full text-[10px] flex items-center justify-center font-bold ${
-                      isActive ? 'bg-slate-950 text-amber-400' : isCompleted ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-400'
-                    }`}>
-                      {idx + 1}
-                    </span>
-                    <span>{stage.shortLabel || stage.label}</span>
-
-                    {isCompleted && (
-                      <CheckCircle2 className={`w-3.5 h-3.5 ${isActive ? 'text-slate-950' : 'text-emerald-400'}`} />
-                    )}
-
-                    {isRecommended && !isActive && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Main Active Stage Component Container */}
-          <div className="min-h-[500px]">
-            {currentSession.currentStage === 'notes' && (
+        /* 6-STEP FOCUS VIEW */
+        <div className="space-y-6">
+          <div className="min-h-[420px]">
+            {activeStageId === 'notes' && (
               <SmartNotesStage
                 context={topicContext}
                 onAskTutor={handleAskTutor}
                 isCompleted={currentSession.completedStages.includes('notes')}
                 onToggleComplete={() => handleStageComplete('notes')}
                 onNavigateStage={handleStageSelect}
+                savedData={stageData.notes}
+                onSaveData={(items) => updateStageData('notes', items)}
               />
             )}
 
-            {currentSession.currentStage === 'formulas' && (
-              <FormulasStage
-                context={topicContext}
-                onAskTutor={handleAskTutor}
-                isCompleted={currentSession.completedStages.includes('formulas')}
-                onToggleComplete={() => handleStageComplete('formulas')}
-                onNavigateStage={handleStageSelect}
-              />
+            {activeStageId === 'core_aids' && renderCoreAids()}
+
+            {activeStageId === 'mindmap_traps' && (
+              <div className="space-y-6">
+                <MindMapStage
+                  context={topicContext}
+                  onAskTutor={handleAskTutor}
+                  isCompleted={currentSession.completedStages.includes('mindmap_traps')}
+                  onToggleComplete={() => handleStageComplete('mindmap_traps')}
+                  onNavigateStage={handleStageSelect}
+                  savedData={stageData.mindMap}
+                  onSaveData={(map) => updateStageData('mindMap', map)}
+                />
+                <TrapsAndApplicationsStage
+                  context={topicContext}
+                  onAskTutor={handleAskTutor}
+                  isCompleted={currentSession.completedStages.includes('mindmap_traps')}
+                  onToggleComplete={() => handleStageComplete('mindmap_traps')}
+                  onNavigateStage={handleStageSelect}
+                />
+              </div>
             )}
 
-            {currentSession.currentStage === 'reactions' && (
-              <ReactionsStage
-                context={topicContext}
-                onAskTutor={handleAskTutor}
-                isCompleted={currentSession.completedStages.includes('reactions')}
-                onToggleComplete={() => handleStageComplete('reactions')}
-                onNavigateStage={handleStageSelect}
-              />
+            {activeStageId === 'flashcards_tutor' && (
+              <div className="space-y-6">
+                <FlashcardsStage
+                  context={topicContext}
+                  onAskTutor={handleAskTutor}
+                  flashcardResults={currentSession.flashcardResults || []}
+                  onUpdateResults={(results) =>
+                    updateSession(prev => ({
+                      ...prev,
+                      flashcardResults: results,
+                      flashcardPerformance: results,
+                      weakAreas: identifyWeakAreasFromResults(prev.mcqResults || [], results)
+                    }))
+                  }
+                  isCompleted={currentSession.completedStages.includes('flashcards_tutor')}
+                  onToggleComplete={() => handleStageComplete('flashcards_tutor')}
+                  onNavigateStage={handleStageSelect}
+                />
+                <TutorStage
+                  context={topicContext}
+                  messages={currentSession.tutorConversation}
+                  onUpdateMessages={(msgs) => updateSession(prev => ({ ...prev, tutorConversation: msgs }))}
+                  onAskTutor={handleAskTutor}
+                  isCompleted={currentSession.completedStages.includes('flashcards_tutor')}
+                  onToggleComplete={() => handleStageComplete('flashcards_tutor')}
+                  onNavigateStage={handleStageSelect}
+                  initialPrompt={initialTutorPrompt}
+                  onClearExternalPrompt={() => setInitialTutorPrompt(undefined)}
+                />
+              </div>
             )}
 
-            {currentSession.currentStage === 'definitions' && (
-              <DefinitionsStage
-                context={topicContext}
-                onAskTutor={handleAskTutor}
-                isCompleted={currentSession.completedStages.includes('definitions')}
-                onToggleComplete={() => handleStageComplete('definitions')}
-                onNavigateStage={handleStageSelect}
-              />
+            {activeStageId === 'mcqs_weak_areas' && (
+              <div className="space-y-6">
+                <PracticeMCQStage
+                  context={topicContext}
+                  questionBank={questionBank}
+                  mcqResults={currentSession.mcqResults || []}
+                  onUpdateResults={(results) =>
+                    updateSession(prev => ({
+                      ...prev,
+                      mcqResults: results,
+                      mcqPerformance: results,
+                      weakAreas: identifyWeakAreasFromResults(results, prev.flashcardResults || [])
+                    }))
+                  }
+                  onAskTutor={handleAskTutor}
+                  isCompleted={currentSession.completedStages.includes('mcqs_weak_areas')}
+                  onToggleComplete={() => handleStageComplete('mcqs_weak_areas')}
+                  onNavigateStage={handleStageSelect}
+                />
+                <WeakAreaRepairStage
+                  context={topicContext}
+                  mcqResults={currentSession.mcqResults || []}
+                  flashcardResults={currentSession.flashcardResults || []}
+                  onAskTutor={handleAskTutor}
+                  isCompleted={currentSession.completedStages.includes('mcqs_weak_areas')}
+                  onToggleComplete={() => handleStageComplete('mcqs_weak_areas')}
+                  onNavigateStage={handleStageSelect}
+                />
+              </div>
             )}
 
-            {currentSession.currentStage === 'mnemonics' && (
-              <MnemonicsStage
-                context={topicContext}
-                onAskTutor={handleAskTutor}
-                isCompleted={currentSession.completedStages.includes('mnemonics')}
-                onToggleComplete={() => handleStageComplete('mnemonics')}
-                onNavigateStage={handleStageSelect}
-              />
-            )}
-
-            {currentSession.currentStage === 'traps' && (
-              <TrapsAndApplicationsStage
-                context={topicContext}
-                onAskTutor={handleAskTutor}
-                isCompleted={currentSession.completedStages.includes('traps')}
-                onToggleComplete={() => handleStageComplete('traps')}
-                onNavigateStage={handleStageSelect}
-              />
-            )}
-
-            {currentSession.currentStage === 'mindmap' && (
-              <MindMapStage
-                context={topicContext}
-                onAskTutor={handleAskTutor}
-                isCompleted={currentSession.completedStages.includes('mindmap')}
-                onToggleComplete={() => handleStageComplete('mindmap')}
-                onNavigateStage={handleStageSelect}
-              />
-            )}
-
-            {currentSession.currentStage === 'mcqs' && (
-              <PracticeMCQStage
-                context={topicContext}
-                questionBank={questionBank}
-                savedMistakes={savedMistakes}
-                setSavedMistakes={setSavedMistakes}
-                mcqResults={currentSession.mcqPerformance || []}
-                onUpdateResults={(results) => updateSession(prev => ({ ...prev, mcqPerformance: results }))}
-                onAskTutor={handleAskTutor}
-                isCompleted={currentSession.completedStages.includes('mcqs')}
-                onToggleComplete={() => handleStageComplete('mcqs')}
-                onNavigateStage={handleStageSelect}
-              />
-            )}
-
-            {currentSession.currentStage === 'flashcards' && (
-              <FlashcardsStage
-                context={topicContext}
-                onAskTutor={handleAskTutor}
-                flashcardResults={currentSession.flashcardPerformance || []}
-                onUpdateResults={(results) => updateSession(prev => ({ ...prev, flashcardPerformance: results }))}
-                isCompleted={currentSession.completedStages.includes('flashcards')}
-                onToggleComplete={() => handleStageComplete('flashcards')}
-                onNavigateStage={handleStageSelect}
-              />
-            )}
-
-            {currentSession.currentStage === 'weak_areas' && (
-              <WeakAreaRepairStage
-                context={topicContext}
-                mcqResults={currentSession.mcqPerformance || []}
-                flashcardResults={currentSession.flashcardPerformance || []}
-                onAskTutor={handleAskTutor}
-                isCompleted={currentSession.completedStages.includes('weak_areas')}
-                onToggleComplete={() => handleStageComplete('weak_areas')}
-                onNavigateStage={handleStageSelect}
-              />
-            )}
-
-            {currentSession.currentStage === 'tutor' && (
-              <TutorStage
-                context={topicContext}
-                messages={currentSession.tutorConversation}
-                onUpdateMessages={(msgs) => updateSession(prev => ({ ...prev, tutorConversation: msgs }))}
-                onAskTutor={handleAskTutor}
-                isCompleted={currentSession.completedStages.includes('tutor')}
-                onToggleComplete={() => handleStageComplete('tutor')}
-                initialPrompt={initialTutorPrompt}
-                onClearExternalPrompt={() => setInitialTutorPrompt(undefined)}
-              />
-            )}
-
-            {currentSession.currentStage === 'final_test' && (
+            {activeStageId === 'final_test' && (
               <FinalTestStage
                 context={topicContext}
                 questionBank={questionBank}
                 finalTestResult={currentSession.finalTestResult}
                 onCompleteTest={(result) => {
-                  updateSession(prev => ({
-                    ...prev,
-                    finalTestResult: result,
-                    status: 'completed',
-                    completedStages: prev.completedStages.includes('final_test')
+                  updateSession(prev => {
+                    const completedStages: TopicMasteryStageId[] = prev.completedStages.includes('final_test')
                       ? prev.completedStages
-                      : [...prev.completedStages, 'final_test']
-                  }));
-                  handleStageComplete('final_test');
+                      : [...prev.completedStages, 'final_test' as TopicMasteryStageId];
+                    const nextDraft: TopicMasterySession = {
+                      ...prev,
+                      finalTestResult: result,
+                      status: 'completed',
+                      completedStages,
+                      completedAt: new Date().toISOString()
+                    };
+                    return {
+                      ...nextDraft,
+                      masteryScore: calculateTopicMasteryScore(nextDraft),
+                      masteryStatus: computeTopicMasteryStatus(nextDraft)
+                    };
+                  });
                 }}
                 onAskTutor={handleAskTutor}
                 onPracticeAgain={() => handlePracticeAgain(currentSession)}
+                savedMistakes={savedMistakes}
+                setSavedMistakes={setSavedMistakes}
               />
             )}
           </div>
 
-          {/* Sticky Persistent Stage Bottom Navigation Bar */}
-          <div className="sticky bottom-4 z-30 mt-6 p-4 rounded-3xl bg-slate-900/95 backdrop-blur-md border border-slate-700/80 shadow-2xl flex flex-col sm:flex-row items-center justify-between gap-3">
-            <div className="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-start">
-              <button
-                onClick={handleGoToPreviousStage}
-                disabled={currentStageIndex <= 0}
-                className="px-4 py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-slate-300 text-xs font-bold flex items-center gap-2 transition-all cursor-pointer"
-              >
-                <ArrowLeft className="w-4 h-4" />
-                <span className="hidden sm:inline">Previous: {prevStage?.shortLabel || 'Back'}</span>
-                <span className="sm:hidden">Back</span>
-              </button>
-
-              <button
-                onClick={() => handleStageComplete(currentSession.currentStage)}
-                className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all border ${
-                  currentSession.completedStages.includes(currentSession.currentStage)
-                    ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
-                    : 'bg-slate-800 text-slate-400 border-slate-700 hover:text-white'
-                }`}
-              >
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                <span>{currentSession.completedStages.includes(currentSession.currentStage) ? 'Done ✓' : 'Mark Done'}</span>
-              </button>
-            </div>
+          {/* Sticky Back & Save & Continue Footer */}
+          <div className="sticky bottom-4 z-30 p-3.5 rounded-xl bg-white/95 dark:bg-slate-800/95 backdrop-blur-md border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+            <button
+              onClick={handleGoToPreviousStage}
+              disabled={!prevStageId}
+              className="w-full sm:w-auto px-4 py-2 rounded-lg bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 dark:text-slate-200 text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Back{prevStageDef ? `: ${prevStageDef.shortLabel}` : ''}</span>
+            </button>
 
             <div className="text-center hidden md:block">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
-                Step {currentStageIndex + 1} of {currentSubjectStages.length}
-              </span>
-              <span className="text-xs font-extrabold text-white">
-                {currentStageDef?.label}
+              <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                Step {currentStageIndex + 1} of {currentSubjectStages.length} &bull;{' '}
+                <strong className="text-slate-900 dark:text-slate-100">{currentStageDef?.label}</strong>
               </span>
             </div>
 
-            <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
-              {nextStage ? (
-                <button
-                  onClick={handleAdvanceToNextStage}
-                  className="w-full sm:w-auto px-6 py-2.5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg shadow-amber-500/25 hover:scale-[1.02] active:scale-[0.98]"
-                >
-                  <span>Continue to {nextStage.shortLabel}</span>
-                  <ArrowRight className="w-4 h-4 stroke-[2.5]" />
-                </button>
+            {nextStageId ? (
+              <button
+                onClick={handleAdvanceToNextStage}
+                className="w-full sm:w-auto px-5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+              >
+                <span>Save &amp; Continue to {nextStageDef?.shortLabel}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            ) : (
+              <button
+                onClick={() => setViewState('history')}
+                className="w-full sm:w-auto px-5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+              >
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                <span>View Session History</span>
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Printable A5 / A4 Study Sheet Export Modal */}
+      {isExportModalOpen && (
+        <StudySheetExportModal
+          session={currentSession}
+          allSessions={userSessions}
+          onClose={() => setIsExportModalOpen(false)}
+        />
+      )}
+
+      {/* Test Me on What I Just Read Micro-Quiz Modal */}
+      {isReadingQuizOpen && (
+        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+          <div className="w-full max-w-2xl max-h-[90vh] bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl flex flex-col overflow-hidden">
+            <div className="px-5 py-3.5 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <BookOpen className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">
+                  Test Me on What I Just Read ({currentSession.subjectName})
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsReadingQuizOpen(false)}
+                className="p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto p-5 space-y-4 custom-scrollbar text-xs">
+              {readingQuizItems.length === 0 ? (
+                <div className="space-y-3">
+                  <p className="text-slate-500 dark:text-slate-400">
+                    Enter the sub-heading and physical page range you just finished reading in <strong>{currentSession.chapterName}</strong>.
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                    <div className="sm:col-span-7 space-y-1">
+                      <label className="font-semibold text-slate-600 dark:text-slate-300">Sub-heading / Topic</label>
+                      <input
+                        type="text"
+                        placeholder="e.g., Significant Figures"
+                        value={readingSubheading}
+                        onChange={(e) => setReadingSubheading(e.target.value)}
+                        className="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100"
+                      />
+                    </div>
+                    <div className="sm:col-span-5 space-y-1">
+                      <label className="font-semibold text-slate-600 dark:text-slate-300">Page Range</label>
+                      <input
+                        type="text"
+                        placeholder="e.g., p. 4–7"
+                        value={readingPageRange}
+                        onChange={(e) => setReadingPageRange(e.target.value)}
+                        className="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100"
+                      />
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between pt-1">
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-slate-500 dark:text-slate-400">Length:</span>
+                      {[5, 10].map((cnt) => (
+                        <button
+                          key={cnt}
+                          type="button"
+                          onClick={() => setReadingQuizCount(cnt)}
+                          className={`px-2.5 py-1 rounded-md font-semibold cursor-pointer ${
+                            readingQuizCount === cnt
+                              ? 'bg-indigo-600 text-white'
+                              : 'bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
+                          }`}
+                        >
+                          {cnt} MCQs
+                        </button>
+                      ))}
+                    </div>
+                    <button
+                      type="button"
+                      disabled={readingQuizLoading || !readingSubheading.trim()}
+                      onClick={async () => {
+                        setReadingQuizLoading(true);
+                        setReadingQuizError(null);
+                        try {
+                          const { aiFetch } = await import('../../lib/aiRequest');
+                          const data = await aiFetch<{ questions?: any[] }>('/api/generate-quiz-simple', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                              subject: currentSession.subjectName,
+                              chapter: currentSession.chapterName,
+                              topic: readingPageRange.trim()
+                                ? `${readingSubheading.trim()} (${readingPageRange.trim()})`
+                                : readingSubheading.trim(),
+                              pageRange: readingPageRange.trim(),
+                              difficultyMode: 'ADVANCED',
+                              quantity: readingQuizCount
+                            })
+                          });
+                          const qs = data.questions || [];
+                          if (qs.length === 0) throw new Error('No questions returned. Try refining the topic.');
+                          setReadingQuizItems(qs);
+                          setReadingQuizAnswers({});
+                          setReadingQuizSubmitted(false);
+                        } catch (err: any) {
+                          setReadingQuizError(err?.message || 'Failed to generate reading check.');
+                        } finally {
+                          setReadingQuizLoading(false);
+                        }
+                      }}
+                      className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-semibold cursor-pointer"
+                    >
+                      {readingQuizLoading ? 'Generating...' : 'Start Comprehension Check'}
+                    </button>
+                  </div>
+                  {readingQuizError && (
+                    <div className="p-3 rounded-lg bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-500/30">
+                      {readingQuizError}
+                    </div>
+                  )}
+                </div>
               ) : (
-                <button
-                  onClick={() => {
-                    setViewMode('fast_track');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
-                  className="w-full sm:w-auto px-6 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg shadow-emerald-500/25"
-                >
-                  <CheckCircle2 className="w-4 h-4 stroke-[2.5]" />
-                  <span>Topic Completed • View All</span>
-                </button>
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-slate-700">
+                    <span className="font-bold text-slate-900 dark:text-slate-100">
+                      {readingSubheading} {readingPageRange ? `(${readingPageRange})` : ''}
+                    </span>
+                    {readingQuizSubmitted ? (
+                      <span className="px-2.5 py-1 rounded-md bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-bold">
+                        Score:{' '}
+                        {readingQuizItems.reduce((sum, q, i) => {
+                          const cIdx = ['A', 'B', 'C', 'D'].indexOf(q.correctAnswer);
+                          return sum + (readingQuizAnswers[i] === cIdx ? 1 : 0);
+                        }, 0)}
+                        /{readingQuizItems.length}
+                      </span>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setReadingQuizSubmitted(true)}
+                        className="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold cursor-pointer"
+                      >
+                        Check Answers
+                      </button>
+                    )}
+                  </div>
+
+                  {readingQuizItems.map((q, idx) => {
+                    const correctIdx = ['A', 'B', 'C', 'D'].indexOf(q.correctAnswer);
+                    const picked = readingQuizAnswers[idx];
+                    return (
+                      <div key={idx} className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-2.5">
+                        <p className="font-semibold text-slate-900 dark:text-slate-100">
+                          {idx + 1}. {q.question}
+                        </p>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                          {(q.options || []).map((opt, oIdx) => {
+                            let cls =
+                              picked === oIdx
+                                ? 'bg-indigo-50 dark:bg-indigo-500/20 border-indigo-500 text-indigo-800 dark:text-indigo-200 font-semibold'
+                                : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300';
+                            if (readingQuizSubmitted) {
+                              if (oIdx === correctIdx) cls = 'bg-emerald-50 dark:bg-emerald-500/20 border-emerald-500 text-emerald-800 dark:text-emerald-200 font-semibold';
+                              else if (picked === oIdx) cls = 'bg-rose-50 dark:bg-rose-500/20 border-rose-500 text-rose-800 dark:text-rose-200 font-semibold';
+                            }
+                            return (
+                              <button
+                                key={oIdx}
+                                type="button"
+                                disabled={readingQuizSubmitted}
+                                onClick={() => setReadingQuizAnswers((prev) => ({ ...prev, [idx]: oIdx }))}
+                                className={`p-2.5 rounded-lg border text-left transition-colors cursor-pointer ${cls}`}
+                              >
+                                <strong>{String.fromCharCode(65 + oIdx)}.</strong> {opt}
+                              </button>
+                            );
+                          })}
+                        </div>
+                        {readingQuizSubmitted && q.explanation && (
+                          <p className="text-[11px] text-slate-600 dark:text-slate-400 pt-1 border-t border-slate-200 dark:border-slate-700">
+                            <strong className="text-emerald-600 dark:text-emerald-400">Reason:</strong> {q.explanation}
+                          </p>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
               )}
             </div>
           </div>
         </div>
       )}
 
-      {/* Floating AI Tutor Quick Assistant Button & Drawer (Available anywhere in workspace) */}
-      {currentSession.currentStage !== 'tutor' && (
+      {/* Floating Quick AI Tutor Modal */}
+      {activeStageId !== 'flashcards_tutor' && (
         <>
-          <div className="fixed bottom-6 right-6 z-40">
+          <div className="fixed bottom-20 lg:bottom-6 right-5 z-40">
             <button
               onClick={() => setIsAssistantOpen(true)}
-              className="p-4 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-bold shadow-2xl shadow-amber-500/40 hover:scale-105 active:scale-95 transition-all flex items-center gap-2.5 cursor-pointer"
+              className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-xs shadow-md inline-flex items-center gap-2 transition-colors cursor-pointer"
             >
-              <Bot className="w-5 h-5 text-slate-950" />
-              <span className="text-xs font-extrabold hidden md:inline">Ask AI Tutor</span>
+              <Bot className="w-4 h-4" />
+              <span className="hidden sm:inline">Ask AI Tutor</span>
             </button>
           </div>
 
           {isAssistantOpen && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-200">
-              <div className="w-full max-w-lg bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-2xl space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-                  <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
-                      <Bot className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <h4 className="text-sm font-bold text-white">Ask Tutor about this Topic</h4>
-                      <p className="text-[11px] text-slate-400 truncate">{currentSession.topicName}</p>
-                    </div>
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
+              <div className="w-full max-w-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-5 shadow-lg space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-700">
+                  <div>
+                    <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Ask AI Tutor</h4>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 truncate">{currentSession.topicName}</p>
                   </div>
                   <button
                     onClick={() => setIsAssistantOpen(false)}
-                    className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white"
+                    className="p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </button>
                 </div>
 
-                <div className="space-y-2">
-                  <label className="text-xs font-semibold text-slate-300">
-                    What question do you have about this concept?
-                  </label>
-                  <textarea
-                    value={assistantQuestion}
-                    onChange={e => setAssistantQuestion(e.target.value)}
-                    placeholder={`e.g. Can you explain the key trap in ${currentSession.topicName}?`}
-                    rows={3}
-                    className="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 resize-none"
-                  />
-                </div>
+                <textarea
+                  value={assistantQuestion}
+                  onChange={e => setAssistantQuestion(e.target.value)}
+                  placeholder={`Ask a question about ${currentSession.topicName}...`}
+                  rows={3}
+                  className="w-full p-3 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-indigo-500 resize-none"
+                />
 
-                <div className="flex items-center justify-end gap-2 pt-2">
+                <div className="flex justify-end gap-2">
                   <button
                     onClick={() => setIsAssistantOpen(false)}
-                    className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold"
+                    className="px-3.5 py-2 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -1192,10 +1294,10 @@ export const TopicMasteryWorkspace: React.FC<TopicMasteryWorkspaceProps> = ({
                       setAssistantQuestion('');
                     }}
                     disabled={!assistantQuestion.trim()}
-                    className="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-50 text-slate-950 font-bold text-xs flex items-center gap-2"
+                    className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white font-medium text-xs inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <Send className="w-3.5 h-3.5" />
-                    Send to AI Tutor
+                    <span>Send</span>
                   </button>
                 </div>
               </div>
@@ -1208,4 +1310,3 @@ export const TopicMasteryWorkspace: React.FC<TopicMasteryWorkspaceProps> = ({
 };
 
 export default TopicMasteryWorkspace;
-

@@ -23,6 +23,8 @@ import { FormattedMathContent } from '../../FormattedMathContent';
 import { aiFetch, getAiFriendlyMessage } from '../../../lib/aiRequest';
 import { useAiRequestAction } from '../../../lib/useAiRequestAction';
 import { AiActionStatus } from '../../AiActionStatus';
+import { getNextStage } from '../../../utils/topicMasteryUtils';
+import { VoiceMicButton } from '../../VoiceMicButton';
 
 interface TutorStageProps {
   context: TopicMasteryContext;
@@ -59,6 +61,7 @@ export const TutorStage: React.FC<TutorStageProps> = ({
   initialPrompt
 }) => {
   const [teachingMode, setTeachingMode] = useState<AiTeachingMode>('standard');
+  const [feynmanMode, setFeynmanMode] = useState<boolean>(false);
   const [inputQuery, setInputQuery] = useState('');
   const [isSpeaking, setIsSpeaking] = useState(false);
   const chatAction = useAiRequestAction();
@@ -98,10 +101,16 @@ export const TutorStage: React.FC<TutorStageProps> = ({
     const textToSend = (queryText || inputQuery).trim();
     if (!textToSend || chatAction.isLoading) return;
 
+    const displayText = feynmanMode && !queryText ? `🎓 Teach It Back: ${textToSend}` : textToSend;
+    const promptForAi =
+      feynmanMode && !queryText
+        ? `TEACH IT BACK (FEYNMAN TECHNIQUE) EVALUATION for "${context.topicName}" (${context.subjectName}):\nStudent's own-words explanation:\n"${textToSend}"\n\nGrade their understanding with this exact 4-part structure:\n1. **Understanding Score (0–100%)**\n2. **What You Got Right** (bullet points)\n3. **What You Missed / Gaps** (bullet points)\n4. **One Simple Analogy to Fix the Gap**`
+        : textToSend;
+
     const userMsg: AiChatMessage = {
       id: `msg_user_${Date.now()}`,
       sender: 'user',
-      text: textToSend,
+      text: displayText,
       time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       timestamp: Date.now()
     };
@@ -119,9 +128,9 @@ export const TutorStage: React.FC<TutorStageProps> = ({
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              question: textToSend,
+              question: promptForAi,
               subject: context.subjectName,
-              mode: teachingMode,
+              mode: feynmanMode ? 'analogy' : teachingMode,
               context: contextHeader,
               messages: updated.map(m => ({
                 role: m.sender === 'user' ? 'user' : 'assistant',
@@ -213,6 +222,17 @@ export const TutorStage: React.FC<TutorStageProps> = ({
               {mode === 'stepByStep' ? 'Step-by-Step' : mode === 'teachUntilUnderstand' ? 'Mastery' : mode.charAt(0).toUpperCase() + mode.slice(1)}
             </button>
           ))}
+          <button
+            type="button"
+            onClick={() => setFeynmanMode((prev) => !prev)}
+            className={`px-3 py-1 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+              feynmanMode
+                ? 'bg-emerald-600 text-white border border-emerald-400 shadow-lg shadow-emerald-600/30'
+                : 'bg-slate-800/80 text-emerald-300 hover:text-white border border-emerald-500/40'
+            }`}
+          >
+            {feynmanMode ? 'Teach It Back ON' : 'Teach It Back (Feynman)'}
+          </button>
         </div>
       </div>
 
@@ -294,7 +314,12 @@ export const TutorStage: React.FC<TutorStageProps> = ({
       </div>
 
       {/* Input Box */}
-      <div className="flex gap-2">
+      <div className="flex items-center gap-2">
+        <VoiceMicButton
+          disabled={chatAction.isLoading}
+          onTranscript={(text) => setInputQuery((prev) => (prev ? `${prev} ${text}` : text))}
+          className="rounded-2xl"
+        />
         <input
           type="text"
           value={inputQuery}
@@ -305,7 +330,11 @@ export const TutorStage: React.FC<TutorStageProps> = ({
               handleSend();
             }
           }}
-          placeholder={`Ask Tutor anything about ${context.topicName}...`}
+          placeholder={
+            feynmanMode
+              ? `Explain "${context.topicName}" in your own words (type or tap mic)...`
+              : `Ask Tutor anything about ${context.topicName}...`
+          }
           disabled={chatAction.isLoading}
           className="flex-1 px-4 py-3 bg-slate-900/90 border border-slate-700/90 rounded-2xl text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 shadow-inner"
         />
@@ -333,12 +362,12 @@ export const TutorStage: React.FC<TutorStageProps> = ({
           {isCompleted ? 'Tutor Stage Completed ✓' : 'Mark Tutor Stage as Complete'}
         </button>
 
-        {onNavigateStage && (
+        {onNavigateStage && getNextStage(context.subjectName, 'flashcards_tutor') && (
           <button
-            onClick={() => onNavigateStage('mindmap')}
-            className="px-4 py-2 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/40 text-xs font-bold flex items-center gap-1.5 transition-all"
+            onClick={() => onNavigateStage(getNextStage(context.subjectName, 'flashcards_tutor'))}
+            className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
           >
-            <span>Next Recommended: Mind Map</span>
+            <span>Next: Practice MCQs &amp; Weak Areas</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         )}

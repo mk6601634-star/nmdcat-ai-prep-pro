@@ -14,6 +14,10 @@ import {
   ChevronLeft
 } from 'lucide-react';
 import { FormattedMathContent } from './FormattedMathContent';
+import { NoCalcTrickBox } from './NoCalcTrickBox';
+import { removeMistakeFromFirestore } from '../lib/firestoreService';
+import { auth } from '../lib/firebase';
+import { advanceSrsSchedule, isMistakeDue } from '../utils/srsScheduler';
 
 interface MistakeVaultProps {
   savedMistakes: SavedMistake[];
@@ -42,6 +46,7 @@ export const MistakeVault: React.FC<MistakeVaultProps> = ({
   const filteredMistakes = savedMistakes.filter(m => {
     const matchesSub = subjectFilter === 'All' || m.question.subject === subjectFilter;
     const matchesStatus = statusFilter === 'all' || 
+                          (statusFilter === 'due' && isMistakeDue(m)) ||
                           (statusFilter === 'unresolved' && !m.isResolved) || 
                           (statusFilter === 'resolved' && m.isResolved);
     return matchesSub && matchesStatus;
@@ -53,6 +58,9 @@ export const MistakeVault: React.FC<MistakeVaultProps> = ({
 
   const deleteMistake = (id: string) => {
     setSavedMistakes(prev => prev.filter(m => m.questionId !== id));
+    if (auth.currentUser?.uid) {
+      removeMistakeFromFirestore(auth.currentUser.uid, id);
+    }
   };
 
   const handleSaveNote = (id: string) => {
@@ -95,10 +103,13 @@ export const MistakeVault: React.FC<MistakeVaultProps> = ({
     // Atomically record user choice keyed by questionId (never by array index)
     setRetestAnswers(prev => ({ ...prev, [qId]: optIdx }));
 
-    // If correct, mark resolved in state and storage
-    if (optIdx === currentRetestItem.question.correctIndex) {
-      toggleResolve(currentRetestItem.questionId);
-    }
+    // Advance Anki-style SRS schedule (1d -> 3d -> 7d -> 14d) on recall
+    const wasCorrect = optIdx === currentRetestItem.question.correctIndex;
+    setSavedMistakes(prev =>
+      prev.map(m =>
+        m.questionId === currentRetestItem.questionId ? advanceSrsSchedule(m, wasCorrect) : m
+      )
+    );
 
     setIsProcessingAnswer(false);
   };
@@ -338,27 +349,49 @@ export const MistakeVault: React.FC<MistakeVaultProps> = ({
 
                   {/* Explanation */}
                   <div className="bg-slate-800/60 p-3 rounded-xl border border-slate-700/50 text-xs text-slate-300 space-y-2">
-                    <div className="flex items-center justify-between">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                       <span className="font-bold text-amber-400">Scientific Reason:</span>
-                      <div className="flex items-center gap-1.5">
-                        <span className="text-[10px] text-slate-400">Error Pattern:</span>
-                        <select
-                          value={item.errorPattern || 'Conceptual Gap'}
-                          onChange={(e) => {
-                            const val = e.target.value as any;
-                            setSavedMistakes(prev => prev.map(m => m.questionId === item.questionId ? { ...m, errorPattern: val } : m));
-                          }}
-                          className="bg-slate-950 border border-slate-700 rounded px-2 py-0.5 text-[10px] text-amber-300 font-bold"
-                        >
-                          <option value="Conceptual Gap">Conceptual Gap</option>
-                          <option value="Calculation Mistake">Calculation Mistake</option>
-                          <option value="Careless Trap">Careless Trap</option>
-                          <option value="Misread Question">Misread Question</option>
-                          <option value="Memory Glitch">Memory Glitch</option>
-                        </select>
+                      <div className="flex items-center flex-wrap gap-1.5">
+                        <span className="text-[10px] text-slate-400 mr-0.5">Error Tag:</span>
+                        {(['Concept Gap', 'Silly Error', 'Formula/Unit', 'Calc Error'] as const).map((tag) => {
+                          const normalizedCurrent =
+                            item.errorPattern === 'Conceptual Gap'
+                              ? 'Concept Gap'
+                              : item.errorPattern === 'Calculation Mistake'
+                              ? 'Calc Error'
+                              : item.errorPattern === 'Misread Question' || item.errorPattern === 'Time Rush'
+                              ? 'Silly Error'
+                              : item.errorPattern;
+                          const isSelected = normalizedCurrent === tag;
+                          return (
+                            <button
+                              key={tag}
+                              type="button"
+                              onClick={() => {
+                                setSavedMistakes(prev =>
+                                  prev.map(m =>
+                                    m.questionId === item.questionId ? { ...m, errorPattern: tag } : m
+                                  )
+                                );
+                              }}
+                              className={`px-2 py-0.5 rounded-md text-[10px] font-semibold border transition-colors cursor-pointer ${
+                                isSelected
+                                  ? 'bg-indigo-600 text-white border-indigo-500'
+                                  : 'bg-slate-900/70 text-slate-300 border-slate-700 hover:border-indigo-400'
+                              }`}
+                            >
+                              {tag}
+                            </button>
+                          );
+                        })}
                       </div>
                     </div>
                     <FormattedMathContent content={item.question.explanation} className="leading-relaxed" />
+                    <NoCalcTrickBox
+                      subject={item.question.subject}
+                      questionText={item.question.question}
+                      explanation={item.question.explanation}
+                    />
                   </div>
 
                   {/* Personal Study Notes */}

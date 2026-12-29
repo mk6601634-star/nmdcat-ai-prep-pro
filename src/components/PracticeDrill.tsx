@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { MCQQuestion, SubjectType, SavedMistake } from '../types';
+import { MCQQuestion, SubjectType, SavedMistake, ExamAttempt } from '../types';
 import { aiFetch, getAiFriendlyMessage, isAiRequestCancelled } from '../lib/aiRequest';
 import { useAiRequestAction } from '../lib/useAiRequestAction';
 import { getCanonicalMCQs } from '../lib/mcqRetrievalService';
@@ -28,6 +28,7 @@ interface PracticeDrillProps {
   questionBank: MCQQuestion[];
   savedMistakes: SavedMistake[];
   setSavedMistakes: React.Dispatch<React.SetStateAction<SavedMistake[]>>;
+  setExamHistory?: React.Dispatch<React.SetStateAction<ExamAttempt[]>>;
   initialSubject?: SubjectType;
   initialTopic?: string;
 }
@@ -36,6 +37,7 @@ export const PracticeDrill: React.FC<PracticeDrillProps> = ({
   questionBank,
   savedMistakes,
   setSavedMistakes,
+  setExamHistory,
   initialSubject = 'Biology',
   initialTopic,
 }) => {
@@ -201,6 +203,47 @@ export const PracticeDrill: React.FC<PracticeDrillProps> = ({
       setAiExplanation(null);
     } else {
       setIsDrillCompleted(true);
+      if (setExamHistory && activeQuestions.length > 0) {
+        const total = activeQuestions.length;
+        const correct = Object.entries(userAnswers).filter(([idx, ansIdx]) => {
+          return activeQuestions[parseInt(idx, 10)]?.correctIndex === ansIdx;
+        }).length;
+        const answeredCount = Object.keys(userAnswers).length;
+        const attempt: ExamAttempt = {
+          id: `drill_${Date.now()}`,
+          date: new Date().toISOString(),
+          dateCompleted: new Date().toISOString(),
+          title: `Practice Drill: ${selectedSubject}${initialTopic ? ` - ${initialTopic}` : ''}`,
+          examTitle: `${selectedSubject} Practice Drill (${drillMode === 'ai' ? 'AI' : 'Bank'})`,
+          subject: selectedSubject,
+          totalQuestions: total,
+          score: correct,
+          totalMarks: total,
+          percentage: Math.round((correct / total) * 100),
+          timeSpentSeconds: 0,
+          negativeMarking: false,
+          subjectBreakdown: {
+            Biology: { correct: 0, incorrect: 0, unattempted: 0, total: 0 },
+            Chemistry: { correct: 0, incorrect: 0, unattempted: 0, total: 0 },
+            Physics: { correct: 0, incorrect: 0, unattempted: 0, total: 0 },
+            English: { correct: 0, incorrect: 0, unattempted: 0, total: 0 },
+            'Logical Reasoning': { correct: 0, incorrect: 0, unattempted: 0, total: 0 },
+            [selectedSubject]: {
+              correct,
+              incorrect: answeredCount - correct,
+              unattempted: total - answeredCount,
+              total
+            }
+          },
+          userAnswers: Object.entries(userAnswers).reduce((acc, [idx, val]) => {
+            const qId = activeQuestions[Number(idx)]?.id || `q_${idx}`;
+            acc[qId] = val;
+            return acc;
+          }, {} as Record<string, number>),
+          mode: 'Untimed'
+        };
+        setExamHistory(prev => [attempt, ...prev]);
+      }
     }
   };
 

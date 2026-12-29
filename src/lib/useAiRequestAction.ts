@@ -50,12 +50,20 @@ export function useAiRequestAction() {
     }
   };
 
+  const derivedState = isLoading ? 'loading' : errorMessage ? 'error' : statusMessage ? 'success' : 'idle';
+
   return {
     isLoading,
+    loading: isLoading,
+    status: derivedState,
+    state: derivedState,
     statusMessage,
+    message: statusMessage,
     errorMessage,
+    error: errorMessage,
     runRequest,
     cancelRequest,
+    cancel: cancelRequest,
     setStatusMessage,
     setErrorMessage,
   };

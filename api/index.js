@@ -3,6 +3,7 @@ import express from "express";
 import path from "path";
 import fs from "fs";
 import crypto2 from "crypto";
+import { GoogleGenAI as GoogleGenAI2 } from "@google/genai";
 import dotenv from "dotenv";
 
 // server/aiProviders.ts
@@ -3235,7 +3236,7 @@ Return ONLY valid JSON.`;
 });
 app.post("/api/generate-quiz-simple", async (req, res) => {
   try {
-    const { subject, topic, difficultyMode = "NORMAL", quantity = 5 } = req.body;
+    const { subject, topic, chapter = "", pageRange = "", difficultyMode = "NORMAL", quantity = 5, edgeCaseMode = false } = req.body;
     const subjectValidation = validateSubjectParam(subject, true);
     if (!subjectValidation.valid) {
       return res.status(subjectValidation.status).json({
@@ -3262,14 +3263,28 @@ app.post("/api/generate-quiz-simple", async (req, res) => {
         difficultyInstruction = "Generate expert challenge mode questions with deep reasoning, integrated concepts, and medical entrance level difficulty.";
         break;
     }
+    const edgeCaseInstruction = edgeCaseMode ? `
+RAPID-FIRE EDGE-CASE & TRAP MODE (MANDATORY):
+- EVERY question MUST target a high-yield NMDCAT exception, edge case, sign-convention trap, unit-conversion trap, or common student misconception.
+- Avoid basic recall definitions; craft subtle distractors that catch hasty assumptions (e.g., EXCEPT / NOT / anomalous trend / limiting condition / boundary case).
+- In each explanation, explicitly call out the trap and why the most tempting wrong option fails.
+` : "";
+    const readingSectionContext = chapter || pageRange ? `
+PHYSICAL TEXTBOOK READING CHECK CONTEXT:
+- Chapter: ${chapter || "Specified Topic"}
+- Textbook Pages Just Read: ${pageRange || "Current Section"}
+- Focus STRICTLY on verifying comprehension of the concepts, definitions, formulas, and exceptions in "${topic}"${pageRange ? ` (${pageRange})` : ""}.
+` : "";
     const prompt = `You are an expert NMDCAT question generator for Pakistani medical college entrance tests.
 
 Generate ${quantity} multiple-choice questions for:
 SUBJECT: ${validatedSubject.toUpperCase()} (AUTHORITATIVE)
-Topic: ${topic}
-Difficulty Mode: ${difficultyMode}
+Topic: ${topic}${chapter ? `
+Chapter: ${chapter}` : ""}${pageRange ? `
+Pages Read: ${pageRange}` : ""}
+Difficulty Mode: ${difficultyMode}${edgeCaseMode ? " (TRAPS & EXCEPTIONS RAPID-FIRE)" : ""}
 
-${difficultyInstruction}
+${difficultyInstruction}${edgeCaseInstruction}${readingSectionContext}
 
 CRITICAL REQUIREMENTS:
 1. Exactly ONE option must be correct (A, B, C, or D).
@@ -3320,6 +3335,79 @@ Do not include any text outside the JSON object. Do not include markdown formatt
     });
   } catch (error) {
     return handleAiError(res, error, "Failed to generate quiz questions");
+  }
+});
+app.post("/api/explain-book-page", async (req, res) => {
+  try {
+    const {
+      imageBase64,
+      mimeType = "image/jpeg",
+      subject = "General",
+      topic = "",
+      pageNumber = "",
+      note = ""
+    } = req.body || {};
+    if (!imageBase64 || typeof imageBase64 !== "string") {
+      return res.status(400).json({ error: "Please upload or snap a photo of the textbook page." });
+    }
+    const cleanBase64 = imageBase64.replace(/^data:image\/[a-zA-Z0-9.+-]+;base64,/, "").trim();
+    const pageTag = pageNumber ? ` (Page ${String(pageNumber).trim()})` : "";
+    const prompt = `You are a patient, world-class NMDCAT tutor helping a student who just snapped a photo of a confusing paragraph, diagram, or numerical from their physical hard-copy ${subject} textbook${topic ? ` on "${topic}"` : ""}${pageTag}.
+${note ? `Student's specific confusion: "${note}"
+` : ""}
+Explain what is shown in this textbook photo in **First-Time Learner Mode** using this exact 3-part structure:
+
+### 1. Plain-English Analogy
+Explain the core idea using a simple, relatable everyday analogy so a first-time learner immediately "gets it".
+
+### 2. Simple Worked Example
+Give a concrete, step-by-step example (or walk through the diagram/numerical shown on the page) with crystal-clear units and zero skipped steps.
+
+### 3. Exact Textbook Definition & NMDCAT Rule
+Provide the crisp, exam-ready definition, key formula/equation (using LaTeX $...$ if applicable), and 1 common PMDC exam trap to watch out for.
+
+Keep the explanation concise, scannable, and directly grounded in the photographed page.`;
+    const geminiApiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || "";
+    if (!geminiApiKey) {
+      return res.status(503).json({
+        error: "Vision model key (GEMINI_API_KEY) is not configured on the server."
+      });
+    }
+    const ai = new GoogleGenAI2({ apiKey: geminiApiKey });
+    const response = await ai.models.generateContent({
+      model: GEMINI_MODEL,
+      contents: [
+        {
+          role: "user",
+          parts: [
+            {
+              inlineData: {
+                mimeType: mimeType || "image/jpeg",
+                data: cleanBase64
+              }
+            },
+            { text: prompt }
+          ]
+        }
+      ],
+      config: {
+        temperature: 0.4,
+        maxOutputTokens: 2048
+      }
+    });
+    const explanation = (response?.text || "").trim();
+    if (!explanation) {
+      return res.status(502).json({ error: "The AI could not read the image clearly. Try taking a sharper, well-lit photo." });
+    }
+    const firstLine = explanation.split("\n").map((l) => l.replace(/^#+\s*/, "").trim()).find((l) => l.length > 12) || `Book doubt explained${pageTag}`;
+    res.json({
+      success: true,
+      explanation,
+      summaryLine: firstLine.slice(0, 140),
+      pageNumber: String(pageNumber || "").trim()
+    });
+  } catch (error) {
+    return handleAiError(res, error, "Failed to analyze the photographed textbook page");
   }
 });
 app.post("/api/analyze-wrong-answer", async (req, res) => {
@@ -4188,7 +4276,7 @@ Do not include any text outside the JSON object. Do not include markdown formatt
         type: "Standard",
         sourceClaimIds: Array.isArray(m.sourceClaimIds) ? m.sourceClaimIds : [],
         knowledgeStatus: m.knowledgeStatus || "VERIFIED",
-        examTrap: m.examTrap || void 0,
+        examTrap: m.examTrap || "",
         verificationStatus: "VERIFIED",
         authorType: "AI"
       })),
@@ -4196,17 +4284,17 @@ Do not include any text outside the JSON object. Do not include markdown formatt
         id: fc.id || `prism_fc_${Date.now()}_${idx}`,
         subject: fc.subject || subject,
         topic: fc.topic || topic,
-        front: fc.front,
-        back: fc.back,
-        explanation: fc.explanation,
+        front: fc.front || "",
+        back: fc.back || "",
+        explanation: fc.explanation || "",
         sourceClaimIds: Array.isArray(fc.sourceClaimIds) ? fc.sourceClaimIds : [],
         knowledgeStatus: fc.knowledgeStatus || "VERIFIED"
       })),
       mnemonics: (Array.isArray(parsed.materials.mnemonics) ? parsed.materials.mnemonics : []).map((mn, idx) => ({
         id: mn.id || `prism_mn_${Date.now()}_${idx}`,
         type: mn.type || "acronym",
-        mnemonic: mn.mnemonic,
-        explanation: mn.explanation,
+        mnemonic: mn.mnemonic || "",
+        explanation: mn.explanation || "",
         concept: mn.concept || topic,
         topic: mn.topic || topic,
         sourceClaimIds: Array.isArray(mn.sourceClaimIds) ? mn.sourceClaimIds : []

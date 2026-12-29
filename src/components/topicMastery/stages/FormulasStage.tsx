@@ -15,6 +15,7 @@ import { FormattedMathContent } from '../../FormattedMathContent';
 import { aiFetch } from '../../../lib/aiRequest';
 import { useAiRequestAction } from '../../../lib/useAiRequestAction';
 import { AiActionStatus } from '../../AiActionStatus';
+import { getNextStage } from '../../../utils/topicMasteryUtils';
 
 interface FormulasStageProps {
   context: TopicMasteryContext;
@@ -22,6 +23,8 @@ interface FormulasStageProps {
   isCompleted: boolean;
   onToggleComplete: () => void;
   onNavigateStage?: (stageId: any) => void;
+  savedData?: FormulaItem[];
+  onSaveData?: (items: FormulaItem[]) => void;
 }
 
 export const FormulasStage: React.FC<FormulasStageProps> = ({
@@ -29,12 +32,18 @@ export const FormulasStage: React.FC<FormulasStageProps> = ({
   onAskTutor,
   isCompleted,
   onToggleComplete,
-  onNavigateStage
+  onNavigateStage,
+  savedData,
+  onSaveData
 }) => {
-  const [formulas, setFormulas] = useState<FormulaItem[]>([]);
+  const [formulas, setFormulas] = useState<FormulaItem[]>(savedData && savedData.length > 0 ? savedData : []);
   const formulaAction = useAiRequestAction();
 
   useEffect(() => {
+    if (savedData && savedData.length > 0) {
+      setFormulas(savedData);
+      return;
+    }
     // 1. Filter local database
     const localMatches = FORMULA_DATABASE.filter(f => 
       f.subject === context.subjectName && 
@@ -45,6 +54,7 @@ export const FormulasStage: React.FC<FormulasStageProps> = ({
 
     if (localMatches.length > 0) {
       setFormulas(localMatches);
+      onSaveData?.(localMatches);
     } else {
       loadOrGenerateFormulas();
     }
@@ -74,6 +84,7 @@ export const FormulasStage: React.FC<FormulasStageProps> = ({
       const items = data.formulas || data.items || [];
       if (items.length > 0) {
         setFormulas(items);
+        onSaveData?.(items);
       } else {
         // Fallback formula card
         setFormulas([
@@ -209,12 +220,12 @@ export const FormulasStage: React.FC<FormulasStageProps> = ({
           {isCompleted ? 'Formulas Stage Completed ✓' : 'Mark Formulas as Complete'}
         </button>
 
-        {onNavigateStage && (
+        {onNavigateStage && getNextStage(context.subjectName, 'core_aids') && (
           <button
-            onClick={() => onNavigateStage('mcqs')}
-            className="px-4 py-2 rounded-xl bg-amber-600/20 hover:bg-amber-600/30 text-amber-300 border border-amber-500/40 text-xs font-bold flex items-center gap-1.5 transition-all"
+            onClick={() => onNavigateStage(getNextStage(context.subjectName, 'core_aids'))}
+            className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
           >
-            <span>Next Recommended: MCQ Practice</span>
+            <span>Next: Mind Map &amp; Traps</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         )}

@@ -14,8 +14,9 @@ import {
 } from 'lucide-react';
 import { TopicMasteryContext, TopicMasteryMCQResult } from '../../../types/topicMastery';
 import { MCQQuestion, SavedMistake } from '../../../types';
-import { filterDatabaseMCQsForTopic } from '../../../utils/topicMasteryUtils';
+import { filterDatabaseMCQsForTopic, getNextStage } from '../../../utils/topicMasteryUtils';
 import { FormattedMathContent } from '../../FormattedMathContent';
+import { NoCalcTrickBox } from '../../NoCalcTrickBox';
 import { saveMistakeToFirestore } from '../../../lib/firestoreService';
 import { auth } from '../../../lib/firebase';
 import { aiFetch } from '../../../lib/aiRequest';
@@ -314,6 +315,11 @@ export const PracticeMCQStage: React.FC<PracticeMCQStageProps> = ({
 
                 <div className="text-xs text-slate-300 leading-relaxed">
                   <FormattedMathContent content={currentQ.explanation || 'No explanation provided.'} />
+                  <NoCalcTrickBox
+                    subject={currentQ.subject || context.subjectName}
+                    questionText={currentQ.question}
+                    explanation={currentQ.explanation}
+                  />
                 </div>
 
                 {/* Ask Tutor About This Question */}
@@ -388,12 +394,12 @@ export const PracticeMCQStage: React.FC<PracticeMCQStageProps> = ({
           {isCompleted ? 'MCQ Practice Stage Completed ✓' : 'Mark MCQ Practice as Complete'}
         </button>
 
-        {onNavigateStage && (
+        {onNavigateStage && getNextStage(context.subjectName, 'mcqs_weak_areas') && (
           <button
-            onClick={() => onNavigateStage('flashcards')}
-            className="px-4 py-2 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/40 text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer"
+            onClick={() => onNavigateStage(getNextStage(context.subjectName, 'mcqs_weak_areas'))}
+            className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
           >
-            <span>Next Recommended: Active Recall Flashcards</span>
+            <span>Next: Final Test</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         )}

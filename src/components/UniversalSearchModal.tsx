@@ -1,334 +1,277 @@
-import React, { useState, useEffect, useRef } from 'react';
-import NMDCAT_CONFIG from '../constants/nmdcatConfig';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import {
   Search,
   X,
-  FileText,
-  Layers,
-  HelpCircle,
-  Calculator,
-  Network,
-  GitCommit,
-  Sliders,
-  ArrowRight,
   BookOpen,
+  MessageSquare,
+  ShieldCheck,
+  AlertTriangle,
+  ArrowRight,
   CornerDownLeft,
-  Command,
-  Flame,
-  FlaskConical
+  FileQuestion
 } from 'lucide-react';
+import { SyllabusTopic, SavedMistake, AiConversation } from '../types';
+import type { PrismSession } from './prism/prismTypes';
+import type { User } from '../lib/firebase';
+import {
+  subscribeToAiConversations,
+  subscribeToUserPrismSessions
+} from '../lib/firestoreService';
 
 export interface UniversalSearchModalProps {
   isOpen: boolean;
   onClose: () => void;
   onSelectResult: (tabId: string, payload?: any) => void;
+  topics?: SyllabusTopic[];
+  savedMistakes?: SavedMistake[];
+  firebaseUser?: User | null;
 }
 
-interface SearchItem {
+interface CommandItem {
   id: string;
-  category: 'Notes' | 'Flashcards' | 'Questions' | 'Formulas' | 'Mind Maps' | 'Sequential Practice' | 'Commands' | 'Settings';
+  category: 'Topics' | 'AI Chats' | 'PRISM' | 'Mistake Book' | 'Quick Jump';
   title: string;
-  snippet: string;
+  subtitle: string;
   targetTab: string;
   icon: React.ElementType;
-  tag?: string;
+  badge?: string;
 }
-
-const SEARCH_DATABASE: SearchItem[] = [
-  // Glycolysis related items (Instant match for prompt example)
-  {
-    id: 'g-1',
-    category: 'Notes',
-    title: 'Glycolysis & Bioenergetics Core Notes',
-    snippet: 'Complete breakdown of 10 enzymatic steps, ATP consumption phase, and net 2 ATP + 2 NADH production in cytosol.',
-    targetTab: 'notes',
-    icon: FileText,
-    tag: 'Biology'
-  },
-  {
-    id: 'g-2',
-    category: 'Flashcards',
-    title: 'Glycolysis Net Yield Flashcard Deck',
-    snippet: 'Q: What is the rate-limiting enzyme in Glycolysis? A: Phosphofructokinase-1 (PFK-1).',
-    targetTab: 'flashcards',
-    icon: Layers,
-    tag: '56 Due'
-  },
-  {
-    id: 'g-3',
-    category: 'Questions',
-    title: 'Glycolysis MCQ Practice Drill (15 Qs)',
-    snippet: 'Which enzyme catalyzes the conversion of Fructose-6-Phosphate to Fructose-1,6-Bisphosphate?',
-    targetTab: 'sequential_practice',
-    icon: HelpCircle,
-    tag: 'Past Paper Q'
-  },
-  {
-    id: 'g-4',
-    category: 'Formulas',
-    title: 'ATP Stoichiometry & Free Energy Equations',
-    snippet: 'ΔG°′ = -30.5 kJ/mol for ATP hydrolysis under standard cellular conditions.',
-    targetTab: 'formula_lib',
-    icon: Calculator,
-    tag: 'High Yield'
-  },
-  {
-    id: 'g-5',
-    category: 'Mind Maps',
-    title: 'Cellular Respiration & Glycolysis Pathway Map',
-    snippet: 'Visual pathway nodes linking Glucose -> Pyruvate -> Acetyl-CoA -> Krebs Cycle.',
-    targetTab: 'mind_maps',
-    icon: Network,
-    tag: 'Interactive Map'
-  },
-  {
-    id: 'g-6',
-    category: 'Sequential Practice',
-    title: 'Biology Unit 4: Bioenergetics & Glycolysis',
-    snippet: 'Launch PMDC Sequential Practice mode directly at Chapter 4.1.',
-    targetTab: 'sequential_practice',
-    icon: GitCommit,
-    tag: 'PMDC Syllabus'
-  },
-
-  // Other High Yield Subjects & Topics
-  {
-    id: 'p-1',
-    category: 'Formulas',
-    title: 'Kinematics Equations of Motion (Physics)',
-    snippet: 'v = u + at, s = ut + ½at², v² - u² = 2as. Vector components and projectile trajectory.',
-    targetTab: 'formula_lib',
-    icon: Calculator,
-    tag: 'Physics'
-  },
-  {
-    id: 'c-1',
-    category: 'Formulas',
-    title: 'Organic Chemistry Reaction Reagents & Mechanisms',
-    snippet: 'Electrophilic addition to Alkanes, Nucleophilic substitution SN1 vs SN2 comparison chart.',
-    targetTab: 'reaction_lib',
-    icon: FlaskConical,
-    tag: 'Chemistry'
-  },
-  {
-    id: 'b-1',
-    category: 'Notes',
-    title: 'Cell Structure & Organelles Digest',
-    snippet: 'Mitochondria double membrane, Endoplasmic Reticulum rough vs smooth functions.',
-    targetTab: 'notes',
-    icon: FileText,
-    tag: 'Biology'
-  },
-  // Direct Feature Navigation Entries
-  {
-    id: 'f-1',
-    category: 'Commands',
-    title: 'AI Textbook & Guide Extractor (Material Studio)',
-    snippet: 'Paste raw textbook text -> Extract high-yield MCQs, notes & flashcards -> 1-Click Database Approval.',
-    targetTab: 'ai_question_gen',
-    icon: Command,
-    tag: '1-Click DB'
-  },
-  {
-    id: 'f-2',
-    category: 'Commands',
-    title: `PMDC Full Mock Exams (${NMDCAT_CONFIG.TOTAL_MCQS} MCQs)`,
-    snippet: 'Full 3-hour simulated PMDC entrance test with realistic score report and provincial ranking.',
-    targetTab: 'mock_exams',
-    icon: Flame,
-    tag: 'Real Exam'
-  },
-  {
-    id: 'f-3',
-    category: 'Commands',
-    title: 'PMDC Past Papers (10 Years)',
-    snippet: 'Solved past paper questions (2015-2025) categorized by subject and PMDC syllabus subtopics.',
-    targetTab: 'past_papers',
-    icon: FileText,
-    tag: '10 Years'
-  },
-  {
-    id: 'f-4',
-    category: 'Commands',
-    title: 'Mistake Book & Spaced Repetition Vault',
-    snippet: 'Review all logged incorrect questions with step-by-step AI scientific explanations.',
-    targetTab: 'mistake_book',
-    icon: Sliders,
-    tag: 'Vault'
-  },
-];
 
 export const UniversalSearchModal: React.FC<UniversalSearchModalProps> = ({
   isOpen,
   onClose,
-  onSelectResult
+  onSelectResult,
+  topics = [],
+  savedMistakes = [],
+  firebaseUser
 }) => {
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [conversations, setConversations] = useState<AiConversation[]>([]);
+  const [prismSessions, setPrismSessions] = useState<PrismSession[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    if (isOpen) {
-      setTimeout(() => inputRef.current?.focus(), 50);
-    } else {
-      setQuery('');
-      setSelectedIndex(0);
-    }
-  }, [isOpen]);
+    if (!isOpen) return;
+    setQuery('');
+    setSelectedIndex(0);
+    setTimeout(() => inputRef.current?.focus(), 40);
 
-  const filteredResults = query.trim()
-    ? SEARCH_DATABASE.filter(item =>
-        item.title.toLowerCase().includes(query.toLowerCase()) ||
-        item.snippet.toLowerCase().includes(query.toLowerCase()) ||
-        item.category.toLowerCase().includes(query.toLowerCase()) ||
-        (item.tag && item.tag.toLowerCase().includes(query.toLowerCase()))
+    const uid = firebaseUser?.uid;
+    if (!uid) {
+      try {
+        const localPrisms = JSON.parse(localStorage.getItem('nmdcat_prism_sessions') || '[]');
+        if (Array.isArray(localPrisms)) setPrismSessions(localPrisms);
+      } catch {}
+      return;
+    }
+
+    const unsubChats = subscribeToAiConversations(uid, setConversations);
+    const unsubPrism = subscribeToUserPrismSessions(uid, setPrismSessions);
+    return () => {
+      unsubChats();
+      unsubPrism();
+    };
+  }, [isOpen, firebaseUser?.uid]);
+
+  const allItems = useMemo<CommandItem[]>(() => {
+    const items: CommandItem[] = [
+      {
+        id: 'jump-study',
+        category: 'Quick Jump',
+        title: 'Study — Topic Mastery Browser',
+        subtitle: 'Open 6-step Topic Mastery & Syllabus',
+        targetTab: 'topic_mastery',
+        icon: BookOpen
+      },
+      {
+        id: 'jump-quiz',
+        category: 'Quick Jump',
+        title: 'Quiz & MCQ Bank',
+        subtitle: 'AI Quiz Generator, Saved Bank & Mock Exams',
+        targetTab: 'simple_ai_quiz',
+        icon: FileQuestion
+      },
+      {
+        id: 'jump-mistakes',
+        category: 'Quick Jump',
+        title: 'Mistake Book & Spaced Repetition',
+        subtitle: `${savedMistakes.filter(m => !m.isResolved).length} unresolved mistakes`,
+        targetTab: 'review',
+        icon: AlertTriangle
+      },
+      {
+        id: 'jump-ai',
+        category: 'Quick Jump',
+        title: 'AI Tutor & PRISM Synthesis',
+        subtitle: 'Doubt resolution & source-audited knowledge',
+        targetTab: 'ai',
+        icon: MessageSquare
+      }
+    ];
+
+    topics.forEach(t => {
+      items.push({
+        id: `topic-${t.id}`,
+        category: 'Topics',
+        title: t.topic,
+        subtitle: `${t.subject} • ${t.unit}`,
+        targetTab: 'topic_mastery',
+        icon: BookOpen,
+        badge: t.subject
+      });
+    });
+
+    conversations.forEach(c => {
+      items.push({
+        id: `chat-${c.id}`,
+        category: 'AI Chats',
+        title: c.title || 'AI Tutor Conversation',
+        subtitle: `${c.subject || 'General'} • ${c.messages?.length || 0} messages`,
+        targetTab: 'ai_chat',
+        icon: MessageSquare,
+        badge: 'Chat'
+      });
+    });
+
+    prismSessions.forEach(p => {
+      items.push({
+        id: `prism-${p.id}`,
+        category: 'PRISM',
+        title: p.topic,
+        subtitle: `${p.subject} • ${p.materials?.mcqs?.length || 0} MCQs`,
+        targetTab: 'prism',
+        icon: ShieldCheck,
+        badge: 'PRISM'
+      });
+    });
+
+    savedMistakes.forEach((m, idx) => {
+      items.push({
+        id: `mistake-${m.questionId || idx}`,
+        category: 'Mistake Book',
+        title: m.question?.question?.slice(0, 90) || 'Saved Mistake',
+        subtitle: `${m.question?.subject || 'General'} • ${m.question?.topic || m.question?.chapter || 'Review'}`,
+        targetTab: 'mistake_book',
+        icon: AlertTriangle,
+        badge: m.isResolved ? 'Resolved' : 'Open'
+      });
+    });
+
+    return items;
+  }, [topics, conversations, prismSessions, savedMistakes]);
+
+  const filteredResults = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return allItems.slice(0, 10);
+    return allItems
+      .filter(
+        item =>
+          item.title.toLowerCase().includes(q) ||
+          item.subtitle.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q)
       )
-    : SEARCH_DATABASE.slice(0, 6); // Default popular suggestions
+      .slice(0, 14);
+  }, [query, allItems]);
 
   useEffect(() => {
     setSelectedIndex(0);
   }, [query]);
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      setSelectedIndex(prev => (prev + 1) % Math.max(1, filteredResults.length));
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      setSelectedIndex(prev => (prev - 1 + filteredResults.length) % Math.max(1, filteredResults.length));
-    } else if (e.key === 'Enter') {
-      e.preventDefault();
-      if (filteredResults[selectedIndex]) {
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        setSelectedIndex(i => Math.min(Math.max(0, filteredResults.length - 1), i + 1));
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        setSelectedIndex(i => Math.max(0, i - 1));
+      } else if (e.key === 'Enter' && filteredResults[selectedIndex]) {
+        e.preventDefault();
         onSelectResult(filteredResults[selectedIndex].targetTab);
         onClose();
       }
-    } else if (e.key === 'Escape') {
-      onClose();
-    }
-  };
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, filteredResults, selectedIndex, onClose, onSelectResult]);
 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-[18px] flex items-start justify-center pt-16 sm:pt-24 px-4">
+    <div
+      className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-start justify-center pt-[10vh] p-4"
+      onClick={onClose}
+    >
       <div
-        className="w-full max-w-2xl bg-slate-950/95 border border-slate-800 rounded-[28px] shadow-[0_40px_120px_-60px_rgba(15,23,42,0.9)] overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-150"
-        onKeyDown={handleKeyDown}
+        className="w-full max-w-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl overflow-hidden"
+        onClick={e => e.stopPropagation()}
       >
-        {/* Search Header Input */}
-        <div className="p-4 border-b border-slate-800 flex items-center gap-3 bg-slate-950/50">
-          <Search className="w-5 h-5 text-emerald-400 shrink-0" />
-          <label htmlFor="universal-search-input" className="sr-only">Universal search</label>
+        <div className="flex items-center gap-3 px-4 py-3 border-b border-slate-200 dark:border-slate-700">
+          <Search className="w-4 h-4 text-slate-400 shrink-0" />
           <input
-            id="universal-search-input"
             ref={inputRef}
             type="text"
             value={query}
             onChange={e => setQuery(e.target.value)}
-            placeholder='Type "Glycolysis", "Physics", "Notes", "Test Builder"...'
-            className="flex-1 bg-transparent border-none outline-none text-slate-100 placeholder-slate-500 text-sm sm:text-base font-medium"
+            placeholder="Search topics, saved AI chats, PRISM sessions, or mistakes..."
+            className="flex-1 bg-transparent text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none"
           />
-          {query && (
-            <button
-              onClick={() => setQuery('')}
-              className="p-1 rounded-lg text-slate-500 hover:text-slate-300 hover:bg-slate-800"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          )}
           <button
             onClick={onClose}
-            className="px-2 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 bg-slate-800/80 border border-slate-700"
+            className="p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
           >
-            ESC
+            <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Quick Suggestion Pills */}
-        <div className="px-4 py-2.5 bg-slate-950/30 border-b border-slate-800/60 flex items-center gap-2 overflow-x-auto text-xs no-scrollbar">
-          <span className="text-[11px] font-semibold text-slate-500 shrink-0">Try searching:</span>
-          {['Glycolysis', 'Kinematics', 'Organic Reactions', 'Mind Maps', 'Custom Test'].map(term => (
-            <button
-              key={term}
-              onClick={() => setQuery(term)}
-              className="px-2.5 py-1 rounded-lg bg-slate-800/60 hover:bg-emerald-500/20 hover:text-emerald-300 text-slate-400 border border-slate-700/50 text-[11px] transition-colors shrink-0"
-            >
-              {term}
-            </button>
-          ))}
-        </div>
-
-        {/* Results Body */}
-        <div className="p-3 max-h-96 overflow-y-auto space-y-2 custom-scrollbar">
+        <div className="max-h-[55vh] overflow-y-auto p-2 space-y-1 custom-scrollbar">
           {filteredResults.length === 0 ? (
-            <div className="py-12 text-center text-slate-500">
-              <BookOpen className="w-10 h-10 mx-auto text-slate-700 mb-2" />
-              <p className="text-sm font-medium">No direct matches found for &quot;{query}&quot;</p>
-              <p className="text-xs text-slate-600 mt-1">Try searching broader keywords like &quot;Biology&quot;, &quot;Physics&quot;, or &quot;Mock Exam&quot;</p>
+            <div className="py-10 text-center text-xs text-slate-500 dark:text-slate-400">
+              No matches found for &ldquo;{query}&rdquo;.
             </div>
           ) : (
             filteredResults.map((item, idx) => {
               const Icon = item.icon;
               const isSelected = idx === selectedIndex;
-
               return (
-                <div
+                <button
                   key={item.id}
+                  onMouseEnter={() => setSelectedIndex(idx)}
                   onClick={() => {
                     onSelectResult(item.targetTab);
                     onClose();
                   }}
-                  onMouseEnter={() => setSelectedIndex(idx)}
-                  className={`p-3 rounded-xl border text-left cursor-pointer transition-all flex items-start gap-3 ${
+                  className={`w-full text-left px-3 py-2.5 rounded-lg flex items-center justify-between gap-3 transition-colors cursor-pointer ${
                     isSelected
-                      ? 'bg-emerald-500/15 border-emerald-500/40 text-slate-100 shadow-md shadow-emerald-950/30'
-                      : 'bg-slate-950/40 border-slate-800/60 text-slate-300 hover:bg-slate-850'
+                      ? 'bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300'
+                      : 'text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700/60'
                   }`}
                 >
-                  <div className={`p-2 rounded-xl shrink-0 ${isSelected ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-400'}`}>
-                    <Icon className="w-4 h-4" />
-                  </div>
-
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between gap-2 mb-1">
-                      <div className="flex items-center gap-2">
-                        <span className="text-[10px] uppercase tracking-wider font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
-                          {item.category}
-                        </span>
-                        <h4 className="text-xs font-bold text-slate-100 truncate">{item.title}</h4>
-                      </div>
-                      {item.tag && (
-                        <span className="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700 shrink-0">
-                          {item.tag}
-                        </span>
-                      )}
+                  <div className="flex items-center gap-3 min-w-0">
+                    <Icon className="w-4 h-4 shrink-0 text-slate-400" />
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold truncate">{item.title}</p>
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                        {item.category} &bull; {item.subtitle}
+                      </p>
                     </div>
-                    <p className="text-[11px] text-slate-400 line-clamp-2 leading-relaxed">{item.snippet}</p>
                   </div>
-
-                  {isSelected && (
-                    <CornerDownLeft className="w-4 h-4 text-emerald-400 shrink-0 self-center" />
-                  )}
-                </div>
+                  <ArrowRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                </button>
               );
             })
           )}
         </div>
 
-        {/* Modal Footer Controls */}
-        <div className="p-3 bg-slate-950 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-500">
-          <div className="flex items-center gap-4">
-            <span className="flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">↑</kbd>
-              <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">↓</kbd>
-              <span>to navigate</span>
-            </span>
-            <span className="flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">↵</kbd>
-              <span>to select</span>
-            </span>
-          </div>
-          <span>Showing {filteredResults.length} results</span>
+        <div className="px-4 py-2 border-t border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 flex items-center justify-between text-[11px] text-slate-400">
+          <span className="inline-flex items-center gap-1">
+            <CornerDownLeft className="w-3 h-3" /> Enter to open &bull; &uarr;/&darr; to navigate
+          </span>
+          <span>Esc to close</span>
         </div>
       </div>
     </div>

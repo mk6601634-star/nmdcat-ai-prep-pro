@@ -18,6 +18,7 @@ import { FormattedMathContent } from '../../FormattedMathContent';
 import { aiFetch } from '../../../lib/aiRequest';
 import { useAiRequestAction } from '../../../lib/useAiRequestAction';
 import { AiActionStatus } from '../../AiActionStatus';
+import { getNextStage } from '../../../utils/topicMasteryUtils';
 
 interface MindMapStageProps {
   context: TopicMasteryContext;
@@ -25,6 +26,8 @@ interface MindMapStageProps {
   isCompleted: boolean;
   onToggleComplete: () => void;
   onNavigateStage?: (stageId: any) => void;
+  savedData?: ConceptMindMap | null;
+  onSaveData?: (map: ConceptMindMap) => void;
 }
 
 export const MindMapStage: React.FC<MindMapStageProps> = ({
@@ -32,14 +35,21 @@ export const MindMapStage: React.FC<MindMapStageProps> = ({
   onAskTutor,
   isCompleted,
   onToggleComplete,
-  onNavigateStage
+  onNavigateStage,
+  savedData,
+  onSaveData
 }) => {
-  const [mindMap, setMindMap] = useState<ConceptMindMap | null>(null);
-  const [selectedNode, setSelectedNode] = useState<MindMapNode | null>(null);
+  const [mindMap, setMindMap] = useState<ConceptMindMap | null>(savedData || null);
+  const [selectedNode, setSelectedNode] = useState<MindMapNode | null>(savedData?.nodes?.[0] || null);
   const mapAction = useAiRequestAction();
 
   // Find local database match or generate AI mindmap
   useEffect(() => {
+    if (savedData) {
+      setMindMap(savedData);
+      setSelectedNode(savedData.nodes?.[0] || null);
+      return;
+    }
     // 1. Check local static database
     const localMatch = CONCEPT_MINDMAPS.find(m => 
       m.subject === context.subjectName && 
@@ -49,6 +59,7 @@ export const MindMapStage: React.FC<MindMapStageProps> = ({
     if (localMatch) {
       setMindMap(localMatch);
       setSelectedNode(localMatch.nodes[0] || null);
+      onSaveData?.(localMatch);
     } else {
       // 2. Fetch or Generate
       loadOrGenerateMindMap();
@@ -78,7 +89,7 @@ export const MindMapStage: React.FC<MindMapStageProps> = ({
 
       const generatedMap: ConceptMindMap = {
         id: `map_${Date.now()}`,
-        subject: context.subjectId,
+        subject: context.subjectName as any,
         topic: context.topicName,
         title: data.title || `${context.topicName} Concept Map`,
         centerConcept: context.topicName,
@@ -92,12 +103,13 @@ export const MindMapStage: React.FC<MindMapStageProps> = ({
 
       setMindMap(generatedMap);
       setSelectedNode(generatedMap.nodes[0] || null);
+      onSaveData?.(generatedMap);
     } catch (err) {
       console.warn('Fallback generating default structured mindmap:', err);
       // Construct robust default nodes
       const fallbackMap: ConceptMindMap = {
         id: `fallback_${Date.now()}`,
-        subject: context.subjectId,
+        subject: context.subjectName as any,
         topic: context.topicName,
         title: `${context.topicName} Hierarchy`,
         centerConcept: context.topicName,
@@ -252,12 +264,12 @@ export const MindMapStage: React.FC<MindMapStageProps> = ({
           {isCompleted ? 'Mind Map Stage Completed ✓' : 'Mark Mind Map as Complete'}
         </button>
 
-        {onNavigateStage && (
+        {onNavigateStage && getNextStage(context.subjectName, 'mindmap_traps') && (
           <button
-            onClick={() => onNavigateStage('mcqs')}
-            className="px-4 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer"
+            onClick={() => onNavigateStage(getNextStage(context.subjectName, 'mindmap_traps'))}
+            className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
           >
-            <span>Next: Practice MCQs Drill</span>
+            <span>Next: Flashcards &amp; AI Tutor</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         )}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#4F46E5"/>
+  <path d="M128 164c0-20 16-36 36-36h184c20 0 36 16 36 36v184c0 20-16 36-36 36H164c-20 0-36-16-36-36V164z" fill="#FFFFFF" fill-opacity="0.14"/>
+  <text x="256" y="294" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="168" font-weight="800" fill="#FFFFFF">M</text>
+  <text x="256" y="378" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="44" font-weight="700" letter-spacing="6" fill="#E0E7FF">NMDCAT</text>
+</svg>

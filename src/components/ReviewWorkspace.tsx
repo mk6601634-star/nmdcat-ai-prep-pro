@@ -34,63 +34,63 @@ export const ReviewWorkspace: React.FC<ReviewWorkspaceProps> = ({
   setDailyTargets,
   topics = []
 }) => {
+  const effectiveSubTab =
+    activeSubTab === 'weak_topics' || activeSubTab === 'adaptive'
+      ? 'weak_topics'
+      : activeSubTab === 'bookmarks'
+      ? 'bookmarks'
+      : activeSubTab === 'srs_review' || activeSubTab === 'srs'
+      ? 'srs_review'
+      : activeSubTab === 'incorrect_qs'
+      ? 'incorrect_qs'
+      : activeSubTab === 'revision_queue'
+      ? 'revision_queue'
+      : 'mistake_book';
+
+  const unresolvedCount = savedMistakes.filter(m => !m.isResolved).length;
+
   return (
-    <div className="space-y-6">
-      <UiCard className="rounded-[32px] border-emerald-500/20 bg-gradient-to-br from-emerald-950/70 via-slate-900 to-slate-950 p-6 shadow-2xl shadow-emerald-950/30">
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-          <div className="space-y-3">
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.24em] text-emerald-300">
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>Review loop</span>
-            </div>
-            <div>
-              <h2 className="text-2xl font-black tracking-tight text-slate-100">Turn mistakes into long-term retention</h2>
-              <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300">Your review experience is organized around mistakes, weak topics, and spaced repetition so that every mistake becomes a lesson.</p>
-            </div>
-          </div>
-          <div className="rounded-2xl border border-cyan-500/20 bg-slate-950/70 px-4 py-3 text-sm text-slate-300">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-slate-400">Review queue</p>
-            <p className="mt-1 font-semibold text-slate-100">{savedMistakes.length} saved mistakes ready for follow-up</p>
-          </div>
+    <div className="space-y-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          {[
+            { id: 'mistake_book', label: 'Mistake Book', icon: AlertTriangle, count: unresolvedCount },
+            { id: 'weak_topics', label: 'Weak Topics', icon: Target },
+            { id: 'bookmarks', label: 'Bookmarks', icon: Bookmark },
+            { id: 'srs_review', label: 'SRS Review', icon: RotateCcw }
+          ].map(sub => {
+            const Icon = sub.icon;
+            const isActive = effectiveSubTab === sub.id;
+
+            return (
+              <button
+                key={sub.id}
+                onClick={() => onNavigateToTab(sub.id)}
+                className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium transition-colors shrink-0 cursor-pointer ${
+                  isActive
+                    ? 'bg-indigo-600 text-white shadow-sm'
+                    : 'bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
+                }`}
+              >
+                <Icon className="w-3.5 h-3.5" />
+                <span>{sub.label}</span>
+                {typeof sub.count === 'number' && sub.count > 0 && (
+                  <span className={`text-[10px] px-1.5 py-0.5 rounded font-semibold ${isActive ? 'bg-white/20 text-white' : 'bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-300'}`}>
+                    {sub.count}
+                  </span>
+                )}
+              </button>
+            );
+          })}
         </div>
-      </UiCard>
 
-      <div className="flex items-center gap-2 pb-2 border-b border-slate-800/80 overflow-x-auto no-scrollbar">
-        {[
-          { id: 'mistake_book', label: 'Mistake Book', icon: AlertTriangle, badge: `${savedMistakes.length}` },
-          { id: 'weak_topics', label: 'Weak Topics', icon: Target },
-          { id: 'bookmarks', label: 'Bookmarked Questions', icon: Bookmark },
-          { id: 'srs_review', label: 'SRS Review', icon: RotateCcw },
-          { id: 'incorrect_qs', label: 'Incorrect Questions', icon: ListFilter },
-          { id: 'revision_queue', label: 'Revision Queue', icon: CheckCircle2 }
-        ].map(sub => {
-          const Icon = sub.icon;
-          const isActive = activeSubTab === sub.id || (activeSubTab === 'mistakes' && sub.id === 'mistake_book') || (activeSubTab === 'srs' && sub.id === 'srs_review');
-
-          return (
-            <button
-              key={sub.id}
-              onClick={() => onNavigateToTab(sub.id)}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition-all shrink-0 ${
-                isActive
-                  ? 'bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/20'
-                  : 'bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-800'
-              }`}
-            >
-              <Icon className="w-4 h-4" />
-              <span>{sub.label}</span>
-              {sub.badge && (
-                <span className={`text-[10px] px-1.5 py-0.2 rounded font-bold ${isActive ? 'bg-slate-950 text-emerald-400' : 'bg-rose-500/20 text-rose-300'}`}>
-                  {sub.badge}
-                </span>
-              )}
-            </button>
-          );
-        })}
+        <span className="text-xs text-slate-500 dark:text-slate-400 shrink-0">
+          {savedMistakes.length} total &bull; {unresolvedCount} unresolved
+        </span>
       </div>
 
       {/* Sub-view Content Rendering */}
-      {(activeSubTab === 'mistake_book' || activeSubTab === 'mistakes') && (
+      {effectiveSubTab === 'mistake_book' && (
         <MistakeVault
           savedMistakes={savedMistakes}
           setSavedMistakes={(updater) => {
@@ -103,7 +103,7 @@ export const ReviewWorkspace: React.FC<ReviewWorkspaceProps> = ({
         />
       )}
 
-      {(activeSubTab === 'weak_topics' || activeSubTab === 'adaptive') && (
+      {effectiveSubTab === 'weak_topics' && (
         <AdaptiveLearningEngine
           savedMistakes={savedMistakes}
           topics={topics}
@@ -111,7 +111,7 @@ export const ReviewWorkspace: React.FC<ReviewWorkspaceProps> = ({
         />
       )}
 
-      {(activeSubTab === 'srs_review' || activeSubTab === 'srs') && (
+      {effectiveSubTab === 'srs_review' && (
         <SmartRevisionScheduler
           topics={topics}
           savedMistakes={savedMistakes}
@@ -119,7 +119,7 @@ export const ReviewWorkspace: React.FC<ReviewWorkspaceProps> = ({
         />
       )}
 
-      {activeSubTab === 'bookmarks' && (
+      {effectiveSubTab === 'bookmarks' && (
         <div className="space-y-6">
           <div className="p-6 rounded-2xl bg-gradient-to-r from-emerald-950/40 via-slate-900 to-slate-900 border border-emerald-500/30 space-y-2">
             <div className="flex items-center gap-2 text-emerald-400 font-bold text-xs uppercase tracking-wider">
@@ -150,7 +150,7 @@ export const ReviewWorkspace: React.FC<ReviewWorkspaceProps> = ({
         </div>
       )}
 
-      {(activeSubTab === 'incorrect_qs' || activeSubTab === 'revision_queue') && (
+      {(effectiveSubTab === 'incorrect_qs' || effectiveSubTab === 'revision_queue') && (
         <MistakeVault
           savedMistakes={savedMistakes}
           setSavedMistakes={setSavedMistakes}

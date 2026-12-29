@@ -14,6 +14,7 @@ import { FormattedMathContent } from '../../FormattedMathContent';
 import { aiFetch } from '../../../lib/aiRequest';
 import { useAiRequestAction } from '../../../lib/useAiRequestAction';
 import { AiActionStatus } from '../../AiActionStatus';
+import { getNextStage } from '../../../utils/topicMasteryUtils';
 
 interface DefinitionsStageProps {
   context: TopicMasteryContext;
@@ -21,6 +22,8 @@ interface DefinitionsStageProps {
   isCompleted: boolean;
   onToggleComplete: () => void;
   onNavigateStage?: (stageId: any) => void;
+  savedData?: DefinitionItem[];
+  onSaveData?: (items: DefinitionItem[]) => void;
 }
 
 export const DefinitionsStage: React.FC<DefinitionsStageProps> = ({
@@ -28,12 +31,18 @@ export const DefinitionsStage: React.FC<DefinitionsStageProps> = ({
   onAskTutor,
   isCompleted,
   onToggleComplete,
-  onNavigateStage
+  onNavigateStage,
+  savedData,
+  onSaveData
 }) => {
-  const [definitions, setDefinitions] = useState<DefinitionItem[]>([]);
+  const [definitions, setDefinitions] = useState<DefinitionItem[]>(savedData && savedData.length > 0 ? savedData : []);
   const defAction = useAiRequestAction();
 
   useEffect(() => {
+    if (savedData && savedData.length > 0) {
+      setDefinitions(savedData);
+      return;
+    }
     // 1. Check local database
     const localMatches = DEFINITION_DATABASE.filter(d => 
       d.subject === context.subjectName && 
@@ -44,6 +53,7 @@ export const DefinitionsStage: React.FC<DefinitionsStageProps> = ({
 
     if (localMatches.length > 0) {
       setDefinitions(localMatches);
+      onSaveData?.(localMatches);
     } else {
       loadOrGenerateDefinitions();
     }
@@ -73,6 +83,7 @@ export const DefinitionsStage: React.FC<DefinitionsStageProps> = ({
       const items = data.definitions || data.items || [];
       if (items.length > 0) {
         setDefinitions(items);
+        onSaveData?.(items);
       } else {
         setDefinitions([
           {
@@ -185,12 +196,12 @@ export const DefinitionsStage: React.FC<DefinitionsStageProps> = ({
           {isCompleted ? 'Definitions Stage Completed ✓' : 'Mark Definitions as Complete'}
         </button>
 
-        {onNavigateStage && (
+        {onNavigateStage && getNextStage(context.subjectName, 'core_aids') && (
           <button
-            onClick={() => onNavigateStage('flashcards')}
-            className="px-4 py-2 rounded-xl bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 border border-blue-500/40 text-xs font-bold flex items-center gap-1.5 transition-all"
+            onClick={() => onNavigateStage(getNextStage(context.subjectName, 'core_aids'))}
+            className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
           >
-            <span>Next Recommended: Flashcards</span>
+            <span>Next: Mind Map &amp; Traps</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         )}

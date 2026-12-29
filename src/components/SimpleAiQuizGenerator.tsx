@@ -36,6 +36,8 @@ import {
 import { aiFetch, getAiFriendlyMessage } from '../lib/aiRequest';
 import type { User } from '../lib/firebase';
 import { FormattedMathContent } from './FormattedMathContent';
+import { NoCalcTrickBox } from './NoCalcTrickBox';
+import { ConstantsUnitsDrawer } from './ConstantsUnitsDrawer';
 
 interface GeneratedQuestion {
   question: string;
@@ -67,7 +69,12 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
 }) => {
   const [subject, setSubject] = useState<SubjectType>('Biology');
   const [topic, setTopic] = useState('');
+  const [chapterInput, setChapterInput] = useState('');
+  const [pageRangeInput, setPageRangeInput] = useState('');
+  const [showReadingCheckPanel, setShowReadingCheckPanel] = useState(false);
   const [difficultyMode, setDifficultyMode] = useState<DifficultyMode>('NORMAL');
+  const [edgeCaseMode, setEdgeCaseMode] = useState<boolean>(false);
+  const [rapidFireSecondsLeft, setRapidFireSecondsLeft] = useState<number>(300);
   const [questionCount, setQuestionCount] = useState(5);
   const [isGenerating, setIsGenerating] = useState(false);
   const [generatedQuestions, setGeneratedQuestions] = useState<GeneratedQuestion[]>([]);
@@ -110,6 +117,19 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
     } catch {}
   }, [savedQuizzes]);
 
+  // 5-Minute Rapid-Fire Edge-Case Countdown Timer
+  useEffect(() => {
+    if (!edgeCaseMode || generatedQuestions.length === 0 || showResults) return;
+    if (rapidFireSecondsLeft <= 0) {
+      setShowResults(true);
+      return;
+    }
+    const id = window.setInterval(() => {
+      setRapidFireSecondsLeft(prev => (prev > 0 ? prev - 1 : 0));
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [edgeCaseMode, generatedQuestions.length, showResults, rapidFireSecondsLeft]);
+
   // Load saved quizzes from Firestore on mount
   useEffect(() => {
     if (!firebaseUser) return;
@@ -130,9 +150,29 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
     setIsSaving(true);
     setSaveError(null);
 
-    const quizId = savedQuizId || `ai_quiz_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
+    const tempQuizId = savedQuizId || `ai_quiz_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
+    let finalQuizId = tempQuizId;
+
+    if (firebaseUser) {
+      try {
+        const res = await saveAiQuiz(firebaseUser.uid, {
+          userId: firebaseUser.uid,
+          subject,
+          topic,
+          difficultyMode,
+          questionCount: qs.length,
+          questions: qs
+        });
+        if (res.success && res.quizId) {
+          finalQuizId = res.quizId;
+        }
+      } catch (err: any) {
+        console.warn('[Firestore] Background save quiz error:', err);
+      }
+    }
+
     const newQuiz: SavedAiQuiz = {
-      id: quizId,
+      id: finalQuizId,
       userId: firebaseUser ? firebaseUser.uid : 'local_student',
       subject,
       topic,
@@ -148,25 +188,10 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
     };
 
     setSavedQuizzes(prev => {
-      const filtered = prev.filter(q => q.id !== quizId);
+      const filtered = prev.filter(q => q.id !== tempQuizId && q.id !== finalQuizId);
       return [newQuiz, ...filtered];
     });
-    setSavedQuizId(quizId);
-
-    if (firebaseUser) {
-      try {
-        await saveAiQuiz(firebaseUser.uid, {
-          userId: firebaseUser.uid,
-          subject,
-          topic,
-          difficultyMode,
-          questionCount: qs.length,
-          questions: qs
-        });
-      } catch (err: any) {
-        console.warn('[Firestore] Background save quiz error:', err);
-      }
-    }
+    setSavedQuizId(finalQuizId);
 
     setIsSaving(false);
   };
@@ -341,6 +366,11 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
   };
 
   const generateQuiz = async () => {
+    const effectiveTopic = topic.trim();
+    const effectiveChapter = chapterInput.trim();
+    const effectivePageRange = pageRangeInput.trim();
+    const effectiveQty = questionCount;
+
     setIsGenerating(true);
     setError(null);
     setGeneratedQuestions([]);
@@ -353,7 +383,7 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
     setInsightsError(null);
 
     // AI Generated Mode
-    if (!topic.trim()) {
+    if (!effectiveTopic) {
       setError('Please enter a topic or concept for AI Question Generation');
       setIsGenerating(false);
       return;
@@ -365,9 +395,12 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           subject,
-          topic: topic.trim(),
+          topic: effectivePageRange ? `${effectiveTopic} (${effectivePageRange})` : effectiveTopic,
+          chapter: effectiveChapter,
+          pageRange: effectivePageRange,
           difficultyMode,
-          quantity: questionCount
+          quantity: effectiveQty,
+          edgeCaseMode
         })
       });
 
@@ -376,6 +409,9 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
         throw new Error('AI returned no valid questions. Please try refining your topic.');
       }
 
+      if (edgeCaseMode) {
+        setRapidFireSecondsLeft(300);
+      }
       setGeneratedQuestions(questions);
       
       // Auto-save the generated quiz
@@ -779,10 +815,131 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
       {/* Generation Form */}
       {viewMode === 'generator' && !generatedQuestions.length && (
         <div className="mx-auto max-w-2xl space-y-6 rounded-[24px] border border-slate-800/80 bg-slate-900/80 p-6 sm:p-8 shadow-[0_24px_70px_-42px_rgba(15,23,42,0.95)]">
-          <div className="border-b border-slate-800 pb-3">
-            <h2 className="text-lg font-bold text-white">Configure Your AI Quiz</h2>
-            <p className="text-xs text-slate-400">Generate high-yield NMDCAT-style questions instantly using AI</p>
+          <div className="border-b border-slate-800 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 className="text-lg font-bold text-white">Configure Your AI Quiz</h2>
+              <p className="text-xs text-slate-400">Generate high-yield NMDCAT-style questions instantly using AI</p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => setShowReadingCheckPanel((prev) => !prev)}
+                className={`px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 border transition-colors cursor-pointer ${
+                  showReadingCheckPanel
+                    ? 'bg-indigo-600 text-white border-indigo-500 shadow-sm'
+                    : 'bg-slate-800/80 text-indigo-300 border-indigo-500/40 hover:bg-slate-800'
+                }`}
+                title="Generate a 5–10 MCQ check strictly on the textbook pages you just read on paper"
+              >
+                <BookOpen className="w-3.5 h-3.5" />
+                <span>Test Me on What I Just Read</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const next = !edgeCaseMode;
+                  setEdgeCaseMode(next);
+                  if (next) {
+                    setDifficultyMode('ULTRA_ADVANCED');
+                    setQuestionCount(5);
+                    setRapidFireSecondsLeft(300);
+                  }
+                }}
+                className={`px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 border transition-colors cursor-pointer ${
+                  edgeCaseMode
+                    ? 'bg-rose-600 text-white border-rose-500 shadow-sm'
+                    : 'bg-slate-800/80 text-amber-300 border-amber-500/40 hover:bg-slate-800'
+                }`}
+                title="Generate strictly high-difficulty NMDCAT edge-case, exception, and trap MCQs with a 5-minute countdown"
+              >
+                <AlertTriangle className="w-3.5 h-3.5" />
+                <span>{edgeCaseMode ? 'Traps & Exceptions (5-Min) ON' : 'Traps & Exceptions (5-Min)'}</span>
+              </button>
+            </div>
           </div>
+
+          {showReadingCheckPanel && (
+            <div className="p-4 rounded-xl bg-indigo-950/40 border border-indigo-500/30 space-y-3 text-xs">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-bold text-indigo-200 flex items-center gap-1.5">
+                  <BookOpen className="w-4 h-4 text-indigo-400" />
+                  <span>Paper Reading Comprehension Check (5–10 MCQs)</span>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setShowReadingCheckPanel(false)}
+                  className="text-[11px] text-slate-400 hover:text-white cursor-pointer"
+                >
+                  Close
+                </button>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                <input
+                  type="text"
+                  placeholder="Chapter (e.g., Physics Ch. 1)"
+                  value={chapterInput}
+                  onChange={(e) => setChapterInput(e.target.value)}
+                  className="sm:col-span-4 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100 placeholder-slate-500"
+                />
+                <input
+                  type="text"
+                  placeholder="Sub-heading / Topic (e.g., Significant Figures)"
+                  value={topic}
+                  onChange={(e) => setTopic(e.target.value)}
+                  className="sm:col-span-5 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100 placeholder-slate-500"
+                />
+                <input
+                  type="text"
+                  placeholder="Pages (e.g., p. 4–7)"
+                  value={pageRangeInput}
+                  onChange={(e) => setPageRangeInput(e.target.value)}
+                  className="sm:col-span-3 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100 placeholder-slate-500"
+                />
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-slate-400">Questions:</span>
+                  {[5, 10].map((cnt) => (
+                    <button
+                      key={cnt}
+                      type="button"
+                      onClick={() => setQuestionCount(cnt)}
+                      className={`px-2.5 py-1 rounded-md font-bold cursor-pointer ${
+                        questionCount === cnt
+                          ? 'bg-indigo-600 text-white'
+                          : 'bg-slate-800 text-slate-300 border border-slate-700'
+                      }`}
+                    >
+                      {cnt} MCQs
+                    </button>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  disabled={isGenerating || !topic.trim()}
+                  onClick={() => generateQuiz()}
+                  className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                >
+                  {isGenerating ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
+                  <span>Generate Reading Check</span>
+                </button>
+              </div>
+            </div>
+          )}
+          {edgeCaseMode && (
+            <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 flex items-center justify-between gap-2">
+              <span>
+                <strong>Rapid-Fire Edge-Case Mode:</strong> Strictly high-difficulty exceptions, sign/unit traps, and EXCEPT/NOT stems (5-minute timer).
+              </span>
+              <button
+                type="button"
+                onClick={() => setEdgeCaseMode(false)}
+                className="text-[11px] underline text-amber-300 shrink-0 cursor-pointer"
+              >
+                Disable
+              </button>
+            </div>
+          )}
 
           {/* Subject Selection */}
           <div className="space-y-2">
@@ -920,10 +1077,16 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
                 <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                   {difficultyMode}
                 </span>
+                {edgeCaseMode && (
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                    TRAPS &amp; EXCEPTIONS &bull; {Math.floor(rapidFireSecondsLeft / 60)}:{(rapidFireSecondsLeft % 60).toString().padStart(2, '0')}
+                  </span>
+                )}
               </div>
 
-              {/* Action Buttons: Save Quiz, Save All MCQs, Copy */}
-              <div className="flex items-center gap-2">
+              {/* Action Buttons: Constants, Save Quiz, Save All MCQs, Copy */}
+              <div className="flex flex-wrap items-center gap-2">
+                <ConstantsUnitsDrawer compact />
                 <button
                   type="button"
                   onClick={() => saveQuizToFirestore()}
@@ -1088,6 +1251,11 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
                   <div className="bg-slate-800/80 p-4 rounded-xl border border-slate-700/60 space-y-2">
                     <div className="font-bold text-emerald-400">Explanation:</div>
                     <FormattedMathContent content={q.explanation} className="text-slate-300 text-sm leading-relaxed" />
+                    <NoCalcTrickBox
+                      subject={subject}
+                      questionText={q.question}
+                      explanation={q.explanation}
+                    />
                   </div>
 
                   {/* Wrong Answer Analysis & Auto-Save Badge */}

@@ -29,6 +29,8 @@ export interface SettingsWorkspaceProps {
   setTargetScore?: (score: number) => void;
   userEmail?: string;
   daysRemaining?: number;
+  isDarkMode?: boolean;
+  onToggleTheme?: () => void;
 }
 
 export const SettingsWorkspace: React.FC<SettingsWorkspaceProps> = ({
@@ -41,13 +43,28 @@ export const SettingsWorkspace: React.FC<SettingsWorkspaceProps> = ({
   targetScore = NMDCAT_CONFIG.TOTAL_MCQS,
   setTargetScore,
   userEmail,
-  daysRemaining
+  daysRemaining,
+  isDarkMode = false,
+  onToggleTheme
 }) => {
   const [name, setName] = useState(userName);
   const [dateInput, setDateInput] = useState(examDate);
   const [email, setEmail] = useState(userEmail || '');
   const [targetScoreInput, setTargetScoreInput] = useState(String(targetScore));
   const [savedSuccess, setSavedSuccess] = useState(false);
+
+  const effectiveSubTab =
+    activeSubTab === 'offline_content' || activeSubTab === 'content_pipeline' || activeSubTab === 'downloads'
+      ? activeSubTab
+      : activeSubTab === 'preferences'
+      ? 'preferences'
+      : activeSubTab === 'help'
+      ? 'help'
+      : activeSubTab === 'feedback'
+      ? 'feedback'
+      : activeSubTab === 'logout'
+      ? 'logout'
+      : 'profile';
 
   useEffect(() => {
     setName(userName);
@@ -97,7 +114,7 @@ export const SettingsWorkspace: React.FC<SettingsWorkspaceProps> = ({
           { id: 'logout', label: 'Logout', icon: LogOut }
         ].map(sub => {
           const Icon = sub.icon;
-          const isActive = activeSubTab === sub.id || (activeSubTab === 'content_pipeline' && sub.id === 'offline_content');
+          const isActive = effectiveSubTab === sub.id || (effectiveSubTab === 'content_pipeline' && sub.id === 'offline_content');
 
           return (
             <button
@@ -117,7 +134,7 @@ export const SettingsWorkspace: React.FC<SettingsWorkspaceProps> = ({
       </div>
 
       {/* Sub Views */}
-      {activeSubTab === 'profile' && (
+      {effectiveSubTab === 'profile' && (
         <UiCard className="max-w-2xl space-y-6 border-cyan-500/20 bg-slate-950/95">
           <div className="flex items-center gap-4 pb-4 border-b border-cyan-500/20">
             <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-cyan-500 to-violet-500 flex items-center justify-center font-bold text-slate-950 text-xl shadow-lg">
@@ -204,11 +221,11 @@ export const SettingsWorkspace: React.FC<SettingsWorkspaceProps> = ({
         </UiCard>
       )}
 
-      {(activeSubTab === 'offline_content' || activeSubTab === 'content_pipeline' || activeSubTab === 'downloads') && (
+      {(effectiveSubTab === 'offline_content' || effectiveSubTab === 'content_pipeline' || effectiveSubTab === 'downloads') && (
         <ContentPipelineAndOfflineHub />
       )}
 
-      {activeSubTab === 'preferences' && (
+      {effectiveSubTab === 'preferences' && (
         <UiCard className="max-w-2xl space-y-6 text-xs border-cyan-500/20 bg-slate-950/95">
           <h2 className="text-lg font-bold text-slate-100">Application Preferences</h2>
 
@@ -221,7 +238,12 @@ export const SettingsWorkspace: React.FC<SettingsWorkspaceProps> = ({
                   <p className="text-[11px] text-slate-500">Optimized for late-night study sessions</p>
                 </div>
               </div>
-              <input type="checkbox" defaultChecked className="w-4 h-4 accent-cyan-300" />
+              <input
+                type="checkbox"
+                checked={isDarkMode}
+                onChange={() => onToggleTheme?.()}
+                className="w-4 h-4 accent-indigo-600 cursor-pointer"
+              />
             </div>
 
             <div className="flex items-center justify-between p-4 rounded-xl bg-slate-950 border border-cyan-500/20">
@@ -238,7 +260,7 @@ export const SettingsWorkspace: React.FC<SettingsWorkspaceProps> = ({
         </UiCard>
       )}
 
-      {activeSubTab === 'help' && (
+      {effectiveSubTab === 'help' && (
         <UiCard className="max-w-3xl space-y-4">
           <h2 className="text-lg font-bold text-slate-100">Help & Support Center</h2>
           <div className="space-y-3 text-xs">
@@ -258,7 +280,7 @@ export const SettingsWorkspace: React.FC<SettingsWorkspaceProps> = ({
         </UiCard>
       )}
 
-      {activeSubTab === 'feedback' && (
+      {effectiveSubTab === 'feedback' && (
         <UiCard className="max-w-xl space-y-4 text-xs">
           <h2 className="text-lg font-bold text-slate-100">Send Feedback</h2>
           <textarea
@@ -272,7 +294,7 @@ export const SettingsWorkspace: React.FC<SettingsWorkspaceProps> = ({
         </UiCard>
       )}
 
-      {activeSubTab === 'logout' && (
+      {effectiveSubTab === 'logout' && (
         <UiCard className="max-w-md text-center space-y-4 p-8">
           <LogOut className="w-10 h-10 text-rose-400 mx-auto" />
           <h2 className="text-lg font-bold text-slate-100">Logged Out</h2>

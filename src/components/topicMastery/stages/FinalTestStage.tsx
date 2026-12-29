@@ -15,9 +15,10 @@ import {
   Sparkles
 } from 'lucide-react';
 import { TopicMasteryContext, TopicMasteryFinalTestResult } from '../../../types/topicMastery';
-import { MCQQuestion } from '../../../types';
+import { MCQQuestion, SavedMistake } from '../../../types';
 import { filterDatabaseMCQsForTopic } from '../../../utils/topicMasteryUtils';
 import { FormattedMathContent } from '../../FormattedMathContent';
+import { NoCalcTrickBox } from '../../NoCalcTrickBox';
 import { aiFetch } from '../../../lib/aiRequest';
 import { useAiRequestAction } from '../../../lib/useAiRequestAction';
 import { AiActionStatus } from '../../AiActionStatus';
@@ -30,6 +31,8 @@ interface FinalTestStageProps {
   onCompleteTest: (result: TopicMasteryFinalTestResult) => void;
   onPracticeAgain: () => void;
   onAskTutor: (prompt: string) => void;
+  savedMistakes?: SavedMistake[];
+  setSavedMistakes?: React.Dispatch<React.SetStateAction<SavedMistake[]>>;
 }
 
 export const FinalTestStage: React.FC<FinalTestStageProps> = ({
@@ -38,13 +41,18 @@ export const FinalTestStage: React.FC<FinalTestStageProps> = ({
   finalTestResult,
   onCompleteTest,
   onPracticeAgain,
-  onAskTutor
+  onAskTutor,
+  savedMistakes = [],
+  setSavedMistakes
 }) => {
   const [testQuestions, setTestQuestions] = useState<MCQQuestion[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [userAnswers, setUserAnswers] = useState<Record<number, number>>({});
+  const [markedForReview, setMarkedForReview] = useState<Record<number, boolean>>({});
+  const [addedAllWrong, setAddedAllWrong] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState<boolean>(!!finalTestResult);
   const [timeSpentSeconds, setTimeSpentSeconds] = useState(0);
+  const [questionTimeSeconds, setQuestionTimeSeconds] = useState<Record<number, number>>({});
   const [testStarted, setTestStarted] = useState<boolean>(!!finalTestResult);
   const timerRef = useRef<any>(null);
   const testAction = useAiRequestAction();
@@ -119,21 +127,26 @@ export const FinalTestStage: React.FC<FinalTestStageProps> = ({
     }
   };
 
-  // Timer
+  // Timer (overall + per-question pacing tracker)
   useEffect(() => {
     if (testStarted && !isSubmitted) {
       timerRef.current = setInterval(() => {
         setTimeSpentSeconds(s => s + 1);
+        setQuestionTimeSeconds(prev => ({
+          ...prev,
+          [currentIndex]: (prev[currentIndex] || 0) + 1
+        }));
       }, 1000);
     }
     return () => clearInterval(timerRef.current);
-  }, [testStarted, isSubmitted]);
+  }, [testStarted, isSubmitted, currentIndex]);
 
   const handleStartTest = () => {
     setTestStarted(true);
     setCurrentIndex(0);
     setUserAnswers({});
     setTimeSpentSeconds(0);
+    setQuestionTimeSeconds({});
     setIsSubmitted(false);
   };
 
@@ -170,6 +183,67 @@ export const FinalTestStage: React.FC<FinalTestStageProps> = ({
 
   const currentQ = testQuestions[currentIndex];
   const answeredCount = Object.keys(userAnswers).length;
+
+  // Full PMDC Exam Simulator keyboard shortcuts: A/B/C/D, Enter/Right, Left, M
+  useEffect(() => {
+    if (!testStarted || isSubmitted || testQuestions.length === 0) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+      const key = e.key.toLowerCase();
+      if (key === 'a') setUserAnswers(prev => ({ ...prev, [currentIndex]: 0 }));
+      else if (key === 'b') setUserAnswers(prev => ({ ...prev, [currentIndex]: 1 }));
+      else if (key === 'c') setUserAnswers(prev => ({ ...prev, [currentIndex]: 2 }));
+      else if (key === 'd') setUserAnswers(prev => ({ ...prev, [currentIndex]: 3 }));
+      else if (key === 'm') {
+        setMarkedForReview(prev => ({ ...prev, [currentIndex]: !prev[currentIndex] }));
+      } else if (e.key === 'ArrowRight' || e.key === 'Enter') {
+        if (currentIndex < testQuestions.length - 1) {
+          e.preventDefault();
+          setCurrentIndex(i => Math.min(testQuestions.length - 1, i + 1));
+        }
+      } else if (e.key === 'ArrowLeft') {
+        if (currentIndex > 0) {
+          e.preventDefault();
+          setCurrentIndex(i => Math.max(0, i - 1));
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [testStarted, isSubmitted, currentIndex, testQuestions.length]);
+
+  const handleAddAllWrongToMistakes = () => {
+    if (!setSavedMistakes) return;
+    const wrongItems: SavedMistake[] = [];
+    testQuestions.forEach((q, idx) => {
+      const ans = userAnswers[idx];
+      if (ans !== q.correctIndex) {
+        const exists = savedMistakes.some(m => m.questionId === q.id || m.question.question === q.question);
+        if (!exists) {
+          wrongItems.push({
+            questionId: q.id || `ft_wrong_${Date.now()}_${idx}`,
+            question: q,
+            wrongAnswerIndex: typeof ans === 'number' ? ans : -1,
+            dateAdded: new Date().toISOString(),
+            notes: `Missed in ${context.topicName} Final Mastery Test`,
+            isResolved: false,
+            errorPattern: 'Conceptual Gap',
+            intervalDays: 1,
+            nextReviewAt: new Date().toISOString(),
+            reviewCount: 0
+          });
+        }
+      }
+    });
+    if (wrongItems.length > 0) {
+      setSavedMistakes(prev => [...wrongItems, ...prev]);
+    }
+    setAddedAllWrong(true);
+  };
 
   const formatTimer = (secs: number) => {
     const m = Math.floor(secs / 60);
@@ -277,20 +351,137 @@ export const FinalTestStage: React.FC<FinalTestStageProps> = ({
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <button
               onClick={onPracticeAgain}
-              className="py-2.5 px-5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs flex items-center gap-2 transition-all shadow-md shadow-indigo-600/30"
+              className="py-2.5 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs flex items-center gap-2 transition-all cursor-pointer"
             >
               <RotateCcw className="w-4 h-4" />
               <span>Practice This Topic Again</span>
             </button>
+            {setSavedMistakes && finalScore < totalQ && (
+              <button
+                onClick={handleAddAllWrongToMistakes}
+                disabled={addedAllWrong}
+                className="py-2.5 px-5 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-white font-bold text-xs flex items-center gap-2 transition-all cursor-pointer"
+              >
+                <CheckCircle2 className="w-4 h-4" />
+                <span>{addedAllWrong ? 'Added All Wrong to Mistake Book' : `Add All Wrong (${totalQ - finalScore}) to Mistake Book`}</span>
+              </button>
+            )}
             <button
               onClick={() => onAskTutor(`Review my final mastery test on ${context.topicName}. I scored ${finalScore}/${totalQ} (${finalPercent}%). Give me a 3-step revision plan for remaining gaps.`)}
-              className="py-2.5 px-5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs flex items-center gap-2 border border-slate-700 transition-all"
+              className="py-2.5 px-5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs flex items-center gap-2 border border-slate-700 transition-all cursor-pointer"
             >
               <Sparkles className="w-4 h-4 text-indigo-400" />
               <span>Get AI Tutor Revision Plan</span>
             </button>
           </div>
         </div>
+
+        {/* Accuracy by Topic Breakdown */}
+        {(() => {
+          const byTopic = new Map<string, { correct: number; total: number }>();
+          testQuestions.forEach((q, i) => {
+            const key = q.topic || q.chapter || context.topicName;
+            const prev = byTopic.get(key) || { correct: 0, total: 0 };
+            byTopic.set(key, {
+              correct: prev.correct + (userAnswers[i] === q.correctIndex ? 1 : 0),
+              total: prev.total + 1
+            });
+          });
+          const entries = Array.from(byTopic.entries());
+          return (
+            <div className="p-5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm space-y-3">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Accuracy by Topic
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {entries.map(([topicLabel, stats]) => {
+                  const pct = Math.round((stats.correct / stats.total) * 100);
+                  return (
+                    <div key={topicLabel} className="p-3 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-1.5">
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="font-semibold text-slate-900 dark:text-slate-100 truncate">{topicLabel}</span>
+                        <span className={`font-bold ${pct >= 80 ? 'text-emerald-600' : pct >= 55 ? 'text-amber-600' : 'text-rose-600'}`}>
+                          {pct}% ({stats.correct}/{stats.total})
+                        </span>
+                      </div>
+                      <div className="h-1.5 w-full rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                        <div
+                          className={`h-full rounded-full ${pct >= 80 ? 'bg-emerald-500' : pct >= 55 ? 'bg-amber-500' : 'bg-rose-500'}`}
+                          style={{ width: `${pct}%` }}
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })()}
+
+        {/* Seconds-Per-Question Pacing Tracker (By Subject + >60s Flags) */}
+        {(() => {
+          const bySubject = new Map<string, { totalSec: number; count: number; slowCount: number }>();
+          const slowQuestionNums: number[] = [];
+          testQuestions.forEach((q, i) => {
+            const subj = q.subject || context.subjectName || 'General';
+            const sec = questionTimeSeconds[i] ?? Math.round(timeSpentSeconds / Math.max(1, testQuestions.length));
+            if (sec > 60) slowQuestionNums.push(i + 1);
+            const prev = bySubject.get(subj) || { totalSec: 0, count: 0, slowCount: 0 };
+            bySubject.set(subj, {
+              totalSec: prev.totalSec + sec,
+              count: prev.count + 1,
+              slowCount: prev.slowCount + (sec > 60 ? 1 : 0)
+            });
+          });
+          const entries = Array.from(bySubject.entries());
+          const overallAvg = Math.round(timeSpentSeconds / Math.max(1, testQuestions.length));
+          return (
+            <div className="p-5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Pacing Tracker (Seconds / MCQ)
+                </h3>
+                <div className="flex items-center gap-2 text-xs">
+                  <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-200 font-semibold">
+                    Avg: {overallAvg}s/MCQ
+                  </span>
+                  {slowQuestionNums.length > 0 ? (
+                    <span className="px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 font-semibold">
+                      {slowQuestionNums.length} slow (&gt;60s): Q{slowQuestionNums.join(', Q')}
+                    </span>
+                  ) : (
+                    <span className="px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-semibold">
+                      All MCQs within 60s
+                    </span>
+                  )}
+                </div>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {entries.map(([subjLabel, st]) => {
+                  const avg = Math.round(st.totalSec / Math.max(1, st.count));
+                  return (
+                    <div
+                      key={subjLabel}
+                      className="p-3 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-between text-xs"
+                    >
+                      <span className="font-semibold text-slate-900 dark:text-slate-100">{subjLabel}</span>
+                      <div className="flex items-center gap-2">
+                        <span className={`font-bold ${avg > 60 ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
+                          {avg}s / MCQ
+                        </span>
+                        {st.slowCount > 0 && (
+                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 font-semibold">
+                            {st.slowCount} &gt;60s
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })()}
 
         {/* Detailed Question by Question Review */}
         <div className="space-y-4">
@@ -310,13 +501,26 @@ export const FinalTestStage: React.FC<FinalTestStageProps> = ({
                     isCor ? 'bg-slate-900/90 border-emerald-500/30' : 'bg-slate-900/90 border-rose-500/30'
                   }`}
                 >
-                  <div className="flex items-center justify-between text-xs">
+                  <div className="flex items-center justify-between gap-2 text-xs">
                     <span className="font-bold text-slate-300">Question {idx + 1}</span>
-                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${
-                      isCor ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'
-                    }`}>
-                      {isCor ? 'Correct ✓' : 'Incorrect ✗'}
-                    </span>
+                    <div className="flex items-center gap-1.5">
+                      {typeof questionTimeSeconds[idx] === 'number' && (
+                        <span
+                          className={`text-[10px] font-bold px-2 py-0.5 rounded ${
+                            questionTimeSeconds[idx] > 60
+                              ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
+                              : 'bg-slate-800 text-slate-300'
+                          }`}
+                        >
+                          {questionTimeSeconds[idx] > 60 ? `Slow >60s (${questionTimeSeconds[idx]}s)` : `${questionTimeSeconds[idx]}s`}
+                        </span>
+                      )}
+                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${
+                        isCor ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'
+                      }`}>
+                        {isCor ? 'Correct ✓' : 'Incorrect ✗'}
+                      </span>
+                    </div>
                   </div>
 
                   <div className="text-xs sm:text-sm font-bold text-white">
@@ -347,6 +551,11 @@ export const FinalTestStage: React.FC<FinalTestStageProps> = ({
                     <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300">
                       <strong className="text-emerald-400 block text-[11px] mb-0.5">Explanation:</strong>
                       <FormattedMathContent content={q.explanation} />
+                      <NoCalcTrickBox
+                        subject={q.subject || context.subjectName}
+                        questionText={q.question}
+                        explanation={q.explanation}
+                      />
                     </div>
                   )}
                 </div>
@@ -362,22 +571,82 @@ export const FinalTestStage: React.FC<FinalTestStageProps> = ({
   return (
     <div className="space-y-5 max-w-3xl mx-auto">
       {/* Test Status Header */}
-      <div className="flex items-center justify-between p-4 rounded-2xl bg-slate-900 border border-slate-800 text-xs text-slate-300">
+      <div className="flex flex-wrap items-center justify-between gap-2 p-4 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 shadow-sm">
         <div className="flex items-center gap-2">
-          <Timer className="w-4 h-4 text-amber-400 animate-pulse" />
-          <span className="font-mono font-bold text-white text-sm">{formatTimer(timeSpentSeconds)}</span>
+          <Timer className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+          <span className="font-mono font-bold text-slate-900 dark:text-white text-sm">{formatTimer(timeSpentSeconds)}</span>
+          <span
+            className={`text-[11px] font-mono px-2 py-0.5 rounded-md border ${
+              (questionTimeSeconds[currentIndex] || 0) > 60
+                ? 'bg-amber-50 dark:bg-amber-500/20 border-amber-400 text-amber-700 dark:text-amber-300 font-bold'
+                : 'bg-slate-100 dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
+            }`}
+            title="Time spent on current question"
+          >
+            Q{currentIndex + 1}: {questionTimeSeconds[currentIndex] || 0}s
+          </span>
         </div>
 
-        <span className="font-bold">
-          Answered: <strong className="text-emerald-400">{answeredCount}/{testQuestions.length}</strong>
+        <span className="font-semibold">
+          Answered: <strong className="text-emerald-600 dark:text-emerald-400">{answeredCount}/{testQuestions.length}</strong>
         </span>
 
-        <button
-          onClick={handleSubmit}
-          className="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md"
-        >
-          Submit Test
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setMarkedForReview(prev => ({ ...prev, [currentIndex]: !prev[currentIndex] }))}
+            className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
+              markedForReview[currentIndex]
+                ? 'bg-amber-50 dark:bg-amber-500/20 border-amber-400 text-amber-700 dark:text-amber-300'
+                : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
+            }`}
+          >
+            {markedForReview[currentIndex] ? 'Marked (M)' : 'Mark Review (M)'}
+          </button>
+          <button
+            onClick={handleSubmit}
+            className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs cursor-pointer"
+          >
+            Submit Test
+          </button>
+        </div>
+      </div>
+
+      {/* Compact Color-Coded Question Navigator Grid + Keyboard Hint */}
+      <div className="p-3.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm space-y-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+          <div className="flex items-center gap-3">
+            <span className="inline-flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-xs bg-emerald-500" /> Answered</span>
+            <span className="inline-flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-xs bg-amber-500" /> Marked</span>
+            <span className="inline-flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-xs bg-slate-200 dark:bg-slate-700" /> Unanswered</span>
+          </div>
+          <span className="hidden sm:inline font-mono text-[10px]">Keys: A-D select &bull; &larr;/&rarr; nav &bull; M mark</span>
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          {testQuestions.map((_, idx) => {
+            const isCurr = idx === currentIndex;
+            const isMarked = !!markedForReview[idx];
+            const isAns = userAnswers[idx] !== undefined;
+            return (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => setCurrentIndex(idx)}
+                className={`w-8 h-8 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                  isCurr
+                    ? 'ring-2 ring-indigo-600 bg-indigo-600 text-white'
+                    : isMarked
+                    ? 'bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-500/40'
+                    : isAns
+                    ? 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-500/40'
+                    : 'bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700'
+                }`}
+              >
+                {idx + 1}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Question Card */}

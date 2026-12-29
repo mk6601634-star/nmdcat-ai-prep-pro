@@ -86,33 +86,14 @@ export const PracticeWorkspace: React.FC<PracticeWorkspaceProps> = ({
   };
 
   return (
-    <div className="space-y-6">
-      <UiCard className="rounded-[32px] border-cyan-500/20 bg-gradient-to-br from-cyan-950/85 via-slate-950 to-slate-950 p-6 shadow-2xl shadow-cyan-950/30">
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-          <div className="space-y-3">
-            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.24em] text-cyan-300">
-              <Zap className="w-3.5 h-3.5" />
-              <span>Practice studio</span>
-            </div>
-            <div>
-              <h2 className="text-2xl font-black tracking-tight text-slate-100">Turn revision into high-yield practice</h2>
-              <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300">Choose the mode that fits your current weakness, then move straight into timed questions, custom tests, authentic past papers, or AI-assisted review.</p>
-            </div>
-          </div>
-          <div className="rounded-2xl border border-cyan-500/20 bg-slate-950/70 px-4 py-3 text-sm text-slate-300">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-slate-400">Available modes</p>
-            <p className="mt-1 font-semibold text-slate-100">Quick practice, mock exams, custom builder, and authentic past papers</p>
-          </div>
-        </div>
-      </UiCard>
-
-      <div className="flex items-center gap-2 pb-2 border-b border-slate-800/80 overflow-x-auto no-scrollbar">
+    <div className="space-y-5">
+      <div className="flex items-center gap-2 pb-2 border-b border-slate-200 dark:border-slate-800 overflow-x-auto no-scrollbar">
         {[
           { id: 'quick_practice', label: 'Quick Practice', icon: Zap },
-          { id: 'custom_builder', label: 'Custom Test Builder', icon: Sliders, badge: 'Pro' },
+          { id: 'custom_builder', label: 'Custom Test Builder', icon: Sliders },
           { id: 'mock_exams', label: 'Mock Exams', icon: Award },
           { id: 'past_papers', label: 'Past Papers', icon: FileCheck },
-          { id: 'challenge_mode', label: 'Challenge Mode', icon: Flame, badge: 'Hot' }
+          { id: 'challenge_mode', label: 'Challenge Mode', icon: Flame }
         ].map(sub => {
           const Icon = sub.icon;
           const isActive = activeSubTab === sub.id || (activeSubTab === 'practice' && sub.id === 'quick_practice');
@@ -121,19 +102,14 @@ export const PracticeWorkspace: React.FC<PracticeWorkspaceProps> = ({
             <button
               key={sub.id}
               onClick={() => onNavigateToTab(sub.id)}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition-all shrink-0 ${
+              className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium transition-colors shrink-0 cursor-pointer ${
                 isActive
-                  ? 'bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/20'
-                  : 'bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-800'
+                  ? 'bg-indigo-600 text-white shadow-sm'
+                  : 'bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
               }`}
             >
-              <Icon className="w-4 h-4" />
+              <Icon className="w-3.5 h-3.5" />
               <span>{sub.label}</span>
-              {sub.badge && (
-                <span className={`text-[10px] px-1.5 py-0.2 rounded font-bold ${isActive ? 'bg-slate-950 text-emerald-400' : 'bg-amber-500/20 text-amber-300'}`}>
-                  {sub.badge}
-                </span>
-              )}
             </button>
           );
         })}
@@ -146,6 +122,7 @@ export const PracticeWorkspace: React.FC<PracticeWorkspaceProps> = ({
             questionBank={questionBank}
             savedMistakes={savedMistakes}
             setSavedMistakes={setSavedMistakes}
+            setExamHistory={setExamHistory}
             initialSubject={drillSubject}
             initialTopic={drillTopic}
           />

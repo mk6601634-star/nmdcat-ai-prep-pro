@@ -94,8 +94,9 @@ export function validateMCQForContext(
   }
 
   // 3. Status Check (Student-facing must be published or verified)
-  if (q.status && q.status !== 'PUBLISHED' && q.status !== 'VERIFIED' && context.sourceType !== 'AI_GENERATED') {
-    return { valid: false, reason: `Unpublished status: ${q.status}` };
+  const rawStatus = q.status as string | undefined;
+  if (rawStatus && rawStatus !== 'PUBLISHED' && rawStatus !== 'VERIFIED' && context.sourceType !== 'AI_GENERATED') {
+    return { valid: false, reason: `Unpublished status: ${rawStatus}` };
   }
 
   // 4. Canonical Subject Validation (Hard Invariant)
@@ -183,8 +184,9 @@ export function validateMCQForContext(
 
   // 8. Source Type Validation
   if (context.sourceType && context.sourceType !== 'ALL') {
-    const isAi = q.source === 'AI_GENERATED' || q.sourceType === 'AI_GENERATED';
-    const isPastPaper = q.source === 'PAST_PAPER' || q.sourceType === 'PAST_PAPER' || !!q.pastPaperTag;
+    const qSourceType = (q as any).sourceType;
+    const isAi = q.source === 'AI_GENERATED' || qSourceType === 'AI_GENERATED';
+    const isPastPaper = q.source === 'PAST_PAPER' || qSourceType === 'PAST_PAPER' || !!q.pastPaperTag;
 
     if (context.sourceType === 'DATABASE' && isAi) {
       return { valid: false, reason: 'AI generated question rejected in DATABASE mode' };

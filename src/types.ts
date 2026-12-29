@@ -234,7 +234,27 @@ export interface SavedMistake {
   dateAdded: string;
   notes?: string;
   isResolved: boolean;
-  errorPattern?: 'Conceptual Gap' | 'Calculation Mistake' | 'Misread Question' | 'Time Rush';
+  errorPattern?:
+    | 'Concept Gap'
+    | 'Silly Error'
+    | 'Formula/Unit'
+    | 'Calc Error'
+    | 'Conceptual Gap'
+    | 'Calculation Mistake'
+    | 'Misread Question'
+    | 'Time Rush';
+  nextReviewAt?: string;
+  intervalDays?: number;
+  reviewCount?: number;
+}
+
+export interface TextbookBookmark {
+  id: string;
+  subject: SubjectType;
+  chapter: string;
+  currentPage: number;
+  totalPages: number;
+  updatedAt: string;
 }
 
 export interface GeneratedQuestion {
@@ -624,7 +644,9 @@ export interface PastPaperQuestion {
   correctAnswer: number | null; // 0=A, 1=B, 2=C, 3=D, or null if answer key not in source
   hasOfficialAnswer: boolean;
   subject?: SubjectType | 'Unknown';
+  chapter?: string;
   topic?: string;
+  difficulty?: string;
   explanation?: string; // Optional reference/source explanation
   sourcePage?: number;
   sourceLocation?: string;
@@ -647,7 +669,7 @@ export interface PastPaper {
   pdfUrl?: string; // Firebase Storage public/download URL for authentic PDF
   uploadedAt: string;
   uploadedBy?: string;
-  status: 'draft' | 'published' | 'archived';
+  status?: 'draft' | 'published' | 'archived';
   publishedAt?: string;
   publishedBy?: string;
   questionCount: number;

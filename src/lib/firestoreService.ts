@@ -15,7 +15,7 @@ import {
   limit,
   writeBatch
 } from 'firebase/firestore';
-import { db } from './firebase';
+import { db, auth } from './firebase';
 import {
   AdminContentStatus,
   AdminUser,
@@ -51,7 +51,8 @@ import {
   ImportJob,
   AiConversation,
   PastPaper,
-  TopicMasterySession
+  TopicMasterySession,
+  SubjectType
 } from '../types';
 import type { PrismSession } from '../components/prism/prismTypes';
 
@@ -260,11 +261,11 @@ export async function saveMistakeToFirestore(userId: string, mistake: SavedMista
     const mRef = doc(db, 'savedMistakes', `${userId}_${mistake.questionId}`);
     await setDoc(
       mRef,
-      {
+      removeUndefinedFields({
         ...mistake,
         userId,
         updatedAt: new Date().toISOString()
-      },
+      }),
       { merge: true }
     );
   } catch (err) {
@@ -306,11 +307,11 @@ export async function saveExamAttemptToFirestore(userId: string, attempt: ExamAt
     const aRef = doc(db, 'examAttempts', attempt.id);
     await setDoc(
       aRef,
-      {
+      removeUndefinedFields({
         ...attempt,
         userId,
         createdAt: new Date().toISOString()
-      },
+      }),
       { merge: true }
     );
   } catch (err) {
@@ -665,12 +666,12 @@ export async function saveAiConversation(userId: string, conversation: Partial<A
   try {
     const timestamp = timestampValue();
     const docRef = doc(db, 'aiConversations', conversation.id);
-    await setDoc(docRef, {
+    await setDoc(docRef, removeUndefinedFields({
       ...conversation,
       userId,
       updatedAt: timestamp,
       createdAt: conversation.createdAt || timestamp
-    }, { merge: true });
+    }), { merge: true });
     return conversation.id;
   } catch (err) {
     handleError('Error saving AI conversation:', err);
@@ -1784,7 +1785,7 @@ export async function saveAiQuiz(userId: string, quiz: SaveAiQuizInput): Promise
     const quizId = quizRef.id;
     const timestamp = timestampValue();
 
-    await setDoc(quizRef, {
+    await setDoc(quizRef, removeUndefinedFields({
       ...quiz,
       id: quizId,
       userId,
@@ -1794,7 +1795,7 @@ export async function saveAiQuiz(userId: string, quiz: SaveAiQuizInput): Promise
       bestScore: quiz.bestScore ?? 0,
       lastScore: quiz.lastScore ?? 0,
       lastAttemptAt: quiz.lastAttemptAt || timestamp
-    });
+    }));
 
     return { success: true, quizId };
   } catch (err) {
@@ -1839,13 +1840,13 @@ export async function updateAiQuizAttempt(quizId: string, score: number, total: 
     const newBestScore = Math.max(currentData.bestScore, score);
     const newAttemptCount = currentData.attemptCount + 1;
 
-    await updateDoc(quizRef, {
+    await updateDoc(quizRef, removeUndefinedFields({
       lastScore: score,
       bestScore: newBestScore,
       attemptCount: newAttemptCount,
       lastAttemptAt: timestampValue(),
       updatedAt: timestampValue()
-    });
+    }));
 
     return { success: true };
   } catch (err) {
@@ -2192,13 +2193,13 @@ export async function saveUserPrismSession(userId: string, session: Omit<PrismSe
     const sessionId = session.id || `prism_sess_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
     const sessionDocRef = doc(db, 'userPrismSessions', sessionId);
     
-    await setDoc(sessionDocRef, {
+    await setDoc(sessionDocRef, removeUndefinedFields({
       ...session,
       id: sessionId,
       userId,
       createdAt: timestampValue(),
       updatedAt: timestampValue()
-    });
+    }));
 
     return { success: true, sessionId };
   } catch (err) {
@@ -2642,78 +2643,117 @@ export async function saveTopicMasterySession(
   const session = (typeof userIdOrSession === 'object' ? userIdOrSession : maybeSession) as TopicMasterySession | undefined;
   if (!session) return { success: false, sessionId: '', error: 'Session object is required' };
 
-  const effectiveUserId = (typeof userIdOrSession === 'string' ? userIdOrSession : session.userId) || 'anonymous_student';
-  const effectiveSessionId = session.sessionId || (session as any).id || `tms_${Date.now()}`;
+  const effectiveUserId = (typeof userIdOrSession === 'string' ? userIdOrSession : session.userId) || '';
+  const effectiveSessionId = session.sessionId || session.id || `tms_${Date.now()}`;
+  const isAuthenticatedUid = Boolean(effectiveUserId && effectiveUserId !== 'anonymous' && effectiveUserId !== 'anonymous_student');
 
   const sanitized = removeUndefinedFields({
     ...session,
+    id: effectiveSessionId,
     sessionId: effectiveSessionId,
-    userId: effectiveUserId,
-    updatedAt: new Date().toISOString()
+    userId: effectiveUserId || 'anonymous_student',
+    updatedAt: session.updatedAt || new Date().toISOString()
   });
+
+  const updateLocalMirror = (uidKey: string) => {
+    try {
+      const localKey = `nmdcat_topic_mastery_sessions_${uidKey}`;
+      const existing = localStorage.getItem(localKey);
+      const list: TopicMasterySession[] = existing ? JSON.parse(existing) : [];
+      const idx = list.findIndex(s => (s.sessionId || s.id) === effectiveSessionId);
+      if (idx >= 0) {
+        list[idx] = sanitized as TopicMasterySession;
+      } else {
+        list.unshift(sanitized as TopicMasterySession);
+      }
+      localStorage.setItem(localKey, JSON.stringify(list));
+    } catch {}
+  };
+
+  // Always update local cache immediately
+  updateLocalMirror(effectiveUserId || 'anonymous_student');
+
+  if (!isAuthenticatedUid) {
+    return { success: true, sessionId: effectiveSessionId };
+  }
 
   try {
     const docRef = doc(db, TOPIC_MASTERY_COLLECTION, effectiveSessionId);
     await setDoc(docRef, sanitized, { merge: true });
-
-    // LocalStorage Mirroring for instant offline access
-    try {
-      const localKey = `nmdcat_topic_mastery_sessions_${effectiveUserId}`;
-      const existing = localStorage.getItem(localKey);
-      const list: TopicMasterySession[] = existing ? JSON.parse(existing) : [];
-      const idx = list.findIndex(s => (s.sessionId || (s as any).id) === effectiveSessionId);
-      if (idx >= 0) {
-        list[idx] = sanitized as TopicMasterySession;
-      } else {
-        list.unshift(sanitized as TopicMasterySession);
-      }
-      localStorage.setItem(localKey, JSON.stringify(list));
-    } catch {}
-
     return { success: true, sessionId: effectiveSessionId };
   } catch (err: any) {
     handleError('Error saving Topic Mastery session:', err);
-
-    // Still persist to localStorage fallback
-    try {
-      const localKey = `nmdcat_topic_mastery_sessions_${effectiveUserId}`;
-      const existing = localStorage.getItem(localKey);
-      const list: TopicMasterySession[] = existing ? JSON.parse(existing) : [];
-      const idx = list.findIndex(s => (s.sessionId || (s as any).id) === effectiveSessionId);
-      if (idx >= 0) {
-        list[idx] = sanitized as TopicMasterySession;
-      } else {
-        list.unshift(sanitized as TopicMasterySession);
-      }
-      localStorage.setItem(localKey, JSON.stringify(list));
-    } catch {}
-
-    return { success: true, sessionId: effectiveSessionId };
+    return { success: false, sessionId: effectiveSessionId, error: err?.message };
   }
 }
 
 /**
- * Subscribe to all Topic Mastery sessions for a given user
+ * Merge Firestore and localStorage Topic Mastery sessions by updatedAt (newer wins)
+ */
+function mergeSessionsByUpdatedAt(
+  remoteSessions: TopicMasterySession[],
+  localSessions: TopicMasterySession[]
+): { merged: TopicMasterySession[]; newerLocal: TopicMasterySession[] } {
+  const map = new Map<string, TopicMasterySession>();
+  const newerLocal: TopicMasterySession[] = [];
+
+  for (const r of remoteSessions) {
+    const id = r.sessionId || r.id;
+    if (id) map.set(id, r);
+  }
+
+  for (const l of localSessions) {
+    const id = l.sessionId || l.id;
+    if (!id) continue;
+    const existing = map.get(id);
+    if (!existing) {
+      map.set(id, l);
+      newerLocal.push(l);
+    } else {
+      const localTs = new Date(l.updatedAt || l.createdAt || 0).getTime();
+      const remoteTs = new Date(existing.updatedAt || existing.createdAt || 0).getTime();
+      if (localTs > remoteTs) {
+        map.set(id, l);
+        newerLocal.push(l);
+      }
+    }
+  }
+
+  const merged = Array.from(map.values()).sort(
+    (a, b) => new Date(b.updatedAt || b.createdAt || 0).getTime() - new Date(a.updatedAt || a.createdAt || 0).getTime()
+  );
+
+  return { merged, newerLocal };
+}
+
+/**
+ * Subscribe to all Topic Mastery sessions for a given user with updatedAt timestamp merging
  */
 export function subscribeToUserTopicMasterySessions(
   userId: string,
   onUpdate: (sessions: TopicMasterySession[]) => void
 ) {
-  const effectiveUserId = userId || 'anonymous_student';
-  const localKey = `nmdcat_topic_mastery_sessions_${effectiveUserId}`;
-
-  // Always deliver localStorage cache first for immediate zero-latency rendering
-  try {
-    const cached = localStorage.getItem(localKey);
-    if (cached) onUpdate(JSON.parse(cached));
-    else onUpdate([]);
-  } catch {
+  if (!userId || userId === 'anonymous' || userId === 'anonymous_student') {
     onUpdate([]);
+    return () => {};
   }
 
-  // If user is unauthenticated / anonymous, rely on local storage
-  if (!userId || userId === 'anonymous' || userId === 'anonymous_student') {
-    return () => {};
+  const localKey = `nmdcat_topic_mastery_sessions_${userId}`;
+
+  const readLocal = (): TopicMasterySession[] => {
+    try {
+      const cached = localStorage.getItem(localKey);
+      const parsed = cached ? JSON.parse(cached) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  };
+
+  // Deliver local cache immediately for zero-latency UI
+  const initialLocal = readLocal();
+  if (initialLocal.length > 0) {
+    onUpdate(initialLocal);
   }
 
   try {
@@ -2725,36 +2765,37 @@ export function subscribeToUserTopicMasterySessions(
     const unsubscribe = onSnapshot(
       q,
       (snapshot) => {
-        const sessions: TopicMasterySession[] = [];
+        const remoteSessions: TopicMasterySession[] = [];
         snapshot.forEach((d) => {
-          sessions.push(d.data() as TopicMasterySession);
+          remoteSessions.push(d.data() as TopicMasterySession);
         });
 
-        // Sort by updatedAt descending
-        sessions.sort((a, b) => new Date(b.updatedAt || b.createdAt).getTime() - new Date(a.updatedAt || a.createdAt).getTime());
+        const currentLocal = readLocal();
+        const { merged, newerLocal } = mergeSessionsByUpdatedAt(remoteSessions, currentLocal);
 
-        // Update localStorage cache
+        // Push any newer offline/local edits back to Firestore so other devices receive them
+        newerLocal.forEach(s => {
+          const id = s.sessionId || s.id;
+          if (id) {
+            const docRef = doc(db, TOPIC_MASTERY_COLLECTION, id);
+            setDoc(docRef, removeUndefinedFields({ ...s, id, sessionId: id, userId }), { merge: true }).catch(() => {});
+          }
+        });
+
         try {
-          localStorage.setItem(localKey, JSON.stringify(sessions));
+          localStorage.setItem(localKey, JSON.stringify(merged));
         } catch {}
 
-        onUpdate(sessions);
+        onUpdate(merged);
       },
-      (err) => {
-        // Fallback silently to localStorage without throwing
-        try {
-          const cached = localStorage.getItem(localKey);
-          if (cached) onUpdate(JSON.parse(cached));
-        } catch {}
+      () => {
+        onUpdate(readLocal());
       }
     );
 
     return unsubscribe;
-  } catch (err) {
-    try {
-      const cached = localStorage.getItem(localKey);
-      if (cached) onUpdate(JSON.parse(cached));
-    } catch {}
+  } catch {
+    onUpdate(readLocal());
     return () => {};
   }
 }
@@ -2810,5 +2851,237 @@ export async function deleteTopicMasterySession(
   }
 }
 
+// =====================================================================
+// PHYSICAL TEXTBOOK PAGE-NUMBER BOOKMARK & TRACKER SYNC
+// =====================================================================
+
+const TEXTBOOK_BOOKMARKS_COLLECTION = 'userTextbookBookmarks';
+
+export async function saveUserTextbookBookmarks(
+  userId: string | undefined,
+  bookmarks: import('../types').TextbookBookmark[]
+): Promise<{ success: boolean; error?: string }> {
+  const safeUid = userId || 'anonymous_student';
+  const localKey = `nmdcat_textbook_bookmarks_${safeUid}`;
+  const now = new Date().toISOString();
+
+  try {
+    localStorage.setItem(localKey, JSON.stringify({ items: bookmarks, updatedAt: now }));
+  } catch {}
+
+  if (!userId || userId === 'anonymous' || userId === 'anonymous_student') {
+    return { success: true };
+  }
+
+  try {
+    const docRef = doc(db, TEXTBOOK_BOOKMARKS_COLLECTION, userId);
+    await setDoc(
+      docRef,
+      removeUndefinedFields({
+        userId,
+        items: bookmarks,
+        updatedAt: now
+      }),
+      { merge: true }
+    );
+    return { success: true };
+  } catch (err: any) {
+    handleError('Error saving textbook bookmarks:', err);
+    return { success: false, error: err?.message };
+  }
+}
+
+export function subscribeToUserTextbookBookmarks(
+  userId: string | undefined,
+  onUpdate: (items: import('../types').TextbookBookmark[]) => void
+): () => void {
+  const safeUid = userId || 'anonymous_student';
+  const localKey = `nmdcat_textbook_bookmarks_${safeUid}`;
+
+  const readLocal = (): { items: import('../types').TextbookBookmark[]; updatedAt: string } => {
+    try {
+      const raw = localStorage.getItem(localKey);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) return { items: parsed, updatedAt: '' };
+        if (parsed && Array.isArray(parsed.items)) {
+          return { items: parsed.items, updatedAt: parsed.updatedAt || '' };
+        }
+      }
+    } catch {}
+    return { items: [], updatedAt: '' };
+  };
+
+  const localInitial = readLocal();
+  if (localInitial.items.length > 0) {
+    onUpdate(localInitial.items);
+  }
+
+  if (!userId || userId === 'anonymous' || userId === 'anonymous_student') {
+    return () => {};
+  }
+
+  try {
+    const docRef = doc(db, TEXTBOOK_BOOKMARKS_COLLECTION, userId);
+    return onSnapshot(
+      docRef,
+      (snap) => {
+        const local = readLocal();
+        if (!snap.exists()) {
+          if (local.items.length > 0) {
+            setDoc(
+              docRef,
+              removeUndefinedFields({ userId, items: local.items, updatedAt: local.updatedAt || new Date().toISOString() }),
+              { merge: true }
+            ).catch(() => {});
+          }
+          onUpdate(local.items);
+          return;
+        }
+        const data = snap.data() as any;
+        const remoteItems: import('../types').TextbookBookmark[] = Array.isArray(data?.items) ? data.items : [];
+        const remoteTs = new Date(data?.updatedAt || 0).getTime();
+        const localTs = new Date(local.updatedAt || 0).getTime();
+
+        const winner = remoteTs >= localTs ? remoteItems : local.items;
+        try {
+          localStorage.setItem(localKey, JSON.stringify({ items: winner, updatedAt: data?.updatedAt || local.updatedAt }));
+        } catch {}
+        onUpdate(winner);
+      },
+      () => {
+        onUpdate(readLocal().items);
+      }
+    );
+  } catch {
+    onUpdate(readLocal().items);
+    return () => {};
+  }
+}
+
+// =====================================================================
+// DAILY STUDY MINUTES (POMODORO TIMER) FIRESTORE SYNC
+// =====================================================================
+
+const DAILY_STUDY_STATS_COLLECTION = 'userDailyStudyStats';
+
+function getTodayDateKey(): string {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+export async function logStudyMinutesToFirestore(
+  userId: string | undefined,
+  addedMinutes: number
+): Promise<{ success: boolean; totalMinutes: number }> {
+  const safeUid = userId || 'anonymous_student';
+  const dateKey = getTodayDateKey();
+  const localKey = `nmdcat_study_minutes_${safeUid}_${dateKey}`;
+  const currentLocal = parseInt(localStorage.getItem(localKey) || '0', 10) || 0;
+  const nextTotal = currentLocal + Math.max(0, Math.round(addedMinutes));
+
+  try {
+    localStorage.setItem(localKey, String(nextTotal));
+  } catch {}
+
+  if (!userId || userId === 'anonymous' || userId === 'anonymous_student') {
+    return { success: true, totalMinutes: nextTotal };
+  }
+
+  try {
+    const docRef = doc(db, DAILY_STUDY_STATS_COLLECTION, `${userId}_${dateKey}`);
+    const snap = await getDoc(docRef);
+    const remoteMinutes = snap.exists() ? Number((snap.data() as any)?.minutes || 0) : 0;
+    const mergedTotal = Math.max(nextTotal, remoteMinutes + Math.max(0, Math.round(addedMinutes)));
+    await setDoc(
+      docRef,
+      removeUndefinedFields({
+        userId,
+        dateKey,
+        minutes: mergedTotal,
+        updatedAt: new Date().toISOString()
+      }),
+      { merge: true }
+    );
+    try {
+      localStorage.setItem(localKey, String(mergedTotal));
+    } catch {}
+    return { success: true, totalMinutes: mergedTotal };
+  } catch {
+    return { success: false, totalMinutes: nextTotal };
+  }
+}
+
+export function subscribeToDailyStudyMinutes(
+  userId: string | undefined,
+  onUpdate: (minutes: number) => void
+): () => void {
+  const safeUid = userId || 'anonymous_student';
+  const dateKey = getTodayDateKey();
+  const localKey = `nmdcat_study_minutes_${safeUid}_${dateKey}`;
+  const readLocal = () => parseInt(localStorage.getItem(localKey) || '0', 10) || 0;
+
+  onUpdate(readLocal());
+
+  if (!userId || userId === 'anonymous' || userId === 'anonymous_student') {
+    return () => {};
+  }
+
+  try {
+    const docRef = doc(db, DAILY_STUDY_STATS_COLLECTION, `${userId}_${dateKey}`);
+    return onSnapshot(
+      docRef,
+      (snap) => {
+        const local = readLocal();
+        const remote = snap.exists() ? Number((snap.data() as any)?.minutes || 0) : 0;
+        const winner = Math.max(local, remote);
+        try {
+          localStorage.setItem(localKey, String(winner));
+        } catch {}
+        onUpdate(winner);
+      },
+      () => onUpdate(readLocal())
+    );
+  } catch {
+    return () => {};
+  }
+}
 
 
+
+
+/**
+ * Compute total study minutes logged across the last 7 days (Firestore + localStorage fallback).
+ */
+export async function getWeeklyStudyMinutes(userId: string | undefined): Promise<number> {
+  const safeUid = userId || 'anonymous_student';
+  const dateKeys: string[] = [];
+  for (let i = 0; i < 7; i++) {
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    dateKeys.push(`${y}-${m}-${day}`);
+  }
+
+  let total = 0;
+  for (const key of dateKeys) {
+    const localVal = parseInt(localStorage.getItem(`nmdcat_study_minutes_${safeUid}_${key}`) || '0', 10) || 0;
+    if (userId && userId !== 'anonymous' && userId !== 'anonymous_student') {
+      try {
+        const snap = await getDoc(doc(db, DAILY_STUDY_STATS_COLLECTION, `${userId}_${key}`));
+        const remoteVal = snap.exists() ? Number((snap.data() as any)?.minutes || 0) : 0;
+        total += Math.max(localVal, remoteVal);
+      } catch {
+        total += localVal;
+      }
+    } else {
+      total += localVal;
+    }
+  }
+  return total;
+}

@@ -1,8 +1,15 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { SequentialPracticeMode } from './SequentialPracticeMode';
 import { StudyPlanner } from './StudyPlanner';
 import { AiTutor } from './AiTutor';
-import { MCQQuestion, SyllabusTopic, DailyTarget, SavedMistake, ExamAttempt } from '../types';
+import { PhysicalBookTracker } from './PhysicalBookTracker';
+import type { User } from '../lib/firebase';
+import {
+  subscribeToUserTextbookBookmarks,
+  subscribeToUserTopicMasterySessions
+} from '../lib/firestoreService';
+import { TopicMasterySession } from '../types/topicMastery';
+import { MCQQuestion, SyllabusTopic, DailyTarget, SavedMistake, ExamAttempt, TextbookBookmark } from '../types';
 import { autoClearPlannerTasks } from '../utils/aiPlanner';
 import {
   Compass,
@@ -29,6 +36,7 @@ export interface LearnWorkspaceProps {
   daysRemaining: number;
   savedMistakes?: SavedMistake[];
   examHistory?: ExamAttempt[];
+  firebaseUser?: User | null;
 }
 
 export const LearnWorkspace: React.FC<LearnWorkspaceProps> = ({
@@ -40,79 +48,99 @@ export const LearnWorkspace: React.FC<LearnWorkspaceProps> = ({
   setDailyTargets,
   daysRemaining,
   savedMistakes = [],
-  examHistory = []
+  examHistory = [],
+  firebaseUser
 }) => {
   const [selectedSubjectFilter, setSelectedSubjectFilter] = useState<string>('All');
+  const [bookmarks, setBookmarks] = useState<TextbookBookmark[]>([]);
+  const [masterySessions, setMasterySessions] = useState<TopicMasterySession[]>([]);
+  const [clearedDoubtIds, setClearedDoubtIds] = useState<Record<string, boolean>>(() => {
+    try {
+      const raw = localStorage.getItem('nmdcat_chapter_doubts_cleared');
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {};
+    }
+  });
+
+  useEffect(() => {
+    const unsubBooks = subscribeToUserTextbookBookmarks(firebaseUser?.uid, (items) => {
+      setBookmarks(items || []);
+    });
+    const unsubSessions = firebaseUser?.uid
+      ? subscribeToUserTopicMasterySessions(firebaseUser.uid, (items) => {
+          setMasterySessions(items || []);
+        })
+      : () => {};
+    return () => {
+      unsubBooks();
+      unsubSessions();
+    };
+  }, [firebaseUser?.uid]);
+
+  const toggleDoubtCleared = (topicId: string) => {
+    setClearedDoubtIds((prev) => {
+      const next = { ...prev, [topicId]: !prev[topicId] };
+      try {
+        localStorage.setItem('nmdcat_chapter_doubts_cleared', JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+  };
+
+  const effectiveSubTab =
+    activeSubTab === 'book_tracker'
+      ? 'book_tracker'
+      : activeSubTab === 'study_plan'
+      ? 'study_plan'
+      : activeSubTab === 'learning_paths'
+      ? 'learning_paths'
+      : activeSubTab === 'ai_tutor' || activeSubTab === 'aitutor'
+      ? 'ai_tutor'
+      : 'sequential_practice';
 
   const filteredTopics = selectedSubjectFilter === 'All'
     ? topics
     : topics.filter(t => t.subject === selectedSubjectFilter);
 
   return (
-    <div className="space-y-6">
-      <UiCard className="rounded-[32px] border-cyan-500/20 bg-gradient-to-br from-cyan-950/85 via-slate-950 to-slate-950 p-6 shadow-2xl shadow-cyan-950/30">
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-          <div className="space-y-3">
-            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.24em] text-cyan-300">
-              <Compass className="w-3.5 h-3.5" />
-              <span>Sequential learning</span>
-            </div>
-            <div>
-              <h2 className="text-2xl font-black tracking-tight text-slate-100">Learn in a guided, repeatable flow</h2>
-              <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300">Follow your PMDC topics from study, to recall, to practice, and end with AI-guided review for the next best step.</p>
-            </div>
-          </div>
-          <div className="grid gap-3 sm:grid-cols-3">
-            <div className="rounded-2xl border border-cyan-500/20 bg-slate-950/70 px-4 py-3">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-slate-400">Active topics</p>
-              <p className="mt-1 text-lg font-bold text-slate-100">{topics.length}</p>
-            </div>
-            <div className="rounded-2xl border border-cyan-500/20 bg-slate-950/70 px-4 py-3">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-slate-400">Study plan</p>
-              <p className="mt-1 text-lg font-bold text-slate-100">{dailyTargets.length}</p>
-            </div>
-            <div className="rounded-2xl border border-cyan-500/20 bg-slate-950/70 px-4 py-3">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-slate-400">Days left</p>
-              <p className="mt-1 text-lg font-bold text-slate-100">{daysRemaining}</p>
-            </div>
-          </div>
-        </div>
-      </UiCard>
-
-      <div className="flex items-center gap-2 pb-2 border-b border-slate-800/80 overflow-x-auto no-scrollbar">
+    <div className="space-y-5">
+      <div className="flex items-center gap-2 pb-2 border-b border-slate-200 dark:border-slate-800 overflow-x-auto no-scrollbar">
         {[
-          { id: 'sequential_practice', label: 'Sequential Practice', icon: GitCommit, badge: 'PMDC' },
+          { id: 'book_tracker', label: 'Physical Book Tracker', icon: BookOpen },
+          { id: 'sequential_practice', label: 'Sequential Practice', icon: GitCommit },
           { id: 'study_plan', label: 'Study Plan', icon: Calendar },
-          { id: 'learning_paths', label: 'Learning Paths', icon: Compass },
-          { id: 'ai_tutor', label: 'AI Tutor', icon: Bot, badge: '24/7' }
+          { id: 'learning_paths', label: 'Learning Paths', icon: Compass }
         ].map(sub => {
           const Icon = sub.icon;
-          const isActive = activeSubTab === sub.id;
+          const isActive = effectiveSubTab === sub.id;
 
           return (
             <button
               key={sub.id}
               onClick={() => onNavigateToTab(sub.id)}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition-all shrink-0 ${
+              className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium transition-colors shrink-0 cursor-pointer ${
                 isActive
-                  ? 'bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/20'
-                  : 'bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-800'
+                  ? 'bg-indigo-600 text-white shadow-sm'
+                  : 'bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
               }`}
             >
-              <Icon className="w-4 h-4" />
+              <Icon className="w-3.5 h-3.5" />
               <span>{sub.label}</span>
-              {sub.badge && (
-                <span className={`text-[10px] px-1.5 py-0.2 rounded font-bold ${isActive ? 'bg-slate-950 text-emerald-400' : 'bg-emerald-500/20 text-emerald-400'}`}>
-                  {sub.badge}
-                </span>
-              )}
             </button>
           );
         })}
       </div>
 
       {/* View Content Switching */}
-      {activeSubTab === 'sequential_practice' && (
+      {effectiveSubTab === 'book_tracker' && (
+        <PhysicalBookTracker
+          firebaseUser={firebaseUser}
+          daysRemaining={daysRemaining}
+        />
+      )}
+
+      {effectiveSubTab === 'sequential_practice' && (
         <SequentialPracticeMode
           questionBank={questionBank}
           onNavigateToTab={onNavigateToTab}
@@ -122,7 +150,7 @@ export const LearnWorkspace: React.FC<LearnWorkspaceProps> = ({
         />
       )}
 
-      {activeSubTab === 'study_plan' && (
+      {effectiveSubTab === 'study_plan' && (
         <StudyPlanner
           dailyTargets={dailyTargets}
           setDailyTargets={setDailyTargets}
@@ -133,11 +161,15 @@ export const LearnWorkspace: React.FC<LearnWorkspaceProps> = ({
         />
       )}
 
-      {activeSubTab === 'ai_tutor' && (
-        <AiTutor />
+      {effectiveSubTab === 'ai_tutor' && (
+        <AiTutor
+          savedMistakes={savedMistakes}
+          topics={topics}
+          examHistory={examHistory}
+        />
       )}
 
-      {activeSubTab === 'learning_paths' && (
+      {effectiveSubTab === 'learning_paths' && (
         <div className="space-y-6">
           <div className="p-6 rounded-2xl bg-gradient-to-r from-emerald-950/40 via-slate-900 to-slate-900 border border-emerald-500/30 space-y-3">
             <div className="flex items-center gap-2 text-emerald-400 font-bold text-xs uppercase tracking-wider">
@@ -167,44 +199,126 @@ export const LearnWorkspace: React.FC<LearnWorkspaceProps> = ({
             ))}
           </div>
 
-          {/* Topic Tree Grid */}
+          {/* Topic Tree Grid with 4-Item Chapter Mastery Gate */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {filteredTopics.map((t, idx) => (
-              <div
-                key={t.id}
-                className="p-4 rounded-2xl bg-slate-900 border border-slate-800 hover:border-emerald-500/40 transition-all flex flex-col justify-between space-y-3 group"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
-                      {t.subject} &bull; Unit {idx + 1}
-                    </span>
-                    <span className="text-[10px] text-amber-400 font-semibold bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
-                      {t.weightagePercentage}% Weight
-                    </span>
-                  </div>
-                  <h3 className="text-sm font-bold text-slate-100 group-hover:text-emerald-300 transition-colors">
-                    {t.topic}
-                  </h3>
-                  <p className="text-xs text-slate-400 mt-1 line-clamp-2">
-                    {t.keyPoints.join(', ')}
-                  </p>
-                </div>
+            {filteredTopics.map((t, idx) => {
+              const normTopic = t.topic.toLowerCase();
+              const matchingBook = bookmarks.find(
+                (b) =>
+                  b.subject === t.subject &&
+                  (b.chapter.toLowerCase().includes(normTopic) || normTopic.includes(b.chapter.toLowerCase()))
+              );
+              const matchingSession = masterySessions.find(
+                (s) =>
+                  (s.subjectName || s.subject) === t.subject &&
+                  ((s.topicName || s.topic || '').toLowerCase().includes(normTopic) ||
+                    normTopic.includes((s.topicName || s.topic || '').toLowerCase()))
+              );
+              const matchingAttempts = examHistory.filter(
+                (a) =>
+                  a.subject === t.subject &&
+                  (a.title || '').toLowerCase().includes(normTopic)
+              );
+              const chapterMistakes = savedMistakes.filter(
+                (m) =>
+                  m.question?.subject === t.subject &&
+                  ((m.question?.topic || '').toLowerCase().includes(normTopic) ||
+                    (m.question?.chapter || '').toLowerCase().includes(normTopic))
+              );
 
-                <div className="pt-3 border-t border-slate-800 flex items-center justify-between">
-                  <span className="text-[11px] text-slate-500">
-                    Status: <strong className="text-slate-300">{t.status}</strong>
-                  </span>
-                  <button
-                    onClick={() => onNavigateToTab('sequential_practice')}
-                    className="flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300"
-                  >
-                    <span>Start Path</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
+              const pagesRead = Boolean(matchingBook && matchingBook.totalPages > 0 && matchingBook.currentPage >= matchingBook.totalPages);
+              const doubtsCleared = Boolean(
+                clearedDoubtIds[t.id] ||
+                  matchingSession?.completedStages?.includes('flashcards_tutor') ||
+                  matchingSession?.completedStages?.includes('notes')
+              );
+              const bestScore = Math.max(
+                matchingSession?.finalTestResult?.percentage ?? matchingSession?.masteryScore ?? 0,
+                ...matchingAttempts.map((a) =>
+                  a.totalQuestions > 0 ? Math.round((a.score / a.totalQuestions) * 100) : 0
+                )
+              );
+              const finalTestPassed = bestScore >= 80;
+              const unresolvedChapterMistakes = chapterMistakes.filter((m) => !m.isResolved).length;
+              const mistakesResolved = unresolvedChapterMistakes === 0 && (finalTestPassed || chapterMistakes.length > 0);
+
+              const gates = [
+                { label: 'Pages Read', ok: pagesRead },
+                { label: 'Doubts Cleared', ok: doubtsCleared, toggleable: true },
+                { label: 'Final Test ≥ 80%', ok: finalTestPassed },
+                { label: 'Mistakes Resolved', ok: mistakesResolved }
+              ];
+              const passedCount = gates.filter((g) => g.ok).length;
+              const isMastered = passedCount === 4;
+
+              return (
+                <div
+                  key={t.id}
+                  className={`p-4 rounded-xl bg-white dark:bg-slate-800 border transition-all flex flex-col justify-between space-y-3 shadow-sm ${
+                    isMastered
+                      ? 'border-emerald-300 dark:border-emerald-500/50'
+                      : 'border-slate-200 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-indigo-500/40'
+                  }`}
+                >
+                  <div className="space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded">
+                        {t.subject} &bull; Unit {idx + 1}
+                      </span>
+                      {isMastered ? (
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 inline-flex items-center gap-1">
+                          <CheckCircle2 className="w-3 h-3" />
+                          Mastered
+                        </span>
+                      ) : (
+                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">
+                          {passedCount}/4 Gates
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">
+                      {t.topic}
+                    </h3>
+
+                    {/* 4-Item Chapter Mastery Gate Checklist */}
+                    <div className="grid grid-cols-2 gap-1.5 pt-1">
+                      {gates.map((gate) => (
+                        <button
+                          key={gate.label}
+                          type="button"
+                          onClick={() => {
+                            if (gate.toggleable) toggleDoubtCleared(t.id);
+                            else if (gate.label === 'Pages Read') onNavigateToTab('book_tracker');
+                          }}
+                          className={`px-2 py-1 rounded-md text-[10px] font-semibold flex items-center gap-1 border text-left transition-colors ${
+                            gate.ok
+                              ? 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-500/30'
+                              : 'bg-slate-50 dark:bg-slate-900/60 text-slate-500 dark:text-slate-400 border-slate-200 dark:border-slate-700'
+                          } ${gate.toggleable || gate.label === 'Pages Read' ? 'cursor-pointer hover:border-indigo-400' : 'cursor-default'}`}
+                          title={gate.toggleable ? 'Click to mark doubts cleared' : gate.label}
+                        >
+                          <CheckCircle2 className={`w-3 h-3 shrink-0 ${gate.ok ? 'text-emerald-500' : 'text-slate-300 dark:text-slate-600'}`} />
+                          <span className="truncate">{gate.label}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="pt-2.5 border-t border-slate-100 dark:border-slate-700/70 flex items-center justify-between">
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                      {t.weightagePercentage}% PMDC Weight
+                    </span>
+                    <button
+                      onClick={() => onNavigateToTab('topic_mastery')}
+                      className="flex items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+                    >
+                      <span>Study</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       )}
