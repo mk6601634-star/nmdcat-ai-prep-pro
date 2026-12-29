@@ -58,6 +58,26 @@ export const TopBar: React.FC<TopBarProps> = ({
   const [showNotifications, setShowNotifications] = useState(false);
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const [showAllTools, setShowAllTools] = useState(false);
+  const [activeSwatch, setActiveSwatch] = useState<string | null>(null);
+
+  const CANVAS_SWATCHES = [
+    { hex: '#111827', dark: true, name: 'Deep Slate' },
+    { hex: '#132220', dark: true, name: 'Forest Ink' },
+    { hex: '#1C1917', dark: true, name: 'Warm Stone' },
+    { hex: '#1E162B', dark: true, name: 'Velvet Plum' },
+    { hex: '#E9EEF5', dark: false, name: 'Cool Mist' },
+    { hex: '#EAE4D7', dark: false, name: 'Warm Linen' }
+  ];
+
+  const handleSelectSwatch = (swatch: { hex: string; dark: boolean }) => {
+    setActiveSwatch(swatch.hex);
+    if (onToggleTheme && swatch.dark !== isDarkMode) {
+      onToggleTheme();
+    }
+    document.documentElement.style.setProperty('--bg-canvas', swatch.hex);
+    document.documentElement.style.setProperty('--canvas', swatch.hex);
+    document.body.style.backgroundColor = swatch.hex;
+  };
   const [isSyncing, setIsSyncing] = useState(false);
   const [lastSynced, setLastSynced] = useState('Just now');
   const [syncToast, setSyncToast] = useState<string | null>(null);
@@ -159,6 +179,28 @@ export const TopBar: React.FC<TopBarProps> = ({
 
       {/* Right Controls */}
       <div className="flex items-center gap-2 shrink-0">
+        {/* Temporary Canvas Swatch Picker */}
+        <div
+          className="hidden sm:flex items-center gap-1.5 px-2 py-1 rounded-full bg-black/[0.05] dark:bg-white/[0.06] border border-black/[0.08] dark:border-white/[0.10]"
+          title="Temporary canvas color tester"
+        >
+          {CANVAS_SWATCHES.map((sw) => (
+            <button
+              key={sw.hex}
+              type="button"
+              onClick={() => handleSelectSwatch(sw)}
+              title={`${sw.name} (${sw.hex})`}
+              aria-label={`Set canvas to ${sw.hex}`}
+              style={{ backgroundColor: sw.hex }}
+              className={`w-4 h-4 rounded-full border transition-transform hover:scale-110 cursor-pointer ${
+                activeSwatch === sw.hex
+                  ? 'ring-2 ring-[#FFB703] ring-offset-1 ring-offset-transparent border-white scale-110'
+                  : 'border-black/25 dark:border-white/30'
+              }`}
+            />
+          ))}
+        </div>
+
         <OfflineSyncBanner />
         <button
           type="button"
