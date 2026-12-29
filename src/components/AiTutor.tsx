@@ -28,7 +28,9 @@ import {
   Target,
   Layers,
   History,
-  AlertCircle
+  AlertCircle,
+  Maximize2,
+  Minimize2
 } from 'lucide-react';
 import { SubjectType, SavedMistake, SyllabusTopic, ExamAttempt, AiTeachingMode, AiChatMessage, AiConversation, AiMasteryState } from '../types';
 import { aiFetch, getAiFriendlyMessage, isAiRequestCancelled } from '../lib/aiRequest';
@@ -49,6 +51,8 @@ interface AiTutorProps {
   savedMistakes?: SavedMistake[];
   topics?: SyllabusTopic[];
   examHistory?: ExamAttempt[];
+  isFullScreen?: boolean;
+  onToggleFullScreen?: () => void;
 }
 
 const DEFAULT_GREETING = "Hello future doctor! I am your AI NMDCAT Medical Tutor. Ask any question in Biology, Chemistry, Physics, English, or Logical Reasoning. Select your preferred teaching mode (Standard, Socratic, Step-by-Step, Analogy, or Teach Until Mastery) to guide our lesson.";
@@ -120,12 +124,28 @@ const ChatMessageItem = React.memo<ChatMessageItemProps>(({ msg, onCopy, onSpeec
 export const AiTutor: React.FC<AiTutorProps> = ({
   savedMistakes = [],
   topics = [],
-  examHistory = []
+  examHistory = [],
+  isFullScreen,
+  onToggleFullScreen
 }) => {
   const [activeSubTab, setActiveSubTab] = useState<'chat' | 'imageDoubt' | 'mnemonic'>('chat');
   const [subject, setSubject] = useState<SubjectType>('Biology');
   const [teachingMode, setTeachingMode] = useState<AiTeachingMode>('standard');
   const [feynmanMode, setFeynmanMode] = useState<boolean>(false);
+  const [internalFullScreen, setInternalFullScreen] = useState<boolean>(false);
+
+  const effectiveFullScreen = isFullScreen ?? internalFullScreen;
+  const handleToggleFullScreen = onToggleFullScreen ?? (() => setInternalFullScreen((prev) => !prev));
+
+  // Fallback Esc handler when AiTutor manages its own full-screen state standalone
+  useEffect(() => {
+    if (onToggleFullScreen || !internalFullScreen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setInternalFullScreen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [onToggleFullScreen, internalFullScreen]);
 
   // Pick up pre-loaded Mistake Book "Ask AI Tutor" prompts
   useEffect(() => {
@@ -175,10 +195,20 @@ export const AiTutor: React.FC<AiTutorProps> = ({
     weakConcepts: []
   });
 
-  // Scroll State
+  // Scroll & Composer Refs
   const [showScrollBottom, setShowScrollBottom] = useState(false);
   const messagesContainerRef = useRef<HTMLDivElement>(null);
   const isNearBottomRef = useRef(true);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  // Auto-grow multi-line chat textarea up to ~5 lines
+  useEffect(() => {
+    const el = textareaRef.current;
+    if (!el) return;
+    el.style.height = 'auto';
+    const maxHeight = 132;
+    el.style.height = `${Math.min(el.scrollHeight, maxHeight)}px`;
+  }, [userInput]);
 
   // Actions
   const chatAction = useAiRequestAction();
@@ -591,70 +621,89 @@ export const AiTutor: React.FC<AiTutorProps> = ({
     }
   };
 
-  return (
-    <div className="space-y-6">
-      {/* Header & Mode Selector */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-900/80 p-5 rounded-[24px] border border-slate-800 shadow-xl backdrop-blur-md">
-        <div className="flex items-center gap-3">
-          <div className="p-3 bg-gradient-to-br from-[#BCA7FF] to-purple-600 rounded-2xl text-white shadow-lg shadow-none">
-            <Brain className="w-7 h-7" />
-          </div>
-          <div>
-            <h2 className="text-xl font-black text-white flex items-center gap-2">
-              AI NMDCAT Tutor & Clinical Mentor
-              <span className="px-2 py-0.5 text-[10px] uppercase font-mono tracking-wider bg-[#BCA7FF]/20 text-[#141416] dark:text-[#BCA7FF] rounded-full border border-[#BCA7FF]/30">
-                Active Memory
-              </span>
-            </h2>
-            <p className="text-xs text-slate-400">
-              PMDC-aligned multi-mode tutor with pedagogical reasoning and active mastery tracking.
-            </p>
-          </div>
-        </div>
+  const isFocusChat = effectiveFullScreen && activeSubTab === 'chat';
 
-        {/* Sub-tab Navigation */}
-        <div className="flex items-center gap-1.5 bg-slate-950/80 p-1.5 rounded-2xl border border-slate-800">
-          <button
-            onClick={() => setActiveSubTab('chat')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
-              activeSubTab === 'chat'
-                ? 'clay-lavender shadow-md'
-                : 'text-slate-400 hover:text-white'
-            }`}
-          >
-            <MessageSquare className="w-3.5 h-3.5" />
-            <span>Interactive Chat</span>
-          </button>
-          <button
-            onClick={() => setActiveSubTab('imageDoubt')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
-              activeSubTab === 'imageDoubt'
-                ? 'clay-lavender shadow-md'
-                : 'text-slate-400 hover:text-white'
-            }`}
-          >
-            <Image className="w-3.5 h-3.5" />
-            <span>Diagram Solver</span>
-          </button>
-          <button
-            onClick={() => setActiveSubTab('mnemonic')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
-              activeSubTab === 'mnemonic'
-                ? 'clay-lavender shadow-md'
-                : 'text-slate-400 hover:text-white'
-            }`}
-          >
-            <Lightbulb className="w-3.5 h-3.5" />
-            <span>Mnemonic Forge</span>
-          </button>
+  return (
+    <div className={isFocusChat ? 'flex-1 min-h-0 flex flex-col h-full' : 'space-y-6'}>
+      {/* Header & Mode Selector (hidden in Full-Screen Focus Chat) */}
+      {!isFocusChat && (
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-900/80 p-5 rounded-[24px] border border-slate-800 shadow-xl backdrop-blur-md">
+          <div className="flex items-center gap-3">
+            <div className="p-3 bg-gradient-to-br from-[#BCA7FF] to-purple-600 rounded-2xl text-white shadow-lg shadow-none">
+              <Brain className="w-7 h-7" />
+            </div>
+            <div>
+              <h2 className="text-xl font-black text-white flex items-center gap-2">
+                AI NMDCAT Tutor & Clinical Mentor
+                <span className="px-2 py-0.5 text-[10px] uppercase font-mono tracking-wider bg-[#BCA7FF]/20 text-[#141416] dark:text-[#BCA7FF] rounded-full border border-[#BCA7FF]/30">
+                  Active Memory
+                </span>
+              </h2>
+              <p className="text-xs text-slate-400">
+                PMDC-aligned multi-mode tutor with pedagogical reasoning and active mastery tracking.
+              </p>
+            </div>
+          </div>
+
+          {/* Sub-tab Navigation + Full-Screen Toggle */}
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="flex items-center gap-1.5 bg-slate-950/80 p-1.5 rounded-2xl border border-slate-800">
+              <button
+                onClick={() => setActiveSubTab('chat')}
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
+                  activeSubTab === 'chat'
+                    ? 'clay-lavender shadow-md'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                <MessageSquare className="w-3.5 h-3.5" />
+                <span>Interactive Chat</span>
+              </button>
+              <button
+                onClick={() => setActiveSubTab('imageDoubt')}
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
+                  activeSubTab === 'imageDoubt'
+                    ? 'clay-lavender shadow-md'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                <Image className="w-3.5 h-3.5" />
+                <span>Diagram Solver</span>
+              </button>
+              <button
+                onClick={() => setActiveSubTab('mnemonic')}
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
+                  activeSubTab === 'mnemonic'
+                    ? 'clay-lavender shadow-md'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                <Lightbulb className="w-3.5 h-3.5" />
+                <span>Mnemonic Forge</span>
+              </button>
+            </div>
+
+            {activeSubTab === 'chat' && (
+              <button
+                type="button"
+                onClick={handleToggleFullScreen}
+                className="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 transition-all flex items-center gap-1.5 cursor-pointer shrink-0"
+                title="Expand to Full Screen Focus Chat"
+              >
+                <Maximize2 className="w-3.5 h-3.5 text-[#BCA7FF]" />
+                <span>Full Screen</span>
+              </button>
+            )}
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Sub-tab 1: Interactive Chat with Memory & History */}
       {activeSubTab === 'chat' && (
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-          {/* Left Sidebar: Conversation History (Desktop + Toggleable Drawer) */}
-          <div className={`${showHistoryDrawer ? 'fixed inset-0 z-50 bg-slate-950/80 p-4 flex flex-col justify-end' : 'hidden lg:flex lg:flex-col'} lg:static lg:z-auto bg-slate-900/90 rounded-[24px] border border-slate-800 p-4 space-y-4 shadow-xl h-auto lg:h-[680px]`}>
+        <div className={isFocusChat ? 'flex-1 min-h-0 flex flex-col h-full' : 'grid grid-cols-1 lg:grid-cols-4 gap-6'}>
+          {/* Left Sidebar: Conversation History (hidden in Full-Screen Focus Chat unless mobile drawer opened) */}
+          {(!isFocusChat || showHistoryDrawer) && (
+            <div className={`${showHistoryDrawer ? 'fixed inset-0 z-50 bg-slate-950/80 p-4 flex flex-col justify-end' : 'hidden lg:flex lg:flex-col'} ${isFocusChat ? '' : 'lg:static lg:z-auto'} bg-slate-900/90 rounded-[24px] border border-slate-800 p-4 space-y-4 shadow-xl h-auto lg:h-[680px]`}>
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div className="flex items-center gap-2 text-xs font-bold text-white">
                 <History className="w-4 h-4 text-[#141416] dark:text-[#22C997]" />
@@ -711,15 +760,16 @@ export const AiTutor: React.FC<AiTutorProps> = ({
             {showHistoryDrawer && (
               <button
                 onClick={() => setShowHistoryDrawer(false)}
-                className="w-full py-2 bg-slate-800 text-slate-300 rounded-xl text-xs font-bold lg:hidden"
+                className={`w-full py-2 bg-slate-800 text-slate-300 rounded-xl text-xs font-bold ${isFocusChat ? '' : 'lg:hidden'}`}
               >
                 Close History
               </button>
             )}
           </div>
+          )}
 
-          {/* Main Chat Pane (3 Cols) */}
-          <div className="lg:col-span-3 flex h-[680px] flex-col overflow-hidden rounded-[24px] border border-slate-800/80 bg-slate-900/90 shadow-2xl relative">
+          {/* Main Chat Pane (3 Cols in standard view, full width & height in Focus Chat) */}
+          <div className={`${isFocusChat ? 'flex-1 min-h-0 h-full' : 'lg:col-span-3 h-[680px]'} flex flex-col overflow-hidden rounded-[24px] border border-slate-800/80 bg-slate-900/90 shadow-2xl relative`}>
             
             {/* Top Toolbar: Subject & Teaching Strategy */}
             <div className="p-3 bg-slate-950/90 border-b border-slate-800 flex flex-col gap-2">
@@ -728,9 +778,9 @@ export const AiTutor: React.FC<AiTutorProps> = ({
                 <div className="flex items-center gap-1.5 overflow-x-auto min-w-0 max-w-full no-scrollbar py-0.5">
                   <button
                     onClick={() => setShowHistoryDrawer(true)}
-                    className="lg:hidden px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-xs font-bold flex items-center gap-1 shrink-0 whitespace-nowrap shadow-sm"
+                    className={`${isFocusChat ? 'flex' : 'lg:hidden flex'} px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-xs font-bold items-center gap-1 shrink-0 whitespace-nowrap shadow-sm cursor-pointer`}
                   >
-                    <History className="w-3.5 h-3.5 text-[#141416] dark:text-[#22C997]" />
+                    <History className="w-3.5 h-3.5 text-[#22C997]" />
                     <span>Chats</span>
                   </button>
 
@@ -739,7 +789,7 @@ export const AiTutor: React.FC<AiTutorProps> = ({
                     <button
                       key={sub}
                       onClick={() => setSubject(sub)}
-                      className={`text-[11px] px-2.5 py-1.5 rounded-lg font-bold transition-all shrink-0 whitespace-nowrap ${
+                      className={`text-[11px] px-2.5 py-1.5 rounded-lg font-bold transition-all shrink-0 whitespace-nowrap cursor-pointer ${
                         subject === sub 
                           ? 'bg-emerald-500 text-slate-950 shadow-sm font-black' 
                           : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
@@ -750,13 +800,38 @@ export const AiTutor: React.FC<AiTutorProps> = ({
                   ))}
                 </div>
 
-                <button
-                  onClick={handleNewConversation}
-                  className="hidden sm:flex px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold rounded-lg items-center gap-1 border border-slate-700 transition-all shrink-0 whitespace-nowrap"
-                >
-                  <Plus className="w-3.5 h-3.5 text-[#141416] dark:text-[#22C997]" />
-                  <span>New Chat</span>
-                </button>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    onClick={handleNewConversation}
+                    className="hidden sm:flex px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold rounded-lg items-center gap-1 border border-slate-700 transition-all shrink-0 whitespace-nowrap cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5 text-[#22C997]" />
+                    <span>New Chat</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleToggleFullScreen}
+                    className={`px-2.5 py-1.5 text-xs font-bold rounded-lg flex items-center gap-1.5 border transition-all shrink-0 whitespace-nowrap cursor-pointer ${
+                      isFocusChat
+                        ? 'clay-lavender border-[#BCA7FF]'
+                        : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700'
+                    }`}
+                    title={isFocusChat ? 'Exit Full Screen (Esc)' : 'Expand to Full Screen'}
+                  >
+                    {isFocusChat ? (
+                      <>
+                        <Minimize2 className="w-3.5 h-3.5" />
+                        <span>Exit Full Screen</span>
+                        <span className="hidden sm:inline text-[10px] opacity-70 font-mono ml-0.5">Esc</span>
+                      </>
+                    ) : (
+                      <>
+                        <Maximize2 className="w-3.5 h-3.5 text-[#BCA7FF]" />
+                        <span className="hidden md:inline">Expand</span>
+                      </>
+                    )}
+                  </button>
+                </div>
               </div>
 
               {/* Teaching Strategy Mode Tabs */}
@@ -854,79 +929,101 @@ export const AiTutor: React.FC<AiTutorProps> = ({
               </div>
             )}
 
-            {/* Input Form */}
+            {/* Input Form (2-Row Composer: Compact Tools Row + Full-Width Auto-Growing Textarea) */}
             <form
               onSubmit={(e) => {
                 e.preventDefault();
                 handleSendMessage();
               }}
-              className="p-3.5 bg-slate-950/90 border-t border-slate-800 flex items-center gap-2"
+              className="p-3 sm:p-3.5 bg-slate-950/95 border-t border-slate-800 flex flex-col gap-2"
             >
               <label htmlFor="ai-tutor-query" className="sr-only">Ask AI Tutor</label>
-              <button
-                type="button"
-                onClick={() => setFeynmanMode((prev) => !prev)}
-                className={`shrink-0 px-2.5 py-3 rounded-xl border text-xs font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer ${
-                  feynmanMode
-                    ? 'clay-mint border-[#22C997]'
-                    : 'bg-slate-800 hover:bg-slate-700 text-[#141416] dark:text-[#22C997] border-slate-700'
-                }`}
-                title="Toggle Teach It Back (Feynman) Mode"
-              >
-                <GraduationCap className="w-4 h-4" />
-                <span className="hidden md:inline">Teach It Back</span>
-              </button>
-              <VoiceMicButton
-                disabled={chatAction.isLoading}
-                onTranscript={(text) => setUserInput((prev) => (prev ? `${prev} ${text}` : text))}
-              />
-              <SnapBookPageButton
-                compact
-                subject={subject}
-                buttonLabel="Snap Page"
-                onExplained={(explanation, pageNum, note) => {
-                  const nowTs = Date.now();
-                  const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-                  const userMsg: AiChatMessage = {
-                    id: `snap_u_${nowTs}`,
-                    sender: 'user',
-                    text: `📷 Snapped a physical textbook page${pageNum ? ` (Page ${pageNum})` : ''}${note ? `: ${note}` : ''}`,
-                    time: nowTime,
-                    timestamp: nowTs
-                  };
-                  const aiMsg: AiChatMessage = {
-                    id: `snap_a_${nowTs + 1}`,
-                    sender: 'ai',
-                    text: explanation,
-                    time: nowTime,
-                    timestamp: nowTs + 1,
-                    modeUsed: 'analogy'
-                  };
-                  setMessages((prev) => [...prev, userMsg, aiMsg]);
-                }}
-              />
-              <input
-                id="ai-tutor-query"
-                type="text"
-                aria-label="Ask AI Tutor"
-                placeholder={
-                  feynmanMode
-                    ? `Explain a ${subject} concept in your own words (type or tap mic)...`
-                    : `Ask ${subject} question in ${teachingMode} mode...`
-                }
-                value={userInput}
-                disabled={chatAction.isLoading}
-                onChange={(e) => setUserInput(e.target.value)}
-                className="flex-1 min-w-0 bg-slate-900 border border-slate-700/80 rounded-xl px-4 py-3 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-[#22C997] transition-colors disabled:opacity-50"
-              />
-              <button
-                type="submit"
-                disabled={chatAction.isLoading || !userInput.trim()}
-                className="shrink-0 px-4 sm:px-5 py-3 clay-mint font-extrabold text-xs sm:text-sm rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1.5 shadow-lg active:scale-95 whitespace-nowrap"
-              >
-                {chatAction.isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
-                <span className="hidden sm:inline">{chatAction.isLoading ? 'Answering...' : 'Send'}</span>
-              </button>
+
+              {/* Compact Study Tools Row */}
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <button
+                    type="button"
+                    onClick={() => setFeynmanMode((prev) => !prev)}
+                    className={`shrink-0 px-2.5 py-1.5 rounded-lg border text-[11px] font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+                      feynmanMode
+                        ? 'clay-mint border-[#22C997]'
+                        : 'bg-slate-800/90 hover:bg-slate-700 text-[#22C997] border-slate-700'
+                    }`}
+                    title="Toggle Teach It Back (Feynman) Mode"
+                  >
+                    <GraduationCap className="w-3.5 h-3.5" />
+                    <span>Teach It Back</span>
+                  </button>
+                  <VoiceMicButton
+                    disabled={chatAction.isLoading}
+                    onTranscript={(text) => setUserInput((prev) => (prev ? `${prev} ${text}` : text))}
+                  />
+                  <SnapBookPageButton
+                    compact
+                    subject={subject}
+                    buttonLabel="Snap Page"
+                    onExplained={(explanation, pageNum, note) => {
+                      const nowTs = Date.now();
+                      const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                      const userMsg: AiChatMessage = {
+                        id: `snap_u_${nowTs}`,
+                        sender: 'user',
+                        text: `📷 Snapped a physical textbook page${pageNum ? ` (Page ${pageNum})` : ''}${note ? `: ${note}` : ''}`,
+                        time: nowTime,
+                        timestamp: nowTs
+                      };
+                      const aiMsg: AiChatMessage = {
+                        id: `snap_a_${nowTs + 1}`,
+                        sender: 'ai',
+                        text: explanation,
+                        time: nowTime,
+                        timestamp: nowTs + 1,
+                        modeUsed: 'analogy'
+                      };
+                      setMessages((prev) => [...prev, userMsg, aiMsg]);
+                    }}
+                  />
+                </div>
+                <span className="hidden sm:inline text-[10px] text-slate-500">
+                  Enter to send · Shift+Enter for new line
+                </span>
+              </div>
+
+              {/* Full-Width Auto-Growing Textarea + Send Button */}
+              <div className="flex items-end gap-2">
+                <textarea
+                  ref={textareaRef}
+                  id="ai-tutor-query"
+                  rows={1}
+                  aria-label="Ask AI Tutor"
+                  placeholder={
+                    feynmanMode
+                      ? `Explain a ${subject} concept in your own words (type or tap mic)...`
+                      : `Ask any ${subject} question in ${teachingMode} mode...`
+                  }
+                  value={userInput}
+                  disabled={chatAction.isLoading}
+                  onChange={(e) => setUserInput(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
+                      e.preventDefault();
+                      if (!chatAction.isLoading && userInput.trim()) {
+                        handleSendMessage();
+                      }
+                    }
+                  }}
+                  className="flex-1 w-full min-w-0 resize-none max-h-[132px] overflow-y-auto custom-scrollbar bg-slate-900 border border-slate-700/80 rounded-xl px-4 py-3 text-xs sm:text-sm leading-relaxed text-slate-100 placeholder-slate-500 focus:outline-none focus:border-[#22C997] transition-colors disabled:opacity-50"
+                />
+                <button
+                  type="submit"
+                  disabled={chatAction.isLoading || !userInput.trim()}
+                  className="shrink-0 self-end min-h-[46px] px-4 sm:px-5 py-3 clay-mint font-extrabold text-xs sm:text-sm rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1.5 shadow-lg active:scale-95 whitespace-nowrap cursor-pointer"
+                >
+                  {chatAction.isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
+                  <span className="hidden sm:inline">{chatAction.isLoading ? 'Answering...' : 'Send'}</span>
+                </button>
+              </div>
             </form>
           </div>
         </div>

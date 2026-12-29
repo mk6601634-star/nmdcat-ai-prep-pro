@@ -64,6 +64,26 @@ export const AIWorkspace: React.FC<AIWorkspaceProps> = ({
   const [savedConversations, setSavedConversations] = useState<AiConversation[]>([]);
   const [savedPrismSessions, setSavedPrismSessions] = useState<PrismSession[]>([]);
   const [historyFilter, setHistoryFilter] = useState<'all' | 'chats' | 'prism'>('all');
+  const [isChatFullScreen, setIsChatFullScreen] = useState(false);
+
+  // Exit full screen if user navigates away from AI Tutor Chat
+  useEffect(() => {
+    if (effectiveSubTab !== 'ai_chat' && isChatFullScreen) {
+      setIsChatFullScreen(false);
+    }
+  }, [effectiveSubTab, isChatFullScreen]);
+
+  // Support pressing Esc to exit full-screen focus chat
+  useEffect(() => {
+    if (!isChatFullScreen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsChatFullScreen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isChatFullScreen]);
 
   useEffect(() => {
     const uid = firebaseUser?.uid;
@@ -90,6 +110,22 @@ export const AIWorkspace: React.FC<AIWorkspaceProps> = ({
 
   const showChats = historyFilter === 'all' || historyFilter === 'chats';
   const showPrism = historyFilter === 'all' || historyFilter === 'prism';
+
+  if (isChatFullScreen && effectiveSubTab === 'ai_chat') {
+    return (
+      <div className="fixed inset-0 z-50 studio-canvas p-2 sm:p-4 flex flex-col overflow-hidden">
+        <div className="flex-1 min-h-0 flex flex-col max-w-6xl w-full mx-auto">
+          <AiTutor
+            savedMistakes={savedMistakes}
+            topics={topics}
+            examHistory={examHistory}
+            isFullScreen={true}
+            onToggleFullScreen={() => setIsChatFullScreen(false)}
+          />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-5">
@@ -234,7 +270,13 @@ export const AIWorkspace: React.FC<AIWorkspaceProps> = ({
           )}
 
           {effectiveSubTab === 'ai_chat' && (
-            <AiTutor savedMistakes={savedMistakes} topics={topics} examHistory={examHistory} />
+            <AiTutor
+              savedMistakes={savedMistakes}
+              topics={topics}
+              examHistory={examHistory}
+              isFullScreen={isChatFullScreen}
+              onToggleFullScreen={() => setIsChatFullScreen((prev) => !prev)}
+            />
           )}
 
           {effectiveSubTab === 'ai_strategy' && (
