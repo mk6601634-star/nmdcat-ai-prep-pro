@@ -297,15 +297,15 @@ export const PrismWorkspace: React.FC<PrismWorkspaceProps> = ({
   return (
     <div className="space-y-6">
       {/* PRISM Top Navigation Banner */}
-      <div className="jewel-card relative overflow-hidden bg-gradient-to-br from-[#0B3B34] via-[#0F1F24] to-[#17122B] border border-white/12 rounded-3xl p-6 shadow-2xl space-y-4 text-white">
-        <div className="pointer-events-none absolute -top-20 -right-12 w-64 h-64 rounded-full bg-emerald-400/15 blur-3xl" />
+      <div className="aurora-banner relative overflow-hidden bg-gradient-to-r from-violet-600 via-indigo-600 to-cyan-500 border border-white/30 rounded-3xl p-6 shadow-[0_20px_50px_-14px_rgba(99,102,241,0.52)] space-y-4 text-white">
+        <div className="pointer-events-none absolute -top-20 -right-12 w-64 h-64 rounded-full bg-white/20 blur-3xl" />
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 relative z-10">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[#F6E2B3] text-[11px] font-bold uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white text-[11px] font-bold uppercase tracking-wider">
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>PRISM Engine &bull; Source-Verified Synthesis</span>
             </div>
-            <h2 className="font-display text-2xl sm:text-3xl font-semibold text-white tracking-tight">Source-Audited Knowledge Synthesis</h2>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">Source-Audited Knowledge Synthesis</h2>
             <p className="jewel-muted text-xs max-w-2xl leading-relaxed">
               Synthesizes KP Textbook Board &amp; PMDC standards with zero hallucinations and explicit conflict preservation.
             </p>

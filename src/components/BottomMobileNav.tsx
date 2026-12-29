@@ -36,12 +36,14 @@ export const BottomMobileNav: React.FC<BottomMobileNavProps> = ({
   ];
 
   return (
-    <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-40 min-h-16 pb-[env(safe-area-inset-bottom)] bg-[#FAF8F4]/90 dark:bg-[#0C1215]/90 backdrop-blur-2xl border-t border-black/[0.07] dark:border-white/[0.08] px-2 pt-1.5 flex items-center justify-around">
+    <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-40 min-h-16 pb-[env(safe-area-inset-bottom)] bg-white/65 dark:bg-[#101630]/65 backdrop-blur-2xl border-t border-white/70 dark:border-white/15 px-2 pt-1.5 flex items-center justify-around shadow-[0_-8px_30px_-10px_rgba(99,102,241,0.22)]">
       {navItems.map(item => {
         const Icon = item.icon;
         const isActive = isTabActive(item.id);
         const activeClass =
-          item.id === 'topic_mastery'
+          item.id === 'dashboard'
+            ? 'clay-lavender'
+            : item.id === 'topic_mastery'
             ? 'clay-mint'
             : item.id === 'review'
             ? 'clay-coral'

@@ -485,7 +485,15 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen font-sans transition-colors duration-150 flex flex-col studio-canvas text-[#141416] dark:text-[#F5F2EB]">
+    <div className="min-h-screen font-sans transition-colors duration-200 flex flex-col studio-canvas relative overflow-x-hidden">
+      {/* Global Living Colorful Aurora Mesh Backdrop (shines through frosted glass on EVERY page) */}
+      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+        <div className="aurora-orb-1 absolute -top-28 -left-24 w-[460px] h-[460px] rounded-full bg-violet-500/30 dark:bg-violet-600/30 blur-[110px]" />
+        <div className="aurora-orb-2 absolute top-[12%] -right-24 w-[440px] h-[440px] rounded-full bg-cyan-400/28 dark:bg-cyan-500/26 blur-[110px]" />
+        <div className="aurora-orb-3 absolute bottom-[-10%] left-[22%] w-[480px] h-[480px] rounded-full bg-rose-400/26 dark:bg-fuchsia-600/24 blur-[120px]" />
+        <div className="aurora-orb-1 absolute bottom-[12%] right-[18%] w-[380px] h-[380px] rounded-full bg-amber-300/28 dark:bg-emerald-500/22 blur-[110px]" />
+      </div>
+
       <Sidebar
         activeTab={activeTab}
         setActiveTab={setActiveTab}
@@ -501,7 +509,7 @@ export default function App() {
         onToggleTheme={() => setIsDarkMode(prev => !prev)}
       />
 
-      <div className={`flex-1 flex flex-col transition-all duration-150 ease-out ${
+      <div className={`relative z-10 flex-1 flex flex-col transition-all duration-150 ease-out ${
         isSidebarCollapsed ? 'lg:pl-[68px]' : 'lg:pl-60'
       }`}>
         <TopBar
@@ -547,23 +555,23 @@ export default function App() {
 
               {(isStudyTopicMastery || isLearnGroup) && (
                 <div className="space-y-5">
-                  <div className="inline-flex items-center p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                  <div className="inline-flex items-center gap-1.5 p-1.5 rounded-2xl studio-well">
                     <button
                       onClick={() => setActiveTab('topic_mastery')}
-                      className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                      className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                         isStudyTopicMastery
-                          ? 'bg-white dark:bg-slate-900 text-[#141416] dark:text-[#BCA7FF] dark:text-[#141416] dark:text-[#BCA7FF] shadow-sm'
-                          : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                          ? 'clay-mint shadow-md'
+                          : 'text-[#4B4870] dark:text-[#B4BEE0] hover:text-[#14122B] dark:hover:text-white'
                       }`}
                     >
                       Topic Mastery
                     </button>
                     <button
                       onClick={() => setActiveTab('sequential_practice')}
-                      className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                      className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                         isLearnGroup
-                          ? 'bg-white dark:bg-slate-900 text-[#141416] dark:text-[#BCA7FF] dark:text-[#141416] dark:text-[#BCA7FF] shadow-sm'
-                          : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                          ? 'clay-lavender shadow-md'
+                          : 'text-[#4B4870] dark:text-[#B4BEE0] hover:text-[#14122B] dark:hover:text-white'
                       }`}
                     >
                       Syllabus &amp; Study Plan
@@ -598,23 +606,23 @@ export default function App() {
 
               {(isQuizGeneratorTab || isPracticeGroup) && (
                 <div className="space-y-5">
-                  <div className="inline-flex items-center p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 overflow-x-auto max-w-full">
+                  <div className="inline-flex items-center gap-1.5 p-1.5 rounded-2xl studio-well overflow-x-auto max-w-full">
                     <button
                       onClick={() => setActiveTab('simple_ai_quiz')}
-                      className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors shrink-0 cursor-pointer ${
+                      className={`px-4 py-2 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer ${
                         isQuizGeneratorTab
-                          ? 'bg-white dark:bg-slate-900 text-[#141416] dark:text-[#BCA7FF] dark:text-[#141416] dark:text-[#BCA7FF] shadow-sm'
-                          : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                          ? 'clay-pill-marigold shadow-md'
+                          : 'text-[#4B4870] dark:text-[#B4BEE0] hover:text-[#14122B] dark:hover:text-white'
                       }`}
                     >
                       AI Generator &amp; Saved MCQ Bank
                     </button>
                     <button
                       onClick={() => setActiveTab('practice')}
-                      className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors shrink-0 cursor-pointer ${
+                      className={`px-4 py-2 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer ${
                         isPracticeGroup
-                          ? 'bg-white dark:bg-slate-900 text-[#141416] dark:text-[#BCA7FF] dark:text-[#141416] dark:text-[#BCA7FF] shadow-sm'
-                          : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                          ? 'clay-lavender shadow-md'
+                          : 'text-[#4B4870] dark:text-[#B4BEE0] hover:text-[#14122B] dark:hover:text-white'
                       }`}
                     >
                       Practice &amp; Mocks

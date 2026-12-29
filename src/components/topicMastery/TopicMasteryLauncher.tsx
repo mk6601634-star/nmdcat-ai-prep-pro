@@ -161,6 +161,34 @@ export const TopicMasteryLauncher: React.FC<TopicMasteryLauncherProps> = ({
 
   return (
     <div className="space-y-6">
+      {/* Vibrant Colorful Glassmorphism Banner for Topic Mastery */}
+      <div className="aurora-banner relative overflow-hidden rounded-[1.75rem] bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 p-6 sm:p-7 shadow-[0_20px_50px_-14px_rgba(6,182,212,0.48)] border border-white/30">
+        <div className="pointer-events-none absolute -top-16 -right-12 w-56 h-56 rounded-full bg-white/25 blur-3xl" />
+        <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-[10.5px] font-extrabold uppercase tracking-widest">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>6-Step Guided Mastery Engine</span>
+            </span>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">
+              Topic Mastery Studio
+            </h2>
+            <p className="jewel-muted text-xs sm:text-sm max-w-xl">
+              Master any specific subtopic or complete KP Textbook Board chapter with Notes, Formulas, Mind Maps, Flashcards, AI Tutor, and Final Test.
+            </p>
+          </div>
+          {onOpenHistory && (
+            <button
+              onClick={onOpenHistory}
+              className="px-4 py-2.5 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md border border-white/35 text-xs font-bold inline-flex items-center gap-2 transition-all shrink-0 cursor-pointer"
+            >
+              <History className="w-4 h-4" />
+              <span>Session History ({inProgressSessions.length})</span>
+            </button>
+          )}
+        </div>
+      </div>
+
       {/* Compact Resume In-Progress Strip */}
       {activeUnfinishedSessions.length > 0 && onResumeSession && (
         <div className="studio-card p-5 space-y-3">
@@ -228,14 +256,14 @@ export const TopicMasteryLauncher: React.FC<TopicMasteryLauncherProps> = ({
             const isSelected = selectedSubject === sub;
             const jewelGradient =
               sub === 'Biology'
-                ? 'linear-gradient(135deg, #0D9488 0%, #047857 100%)'
+                ? 'linear-gradient(135deg, #10B981 0%, #06B6D4 100%)'
                 : sub === 'Chemistry'
-                ? 'linear-gradient(135deg, #D97706 0%, #92400E 100%)'
+                ? 'linear-gradient(135deg, #F59E0B 0%, #EC4899 100%)'
                 : sub === 'Physics'
-                ? 'linear-gradient(135deg, #2563EB 0%, #3730A3 100%)'
+                ? 'linear-gradient(135deg, #2563EB 0%, #06B6D4 100%)'
                 : sub === 'English'
-                ? 'linear-gradient(135deg, #9D174D 0%, #701A3E 100%)'
-                : 'linear-gradient(135deg, #6D28D9 0%, #4C1D95 100%)';
+                ? 'linear-gradient(135deg, #F43F5E 0%, #F97316 100%)'
+                : 'linear-gradient(135deg, #7C3AED 0%, #EC4899 100%)';
             return (
               <button
                 key={sub}

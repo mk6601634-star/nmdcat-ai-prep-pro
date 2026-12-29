@@ -121,8 +121,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
         {/* Luxury Brand Crest Header */}
         <div className="h-16 px-4 border-b border-black/[0.07] dark:border-white/[0.08] flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3 overflow-hidden">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0F766E] via-[#059669] to-[#064E3B] text-white border border-[#E2B35A]/50 flex items-center justify-center shrink-0 shadow-[0_8px_20px_-6px_rgba(5,150,105,0.55)] relative">
-              <svg viewBox="0 0 24 24" className="w-4.5 h-4.5 text-[#F6E2B3]" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+            <div className="w-9 h-9 rounded-2xl bg-gradient-to-br from-violet-500 via-fuchsia-500 to-cyan-400 text-white border border-white/40 flex items-center justify-center shrink-0 shadow-[0_8px_22px_-4px_rgba(124,58,237,0.6)]">
+              <svg viewBox="0 0 24 24" className="w-4.5 h-4.5 text-white" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 2v20" />
                 <path d="M7 6c0-2 2.2-3 5-3s5 1 5 3-2.2 3-5 3-5 1-5 3 2.2 3 5 3 5 1 5 3" />
                 <circle cx="12" cy="4" r="1.2" fill="currentColor" />
@@ -130,11 +130,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </div>
             {!isCollapsed && (
               <div className="flex flex-col truncate leading-tight">
-                <span className="font-display text-[15px] font-semibold tracking-tight text-[#0F1A17] dark:text-[#F2F6F4] truncate">
-                  NMDCAT <span className="italic text-[#0F766E] dark:text-[#E2B35A]">Pro</span>
+                <span className="font-display text-[15px] font-bold tracking-tight text-[#14122B] dark:text-[#F5F7FF] truncate">
+                  NMDCAT <span className="bg-gradient-to-r from-violet-600 via-fuchsia-500 to-cyan-500 dark:from-violet-300 dark:via-fuchsia-300 dark:to-cyan-300 bg-clip-text text-transparent">Pro</span>
                 </span>
-                <span className="text-[10.5px] font-medium tracking-wide text-[#7B8A84] dark:text-[#647770]">
-                  Mehran&apos;s Atelier
+                <span className="text-[10.5px] font-semibold tracking-wide text-[#76729A] dark:text-[#7F8BB5]">
+                  Mehran&apos;s Prism Studio
                 </span>
               </div>
             )}
@@ -164,7 +164,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
             const isActive = isItemActive(item.id);
             const mistakeCount = item.id === 'review' ? savedMistakes.filter(m => !m.isResolved).length : 0;
             const activePillClass =
-              item.id === 'topic_mastery'
+              item.id === 'dashboard'
+                ? 'clay-lavender'
+                : item.id === 'topic_mastery'
                 ? 'clay-mint'
                 : item.id === 'review'
                 ? 'clay-coral'
@@ -238,11 +240,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
               }`}
             >
               {isDarkMode ? (
-                <Sun className="w-3.5 h-3.5 text-[#E2B35A] shrink-0" strokeWidth={1.75} />
+                <Sun className="w-3.5 h-3.5 text-amber-400 shrink-0" strokeWidth={1.9} />
               ) : (
-                <Moon className="w-3.5 h-3.5 text-[#0F766E] shrink-0" strokeWidth={1.75} />
+                <Moon className="w-3.5 h-3.5 text-violet-600 shrink-0" strokeWidth={1.9} />
               )}
-              {!isCollapsed && <span className="truncate">{isDarkMode ? 'Porcelain Light' : 'Obsidian Dark'}</span>}
+              {!isCollapsed && <span className="truncate">{isDarkMode ? 'Aurora Light' : 'Twilight Dark'}</span>}
             </button>
           )}
         </div>

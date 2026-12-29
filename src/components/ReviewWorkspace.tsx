@@ -51,8 +51,28 @@ export const ReviewWorkspace: React.FC<ReviewWorkspaceProps> = ({
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200/70 dark:border-white/10">
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+      {/* Vibrant Rose-Fuchsia Glass Banner */}
+      <div className="aurora-banner relative overflow-hidden rounded-[1.75rem] bg-gradient-to-r from-rose-500 via-pink-500 to-fuchsia-600 p-6 shadow-[0_20px_50px_-14px_rgba(244,63,94,0.48)] border border-white/30">
+        <div className="pointer-events-none absolute -top-16 -right-12 w-56 h-56 rounded-full bg-white/25 blur-3xl" />
+        <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-[10.5px] font-extrabold uppercase tracking-widest">
+              <AlertTriangle className="w-3.5 h-3.5" />
+              <span>Mistake Vault &amp; Spaced Repetition</span>
+            </span>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold mt-1.5">Mistake Book &amp; Weak Areas</h2>
+            <p className="jewel-muted text-xs sm:text-sm mt-0.5">
+              Turn every wrong MCQ into permanent mastery with error tags, SRS scheduling, and 1-click AI Tutor explanations.
+            </p>
+          </div>
+          <span className="px-4 py-2 rounded-full bg-white/20 backdrop-blur-md border border-white/35 text-xs font-bold tabular-nums shrink-0">
+            {savedMistakes.length} total &bull; {unresolvedCount} unresolved
+          </span>
+        </div>
+      </div>
+
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2">
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar p-1.5 rounded-2xl studio-well">
           {[
             { id: 'mistake_book', label: 'Mistake Book', icon: AlertTriangle, count: unresolvedCount },
             { id: 'weak_topics', label: 'Weak Topics', icon: Target },
@@ -66,16 +86,16 @@ export const ReviewWorkspace: React.FC<ReviewWorkspaceProps> = ({
               <button
                 key={sub.id}
                 onClick={() => onNavigateToTab(sub.id)}
-                className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium transition-colors shrink-0 cursor-pointer ${
+                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer ${
                   isActive
-                    ? 'studio-btn-primary shadow-sm'
-                    : 'studio-btn-secondary text-slate-500 dark:text-slate-400 hover:text-[#141416] dark:hover:text-[#F5F2EB]'
+                    ? 'clay-coral shadow-md'
+                    : 'text-[#4B4870] dark:text-[#B4BEE0] hover:text-[#14122B] dark:hover:text-white'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
                 <span>{sub.label}</span>
                 {typeof sub.count === 'number' && sub.count > 0 && (
-                  <span className={`text-[10px] px-1.5 py-0.5 rounded font-semibold ${isActive ? 'bg-white/20 text-white' : 'bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-[#FF5A6E]'}`}>
+                  <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${isActive ? 'bg-white/25 text-white' : 'bg-rose-500/15 text-rose-600 dark:text-rose-300'}`}>
                     {sub.count}
                   </span>
                 )}
@@ -83,10 +103,6 @@ export const ReviewWorkspace: React.FC<ReviewWorkspaceProps> = ({
             );
           })}
         </div>
-
-        <span className="text-xs text-slate-500 dark:text-slate-400 shrink-0">
-          {savedMistakes.length} total &bull; {unresolvedCount} unresolved
-        </span>
       </div>
 
       {/* Sub-view Content Rendering */}

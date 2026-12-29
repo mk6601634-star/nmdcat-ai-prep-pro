@@ -29,11 +29,11 @@ export function isStudyScopeValid(value: StudyScopeValue): boolean {
 }
 
 const SUBJECT_JEWEL_GRADIENTS: Record<SubjectType, string> = {
-  Biology: 'linear-gradient(135deg, #0D9488 0%, #047857 100%)',
-  Chemistry: 'linear-gradient(135deg, #D97706 0%, #92400E 100%)',
-  Physics: 'linear-gradient(135deg, #2563EB 0%, #3730A3 100%)',
-  English: 'linear-gradient(135deg, #9D174D 0%, #701A3E 100%)',
-  'Logical Reasoning': 'linear-gradient(135deg, #6D28D9 0%, #4C1D95 100%)'
+  Biology: 'linear-gradient(135deg, #10B981 0%, #06B6D4 100%)',
+  Chemistry: 'linear-gradient(135deg, #F59E0B 0%, #EC4899 100%)',
+  Physics: 'linear-gradient(135deg, #2563EB 0%, #06B6D4 100%)',
+  English: 'linear-gradient(135deg, #F43F5E 0%, #F97316 100%)',
+  'Logical Reasoning': 'linear-gradient(135deg, #7C3AED 0%, #EC4899 100%)'
 };
 
 interface StudyScopeSelectorProps {

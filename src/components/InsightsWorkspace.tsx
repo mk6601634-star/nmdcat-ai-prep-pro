@@ -56,7 +56,7 @@ export const InsightsWorkspace: React.FC<InsightsWorkspaceProps> = ({
   return (
     <div className="space-y-6">
       {/* Workspace Header Navigation */}
-      <div className="flex items-center gap-2 pb-2 border-b border-slate-800/80 overflow-x-auto no-scrollbar">
+      <div className="flex items-center gap-2 p-1.5 rounded-2xl studio-well overflow-x-auto no-scrollbar">
         {[
           { id: 'performance_dash', label: 'Performance Dashboard', icon: PieChart },
           { id: 'subject_analytics', label: 'Subject Analytics', icon: LineChart },
@@ -72,10 +72,10 @@ export const InsightsWorkspace: React.FC<InsightsWorkspaceProps> = ({
             <button
               key={sub.id}
               onClick={() => onNavigateToTab(sub.id)}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition-all shrink-0 ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer ${
                 isActive
-                  ? 'bg-[#22C997] text-slate-950 shadow-lg shadow-[#22C997]'
-                  : 'bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-800'
+                  ? 'clay-mint shadow-md'
+                  : 'text-[#4B4870] dark:text-[#B4BEE0] hover:text-[#14122B] dark:hover:text-white'
               }`}
             >
               <Icon className="w-4 h-4" />
@@ -88,14 +88,14 @@ export const InsightsWorkspace: React.FC<InsightsWorkspaceProps> = ({
       {/* Sub-view Content */}
       {(activeSubTab === 'performance_dash' || activeSubTab === 'subject_analytics' || activeSubTab === 'progress') && (
         <div className="space-y-6">
-          <UiCard className="p-6 rounded-2xl bg-gradient-to-r from-[#22C997] via-slate-950 to-slate-950 border border-[#22C997]/20 space-y-2">
-            <div className="flex items-center gap-2 text-[#141416] dark:text-[#22C997] font-bold text-xs uppercase tracking-wider">
+          <div className="aurora-banner relative overflow-hidden p-6 rounded-[1.75rem] bg-gradient-to-r from-emerald-500 via-cyan-500 to-violet-600 border border-white/30 shadow-[0_20px_50px_-14px_rgba(6,182,212,0.48)] space-y-2">
+            <div className="flex items-center gap-2 font-extrabold text-[11px] uppercase tracking-widest">
               <BarChart3 className="w-4 h-4" />
-              <span>NMDCAT Performance & Accuracy Analytics</span>
+              <span>NMDCAT Performance &amp; Accuracy Analytics</span>
             </div>
-            <h2 className="text-xl font-bold text-slate-100">Subject-wise Mastery & Score Estimation</h2>
-            <p className="text-xs text-slate-300">Deterministic metrics computed directly from authentic student attempts across all 5 PMDC subjects.</p>
-          </UiCard>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold">Subject-wise Mastery &amp; Score Estimation</h2>
+            <p className="jewel-muted text-xs sm:text-sm">Deterministic metrics computed directly from authentic student attempts across all 5 PMDC subjects.</p>
+          </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {/* 1. Estimated NMDCAT Score */}

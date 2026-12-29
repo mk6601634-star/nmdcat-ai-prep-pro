@@ -438,9 +438,9 @@ export const Dashboard: React.FC<DashboardProps> = ({
             </div>
 
             <div className="space-y-2.5">
-              <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-[-0.025em] text-[#0F1A17] dark:text-[#F2F6F4] leading-[1.06]">
+              <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.025em] text-[#14122B] dark:text-[#F5F7FF] leading-[1.06]">
                 Welcome back,{' '}
-                <span className="italic bg-gradient-to-r from-[#0F766E] via-[#059669] to-[#C6933E] dark:from-[#34D399] dark:via-[#6EE7B7] dark:to-[#E2B35A] bg-clip-text text-transparent">
+                <span className="italic bg-gradient-to-r from-violet-600 via-fuchsia-500 to-cyan-500 dark:from-violet-300 dark:via-fuchsia-300 dark:to-cyan-300 bg-clip-text text-transparent">
                   {firstName}.
                 </span>
               </h2>
@@ -561,40 +561,40 @@ export const Dashboard: React.FC<DashboardProps> = ({
             {
               name: 'Biology' as SubjectType,
               subtitle: 'Cell biology, genetics & human physiology',
-              gradient: 'linear-gradient(135deg, #0B5246 0%, #0F766E 52%, #064E3B 100%)',
-              orbColor: 'rgba(52, 211, 153, 0.35)',
+              gradient: 'linear-gradient(135deg, #059669 0%, #10B981 48%, #06B6D4 100%)',
+              orbColor: 'rgba(167, 243, 208, 0.45)',
               span: 'md:col-span-2 lg:col-span-2',
               weight: '45% Weight'
             },
             {
               name: 'Chemistry' as SubjectType,
               subtitle: 'Organic, physical & inorganic equilibria',
-              gradient: 'linear-gradient(135deg, #7C2D12 0%, #B45309 52%, #78350F 100%)',
-              orbColor: 'rgba(251, 191, 36, 0.32)',
+              gradient: 'linear-gradient(135deg, #F59E0B 0%, #F97316 55%, #EC4899 100%)',
+              orbColor: 'rgba(254, 240, 138, 0.45)',
               span: 'lg:col-span-1',
               weight: '25% Weight'
             },
             {
               name: 'Physics' as SubjectType,
               subtitle: 'Laws, derivations & fast numericals',
-              gradient: 'linear-gradient(135deg, #1E293B 0%, #1D4ED8 55%, #312E81 100%)',
-              orbColor: 'rgba(96, 165, 250, 0.35)',
+              gradient: 'linear-gradient(135deg, #2563EB 0%, #4F46E5 55%, #06B6D4 100%)',
+              orbColor: 'rgba(103, 232, 249, 0.45)',
               span: 'lg:col-span-1',
               weight: '20% Weight'
             },
             {
               name: 'English' as SubjectType,
               subtitle: 'Grammar precision, syntax & vocabulary',
-              gradient: 'linear-gradient(135deg, #4C1D3D 0%, #831843 55%, #500724 100%)',
-              orbColor: 'rgba(244, 114, 182, 0.30)',
+              gradient: 'linear-gradient(135deg, #E11D48 0%, #EC4899 55%, #F97316 100%)',
+              orbColor: 'rgba(253, 164, 175, 0.45)',
               span: 'lg:col-span-2',
               weight: '5% Weight'
             },
             {
               name: 'Logical Reasoning' as SubjectType,
               subtitle: 'Deductive patterns, series & critical logic',
-              gradient: 'linear-gradient(135deg, #2E1065 0%, #5B21B6 55%, #3B0764 100%)',
-              orbColor: 'rgba(167, 139, 250, 0.35)',
+              gradient: 'linear-gradient(135deg, #7C3AED 0%, #9333EA 52%, #EC4899 100%)',
+              orbColor: 'rgba(216, 180, 254, 0.48)',
               span: 'lg:col-span-2',
               weight: '5% Weight'
             }

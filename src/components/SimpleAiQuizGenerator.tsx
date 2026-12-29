@@ -738,15 +738,15 @@ export const SimpleAiQuizGenerator: React.FC<SimpleAiQuizGeneratorProps> = ({
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <div className="jewel-card relative overflow-hidden rounded-[28px] border border-white/12 bg-gradient-to-br from-[#231942] via-[#131C2B] to-[#0B2E2B] p-6 sm:p-7 shadow-2xl text-white">
-        <div className="pointer-events-none absolute -top-20 -right-12 w-64 h-64 rounded-full bg-amber-300/15 blur-3xl" />
-        <div className="relative z-10 mb-2 flex items-center gap-2 text-[#F6E2B3] text-[11px] font-bold uppercase tracking-[0.22em]">
+      <div className="aurora-banner relative overflow-hidden rounded-[28px] border border-white/30 bg-gradient-to-r from-amber-500 via-orange-500 to-pink-500 p-6 sm:p-7 shadow-[0_20px_50px_-14px_rgba(249,115,22,0.50)] text-white">
+        <div className="pointer-events-none absolute -top-20 -right-12 w-64 h-64 rounded-full bg-white/25 blur-3xl" />
+        <div className="relative z-10 mb-2 flex items-center gap-2 text-white text-[11px] font-extrabold uppercase tracking-[0.22em]">
           <Sparkles className="w-4 h-4" />
-          <span>AI-Powered Quiz Atelier</span>
+          <span>AI-Powered Quiz Studio</span>
         </div>
         <div className="relative z-10 flex items-center justify-between gap-4">
           <div>
-            <h1 className="font-display text-2xl sm:text-3xl font-semibold text-white tracking-tight">
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
               AI Quiz Generator
             </h1>
             <p className="jewel-muted mt-1.5 max-w-2xl text-sm">
