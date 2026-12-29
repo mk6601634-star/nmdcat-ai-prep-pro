@@ -11,6 +11,7 @@ interface PomodoroTimerBarProps {
   firebaseUser?: User | null;
   sessionLabel?: string;
   onLogMinutes?: (minutes: number) => void;
+  variant?: 'bar' | 'card';
 }
 
 type PresetKey = '25_5' | '50_10';
@@ -23,7 +24,8 @@ const PRESETS: Record<PresetKey, { label: string; focusMin: number; breakMin: nu
 export const PomodoroTimerBar: React.FC<PomodoroTimerBarProps> = ({
   firebaseUser,
   sessionLabel,
-  onLogMinutes
+  onLogMinutes,
+  variant = 'bar'
 }) => {
   const [resolvedUid, setResolvedUid] = useState<string | undefined>(
     () => firebaseUser?.uid || auth.currentUser?.uid
@@ -121,6 +123,75 @@ export const PomodoroTimerBar: React.FC<PomodoroTimerBarProps> = ({
   const mins = Math.floor(secondsLeft / 60);
   const secs = secondsLeft % 60;
   const formatted = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+
+  if (variant === 'card') {
+    return (
+      <div className="glass-card rounded-3xl p-6 flex flex-col justify-between gap-4 h-full">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Timer className="w-4 h-4 text-[#2D5A4C] dark:text-[#6BA38E]" />
+            <span className="text-xs font-bold uppercase tracking-wider text-[#6B6054] dark:text-[#A89C8E]">
+              Focus Timer
+            </span>
+          </div>
+          <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#2D5A4C]/10 dark:bg-[#6BA38E]/15 text-[#2D5A4C] dark:text-[#6BA38E]">
+            Today: {todayMinutes}m
+          </span>
+        </div>
+
+        <div className="flex items-baseline justify-between gap-2">
+          <span className="font-serif text-4xl font-semibold tracking-tight text-[#231F1A] dark:text-[#F4EDE4] tabular-nums">
+            {formatted}
+          </span>
+          <div className="flex items-center gap-1">
+            {(['25_5', '50_10'] as PresetKey[]).map((key) => (
+              <button
+                key={key}
+                type="button"
+                onClick={() => handleSelectPreset(key)}
+                className={`px-2 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
+                  preset === key
+                    ? 'bg-[#2D5A4C]/15 dark:bg-[#6BA38E]/20 text-[#2D5A4C] dark:text-[#6BA38E]'
+                    : 'text-[#6B6054] dark:text-[#A89C8E] hover:text-[#231F1A] dark:hover:text-[#F4EDE4]'
+                }`}
+              >
+                {PRESETS[key].label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setIsRunning((prev) => !prev)}
+            className={`flex-1 py-2.5 px-4 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
+              isRunning ? 'btn-chai' : 'btn-sage'
+            }`}
+          >
+            {isRunning ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+            <span>{isRunning ? 'Pause Focus' : 'Start Focus'}</span>
+          </button>
+          <button
+            type="button"
+            onClick={handleReset}
+            className="p-2.5 rounded-xl glass-pill text-[#6B6054] dark:text-[#A89C8E] hover:text-[#231F1A] dark:hover:text-[#F4EDE4] cursor-pointer"
+            title="Reset Timer"
+            aria-label="Reset Timer"
+          >
+            <RotateCcw className="w-4 h-4" />
+          </button>
+        </div>
+
+        {justLoggedMsg && (
+          <p className="text-[11px] font-semibold text-[#3D7A5A] dark:text-[#6BA38E] inline-flex items-center gap-1">
+            <CheckCircle2 className="w-3.5 h-3.5" />
+            {justLoggedMsg}
+          </p>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className="glass-card rounded-2xl overflow-hidden">

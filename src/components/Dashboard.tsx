@@ -261,7 +261,8 @@ export const Dashboard: React.FC<DashboardProps> = ({
     );
   };
 
-  const firstName = userName.trim().split(/\s+/)[0] || userName;
+  const rawFirst = userName.trim().split(/\s+/)[0] || userName;
+  const firstName = rawFirst.charAt(0).toUpperCase() + rawFirst.slice(1);
   const accuracyResult = calculateOverallAccuracy(examHistory);
   const subjectAnalytics = calculateSubjectAnalytics(examHistory);
   const unresolvedMistakes = savedMistakes.filter(m => !m.isResolved);
@@ -346,126 +347,151 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Clean Top Greeting & Exam Countdown */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      {/* Top Header Row: Warm Editorial Greeting + Single Compact Countdown Pill */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-1">
         <div>
-          <h2 className="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-[#231F1A] dark:text-[#F4EDE4]">
+          <h2 className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-[#231F1A] dark:text-[#F4EDE4]">
             Welcome back, {firstName}
           </h2>
-          <p className="text-sm text-[#6B6054] dark:text-[#A89C8E] mt-0.5">
+          <p className="text-sm text-[#6B6054] dark:text-[#A89C8E] mt-1">
             Target {targetScore}/{NMDCAT_CONFIG.TOTAL_MCQS} &bull; {accuracyResult.hasData ? `${accuracyResult.formattedAccuracy} overall accuracy` : 'Ready for your first study block'}
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
-          <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl glass-card shadow-sm text-xs">
-            <Clock className="w-4 h-4 text-[#2D5A4C] dark:text-[#6BA38E]" />
-            <span className="font-semibold text-[#231F1A] dark:text-[#F4EDE4]">{daysRemaining} days</span>
-            <span className="text-[#6B6054] dark:text-[#A89C8E]">until NMDCAT</span>
-            <button
-              onClick={() => setIsEditingQuickProfile(true)}
-              className="ml-1 p-1 rounded-md text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer"
-              title="Edit name or exam date"
-            >
-              <Edit3 className="w-3.5 h-3.5" />
-            </button>
-          </div>
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl glass-pill text-xs self-start sm:self-auto">
+          <Clock className="w-4 h-4 text-[#C2703E] dark:text-[#D99B52]" />
+          <span className="font-bold text-[#231F1A] dark:text-[#F4EDE4]">{daysRemaining} days</span>
+          <span className="text-[#6B6054] dark:text-[#A89C8E]">until NMDCAT</span>
+          <button
+            onClick={() => setIsEditingQuickProfile(true)}
+            className="ml-1 p-1 rounded-lg text-[#6B6054] dark:text-[#A89C8E] hover:text-[#231F1A] dark:hover:text-[#F4EDE4] hover:bg-[#231F1A]/5 dark:hover:bg-[#F4EDE4]/5 transition-colors cursor-pointer"
+            title="Edit name or exam date"
+          >
+            <Edit3 className="w-3.5 h-3.5" />
+          </button>
         </div>
       </div>
 
-      {/* Collapsible Built-In Pomodoro Study Timer */}
-      <PomodoroTimerBar firebaseUser={firebaseUser} />
+      {/* Above-the-Fold Row 1: Main Hero Card (Left 2/3) + Compact Focus Timer Card (Right 1/3) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div className="lg:col-span-8 glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-6">
+          <div className="space-y-2.5">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#2D5A4C] dark:text-[#6BA38E]">
+              <Play className="w-3.5 h-3.5 fill-current" />
+              Continue Learning
+            </span>
+            <h3 className="font-serif text-2xl font-semibold text-[#231F1A] dark:text-[#F4EDE4] leading-snug">
+              {lastAttempt
+                ? `Resume after "${lastAttempt.title || lastAttempt.subject}"`
+                : 'Pick a PMDC topic and start your Mastery Flow'}
+            </h3>
+            <p className="text-sm text-[#6B6054] dark:text-[#A89C8E] max-w-xl leading-relaxed">
+              {lastAttempt
+                ? `Last score: ${lastAttempt.score}/${lastAttempt.totalQuestions} (${Math.round((lastAttempt.score / Math.max(1, lastAttempt.totalQuestions)) * 100)}%). Jump back into Topic Mastery or drill a fresh set of MCQs.`
+                : 'Review high-yield notes, equations, mind maps, and practice MCQs in one calm, focused sanctuary.'}
+            </p>
+          </div>
 
-      {/* Pinned Quick-Launch Strip (1-Click Daily Actions) */}
-      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
-        <button
-          type="button"
-          onClick={() => setActiveTab('book_tracker')}
-          className="shrink-0 min-h-[40px] px-3.5 py-2 rounded-xl glass-card hover:border-[#2D5A4C]/45 dark:hover:border-[#6BA38E]/45 text-xs font-semibold text-[#231F1A] dark:text-[#F4EDE4] inline-flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer"
-        >
-          <BookMarked className="w-3.5 h-3.5 text-[#2D5A4C] dark:text-[#6BA38E]" />
-          <span>Log Page</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => dispatchAppAction('open_snap_doubt')}
-          className="shrink-0 min-h-[40px] px-3.5 py-2 rounded-xl glass-card hover:border-[#2D5A4C]/45 dark:hover:border-[#6BA38E]/45 text-xs font-semibold text-[#231F1A] dark:text-[#F4EDE4] inline-flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer"
-        >
-          <Camera className="w-3.5 h-3.5 text-[#2D5A4C] dark:text-[#6BA38E]" />
-          <span>Snap Doubt</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => dispatchAppAction('open_saved_mcqs')}
-          className="shrink-0 min-h-[40px] px-3.5 py-2 rounded-xl glass-card hover:border-[#2D5A4C]/45 dark:hover:border-[#6BA38E]/45 text-xs font-semibold text-[#231F1A] dark:text-[#F4EDE4] inline-flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer"
-        >
-          <FolderOpen className="w-3.5 h-3.5 text-[#3D7A5A] dark:text-[#6BA38E]" />
-          <span>Saved MCQs</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => setActiveTab('mistake_book')}
-          className="shrink-0 min-h-[40px] px-3.5 py-2 rounded-xl glass-card hover:border-[#2D5A4C]/45 dark:hover:border-[#6BA38E]/45 text-xs font-semibold text-[#231F1A] dark:text-[#F4EDE4] inline-flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer"
-        >
-          <AlertTriangle className="w-3.5 h-3.5 text-[#B85447] dark:text-[#D67A6E]" />
-          <span>Mistake Review</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => dispatchAppAction('open_constants')}
-          className="shrink-0 min-h-[40px] px-3.5 py-2 rounded-xl glass-card hover:border-[#2D5A4C]/45 dark:hover:border-[#6BA38E]/45 text-xs font-semibold text-[#231F1A] dark:text-[#F4EDE4] inline-flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer"
-        >
-          <Atom className="w-3.5 h-3.5 text-[#2D5A4C] dark:text-[#6BA38E]" />
-          <span>Constants</span>
-        </button>
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              onClick={() => setActiveTab('topic_mastery')}
+              className="px-5 py-3 rounded-xl btn-sage text-sm font-semibold inline-flex items-center gap-2 cursor-pointer"
+            >
+              <span>Continue Last Session</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+            <button
+              onClick={() => setActiveTab('simple_ai_quiz')}
+              className="px-5 py-3 rounded-xl glass-pill text-[#231F1A] dark:text-[#F4EDE4] hover:border-[#2D5A4C]/40 dark:hover:border-[#6BA38E]/40 text-sm font-semibold transition-all active:scale-[0.98] cursor-pointer"
+            >
+              Quick Quiz
+            </button>
+          </div>
+        </div>
+
+        <div className="lg:col-span-4">
+          <PomodoroTimerBar firebaseUser={firebaseUser} variant="card" />
+        </div>
       </div>
 
-      {/* Weekly Study Snapshot Card (Last 7 Days — Collapsible Sunday Review) */}
-      <div className="glass-card rounded-2xl overflow-hidden">
-        <button
-          type="button"
-          onClick={() => setShowWeeklySnapshot((prev) => !prev)}
-          className="w-full px-4 py-3 flex items-center justify-between gap-2 text-left cursor-pointer hover:bg-slate-50/70 dark:hover:bg-slate-700/30 transition-colors"
-        >
-          <div className="flex items-center gap-2">
-            <CalendarDays className="w-4 h-4 text-[#2D5A4C] dark:text-[#6BA38E]" />
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#231F1A] dark:text-[#F4EDE4]">
-              Weekly Study Snapshot (Last 7 Days)
+      {/* Above-the-Fold Row 2: Clean 2-Column Bento (Left: Quick Actions Tiles, Right: 2x2 Weekly Snapshot) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        {/* Left: Quick Actions Tactile Tile Grid */}
+        <div className="lg:col-span-6 glass-card rounded-3xl p-6 flex flex-col justify-between gap-4">
+          <div>
+            <h3 className="font-serif text-lg font-semibold text-[#231F1A] dark:text-[#F4EDE4]">
+              Quick Actions
+            </h3>
+            <p className="text-xs text-[#6B6054] dark:text-[#A89C8E] mt-0.5">
+              1-click shortcuts for your daily study workflow
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+            {[
+              { label: 'Log Page', icon: BookMarked, color: 'text-[#2D5A4C] dark:text-[#6BA38E]', onClick: () => setActiveTab('book_tracker') },
+              { label: 'Snap Doubt', icon: Camera, color: 'text-[#C2703E] dark:text-[#D99B52]', onClick: () => dispatchAppAction('open_snap_doubt') },
+              { label: 'Saved MCQs', icon: FolderOpen, color: 'text-[#3D7A5A] dark:text-[#6BA38E]', onClick: () => dispatchAppAction('open_saved_mcqs') },
+              { label: 'Mistakes', icon: AlertTriangle, color: 'text-[#B85447] dark:text-[#D67A6E]', onClick: () => setActiveTab('mistake_book') },
+              { label: 'Constants', icon: Atom, color: 'text-[#2D5A4C] dark:text-[#6BA38E]', onClick: () => dispatchAppAction('open_constants') }
+            ].map((act) => {
+              const Icon = act.icon;
+              return (
+                <button
+                  key={act.label}
+                  type="button"
+                  onClick={act.onClick}
+                  className="p-3.5 rounded-2xl glass-card-interactive flex flex-col items-center justify-center text-center gap-2 min-h-[84px] cursor-pointer"
+                >
+                  <Icon className={`w-5 h-5 ${act.color}`} />
+                  <span className="text-[11px] font-semibold text-[#231F1A] dark:text-[#F4EDE4] leading-tight">
+                    {act.label}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Right: Weekly Snapshot 2x2 Stat Grid */}
+        <div className="lg:col-span-6 glass-card rounded-3xl p-6 space-y-4">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <CalendarDays className="w-4 h-4 text-[#2D5A4C] dark:text-[#6BA38E]" />
+              <h3 className="font-serif text-lg font-semibold text-[#231F1A] dark:text-[#F4EDE4]">
+                Weekly Snapshot
+              </h3>
+            </div>
+            <span className="text-[11px] font-medium text-[#6B6054] dark:text-[#A89C8E]">
+              Last 7 days
             </span>
           </div>
-          {showWeeklySnapshot ? (
-            <ChevronUp className="w-4 h-4 text-slate-400" />
-          ) : (
-            <ChevronDown className="w-4 h-4 text-slate-400" />
-          )}
-        </button>
 
-        {showWeeklySnapshot && (
-          <div className="px-4 pb-4 pt-1 grid grid-cols-2 lg:grid-cols-4 gap-3 border-t border-[#705F4C]/10 dark:border-[#F5EBDC]/10">
-            <div className="p-3 rounded-lg bg-[#EFE8DC]/60 dark:bg-[#1E1A16]/75 border border-[#705F4C]/14 dark:border-[#F5EBDC]/10">
+          <div className="grid grid-cols-2 gap-3">
+            <div className="p-3.5 rounded-2xl bg-[#EFE8DC]/55 dark:bg-[#1E1A16]/70">
               <p className="text-[11px] text-[#6B6054] dark:text-[#A89C8E] font-medium">Pages Read</p>
-              <p className="text-base font-bold text-[#231F1A] dark:text-[#F4EDE4] mt-0.5">{weeklyPagesRead}</p>
+              <p className="font-serif text-xl font-semibold text-[#231F1A] dark:text-[#F4EDE4] mt-0.5">{weeklyPagesRead}</p>
             </div>
-            <div className="p-3 rounded-lg bg-[#EFE8DC]/60 dark:bg-[#1E1A16]/75 border border-[#705F4C]/14 dark:border-[#F5EBDC]/10">
+            <div className="p-3.5 rounded-2xl bg-[#EFE8DC]/55 dark:bg-[#1E1A16]/70">
               <p className="text-[11px] text-[#6B6054] dark:text-[#A89C8E] font-medium">Study Time</p>
-              <p className="text-base font-bold text-[#2D5A4C] dark:text-[#6BA38E] mt-0.5">
+              <p className="font-serif text-xl font-semibold text-[#2D5A4C] dark:text-[#6BA38E] mt-0.5">
                 {totalWeeklyMinutes >= 60
                   ? `${Math.floor(totalWeeklyMinutes / 60)}h ${totalWeeklyMinutes % 60}m`
                   : `${totalWeeklyMinutes}m`}
               </p>
             </div>
-            <div className="p-3 rounded-lg bg-[#EFE8DC]/60 dark:bg-[#1E1A16]/75 border border-[#705F4C]/14 dark:border-[#F5EBDC]/10">
+            <div className="p-3.5 rounded-2xl bg-[#EFE8DC]/55 dark:bg-[#1E1A16]/70">
               <p className="text-[11px] text-[#6B6054] dark:text-[#A89C8E] font-medium">MCQs Solved</p>
-              <p className="text-base font-bold text-[#3D7A5A] dark:text-[#6BA38E] mt-0.5">{weeklyMcqsSolved}</p>
+              <p className="font-serif text-xl font-semibold text-[#3D7A5A] dark:text-[#6BA38E] mt-0.5">{weeklyMcqsSolved}</p>
             </div>
-            <div className="p-3 rounded-lg bg-[#EFE8DC]/60 dark:bg-[#1E1A16]/75 border border-[#705F4C]/14 dark:border-[#F5EBDC]/10">
+            <div className="p-3.5 rounded-2xl bg-[#EFE8DC]/55 dark:bg-[#1E1A16]/70">
               <p className="text-[11px] text-[#6B6054] dark:text-[#A89C8E] font-medium">Top Weak Topic</p>
-              <p className="text-xs font-bold text-[#B85447] dark:text-[#D67A6E] mt-1 truncate" title={weeklyTopWeak}>
+              <p className="text-xs font-bold text-[#B85447] dark:text-[#D67A6E] mt-1.5 truncate" title={weeklyTopWeak}>
                 {weeklyTopWeak}
               </p>
             </div>
           </div>
-        )}
+        </div>
       </div>
 
       {/* Quick Profile / Date Editor Modal */}
@@ -524,42 +550,6 @@ export const Dashboard: React.FC<DashboardProps> = ({
           </form>
         </div>
       )}
-
-      {/* 1-Click Continue Last Session Hero Card */}
-      <div className="glass-card rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
-        <div className="space-y-1.5">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2D5A4C] dark:text-[#6BA38E]">
-            <Play className="w-3.5 h-3.5 fill-current" />
-            Continue Learning
-          </span>
-          <h3 className="font-serif text-xl font-semibold text-[#231F1A] dark:text-[#F4EDE4]">
-            {lastAttempt
-              ? `Resume after "${lastAttempt.title || lastAttempt.subject}"`
-              : 'Pick a PMDC topic and start your Mastery Flow'}
-          </h3>
-          <p className="text-sm text-[#6B6054] dark:text-[#A89C8E] max-w-xl">
-            {lastAttempt
-              ? `Last score: ${lastAttempt.score}/${lastAttempt.totalQuestions} (${Math.round((lastAttempt.score / Math.max(1, lastAttempt.totalQuestions)) * 100)}%). Jump back into Topic Mastery or drill a fresh set of MCQs.`
-              : 'Review high-yield notes, equations, mind maps, and practice MCQs in one focused workspace.'}
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-          <button
-            onClick={() => setActiveTab('topic_mastery')}
-            className="px-4 py-2.5 rounded-lg btn-sage text-sm font-medium inline-flex items-center gap-2 transition-colors cursor-pointer"
-          >
-            <span>Continue Last Session</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
-          <button
-            onClick={() => setActiveTab('simple_ai_quiz')}
-            className="px-4 py-2.5 rounded-lg bg-[#EFE8DC] dark:bg-[#2A241E] hover:bg-[#E5DCCB] dark:hover:bg-[#342D26] text-[#231F1A] dark:text-[#F4EDE4] text-sm font-medium transition-colors cursor-pointer"
-          >
-            Quick Quiz
-          </button>
-        </div>
-      </div>
 
       {/* Physical Textbook Page-Number Bookmark & Daily Reading Target */}
       <PhysicalBookTracker

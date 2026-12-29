@@ -146,21 +146,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </button>
         </div>
 
-        {/* Quiet Warm Exam Countdown Pill */}
-        {!isCollapsed && (
-          <div className="mx-3 mt-4 mb-2 px-3.5 py-2.5 rounded-2xl glass-pill flex items-center justify-between">
-            <div className="flex items-center gap-2 text-xs text-[#6B6054] dark:text-[#A89C8E]">
-              <Clock className="w-3.5 h-3.5 text-[#C2703E] dark:text-[#D99B52] shrink-0" />
-              <span className="font-medium">NMDCAT</span>
-            </div>
-            <span className="text-xs font-bold text-[#231F1A] dark:text-[#F4EDE4]">
-              {daysRemaining}d left
-            </span>
-          </div>
-        )}
-
         {/* Primary 5 Study Sections */}
-        <nav className="flex-1 overflow-y-auto px-3 py-3 space-y-1 custom-scrollbar">
+        <nav className="flex-1 overflow-y-auto px-3 pt-5 pb-3 space-y-1.5 custom-scrollbar">
           {!isCollapsed && (
             <p className="px-2.5 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-[#6B6054]/80 dark:text-[#A89C8E]/75">
               Sanctuary
@@ -203,8 +190,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
           })}
         </nav>
 
-        {/* Quiet Footer Utilities */}
-        <div className="px-3 py-3 border-t border-[#705F4C]/12 dark:border-[#F5EBDC]/10 space-y-1 shrink-0">
+        {/* Quiet Footer Utilities (cleanly separated at bottom of sidebar) */}
+        <div className="mt-auto px-3 pt-4 pb-3 border-t border-[#705F4C]/14 dark:border-[#F5EBDC]/10 space-y-1 shrink-0">
           {footerItems.map(item => {
             const Icon = item.icon;
             const isActive = isItemActive(item.id);
@@ -231,7 +218,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <button
               onClick={onToggleTheme}
               title={isDarkMode ? 'Switch to Warm Linen Light Mode' : 'Switch to Midnight Espresso Dark Mode'}
-              className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-[#6B6054] dark:text-[#A89C8E] hover:text-[#231F1A] dark:hover:text-[#F4EDE4] hover:bg-[#231F1A]/5 dark:hover:bg-[#F4EDE4]/5 transition-colors cursor-pointer ${
+              className={`w-full mt-2 flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold glass-pill text-[#231F1A] dark:text-[#F4EDE4] hover:border-[#2D5A4C]/40 dark:hover:border-[#6BA38E]/40 transition-all active:scale-[0.98] cursor-pointer ${
                 isCollapsed ? 'justify-center px-0' : ''
               }`}
             >
@@ -240,7 +227,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               ) : (
                 <Moon className="w-4 h-4 text-[#2D5A4C] shrink-0" />
               )}
-              {!isCollapsed && <span className="truncate">{isDarkMode ? 'Warm Linen' : 'Espresso Dark'}</span>}
+              {!isCollapsed && <span className="truncate">{isDarkMode ? 'Warm Linen Mode' : 'Espresso Dark'}</span>}
             </button>
           )}
         </div>

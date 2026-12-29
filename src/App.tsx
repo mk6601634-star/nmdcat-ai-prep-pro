@@ -727,7 +727,7 @@ export default function App() {
         onOpenSearch={() => setIsSearchOpen(true)}
       />
 
-      <GlobalQuickActionsMenu onNavigateToTab={setActiveTab} />
+      {!isDashboard && <GlobalQuickActionsMenu onNavigateToTab={setActiveTab} />}
       <ConstantsUnitsDrawer headless />
       <SnapBookPageButton headless subject="NMDCAT" />
 

@@ -178,20 +178,6 @@ export const TopBar: React.FC<TopBarProps> = ({
           <Search className="w-5 h-5" />
         </button>
 
-        <button
-          onClick={handleSyncClick}
-          disabled={isSyncing}
-          title={`Last synced: ${lastSynced}`}
-          className="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl glass-pill text-xs text-[#6B6054] dark:text-[#A89C8E] hover:border-[#2D5A4C]/40 transition-colors cursor-pointer"
-        >
-          {isSyncing ? (
-            <RefreshCw className="w-3.5 h-3.5 text-[#2D5A4C] dark:text-[#6BA38E] animate-spin" />
-          ) : (
-            <CloudCheck className="w-3.5 h-3.5 text-[#3D7A5A] dark:text-[#6BA38E]" />
-          )}
-          <span>{isSyncing ? 'Syncing' : 'Synced'}</span>
-        </button>
-
         {/* Notifications */}
         <div className="relative">
           <button
@@ -247,10 +233,15 @@ export const TopBar: React.FC<TopBarProps> = ({
         {onToggleTheme && (
           <button
             onClick={onToggleTheme}
-            className="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
-            title={isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl glass-pill text-xs font-semibold text-[#231F1A] dark:text-[#F4EDE4] hover:border-[#2D5A4C]/40 dark:hover:border-[#6BA38E]/40 transition-all active:scale-[0.98] cursor-pointer"
+            title={isDarkMode ? 'Switch to Warm Linen Light Mode' : 'Switch to Midnight Espresso Dark Mode'}
           >
-            {isDarkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            {isDarkMode ? (
+              <Sun className="w-3.5 h-3.5 text-[#D99B52]" />
+            ) : (
+              <Moon className="w-3.5 h-3.5 text-[#2D5A4C]" />
+            )}
+            <span className="hidden xl:inline">{isDarkMode ? 'Warm Linen' : 'Espresso'}</span>
           </button>
         )}
 
